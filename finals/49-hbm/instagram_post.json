@@ -1,0 +1,28 @@
+{
+ "media_id": "18394200082231842",
+ "permalink": "https://www.instagram.com/reel/DgTLgyeTvNH/",
+ "posted_at": "2026-11-28T21:06:46+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "hbm.mp4",
+ "video_bytes": 24326820,
+ "video_md5": "cdaa1ffefd28e8f9320b33120d422269",
+ "caption_chars": 544,
+ "hashtags": [
+  "#HBM",
+  "#반도체",
+  "#메모리",
+  "#GPU",
+  "#과학"
+ ],
+ "container_id": "17988252365923112",
+ "shortcode": "DgTLgyeTvNH",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 49,
+ "slug": "hbm",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
