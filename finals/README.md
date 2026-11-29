@@ -73,7 +73,7 @@
 | 49 | HBM — 메모리를 왜 쌓을까 | 169.3초 | [49-hbm/](49-hbm/) | [upload.md](49-hbm/upload.md) | 2026-11-26 |
 | 50 | 자외선 — 피부는 왜 햇볕에 탈까 | 171.0초 | [50-uv-sunburn/](50-uv-sunburn/) | [upload.md](50-uv-sunburn/upload.md) | 2026-11-24 |
 | 51 | 구글맵 길찾기 — 가장 빠른 길을 고르는 계산 | 172.2초 | [51-route-finding/](51-route-finding/) | [upload.md](51-route-finding/upload.md) | 2026-11-28 |
-| 52 |  | 170.0초 | [52-phone-location/](52-phone-location/) | [upload.md](52-phone-location/upload.md) | uncommitted |
+| 52 | 네이버 지도 내 위치 — GPS가 시간으로 거리를 재는 법 | 170.0초 | [52-phone-location/](52-phone-location/) | [upload.md](52-phone-location/upload.md) | uncommitted |
 | 53 | 카톡 — 보내기를 누르면 메시지는 어디를 거쳐 갈까 | 171.0초 | [53-messenger-send/](53-messenger-send/) | [upload.md](53-messenger-send/upload.md) | 2026-11-24 |
 | 54 | 구름 — 구름은 왜 하얗고 왜 떠 있을까 | 166.0초 | [54-clouds/](54-clouds/) | [upload.md](54-clouds/upload.md) | 2026-11-21 |
 | 55 | 신의 지팡이 — 우주에서 떨어뜨린 막대는 얼마나 깊이 뚫을까 | 163.6초 | [55-rods-from-god/](55-rods-from-god/) | [upload.md](55-rods-from-god/upload.md) | 2026-11-22 |

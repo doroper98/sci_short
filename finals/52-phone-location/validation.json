@@ -1,8 +1,8 @@
 {
   "file": "phone-location.mp4",
-  "bytes": 26189880,
-  "sha256": "672866317bb8467a8000f2636aa77c78e1a5f785ca88e665f1fcd93813c128f1",
-  "created": "2026-11-29T12:00:10+00:00",
+  "bytes": 26068956,
+  "sha256": "6af6004225d392207498ef392ddc8412e487c37c72849c91564a36409034d990",
+  "created": "2026-11-29T12:23:20+00:00",
   "title": "네이버 지도 내 위치 — GPS가 시간으로 거리를 재는 법",
   "timeline_duration": 169.955,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2610688,
         "duration": "169.966667",
-        "bit_rate": "1060926",
+        "bit_rate": "1055249",
         "bits_per_raw_sample": "8",
         "nb_frames": "5099",
         "extradata_size": 50,
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "169.966667",
-      "size": "26189880",
-      "bit_rate": "1232706",
+      "size": "26068956",
+      "bit_rate": "1227014",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -188,7 +188,7 @@
     "changed_pct": {
       "0.5": 7.2,
       "1.0": 53.5,
-      "1.5": 53.4,
+      "1.5": 53.3,
       "2.0": 53.2,
       "3.0": 14.2
     },

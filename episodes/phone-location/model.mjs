@@ -7,11 +7,17 @@
 export const RE = 6371, ALT = 20200, RO = RE + ALT, C = 299792.458;   // km, km/s
 export const SLOW = 20;                                              // 신호 장면의 시간 배율(실제보다 20배 느리게)
 export const PERIOD = 1.0;                                           // 화면에서 신호 앞면(시각 표지) 사이의 간격(초) — 실제 0.05초
-export const SATS = [{id: 'A', deg: -24}, {id: 'B', deg: -7}, {id: 'C', deg: 9}, {id: 'D', deg: 25}].map(s => {
-  const r = s.deg * Math.PI / 180; return {...s, x: RO * Math.sin(r), y: RO * Math.cos(r)};
+// 위성 넷(지구 중심 좌표, km). 위성 2(B)는 지구 중심과 휴대전화를 잇는 세로축 둘레로 60° 돌려 화면 앞뒤(z)로 비켜 있다 —
+// 그래야 위성 1·4·2 의 중심과 휴대전화가 한 평면에 있지 않아 공 셋이 두 점에서 만난다. 세로축 둘레로 돌리면 높이와
+// 휴대전화까지의 거리는 그대로다(B 까지 20,262 km). 다른 장면은 z 를 버린 옆모습(정사영)으로 그리고, 거리 원은
+// 그 공을 휴대전화가 있는 단면(z = 0)으로 자른 원(반지름 planeR)으로 그린다.
+export const SATS = [{id: 'A', deg: -24, rot: 0}, {id: 'B', deg: -7, rot: 60}, {id: 'C', deg: 9, rot: 0}, {id: 'D', deg: 25, rot: 0}].map(s => {
+  const r = s.deg * Math.PI / 180, f = s.rot * Math.PI / 180, x0 = RO * Math.sin(r);
+  return {...s, x: x0 * Math.cos(f), y: RO * Math.cos(r), z: x0 * Math.sin(f)};
 });
-export const P = [0, RE];                                            // 휴대전화(지표)
-export const dist = k => Math.hypot(SATS[k].x - P[0], SATS[k].y - P[1]);
+export const P = [0, RE];                                            // 휴대전화(지표, z = 0)
+export const dist = k => Math.hypot(SATS[k].x - P[0], SATS[k].y - P[1], SATS[k].z);
+export const planeR = k => Math.sqrt(dist(k) ** 2 - SATS[k].z ** 2);  // 그 공을 z = 0 단면으로 자른 원의 반지름
 export const travel = k => dist(k) / C;                              // 실제 걸린 시간(초)
 export const travelScreen = k => travel(k) * SLOW;                   // 화면에서 걸리는 시간(초)
 export const US_TO_M = C * 1e3 * 1e-6;                               // 1 µs → 299.8 m
@@ -24,12 +30,27 @@ export const CAM = {
 export const toS = (cam, x, y) => [cam.px + x * cam.s, cam.py - (y - P[1]) * cam.s];
 export const camMix = (a, b, q) => ({s: a.s + (b.s - a.s) * q, px: a.px + (b.px - a.px) * q, py: a.py + (b.py - a.py) * q});
 
-// 두 공(A·D)의 겉면이 만나는 원: 단면에서는 P 와 그 거울점 P'(A–D 선에 대해)을 잇는 지름
-export function mirrorP(i = 0, j = 3) {
-  const a = SATS[i], b = SATS[j], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy;
-  const u = ((P[0] - a.x) * dx + (P[1] - a.y) * dy) / L2, fx = a.x + u * dx, fy = a.y + u * dy;
-  return [2 * fx - P[0], 2 * fy - P[1]];
+// 3차원 투영(공 장면): 세로축 둘레로 yaw 만큼 돌려 본 정사영. yaw = 0 이면 toS 와 같다.
+export const proj3 = (cam, p, yaw = 0) => { const X = p[0] * Math.cos(yaw) + (p[2] || 0) * Math.sin(yaw); return [cam.px + X * cam.s, cam.py - (p[1] - P[1]) * cam.s]; };
+const v3 = {sub: (a, b) => a.map((v, i) => v - b[i]), add: (a, b) => a.map((v, i) => v + b[i]), mul: (a, k) => a.map(v => v * k),
+  dot: (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), norm: a => Math.hypot(...a)};
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = a => v3.mul(a, 1 / v3.norm(a));
+export const sat3 = k => [SATS[k].x, SATS[k].y, SATS[k].z];
+export const P3 = [0, RE, 0];
+/** 공 i·j(반지름 = 휴대전화까지의 실제 거리)의 겉면이 만나는 원과, 그 원이 공 k 와 만나는 두 점(정확한 계산) */
+export function trilat(i = 0, j = 3, k = 1) {
+  const A = sat3(i), D = sat3(j), B = sat3(k), dA = dist(i), dD = dist(j), dB = dist(k);
+  const AD = v3.sub(D, A), L = v3.norm(AD), u = unit(AD), a = (L * L + dA * dA - dD * dD) / (2 * L), c = v3.add(A, v3.mul(u, a)), rho = Math.sqrt(dA * dA - a * a);
+  const e1 = unit(v3.sub(P3, c)), e2 = cross(u, e1), at = th => v3.add(c, v3.add(v3.mul(e1, rho * Math.cos(th)), v3.mul(e2, rho * Math.sin(th))));
+  const w = v3.sub(c, B), al = 2 * rho * v3.dot(e1, w), be = 2 * rho * v3.dot(e2, w), ga = dB * dB - v3.dot(w, w) - rho * rho;
+  const th0 = Math.atan2(be, al), dth = Math.acos(Math.max(-1, Math.min(1, ga / Math.hypot(al, be))));
+  const sols = [th0 + dth, th0 - dth].map(at), [S1, S2] = sols, near = v3.norm(v3.sub(S1, P3)) < v3.norm(v3.sub(S2, P3));
+  const Pp = near ? S1 : S2, Q = near ? S2 : S1;
+  const res = X => [i, j, k].map((s, n) => v3.norm(v3.sub(X, sat3(s))) - [dA, dD, dB][n]);
+  return {c, u, e1, e2, rho, at, P: Pp, Q, resP: res(Pp), resQ: res(Q), altQ: v3.norm(Q) - RE};
 }
+export const TRI = trilat();
 
 // 신호 앞면: 위성 k 가 화면 시각 e 에 낸 앞면의 반지름(km) = (t − e) × C / SLOW. 앞면은 PERIOD 마다 하나.
 // phase[k] = 그 위성의 앞면이 휴대전화에 닿는 시각의 기준(첫 장면의 '잡는 시각'에서 거꾸로 정함 — 한 시계).

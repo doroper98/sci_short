@@ -88,7 +88,8 @@ function frontsOf(stage, cam, t, k, a = 1) {
   const [ex, ey] = M.toS(cam, 0, 0), dir = Math.atan2(ey - sy, ex - sx), half = Math.asin(M.RE / M.RO) * 1.15;
   const fr = M.fronts(k, t);
   lit(stage, cc => withAlpha(cc, a, () => { for (const f of fr) {
-    const r = f.r * cam.s, fade = f.r <= M.dist(k) ? 1 : clamp(1 - (f.r - M.dist(k)) / 1200);
+    if (f.r <= Math.abs(s.z)) continue;   // 공 모양 앞면을 휴대전화가 있는 단면(z = 0)으로 자른 원
+    const r = Math.sqrt(f.r * f.r - s.z * s.z) * cam.s, fade = f.r <= M.dist(k) ? 1 : clamp(1 - (f.r - M.dist(k)) / 1200);
     if (fade <= 0) continue;
     ring(cc, sx, sy, r, rgba(PAL.cool, 0.85 * fade), 4, dir - half, dir + half); ring(cc, sx, sy, r, rgba(CORE(PAL.cool), 0.9 * fade), 1.6, dir - half, dir + half);
   } }));
@@ -124,12 +125,12 @@ function region(stage, cam, qs, a = 1, R0 = 640, bw = 16) {
   f.globalCompositeOperation = 'destination-in';
   qs.forEach((q, k) => {
     if (q <= 0) return; const s = M.SATS[k], [sx, sy] = M.toS(cam, s.x, s.y);
-    f.lineWidth = lerp(4000, 2 * bw, easeInOut(q)); f.strokeStyle = '#000'; f.beginPath(); f.arc(sx, sy, M.dist(k) * cam.s, 0, TAU); f.stroke();
+    f.lineWidth = lerp(4000, 2 * bw, easeInOut(q)); f.strokeStyle = '#000'; f.beginPath(); f.arc(sx, sy, M.planeR(k) * cam.s, 0, TAU); f.stroke();
   });
   f.globalCompositeOperation = 'source-over';
   withAlpha(stage.ctx, a * 0.82, () => stage.ctx.drawImage(RG.canvas, 0, 0, W, 1920));
   // 잡은 위성의 거리 원(무광 난색 선)
-  withAlpha(stage.ctx, a, () => qs.forEach((q, k) => { if (q <= 0) return; const s = M.SATS[k], [sx, sy] = M.toS(cam, s.x, s.y); ring(stage.ctx, sx, sy, M.dist(k) * cam.s, rgba(PAL.warmHi, 0.55 * smooth(q * 2)), 2); }));
+  withAlpha(stage.ctx, a, () => qs.forEach((q, k) => { if (q <= 0) return; const s = M.SATS[k], [sx, sy] = M.toS(cam, s.x, s.y); ring(stage.ctx, sx, sy, M.planeR(k) * cam.s, rgba(PAL.warmHi, 0.55 * smooth(q * 2)), 2); }));
 }
 const acqQ = (acq, t, d = 0.35) => acq.map(a => smooth((t - a) / d));
 function fixDot(stage, cam, t, t0, a = 1, errPx = 10) {
@@ -203,6 +204,7 @@ function hookQs(R, t) {
 }
 const nAcq = qs => qs.filter(q => q > 0.5).length;
 const CLOSE_CAM = {s: 0.029, px: 540, py: 1190};
+const SPH_YAW = 20 * Math.PI / 180;   // 공 장면에서 카메라가 세로축 둘레로 도는 각도
 
 export const scenes = {
   hook(stage, t, p, ctx) {
@@ -259,11 +261,13 @@ export const scenes = {
   },
 
   spheres(stage, t, p, ctx) {
-    const R = runs(ctx.tl), c = stage.ctx, q0 = easeInOut((t - ctx.scene.start) / 1.0), cam = M.camMix(M.CAM.full, M.CAM.wide, q0);
-    earth(stage, cam); orbit(stage, cam, 0.5);
-    const [px, py] = M.toS(cam, ...M.P), mp = M.mirrorP(0, 3), [mx, my] = M.toS(cam, ...mp);
-    const ball = (k, a, edge) => {   // 공(반투명 무광) + 겉면(난색 — '있을 수 있는 곳')
-      if (a <= 0) return; const s = M.SATS[k], [sx, sy] = M.toS(cam, s.x, s.y), r = M.dist(k) * cam.s;
+    // 3차원: 카메라가 물러나며 세로축 둘레로 YAW 만큼 돈다(정사영). 공·원·두 점은 model.mjs 의 trilat() 이 계산한 값을 같은 투영으로 그린다.
+    const R = runs(ctx.tl), c = stage.ctx, q0 = easeInOut((t - ctx.scene.start) / 1.0), cam = M.camMix(M.CAM.full, M.CAM.wide, q0), yaw = SPH_YAW * q0;
+    const pr = pt => M.proj3(cam, pt, yaw), T = M.TRI;
+    earth(stage, cam); orbit(stage, cam, 0.5 * (1 - q0));
+    const [px, py] = pr(M.P3);
+    const ball = (k, a, edge) => {   // 공(반투명 무광, 반지름 = 휴대전화까지의 실제 거리) + 겉면(난색 — '있을 수 있는 곳')
+      if (a <= 0) return; const [sx, sy] = pr(M.sat3(k)), r = M.dist(k) * cam.s;
       withAlpha(c, a, () => {
         const g = c.createRadialGradient(sx - r * 0.3, sy - r * 0.35, r * 0.1, sx, sy, r);
         g.addColorStop(0, rgba(PAL.coolHi, 0.10)); g.addColorStop(0.8, rgba(PAL.cool, 0.07)); g.addColorStop(1, rgba(PAL.cool, 0.16));
@@ -273,22 +277,23 @@ export const scenes = {
     };
     const a1 = fadeIn(t, R.sp1, 0.5), a2 = fadeIn(t, R.sp2, 0.5), a3 = fadeIn(t, R.sp3, 0.5);
     ball(0, a1, 1 - fadeIn(t, R.ell, 0.5)); ball(3, a2, 1 - fadeIn(t, R.ell, 0.5)); ball(1, a3, 0);
-    sats(stage, cam, 1, [0, 1, 2, 3], 0.8);
+    for (let k = 0; k < 4; k++) { const [x, y] = pr(M.sat3(k)); satellite(c, x, y, k, 0.8, k === 2 ? 0.45 : 1); }
+    for (const [k, name] of [[0, '위성 1'], [3, '위성 4'], [1, '위성 2']]) { const [x, y] = pr(M.sat3(k)), on = fadeIn(t, k === 0 ? R.sp1 : k === 3 ? R.sp2 : R.sp3, 0.4); note(stage, name, x, y + 34, {alpha: on, size: 24, color: PAL.ink}); }
     phone(c, px, py, 0.9);
-    // 두 겉면이 만나는 원(옆에서 비스듬히 본 타원)
-    const ea = fadeIn(t, R.ell, 0.5), cx = (px + mx) / 2, cy = (py + my) / 2, ry = Math.hypot(px - mx, py - my) / 2, rx = ry * 0.3;
-    const Q = [cx + rx * Math.sin(Math.PI * 0.32), cy - ry * Math.cos(Math.PI * 0.32)];
-    if (ea > 0) withAlpha(c, ea * (1 - 0.6 * fadeIn(t, R.one, 0.5)), () => { c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, TAU); c.strokeStyle = PAL.warm; c.lineWidth = 4; c.stroke(); });
-    const ta = fadeIn(t, R.two, 0.3), qa = ta * (1 - 0.65 * fadeIn(t, R.drop, 0.5));
-    if (ta > 0) { withAlpha(c, qa, () => { circle(c, Q[0], Q[1], 11, PAL.warmHi); }); note(stage, '다른 한 점', Q[0] + 30, Q[1], {alpha: qa, align: 'left', color: PAL.ink});
+    // 공 1·2 의 겉면이 만나는 원(계산한 원을 같은 투영으로)
+    const ea = fadeIn(t, R.ell, 0.5);
+    if (ea > 0) { const pts = []; for (let i = 0; i <= 96; i++) pts.push(pr(T.at(i / 96 * TAU))); withAlpha(c, ea * (1 - 0.6 * fadeIn(t, R.one, 0.5)), () => line(c, pts, PAL.warm, 4)); }
+    const Q = pr(T.Q), ta = fadeIn(t, R.two, 0.3), qa = ta * (1 - 0.65 * fadeIn(t, R.drop, 0.5));
+    if (ta > 0) { withAlpha(c, qa, () => { circle(c, Q[0], Q[1], 11, PAL.warmHi); ring(c, Q[0], Q[1], 17, rgba(PAL.warmHi, 0.6), 2); });
+      note(stage, '다른 한 점 · 땅에서 먼 곳', Q[0] + 30, Q[1], {alpha: qa, align: 'left', color: PAL.ink});
       withAlpha(c, ta, () => circle(c, px, py - 20, 11, PAL.warmHi)); }
     const dropA = fadeIn(t, R.drop, 0.4) * fadeOut(t, ctx.scene.end - 0.5, 0.4);
-    note(stage, '우주 — 버림', Q[0] + 30, Q[1] + 38, {alpha: dropA * 0.9, align: 'left', size: 24});
+    note(stage, `높이 약 ${fmt(T.altQ / 10000, 1)}만 km — 버림`, Q[0] + 30, Q[1] + 38, {alpha: dropA * 0.9, align: 'left', size: 24});
     if (t > R.one) fixDot(stage, cam, t, R.one, 1, 6);
     note(stage, '내 위치', px + 70, py - 30, {alpha: fadeIn(t, R.one, 0.4), align: 'left', color: PAL.warmHi, weight: 700});
     const n = (t >= R.sp3 ? 3 : t >= R.sp2 ? 2 : t >= R.sp1 ? 1 : 0), left = ['—', '공의 겉면', '원', '두 점'][n];
     gauge(stage, [['잡은 위성', `${n}개`, PAL.coolHi], ['남은 곳', t >= R.one ? '한 점' : left, PAL.warmHi]], fadeIn(t, R.sp1 - 0.3, 0.4));
-    foot(stage, t >= ctx.tl.at('s10') - 0.4 ? '다른 한 점은 보통 땅에서 먼 곳 · 설명 모형' : '공 셋의 교점 · 설명 모형 (실제 계산은 넷 이상 동시에)', fadeIn(t, R.sp1, 0.4) * fadeOut(t, ctx.scene.end - 0.4, 0.3), 440);
+    foot(stage, '공 셋의 교점 · 실제 계산은 넷 이상 동시에 · 설명 모형', fadeIn(t, R.sp1, 0.4) * fadeOut(t, ctx.scene.end - 0.4, 0.3), 440);
   },
 
   clock(stage, t, p, ctx) {

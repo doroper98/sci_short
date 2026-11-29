@@ -763,21 +763,21 @@
     {
       "number": 52,
       "slug": "phone-location",
-      "title": "",
+      "title": "네이버 지도 내 위치 — GPS가 시간으로 거리를 재는 법",
       "status": "final",
       "folder": "finals/52-phone-location",
       "video": "finals/52-phone-location/phone-location.mp4",
       "duration_sec": 170.0,
       "width": 1080,
       "height": 1920,
-      "bytes": 26189880,
-      "sha256": "672866317bb8467a8000f2636aa77c78e1a5f785ca88e665f1fcd93813c128f1",
+      "bytes": 26068956,
+      "sha256": "6af6004225d392207498ef392ddc8412e487c37c72849c91564a36409034d990",
       "video_date": "uncommitted",
       "episode_code": "episodes/phone-location",
       "upload_info": "finals/52-phone-location/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 위에 같은 자로 그린 작은 지구와 그 위 약 2만 km 높이의 위성 넷, 땅 위의 휴대전화, 휴대전화를 덮는 무광 갈색의 큰 원 '있을 수 있는 곳'. 흰 물음 두 줄 \"2만 km 위의 위성으로 / 내 위치를 어떻게 알까?\"와 그 아래 가장 큰 주황 주제어 \"GPS\". 답은 쓰지 않음. 로고·실제 앱 화면·지도 이미지 없음)",
       "hdr": "finals/52-phone-location/hdr/phone-location.hdr.mp4",
-      "hdr_bytes": 17758266
+      "hdr_bytes": 17698692
     },
     {
       "number": 53,
