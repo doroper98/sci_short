@@ -1,61 +1,807 @@
 {
-  "version": 1,
-  "notes": "설명용 합성음입니다(녹음 아님). 각 사건은 scenes.mjs의 ctx.events와 같은 시각을 씁니다. at 문법은 pipeline/README.md 참고.",
-  "events": [
-    {
-      "id": "bond",
-      "at": {
-        "sentence": "s03",
-        "word": "수소 결합"
-      },
-      "kind": "tick",
-      "params": {
-        "freq": 1760,
-        "gain_db": -20,
-        "decay": 0.12,
-        "repeat": 3,
-        "interval": 0.09
-      },
-      "means": "수소 결합이 이어지는 순간 — 화면의 결합선 번쩍임과 같은 시각"
-    },
-    {
-      "id": "float",
-      "at": [
-        "s05",
-        0.15
-      ],
-      "kind": "swell",
-      "params": {
-        "freqs": [
-          220,
-          330,
-          440
-        ],
-        "dur": 1.6,
-        "gain_db": -24
-      },
-      "means": "얼음이 떠오르는 결론 — 화면의 수면 고리와 같은 시각"
-    }
-  ],
-  "ambient": {
-    "enabled": false,
-    "kind": "pad",
-    "seed": 7,
-    "gain_db": -32,
-    "root_hz": 110,
-    "intervals": [
-      0,
-      7,
-      12,
-      16
-    ]
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 model.mjs 의 같은 시계(plan)로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 모두 700 Hz 아래.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "hook_acq_0",
+   "at": 0.3,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "위성 1의 신호가 닿아 그 위성을 잡음"
   },
-  "music": {
-    "id": "zabriskie_patriarch",
-    "enabled": false,
-    "under_db": 12,
-    "duck_db": 6,
-    "start_sec": 0,
-    "note": "기본 꺼짐(2026-10-31 사용자 결정). 켜려면 enabled true. assets/music/registry.json 의 id. NO_MUSIC=1 이면 생략"
+  {
+   "id": "hook_acq_1",
+   "at": 0.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "위성 2의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "hook_acq_2",
+   "at": 1.1,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "위성 3의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "hook_acq_3",
+   "at": 1.5,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "위성 4의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "hook_fix",
+   "at": 1.75,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -14
+      }
+     }
+    ]
+   },
+   "means": "위치가 정해짐"
+  },
+  {
+   "id": "rewind",
+   "at": 2.2,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7999999999999998,
+    "f_start": 520,
+    "f_end": 150,
+    "gain_db": -24
+   },
+   "means": "되감기"
+  },
+  {
+   "id": "replay_acq_0",
+   "at": 9.3,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 1의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "replay_acq_1",
+   "at": 9.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 2의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "replay_acq_2",
+   "at": 10.1,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 3의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "replay_acq_3",
+   "at": 10.5,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 4의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "replay_fix",
+   "at": 12.267,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -16
+      }
+     }
+    ]
+   },
+   "means": "위치가 정해짐"
+  },
+  {
+   "id": "mil_on",
+   "at": 19.942,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.08,
+    "gain_db": -20
+   },
+   "means": "군용 수신기가 신호를 받음"
+  },
+  {
+   "id": "year",
+   "at": 22.309,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.1,
+    "gain_db": -18
+   },
+   "means": "1983"
+  },
+  {
+   "id": "civ_on",
+   "at": 28.294,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.08,
+    "gain_db": -19
+   },
+   "means": "민간 수신기가 신호를 받음"
+  },
+  {
+   "id": "meas_emit",
+   "at": 40.348,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -22
+   },
+   "means": "위성이 시각을 실은 신호를 냄"
+  },
+  {
+   "id": "meas_arrive",
+   "at": 41.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "그 신호가 휴대전화에 닿음"
+  },
+  {
+   "id": "dist_1",
+   "at": 45.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -19
+   },
+   "means": "위성 2까지의 거리"
+  },
+  {
+   "id": "dist_2",
+   "at": 46.1,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -19
+   },
+   "means": "위성 3까지의 거리"
+  },
+  {
+   "id": "dist_0",
+   "at": 46.3,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -19
+   },
+   "means": "위성 1까지의 거리"
+  },
+  {
+   "id": "dist_3",
+   "at": 46.5,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.05,
+    "gain_db": -19
+   },
+   "means": "위성 4까지의 거리"
+  },
+  {
+   "id": "sphere_1",
+   "at": 54.22,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.22,
+    "attack": 0.01,
+    "release": 0.18,
+    "gain_db": -19
+   },
+   "means": "공 1"
+  },
+  {
+   "id": "sphere_2",
+   "at": 60.732,
+   "kind": "tone",
+   "params": {
+    "freq": 275,
+    "dur": 0.22,
+    "attack": 0.01,
+    "release": 0.18,
+    "gain_db": -19
+   },
+   "means": "공 2"
+  },
+  {
+   "id": "sphere_3",
+   "at": 63.239,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.22,
+    "attack": 0.01,
+    "release": 0.18,
+    "gain_db": -19
+   },
+   "means": "공 3"
+  },
+  {
+   "id": "sphere_one",
+   "at": 69.778,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "한 점으로 좁혀짐"
+  },
+  {
+   "id": "c12_arrive",
+   "at": 81.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "click": 0.15,
+    "gain_db": -15
+   },
+   "means": "앞면이 닿음(걸린 시간)"
+  },
+  {
+   "id": "bias",
+   "at": 87.313,
+   "kind": "tone",
+   "params": {
+    "freq": 72,
+    "dur": 2.8499999999999943,
+    "attack": 0.5,
+    "release": 0.6,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -27
+   },
+   "means": "휴대전화 시계가 어긋남(설명용 지속음)"
+  },
+  {
+   "id": "fourth",
+   "at": 96.342,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -16
+   },
+   "means": "넷째 위성"
+  },
+  {
+   "id": "solved",
+   "at": 99.258,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "시계 오차를 구해 네 선이 한 점에서 만남"
+  },
+  {
+   "id": "rise",
+   "at": 104.364,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3999999999999915,
+    "f_start": 140,
+    "f_end": 320,
+    "gain_db": -26
+   },
+   "means": "건물이 서 있는 거리"
+  },
+  {
+   "id": "bounce",
+   "at": 109.418,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.12,
+    "gain_db": -18
+   },
+   "means": "벽에 튕긴 신호가 닿음"
+  },
+  {
+   "id": "wifi_on",
+   "at": 116.908,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -20
+   },
+   "means": "공유기 신호"
+  },
+  {
+   "id": "tower_on",
+   "at": 118.411,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -20
+   },
+   "means": "기지국 신호"
+  },
+  {
+   "id": "step_0",
+   "at": 123.284,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "step_1",
+   "at": 123.784,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "step_2",
+   "at": 124.284,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "step_3",
+   "at": 124.784,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "step_4",
+   "at": 125.284,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "step_5",
+   "at": 125.784,
+   "kind": "tick",
+   "params": {
+    "freq": 140,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "걸음 하나"
+  },
+  {
+   "id": "app",
+   "at": 131.337,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.08,
+    "gain_db": -19
+   },
+   "means": "지도 앱에 점이 찍힘"
+  },
+  {
+   "id": "match_0",
+   "at": 145.013,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_1",
+   "at": 145.149,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_2",
+   "at": 145.284,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_3",
+   "at": 145.42,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_4",
+   "at": 145.556,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_5",
+   "at": 145.691,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_6",
+   "at": 145.827,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_7",
+   "at": 145.963,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "match_8",
+   "at": 146.098,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "카메라 화면의 점 하나를 지도에 맞춤"
+  },
+  {
+   "id": "pose",
+   "at": 146.694,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "선 자리와 방향이 정해짐"
+  },
+  {
+   "id": "myth_acq_0",
+   "at": 158.3,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 1의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "myth_acq_1",
+   "at": 158.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 2의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "myth_acq_2",
+   "at": 159.1,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 3의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "myth_acq_3",
+   "at": 159.5,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 4의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "myth_fix",
+   "at": 159.913,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -16
+      }
+     }
+    ]
+   },
+   "means": "위치가 정해짐"
+  },
+  {
+   "id": "close_acq_0",
+   "at": 163.3,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 1의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "close_acq_1",
+   "at": 163.7,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 2의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "close_acq_2",
+   "at": 164.1,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 3의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "close_acq_3",
+   "at": 164.5,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.06,
+    "click": 0.15,
+    "gain_db": -17
+   },
+   "means": "위성 4의 신호가 닿아 그 위성을 잡음"
+  },
+  {
+   "id": "close_fix",
+   "at": 164.9,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "위치가 정해짐"
   }
+ ]
 }

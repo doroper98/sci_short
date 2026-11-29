@@ -10,6 +10,12 @@
 
 `brief.md`는 기획·단순화·검증 메모, `render.mjs`와 `run.sh`는 보통 고치지 않습니다.
 
+이 편은 파일이 둘 더 있습니다(같은 시계).
+- `model.mjs` — 실제 값의 기하(지구 반지름 6,371 km, 위성 높이 20,200 km, 전파의 빠르기), 위성 넷의 자리, 신호 앞면(실제보다 `SLOW` = 20배 느리게)과 휴대전화에 닿는 시각(`nextArrival`), 거리 장면의 건물·반사, 그리고 장면마다의 사건 시각(`plan(timeline)`).
+- `make_sound.mjs` — `sound.json` 을 같은 `plan()` 에서 만든다(손으로 고치지 않는다). 대본·음성이 바뀌면 `node episodes/phone-location/make_sound.mjs` 를 다시 돌린 뒤 `run.sh stills render sfx …`.
+
+`render.mjs --at 0,0.5,1` 은 그 시각의 정지화면만 `outputs/phone-location/check/` 에 뽑는다(검토용).
+
 ```bash
 episodes/phone-location/run.sh                       # narrate → stills → render → sfx → mix → finish → hdr → validate
 episodes/phone-location/run.sh stills                # 스틸만 다시 (outputs/phone-location/stills/contact-sheet.jpg, 빛 지도 contact-sheet-hdr.jpg)
