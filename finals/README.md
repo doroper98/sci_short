@@ -64,6 +64,7 @@
 | 35 | 아스팔트와 콘크리트 — 식어서 굳는 풀, 물과 반응해 굳는 풀 | 164.1초 | [35-asphalt-concrete/](35-asphalt-concrete/) | [upload.md](35-asphalt-concrete/upload.md) | 2026-11-18 |
 | 36 | 강착원반 — 별이 블랙홀 둘레에서 원반이 되는 이유 | 174.4초 | [36-accretion-disk/](36-accretion-disk/) | [upload.md](36-accretion-disk/upload.md) | 2026-11-10 |
 | 38 | 잠수함은 어떻게 찾을까 — 바다는 모습을 가려도, 소리와 자기장의 흔적까지 다 가리지는 못한다 | 170.6초 | [38-submarine-detection/](38-submarine-detection/) | [upload.md](38-submarine-detection/upload.md) | 2026-11-12 |
+| 39 | 전기차 배터리 — 원통형 셀과 각형 셀 | 177.7초 | [39-ev-battery/](39-ev-battery/) | [upload.md](39-ev-battery/upload.md) | uncommitted |
 | 43 | GPT는 대답을 어떻게 쓸까 — 다음 조각 하나를 뽑는 일을 되풀이해서, 한 조각씩 써 내려간다 | 159.4초 | [43-gpt-generative/](43-gpt-generative/) | [upload.md](43-gpt-generative/upload.md) | 2026-11-13 |
 | 44 | GPT는 어떻게 배웠을까 — 다음 조각 맞히기를 되풀이하며, 틀린 만큼 속의 숫자를 고쳤다 | 162.3초 | [44-gpt-pretrained/](44-gpt-pretrained/) | [upload.md](44-gpt-pretrained/upload.md) | 2026-11-13 |
 | 45 | GPT는 문맥을 어떻게 읽을까 — 낱말마다 앞의 낱말들을 살펴, 같은 글자도 문맥에 맞는 뜻으로 바뀐다 | 164.3초 | [45-gpt-transformer/](45-gpt-transformer/) | [upload.md](45-gpt-transformer/upload.md) | 2026-11-13 |
@@ -73,7 +74,7 @@
 | 49 | HBM — 메모리를 왜 쌓을까 | 169.3초 | [49-hbm/](49-hbm/) | [upload.md](49-hbm/upload.md) | 2026-11-26 |
 | 50 | 자외선 — 피부는 왜 햇볕에 탈까 | 171.0초 | [50-uv-sunburn/](50-uv-sunburn/) | [upload.md](50-uv-sunburn/upload.md) | 2026-11-24 |
 | 51 | 구글맵 길찾기 — 가장 빠른 길을 고르는 계산 | 172.2초 | [51-route-finding/](51-route-finding/) | [upload.md](51-route-finding/upload.md) | 2026-11-28 |
-| 52 | 네이버 지도 내 위치 — GPS가 시간으로 거리를 재는 법 | 170.0초 | [52-phone-location/](52-phone-location/) | [upload.md](52-phone-location/upload.md) | uncommitted |
+| 52 | 네이버 지도 내 위치 — GPS가 시간으로 거리를 재는 법 | 170.0초 | [52-phone-location/](52-phone-location/) | [upload.md](52-phone-location/upload.md) | 2026-11-29 |
 | 53 | 카톡 — 보내기를 누르면 메시지는 어디를 거쳐 갈까 | 171.0초 | [53-messenger-send/](53-messenger-send/) | [upload.md](53-messenger-send/upload.md) | 2026-11-24 |
 | 54 | 구름 — 구름은 왜 하얗고 왜 떠 있을까 | 166.0초 | [54-clouds/](54-clouds/) | [upload.md](54-clouds/upload.md) | 2026-11-21 |
 | 55 | 신의 지팡이 — 우주에서 떨어뜨린 막대는 얼마나 깊이 뚫을까 | 163.6초 | [55-rods-from-god/](55-rods-from-god/) | [upload.md](55-rods-from-god/upload.md) | 2026-11-22 |
@@ -83,7 +84,7 @@
 | 64 | 기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다 | 164.8초 | [64-weather-radar/](64-weather-radar/) | [upload.md](64-weather-radar/upload.md) | 2026-11-15 |
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-22 |
 
-합계 53편, 147.8분, 1158 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 54편, 150.8분, 1179 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

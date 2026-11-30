@@ -1,0 +1,4693 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 model.mjs 의 같은 시계(plan)로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 모두 700 Hz 아래.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "fill_hook_c100",
+   "at": 0.082,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 100개째가 참"
+  },
+  {
+   "id": "fill_hook_c200",
+   "at": 0.114,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 200개째가 참"
+  },
+  {
+   "id": "fill_hook_c300",
+   "at": 0.146,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 300개째가 참"
+  },
+  {
+   "id": "fill_hook_c400",
+   "at": 0.178,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 400개째가 참"
+  },
+  {
+   "id": "fill_hook_c500",
+   "at": 0.21,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 500개째가 참"
+  },
+  {
+   "id": "fill_hook_c600",
+   "at": 0.242,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 600개째가 참"
+  },
+  {
+   "id": "fill_hook_c700",
+   "at": 0.274,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 700개째가 참"
+  },
+  {
+   "id": "fill_hook_c800",
+   "at": 0.306,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 800개째가 참"
+  },
+  {
+   "id": "fill_hook_c900",
+   "at": 0.338,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 900개째가 참"
+  },
+  {
+   "id": "fill_hook_c1000",
+   "at": 0.37,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1000개째가 참"
+  },
+  {
+   "id": "fill_hook_c1100",
+   "at": 0.402,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1100개째가 참"
+  },
+  {
+   "id": "fill_hook_c1200",
+   "at": 0.434,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1200개째가 참"
+  },
+  {
+   "id": "fill_hook_c1300",
+   "at": 0.466,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1300개째가 참"
+  },
+  {
+   "id": "fill_hook_c1400",
+   "at": 0.498,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1400개째가 참"
+  },
+  {
+   "id": "fill_hook_c1500",
+   "at": 0.53,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1500개째가 참"
+  },
+  {
+   "id": "fill_hook_c1600",
+   "at": 0.562,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1600개째가 참"
+  },
+  {
+   "id": "fill_hook_c1700",
+   "at": 0.594,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1700개째가 참"
+  },
+  {
+   "id": "fill_hook_c1800",
+   "at": 0.626,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1800개째가 참"
+  },
+  {
+   "id": "fill_hook_c1900",
+   "at": 0.658,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 1900개째가 참"
+  },
+  {
+   "id": "fill_hook_c2000",
+   "at": 0.69,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2000개째가 참"
+  },
+  {
+   "id": "fill_hook_c2100",
+   "at": 0.722,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2100개째가 참"
+  },
+  {
+   "id": "fill_hook_c2200",
+   "at": 0.754,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2200개째가 참"
+  },
+  {
+   "id": "fill_hook_c2300",
+   "at": 0.786,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2300개째가 참"
+  },
+  {
+   "id": "fill_hook_c2400",
+   "at": 0.818,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2400개째가 참"
+  },
+  {
+   "id": "fill_hook_c2500",
+   "at": 0.85,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2500개째가 참"
+  },
+  {
+   "id": "fill_hook_c2600",
+   "at": 0.882,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2600개째가 참"
+  },
+  {
+   "id": "fill_hook_c2700",
+   "at": 0.914,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2700개째가 참"
+  },
+  {
+   "id": "fill_hook_c2800",
+   "at": 0.946,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2800개째가 참"
+  },
+  {
+   "id": "fill_hook_p100",
+   "at": 0.968,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "각형 셀 100개째가 참"
+  },
+  {
+   "id": "fill_hook_c2900",
+   "at": 0.978,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 2900개째가 참"
+  },
+  {
+   "id": "fill_hook_c3000",
+   "at": 1.01,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3000개째가 참"
+  },
+  {
+   "id": "fill_hook_c3100",
+   "at": 1.042,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3100개째가 참"
+  },
+  {
+   "id": "fill_hook_c3200",
+   "at": 1.074,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3200개째가 참"
+  },
+  {
+   "id": "fill_hook_c3300",
+   "at": 1.106,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3300개째가 참"
+  },
+  {
+   "id": "fill_hook_c3400",
+   "at": 1.138,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3400개째가 참"
+  },
+  {
+   "id": "fill_hook_c3500",
+   "at": 1.17,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3500개째가 참"
+  },
+  {
+   "id": "fill_hook_c3600",
+   "at": 1.202,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3600개째가 참"
+  },
+  {
+   "id": "fill_hook_c3700",
+   "at": 1.234,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3700개째가 참"
+  },
+  {
+   "id": "fill_hook_c3800",
+   "at": 1.266,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3800개째가 참"
+  },
+  {
+   "id": "fill_hook_c3900",
+   "at": 1.298,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 3900개째가 참"
+  },
+  {
+   "id": "fill_hook_c4000",
+   "at": 1.33,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 4000개째가 참"
+  },
+  {
+   "id": "fill_hook_c4100",
+   "at": 1.362,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "원통형 셀 4100개째가 참"
+  },
+  {
+   "id": "hook_full",
+   "at": 1.4,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "같은 75 kWh 가 다 참(원통형 4167개 · 각형 147개)"
+  },
+  {
+   "id": "rewind",
+   "at": 2.4,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8000000000000003,
+    "f_start": 480,
+    "f_end": 150,
+    "gain_db": -25
+   },
+   "means": "되감기 — 빈 틀로"
+  },
+  {
+   "id": "cannon",
+   "at": 7.219,
+   "kind": "tick",
+   "params": {
+    "freq": 120,
+    "decay": 0.12,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "줄지어 선 대포"
+  },
+  {
+   "id": "jar",
+   "at": 10.276,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "라이덴병"
+  },
+  {
+   "id": "charge",
+   "at": 12.724,
+   "kind": "tone",
+   "params": {
+    "freq": 150,
+    "dur": 1,
+    "attack": 0.4,
+    "release": 0.5,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "이은 단지에 전기가 참(설명용 지속음)"
+  },
+  {
+   "id": "cells",
+   "at": 14.967,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "리튬 이온 전지"
+  },
+  {
+   "id": "year",
+   "at": 16.332,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.1,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "1991"
+  },
+  {
+   "id": "el_ess_0",
+   "at": 21.315,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_0",
+   "at": 21.315,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_1",
+   "at": 22.415,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_1",
+   "at": 22.415,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_2",
+   "at": 23.515,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_2",
+   "at": 23.515,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_3",
+   "at": 24.615,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_3",
+   "at": 24.615,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_4",
+   "at": 25.715,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_4",
+   "at": 25.715,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_5",
+   "at": 26.815,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_5",
+   "at": 26.815,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_6",
+   "at": 27.915,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_6",
+   "at": 27.915,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_7",
+   "at": 29.015,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_7",
+   "at": 29.015,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_8",
+   "at": 30.115,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_8",
+   "at": 30.115,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_9",
+   "at": 31.215,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_9",
+   "at": 31.215,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_10",
+   "at": 32.315,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_10",
+   "at": 32.315,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_11",
+   "at": 33.415,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_11",
+   "at": 33.415,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_12",
+   "at": 34.515,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_12",
+   "at": 34.515,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_13",
+   "at": 35.615,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_13",
+   "at": 35.615,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_14",
+   "at": 36.715,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_14",
+   "at": 36.715,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_15",
+   "at": 37.815,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_15",
+   "at": 37.815,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_16",
+   "at": 38.915,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_16",
+   "at": 38.915,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_17",
+   "at": 40.015,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_17",
+   "at": 40.015,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_18",
+   "at": 41.115,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_18",
+   "at": 41.115,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_19",
+   "at": 42.215,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_19",
+   "at": 42.215,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_20",
+   "at": 43.315,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_20",
+   "at": 43.315,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_21",
+   "at": 44.415,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_21",
+   "at": 44.415,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_22",
+   "at": 45.515,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_22",
+   "at": 45.515,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_23",
+   "at": 46.615,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_23",
+   "at": 46.615,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_ess_24",
+   "at": 47.715,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_ess_24",
+   "at": 47.715,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_0",
+   "at": 57.297,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_0",
+   "at": 57.297,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_1",
+   "at": 57.517,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_1",
+   "at": 57.517,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_2",
+   "at": 57.737,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_2",
+   "at": 57.737,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_3",
+   "at": 57.957,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_3",
+   "at": 57.957,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_4",
+   "at": 58.177,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_4",
+   "at": 58.177,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_5",
+   "at": 58.397,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_5",
+   "at": 58.397,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_6",
+   "at": 58.617,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_6",
+   "at": 58.617,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_7",
+   "at": 58.837,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_7",
+   "at": 58.837,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_8",
+   "at": 59.057,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_8",
+   "at": 59.057,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_9",
+   "at": 59.277,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_9",
+   "at": 59.277,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_10",
+   "at": 59.497,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_10",
+   "at": 59.497,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_11",
+   "at": 59.717,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_11",
+   "at": 59.717,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_12",
+   "at": 59.937,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_12",
+   "at": 59.937,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_13",
+   "at": 60.157,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_13",
+   "at": 60.157,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_14",
+   "at": 60.377,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_14",
+   "at": 60.377,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_15",
+   "at": 60.597,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_15",
+   "at": 60.597,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_16",
+   "at": 60.817,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_16",
+   "at": 60.817,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_17",
+   "at": 61.037,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_17",
+   "at": 61.037,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_18",
+   "at": 61.257,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_18",
+   "at": 61.257,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_dis_19",
+   "at": 61.477,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_dis_19",
+   "at": 61.477,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_19",
+   "at": 66.076,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_19",
+   "at": 66.076,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_18",
+   "at": 66.256,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_18",
+   "at": 66.256,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_17",
+   "at": 66.436,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_17",
+   "at": 66.436,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_16",
+   "at": 66.616,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_16",
+   "at": 66.616,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_15",
+   "at": 66.796,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_15",
+   "at": 66.796,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_14",
+   "at": 66.976,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_14",
+   "at": 66.976,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_13",
+   "at": 67.156,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_13",
+   "at": 67.156,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_12",
+   "at": 67.336,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_12",
+   "at": 67.336,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_11",
+   "at": 67.516,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_11",
+   "at": 67.516,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_10",
+   "at": 67.696,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_10",
+   "at": 67.696,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_9",
+   "at": 67.876,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_9",
+   "at": 67.876,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_8",
+   "at": 68.056,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_8",
+   "at": 68.056,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_7",
+   "at": 68.236,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_7",
+   "at": 68.236,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_6",
+   "at": 68.416,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_6",
+   "at": 68.416,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_5",
+   "at": 68.596,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_5",
+   "at": 68.596,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_4",
+   "at": 68.776,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_4",
+   "at": 68.776,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_3",
+   "at": 68.956,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_3",
+   "at": 68.956,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_2",
+   "at": 69.136,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_2",
+   "at": 69.136,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_1",
+   "at": 69.316,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_1",
+   "at": 69.316,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_chg_0",
+   "at": 69.496,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -23
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_chg_0",
+   "at": 69.496,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "winding",
+   "at": 73.761,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3019999999999925,
+    "f_start": 160,
+    "f_end": 260,
+    "gain_db": -28
+   },
+   "means": "띠를 둥글게 맒"
+  },
+  {
+   "id": "can",
+   "at": 75.403,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.12,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "금속 캔"
+  },
+  {
+   "id": "flatwind",
+   "at": 78.717,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4820000000000135,
+    "f_start": 160,
+    "f_end": 260,
+    "gain_db": -28
+   },
+   "means": "띠를 납작하게 감음"
+  },
+  {
+   "id": "box",
+   "at": 81.661,
+   "kind": "tick",
+   "params": {
+    "freq": 170,
+    "decay": 0.12,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "금속 상자"
+  },
+  {
+   "id": "link_0",
+   "at": 85.982,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 1개째를 직렬로 이음(전압 3.6 V)"
+  },
+  {
+   "id": "link_1",
+   "at": 86.138,
+   "kind": "tick",
+   "params": {
+    "freq": 203.1578947368421,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 2개째를 직렬로 이음(전압 7.2 V)"
+  },
+  {
+   "id": "link_2",
+   "at": 86.259,
+   "kind": "tick",
+   "params": {
+    "freq": 206.31578947368422,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 3개째를 직렬로 이음(전압 10.8 V)"
+  },
+  {
+   "id": "link_3",
+   "at": 86.36,
+   "kind": "tick",
+   "params": {
+    "freq": 209.4736842105263,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 4개째를 직렬로 이음(전압 14.4 V)"
+  },
+  {
+   "id": "link_4",
+   "at": 86.45,
+   "kind": "tick",
+   "params": {
+    "freq": 212.6315789473684,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 5개째를 직렬로 이음(전압 18.0 V)"
+  },
+  {
+   "id": "link_5",
+   "at": 86.53,
+   "kind": "tick",
+   "params": {
+    "freq": 215.78947368421052,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 6개째를 직렬로 이음(전압 21.6 V)"
+  },
+  {
+   "id": "link_6",
+   "at": 86.605,
+   "kind": "tick",
+   "params": {
+    "freq": 218.94736842105263,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 7개째를 직렬로 이음(전압 25.2 V)"
+  },
+  {
+   "id": "link_7",
+   "at": 86.674,
+   "kind": "tick",
+   "params": {
+    "freq": 222.10526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 8개째를 직렬로 이음(전압 28.8 V)"
+  },
+  {
+   "id": "link_8",
+   "at": 86.739,
+   "kind": "tick",
+   "params": {
+    "freq": 225.26315789473685,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 9개째를 직렬로 이음(전압 32.4 V)"
+  },
+  {
+   "id": "link_9",
+   "at": 86.8,
+   "kind": "tick",
+   "params": {
+    "freq": 228.42105263157896,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 10개째를 직렬로 이음(전압 36.0 V)"
+  },
+  {
+   "id": "link_10",
+   "at": 86.859,
+   "kind": "tick",
+   "params": {
+    "freq": 231.57894736842104,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 11개째를 직렬로 이음(전압 39.6 V)"
+  },
+  {
+   "id": "link_11",
+   "at": 86.915,
+   "kind": "tick",
+   "params": {
+    "freq": 234.73684210526315,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 12개째를 직렬로 이음(전압 43.2 V)"
+  },
+  {
+   "id": "link_12",
+   "at": 86.968,
+   "kind": "tick",
+   "params": {
+    "freq": 237.89473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 13개째를 직렬로 이음(전압 46.8 V)"
+  },
+  {
+   "id": "link_13",
+   "at": 87.02,
+   "kind": "tick",
+   "params": {
+    "freq": 241.05263157894737,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 14개째를 직렬로 이음(전압 50.4 V)"
+  },
+  {
+   "id": "link_14",
+   "at": 87.07,
+   "kind": "tick",
+   "params": {
+    "freq": 244.21052631578948,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 15개째를 직렬로 이음(전압 54.0 V)"
+  },
+  {
+   "id": "link_15",
+   "at": 87.118,
+   "kind": "tick",
+   "params": {
+    "freq": 247.3684210526316,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 16개째를 직렬로 이음(전압 57.6 V)"
+  },
+  {
+   "id": "link_16",
+   "at": 87.164,
+   "kind": "tick",
+   "params": {
+    "freq": 250.5263157894737,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 17개째를 직렬로 이음(전압 61.2 V)"
+  },
+  {
+   "id": "link_17",
+   "at": 87.209,
+   "kind": "tick",
+   "params": {
+    "freq": 253.68421052631578,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 18개째를 직렬로 이음(전압 64.8 V)"
+  },
+  {
+   "id": "link_18",
+   "at": 87.253,
+   "kind": "tick",
+   "params": {
+    "freq": 256.8421052631579,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 19개째를 직렬로 이음(전압 68.4 V)"
+  },
+  {
+   "id": "link_19",
+   "at": 87.296,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 20개째를 직렬로 이음(전압 72.0 V)"
+  },
+  {
+   "id": "link_20",
+   "at": 87.338,
+   "kind": "tick",
+   "params": {
+    "freq": 263.1578947368421,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 21개째를 직렬로 이음(전압 75.6 V)"
+  },
+  {
+   "id": "link_21",
+   "at": 87.379,
+   "kind": "tick",
+   "params": {
+    "freq": 266.3157894736842,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 22개째를 직렬로 이음(전압 79.2 V)"
+  },
+  {
+   "id": "link_22",
+   "at": 87.419,
+   "kind": "tick",
+   "params": {
+    "freq": 269.4736842105263,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 23개째를 직렬로 이음(전압 82.8 V)"
+  },
+  {
+   "id": "link_23",
+   "at": 87.458,
+   "kind": "tick",
+   "params": {
+    "freq": 272.63157894736844,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 24개째를 직렬로 이음(전압 86.4 V)"
+  },
+  {
+   "id": "link_24",
+   "at": 87.496,
+   "kind": "tick",
+   "params": {
+    "freq": 275.7894736842105,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 25개째를 직렬로 이음(전압 90.0 V)"
+  },
+  {
+   "id": "link_25",
+   "at": 87.534,
+   "kind": "tick",
+   "params": {
+    "freq": 278.9473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 26개째를 직렬로 이음(전압 93.6 V)"
+  },
+  {
+   "id": "link_26",
+   "at": 87.571,
+   "kind": "tick",
+   "params": {
+    "freq": 282.10526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 27개째를 직렬로 이음(전압 97.2 V)"
+  },
+  {
+   "id": "link_27",
+   "at": 87.607,
+   "kind": "tick",
+   "params": {
+    "freq": 285.2631578947368,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 28개째를 직렬로 이음(전압 100.8 V)"
+  },
+  {
+   "id": "link_28",
+   "at": 87.642,
+   "kind": "tick",
+   "params": {
+    "freq": 288.42105263157896,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 29개째를 직렬로 이음(전압 104.4 V)"
+  },
+  {
+   "id": "link_29",
+   "at": 87.677,
+   "kind": "tick",
+   "params": {
+    "freq": 291.57894736842104,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 30개째를 직렬로 이음(전압 108.0 V)"
+  },
+  {
+   "id": "link_30",
+   "at": 87.711,
+   "kind": "tick",
+   "params": {
+    "freq": 294.7368421052632,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 31개째를 직렬로 이음(전압 111.6 V)"
+  },
+  {
+   "id": "link_31",
+   "at": 87.745,
+   "kind": "tick",
+   "params": {
+    "freq": 297.89473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 32개째를 직렬로 이음(전압 115.2 V)"
+  },
+  {
+   "id": "link_32",
+   "at": 87.778,
+   "kind": "tick",
+   "params": {
+    "freq": 301.0526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 33개째를 직렬로 이음(전압 118.8 V)"
+  },
+  {
+   "id": "link_33",
+   "at": 87.811,
+   "kind": "tick",
+   "params": {
+    "freq": 304.2105263157895,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 34개째를 직렬로 이음(전압 122.4 V)"
+  },
+  {
+   "id": "link_34",
+   "at": 87.843,
+   "kind": "tick",
+   "params": {
+    "freq": 307.36842105263156,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 35개째를 직렬로 이음(전압 126.0 V)"
+  },
+  {
+   "id": "link_35",
+   "at": 87.875,
+   "kind": "tick",
+   "params": {
+    "freq": 310.5263157894737,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 36개째를 직렬로 이음(전압 129.6 V)"
+  },
+  {
+   "id": "link_36",
+   "at": 87.906,
+   "kind": "tick",
+   "params": {
+    "freq": 313.6842105263158,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 37개째를 직렬로 이음(전압 133.2 V)"
+  },
+  {
+   "id": "link_37",
+   "at": 87.937,
+   "kind": "tick",
+   "params": {
+    "freq": 316.8421052631579,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 38개째를 직렬로 이음(전압 136.8 V)"
+  },
+  {
+   "id": "link_38",
+   "at": 87.968,
+   "kind": "tick",
+   "params": {
+    "freq": 320,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 39개째를 직렬로 이음(전압 140.4 V)"
+  },
+  {
+   "id": "link_39",
+   "at": 87.998,
+   "kind": "tick",
+   "params": {
+    "freq": 323.1578947368421,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 40개째를 직렬로 이음(전압 144.0 V)"
+  },
+  {
+   "id": "link_40",
+   "at": 88.028,
+   "kind": "tick",
+   "params": {
+    "freq": 326.3157894736842,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 41개째를 직렬로 이음(전압 147.6 V)"
+  },
+  {
+   "id": "link_41",
+   "at": 88.057,
+   "kind": "tick",
+   "params": {
+    "freq": 329.47368421052636,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 42개째를 직렬로 이음(전압 151.2 V)"
+  },
+  {
+   "id": "link_42",
+   "at": 88.086,
+   "kind": "tick",
+   "params": {
+    "freq": 332.63157894736844,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 43개째를 직렬로 이음(전압 154.8 V)"
+  },
+  {
+   "id": "link_43",
+   "at": 88.115,
+   "kind": "tick",
+   "params": {
+    "freq": 335.7894736842105,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 44개째를 직렬로 이음(전압 158.4 V)"
+  },
+  {
+   "id": "link_44",
+   "at": 88.143,
+   "kind": "tick",
+   "params": {
+    "freq": 338.9473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 45개째를 직렬로 이음(전압 162.0 V)"
+  },
+  {
+   "id": "link_45",
+   "at": 88.171,
+   "kind": "tick",
+   "params": {
+    "freq": 342.10526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 46개째를 직렬로 이음(전압 165.6 V)"
+  },
+  {
+   "id": "link_46",
+   "at": 88.199,
+   "kind": "tick",
+   "params": {
+    "freq": 345.2631578947369,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 47개째를 직렬로 이음(전압 169.2 V)"
+  },
+  {
+   "id": "link_47",
+   "at": 88.226,
+   "kind": "tick",
+   "params": {
+    "freq": 348.42105263157896,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 48개째를 직렬로 이음(전압 172.8 V)"
+  },
+  {
+   "id": "link_48",
+   "at": 88.254,
+   "kind": "tick",
+   "params": {
+    "freq": 351.57894736842104,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 49개째를 직렬로 이음(전압 176.4 V)"
+  },
+  {
+   "id": "link_49",
+   "at": 88.28,
+   "kind": "tick",
+   "params": {
+    "freq": 354.7368421052631,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 50개째를 직렬로 이음(전압 180.0 V)"
+  },
+  {
+   "id": "link_50",
+   "at": 88.307,
+   "kind": "tick",
+   "params": {
+    "freq": 357.89473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 51개째를 직렬로 이음(전압 183.6 V)"
+  },
+  {
+   "id": "link_51",
+   "at": 88.333,
+   "kind": "tick",
+   "params": {
+    "freq": 361.0526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 52개째를 직렬로 이음(전압 187.2 V)"
+  },
+  {
+   "id": "link_52",
+   "at": 88.36,
+   "kind": "tick",
+   "params": {
+    "freq": 364.2105263157895,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 53개째를 직렬로 이음(전압 190.8 V)"
+  },
+  {
+   "id": "link_53",
+   "at": 88.386,
+   "kind": "tick",
+   "params": {
+    "freq": 367.36842105263156,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 54개째를 직렬로 이음(전압 194.4 V)"
+  },
+  {
+   "id": "link_54",
+   "at": 88.411,
+   "kind": "tick",
+   "params": {
+    "freq": 370.52631578947364,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 55개째를 직렬로 이음(전압 198.0 V)"
+  },
+  {
+   "id": "link_55",
+   "at": 88.437,
+   "kind": "tick",
+   "params": {
+    "freq": 373.6842105263158,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 56개째를 직렬로 이음(전압 201.6 V)"
+  },
+  {
+   "id": "link_56",
+   "at": 88.462,
+   "kind": "tick",
+   "params": {
+    "freq": 376.8421052631579,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 57개째를 직렬로 이음(전압 205.2 V)"
+  },
+  {
+   "id": "link_57",
+   "at": 88.487,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 58개째를 직렬로 이음(전압 208.8 V)"
+  },
+  {
+   "id": "link_58",
+   "at": 88.511,
+   "kind": "tick",
+   "params": {
+    "freq": 383.1578947368421,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 59개째를 직렬로 이음(전압 212.4 V)"
+  },
+  {
+   "id": "link_59",
+   "at": 88.536,
+   "kind": "tick",
+   "params": {
+    "freq": 386.3157894736842,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 60개째를 직렬로 이음(전압 216.0 V)"
+  },
+  {
+   "id": "link_60",
+   "at": 88.56,
+   "kind": "tick",
+   "params": {
+    "freq": 389.47368421052636,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 61개째를 직렬로 이음(전압 219.6 V)"
+  },
+  {
+   "id": "link_61",
+   "at": 88.584,
+   "kind": "tick",
+   "params": {
+    "freq": 392.63157894736844,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 62개째를 직렬로 이음(전압 223.2 V)"
+  },
+  {
+   "id": "link_62",
+   "at": 88.608,
+   "kind": "tick",
+   "params": {
+    "freq": 395.7894736842105,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 63개째를 직렬로 이음(전압 226.8 V)"
+  },
+  {
+   "id": "link_63",
+   "at": 88.632,
+   "kind": "tick",
+   "params": {
+    "freq": 398.9473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 64개째를 직렬로 이음(전압 230.4 V)"
+  },
+  {
+   "id": "link_64",
+   "at": 88.656,
+   "kind": "tick",
+   "params": {
+    "freq": 402.10526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 65개째를 직렬로 이음(전압 234.0 V)"
+  },
+  {
+   "id": "link_65",
+   "at": 88.679,
+   "kind": "tick",
+   "params": {
+    "freq": 405.2631578947369,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 66개째를 직렬로 이음(전압 237.6 V)"
+  },
+  {
+   "id": "link_66",
+   "at": 88.702,
+   "kind": "tick",
+   "params": {
+    "freq": 408.42105263157896,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 67개째를 직렬로 이음(전압 241.2 V)"
+  },
+  {
+   "id": "link_67",
+   "at": 88.725,
+   "kind": "tick",
+   "params": {
+    "freq": 411.57894736842104,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 68개째를 직렬로 이음(전압 244.8 V)"
+  },
+  {
+   "id": "link_68",
+   "at": 88.748,
+   "kind": "tick",
+   "params": {
+    "freq": 414.7368421052631,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 69개째를 직렬로 이음(전압 248.4 V)"
+  },
+  {
+   "id": "link_69",
+   "at": 88.771,
+   "kind": "tick",
+   "params": {
+    "freq": 417.89473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 70개째를 직렬로 이음(전압 252.0 V)"
+  },
+  {
+   "id": "link_70",
+   "at": 88.794,
+   "kind": "tick",
+   "params": {
+    "freq": 421.0526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 71개째를 직렬로 이음(전압 255.6 V)"
+  },
+  {
+   "id": "link_71",
+   "at": 88.816,
+   "kind": "tick",
+   "params": {
+    "freq": 424.2105263157895,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 72개째를 직렬로 이음(전압 259.2 V)"
+  },
+  {
+   "id": "link_72",
+   "at": 88.838,
+   "kind": "tick",
+   "params": {
+    "freq": 427.36842105263156,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 73개째를 직렬로 이음(전압 262.8 V)"
+  },
+  {
+   "id": "link_73",
+   "at": 88.86,
+   "kind": "tick",
+   "params": {
+    "freq": 430.52631578947364,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 74개째를 직렬로 이음(전압 266.4 V)"
+  },
+  {
+   "id": "link_74",
+   "at": 88.882,
+   "kind": "tick",
+   "params": {
+    "freq": 433.6842105263158,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 75개째를 직렬로 이음(전압 270.0 V)"
+  },
+  {
+   "id": "link_75",
+   "at": 88.904,
+   "kind": "tick",
+   "params": {
+    "freq": 436.8421052631579,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 76개째를 직렬로 이음(전압 273.6 V)"
+  },
+  {
+   "id": "link_76",
+   "at": 88.926,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 77개째를 직렬로 이음(전압 277.2 V)"
+  },
+  {
+   "id": "link_77",
+   "at": 88.947,
+   "kind": "tick",
+   "params": {
+    "freq": 443.1578947368421,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 78개째를 직렬로 이음(전압 280.8 V)"
+  },
+  {
+   "id": "link_78",
+   "at": 88.969,
+   "kind": "tick",
+   "params": {
+    "freq": 446.3157894736842,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 79개째를 직렬로 이음(전압 284.4 V)"
+  },
+  {
+   "id": "link_79",
+   "at": 88.99,
+   "kind": "tick",
+   "params": {
+    "freq": 449.47368421052636,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 80개째를 직렬로 이음(전압 288.0 V)"
+  },
+  {
+   "id": "link_80",
+   "at": 89.011,
+   "kind": "tick",
+   "params": {
+    "freq": 452.63157894736844,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 81개째를 직렬로 이음(전압 291.6 V)"
+  },
+  {
+   "id": "link_81",
+   "at": 89.032,
+   "kind": "tick",
+   "params": {
+    "freq": 455.7894736842105,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 82개째를 직렬로 이음(전압 295.2 V)"
+  },
+  {
+   "id": "link_82",
+   "at": 89.053,
+   "kind": "tick",
+   "params": {
+    "freq": 458.94736842105266,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 83개째를 직렬로 이음(전압 298.8 V)"
+  },
+  {
+   "id": "link_83",
+   "at": 89.073,
+   "kind": "tick",
+   "params": {
+    "freq": 462.10526315789474,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 84개째를 직렬로 이음(전압 302.4 V)"
+  },
+  {
+   "id": "link_84",
+   "at": 89.094,
+   "kind": "tick",
+   "params": {
+    "freq": 465.2631578947368,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 85개째를 직렬로 이음(전압 306.0 V)"
+  },
+  {
+   "id": "link_85",
+   "at": 89.114,
+   "kind": "tick",
+   "params": {
+    "freq": 468.42105263157896,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 86개째를 직렬로 이음(전압 309.6 V)"
+  },
+  {
+   "id": "link_86",
+   "at": 89.135,
+   "kind": "tick",
+   "params": {
+    "freq": 471.57894736842104,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 87개째를 직렬로 이음(전압 313.2 V)"
+  },
+  {
+   "id": "link_87",
+   "at": 89.155,
+   "kind": "tick",
+   "params": {
+    "freq": 474.7368421052632,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 88개째를 직렬로 이음(전압 316.8 V)"
+  },
+  {
+   "id": "link_88",
+   "at": 89.175,
+   "kind": "tick",
+   "params": {
+    "freq": 477.89473684210526,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 89개째를 직렬로 이음(전압 320.4 V)"
+  },
+  {
+   "id": "link_89",
+   "at": 89.195,
+   "kind": "tick",
+   "params": {
+    "freq": 481.05263157894734,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 90개째를 직렬로 이음(전압 324.0 V)"
+  },
+  {
+   "id": "link_90",
+   "at": 89.215,
+   "kind": "tick",
+   "params": {
+    "freq": 484.2105263157895,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 91개째를 직렬로 이음(전압 327.6 V)"
+  },
+  {
+   "id": "link_91",
+   "at": 89.235,
+   "kind": "tick",
+   "params": {
+    "freq": 487.36842105263156,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 92개째를 직렬로 이음(전압 331.2 V)"
+  },
+  {
+   "id": "link_92",
+   "at": 89.255,
+   "kind": "tick",
+   "params": {
+    "freq": 490.5263157894737,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 93개째를 직렬로 이음(전압 334.8 V)"
+  },
+  {
+   "id": "link_93",
+   "at": 89.274,
+   "kind": "tick",
+   "params": {
+    "freq": 493.6842105263158,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 94개째를 직렬로 이음(전압 338.4 V)"
+  },
+  {
+   "id": "link_94",
+   "at": 89.294,
+   "kind": "tick",
+   "params": {
+    "freq": 496.8421052631579,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 95개째를 직렬로 이음(전압 342.0 V)"
+  },
+  {
+   "id": "link_95",
+   "at": 89.313,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "셀 96개째를 직렬로 이음(전압 345.6 V)"
+  },
+  {
+   "id": "module",
+   "at": 91.556,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.1,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "모듈"
+  },
+  {
+   "id": "pack_frame",
+   "at": 92.298,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.1,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "팩"
+  },
+  {
+   "id": "to_car",
+   "at": 93.762,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 300,
+    "f_end": 140,
+    "gain_db": -26
+   },
+   "means": "팩이 차 바닥으로"
+  },
+  {
+   "id": "energy",
+   "at": 101.478,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.1,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "각형 하나 = 원통형 하나의 28.4배"
+  },
+  {
+   "id": "fill_cmp_c100",
+   "at": 106.52,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 100개째가 참"
+  },
+  {
+   "id": "fill_cmp_c200",
+   "at": 106.587,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 200개째가 참"
+  },
+  {
+   "id": "fill_cmp_c300",
+   "at": 106.655,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 300개째가 참"
+  },
+  {
+   "id": "fill_cmp_c400",
+   "at": 106.722,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 400개째가 참"
+  },
+  {
+   "id": "fill_cmp_c500",
+   "at": 106.79,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 500개째가 참"
+  },
+  {
+   "id": "fill_cmp_c600",
+   "at": 106.857,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 600개째가 참"
+  },
+  {
+   "id": "fill_cmp_c700",
+   "at": 106.925,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 700개째가 참"
+  },
+  {
+   "id": "fill_cmp_c800",
+   "at": 106.992,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 800개째가 참"
+  },
+  {
+   "id": "fill_cmp_c900",
+   "at": 107.06,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 900개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1000",
+   "at": 107.127,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1000개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1100",
+   "at": 107.195,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1100개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1200",
+   "at": 107.262,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1200개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1300",
+   "at": 107.33,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1300개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1400",
+   "at": 107.397,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1400개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1500",
+   "at": 107.465,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1500개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1600",
+   "at": 107.532,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1600개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1700",
+   "at": 107.6,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1700개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1800",
+   "at": 107.667,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1800개째가 참"
+  },
+  {
+   "id": "fill_cmp_c1900",
+   "at": 107.735,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 1900개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2000",
+   "at": 107.802,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2000개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2100",
+   "at": 107.87,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2100개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2200",
+   "at": 107.937,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2200개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2300",
+   "at": 108.005,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2300개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2400",
+   "at": 108.072,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2400개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2500",
+   "at": 108.14,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2500개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2600",
+   "at": 108.208,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2600개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2700",
+   "at": 108.275,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2700개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2800",
+   "at": 108.343,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2800개째가 참"
+  },
+  {
+   "id": "fill_cmp_p100",
+   "at": 108.389,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "각형 셀 100개째가 참"
+  },
+  {
+   "id": "fill_cmp_c2900",
+   "at": 108.41,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 2900개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3000",
+   "at": 108.478,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3000개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3100",
+   "at": 108.545,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3100개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3200",
+   "at": 108.613,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3200개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3300",
+   "at": 108.68,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3300개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3400",
+   "at": 108.748,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3400개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3500",
+   "at": 108.815,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3500개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3600",
+   "at": 108.883,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3600개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3700",
+   "at": 108.95,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3700개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3800",
+   "at": 109.018,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3800개째가 참"
+  },
+  {
+   "id": "fill_cmp_c3900",
+   "at": 109.085,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 3900개째가 참"
+  },
+  {
+   "id": "fill_cmp_c4000",
+   "at": 109.153,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 4000개째가 참"
+  },
+  {
+   "id": "fill_cmp_c4100",
+   "at": 109.22,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "원통형 셀 4100개째가 참"
+  },
+  {
+   "id": "cmp_full",
+   "at": 109.3,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -15
+      }
+     }
+    ]
+   },
+   "means": "같은 75 kWh 가 다 참(원통형 4167개 · 각형 147개)"
+  },
+  {
+   "id": "gap",
+   "at": 112.905,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "틈 9.3%"
+  },
+  {
+   "id": "flush",
+   "at": 114.793,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "각형은 틈 거의 없음"
+  },
+  {
+   "id": "core",
+   "at": 123.934,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "가운데 → 겉면 10.5 / 22.5 mm"
+  },
+  {
+   "id": "plate",
+   "at": 127.565,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.12,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "냉각판"
+  },
+  {
+   "id": "bulge",
+   "at": 133.739,
+   "kind": "tone",
+   "params": {
+    "freq": 95,
+    "dur": 1.441999999999996,
+    "attack": 0.4,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -26
+   },
+   "means": "평평한 벽이 부풂(설명용 지속음)"
+  },
+  {
+   "id": "frame",
+   "at": 135.181,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 87,
+       "dur": 0.5,
+       "attack": 0.01,
+       "release": 0.4,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -16
+      }
+     }
+    ]
+   },
+   "means": "틀이 눌러 줌"
+  },
+  {
+   "id": "links",
+   "at": 140.748,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8000000000000114,
+    "f_start": 200,
+    "f_end": 420,
+    "gain_db": -28
+   },
+   "means": "이을 곳을 셈"
+  },
+  {
+   "id": "pouch",
+   "at": 143.571,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.08,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "파우치형"
+  },
+  {
+   "id": "pframe",
+   "at": 147.255,
+   "kind": "tick",
+   "params": {
+    "freq": 170,
+    "decay": 0.12,
+    "click": 0.12,
+    "gain_db": -17
+   },
+   "means": "바깥 틀"
+  },
+  {
+   "id": "lap_w_0",
+   "at": 151.538,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_1",
+   "at": 152.154,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_2",
+   "at": 152.678,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_3",
+   "at": 153.135,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_4",
+   "at": 153.536,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_5",
+   "at": 153.888,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_6",
+   "at": 154.199,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_7",
+   "at": 154.472,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_8",
+   "at": 154.711,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_9",
+   "at": 154.917,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_10",
+   "at": 155.094,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_11",
+   "at": 155.243,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_12",
+   "at": 155.369,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_13",
+   "at": 155.472,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_14",
+   "at": 155.556,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_15",
+   "at": 155.622,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_16",
+   "at": 155.674,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_17",
+   "at": 155.713,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_18",
+   "at": 155.744,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "lap_w_19",
+   "at": 155.767,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "되먹임 한 바퀴(냉각이 약할 때 — 점점 잦아짐)"
+  },
+  {
+   "id": "sensors",
+   "at": 158.807,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -19
+   },
+   "means": "셀마다 온도를 잼"
+  },
+  {
+   "id": "lap_s_0",
+   "at": 158.967,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_1",
+   "at": 159.711,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_2",
+   "at": 160.435,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_3",
+   "at": 161.15,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_4",
+   "at": 161.86,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_5",
+   "at": 162.569,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_6",
+   "at": 163.276,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "lap_s_7",
+   "at": 163.982,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.05,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "되먹임 한 바퀴(냉각이 충분할 때 — 고름)"
+  },
+  {
+   "id": "el_cl_0",
+   "at": 165.432,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_0",
+   "at": 165.432,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_1",
+   "at": 166.532,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_1",
+   "at": 166.532,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_2",
+   "at": 167.632,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_2",
+   "at": 167.632,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_3",
+   "at": 168.732,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_3",
+   "at": 168.732,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_4",
+   "at": 169.832,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_4",
+   "at": 169.832,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_5",
+   "at": 170.932,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_5",
+   "at": 170.932,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_6",
+   "at": 172.032,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_6",
+   "at": 172.032,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_7",
+   "at": 173.132,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_7",
+   "at": 173.132,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_8",
+   "at": 174.232,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_8",
+   "at": 174.232,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_9",
+   "at": 175.332,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_9",
+   "at": 175.332,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  },
+  {
+   "id": "el_cl_10",
+   "at": 176.432,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "전자가 모터(또는 충전기)를 지남"
+  },
+  {
+   "id": "ion_cl_10",
+   "at": 176.432,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "리튬 이온이 분리막을 지남"
+  }
+ ]
+}

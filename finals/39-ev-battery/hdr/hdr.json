@@ -1,0 +1,29 @@
+{
+  "file": "ev-battery.hdr.mp4",
+  "bytes": 15431245,
+  "sha256": "3c28972f234cbb4f03d928b7dabc504d9fcf98eb796f876d65927bae5e28e35d",
+  "created": "2026-11-30T12:59:02+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 177.7,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 5331,
+  "lit_frames": 2885,
+  "sdr_white_code": 573,
+  "peak_code": 723,
+  "peak_nits_estimate": 1004,
+  "encode_seconds": 283.2,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
