@@ -29,6 +29,12 @@ export const CYL_ROWS = Math.ceil(N_CYL / CYL_COLS);
 export const cylPos = i => { const r = Math.floor(i / CYL_COLS), c = i % CYL_COLS; return [CYL.d / 2 + c * CYL.d + (r % 2) * CYL.d / 2, CYL.d / 2 + r * CYL_ROWPITCH]; };
 export const CYL_TRAY = {w: CYL_COLS * CYL.d + CYL.d / 2, h: (CYL_ROWS - 1) * CYL_ROWPITCH + CYL.d};
 // 각형: 두께 방향으로 나란히 세움. 한 줄에 PRI_COLS 개(147 = 7 × 21).
+/** 넓이 w × h(mm)의 창을 빈틈없이 덮는 벌집 배열의 원 중심(창 가장자리에 걸치는 원까지) — 확대한 '공간 채움' 창에 쓴다 */
+export function hexCover(w, h) {
+  const rows = Math.ceil(h / CYL_ROWPITCH) + 2, cols = Math.ceil(w / CYL.d) + 2, out = [];
+  for (let r = -1; r < rows; r++) for (let c = -1; c < cols; c++) out.push([c * CYL.d + ((r % 2 + 2) % 2) * CYL.d / 2, r * CYL_ROWPITCH]);
+  return out;
+}
 export const PRI_COLS = 21;
 export const PRI_ROWS = Math.ceil(N_PRI / PRI_COLS);
 export const priPos = i => { const r = Math.floor(i / PRI_COLS), c = i % PRI_COLS; return [c * PRI.t, r * PRI.w]; };   // 왼쪽 위 모서리

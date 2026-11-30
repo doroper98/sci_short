@@ -607,14 +607,14 @@
       "duration_sec": 177.7,
       "width": 1080,
       "height": 1920,
-      "bytes": 21296551,
-      "sha256": "6c8cd5ca6e2ba5ef95192083536164adf77a7065985b6e178db27f734dc324d2",
+      "bytes": 21315813,
+      "sha256": "3aae2c47011b24b1234dba267f13ef92604c41a56df1ffe129b3b5a6c67d8570",
       "video_date": "uncommitted",
       "episode_code": "episodes/ev-battery",
       "upload_info": "finals/39-ev-battery/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 위에 같은 자로 위에서 본 빈 팩 틀 둘 — 왼쪽 원통형용, 오른쪽 각형용. 흰 물음 두 줄 \"원통 4천 개와 상자 150개, / 무엇이 다를까?\"와 그 아래 가장 큰 주황 주제어 \"전기차 배터리\". 답은 쓰지 않음. 회사·차종·로고 없음)",
       "hdr": "finals/39-ev-battery/hdr/ev-battery.hdr.mp4",
-      "hdr_bytes": 15431829
+      "hdr_bytes": 15431245
     },
     {
       "number": 43,

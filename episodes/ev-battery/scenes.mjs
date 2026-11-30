@@ -503,7 +503,7 @@ function cmpGap(stage, t, R, ctx) {
   withAlpha(c, a, () => {
     c.save(); c.beginPath(); c.rect(L.x, L.y, L.w, L.h); c.clip();
     rect(c, L.x, L.y, L.w, L.h, 0, mix(PAL.tray, PAL.warm, 0.35 * ga));
-    for (let i = 0; i < 4 * M.CYL_COLS; i++) { const [x, y] = M.cylPos(i), X = L.x + (x - M.CYL.d / 2) * z, Y = L.y + (y - M.CYL.d / 2) * z; if (X > L.x + L.w + 80 || Y > L.y + L.h + 80) continue; circle(c, X, Y, M.CYL.d / 2 * z - 0.5, PAL.can); circle(c, X - 18, Y - 18, M.CYL.d / 2 * z * 0.42, PAL.canHi); }
+    for (const [x, y] of M.hexCover(L.w / z, L.h / z)) { const X = L.x + x * z, Y = L.y + y * z; circle(c, X, Y, M.CYL.d / 2 * z, PAL.can); circle(c, X - 18, Y - 18, M.CYL.d / 2 * z * 0.42, PAL.canHi); }
     c.restore(); rect(c, L.x, L.y, L.w, L.h, 0, null, PAL.trayEdge, 2);
     c.save(); c.beginPath(); c.rect(Rr.x, Rr.y, Rr.w, Rr.h); c.clip();
     rect(c, Rr.x, Rr.y, Rr.w, Rr.h, 0, PAL.tray);
