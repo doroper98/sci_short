@@ -1,0 +1,5517 @@
+{
+ "date": "2026-11-30",
+ "channel": {
+  "id": "UCZJSpmlBYUthLg0PSWcbU6w",
+  "title": "과학쑛츠",
+  "subscribers": 39,
+  "video_count": 38,
+  "total_views": 24766
+ },
+ "analytics": true,
+ "videos": [
+  {
+   "video_id": "TbJGrYXmO-k",
+   "title": "멀리 돌아가는 길이 더 빠를 때, 그 길을 어떻게 찾을까? | 구글맵 길찾기의 원리 #구글맵 #길찾기 #과학",
+   "published": "2026-11-30",
+   "privacy": "private",
+   "duration_sec": 173,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "episode": "51-route-finding",
+   "number": 51,
+   "opener": "question",
+   "a_total": {},
+   "a_week": {},
+   "published_at": "2026-11-30T02:04:02Z",
+   "publish_time": "2026-11-30T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "nyBBePCqGuY",
+   "title": "심장은 한 번 뛰는데 물결은 왜 세 번일까? | 심전도로 읽는 심장 박동 #심전도 #심장 #과학",
+   "published": "2026-11-29",
+   "privacy": "public",
+   "duration_sec": 175,
+   "views": 98,
+   "likes": 1,
+   "comments": 0,
+   "episode": "62-heartbeat-ecg",
+   "number": 62,
+   "opener": "question",
+   "a_total": {},
+   "a_week": {},
+   "published_at": "2026-11-29T22:00:11Z",
+   "publish_time": "2026-11-29T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "un9G-c9tyEs",
+   "title": "메모리 칩을 12층으로 왜 쌓아 올릴까? | HBM은 짧고 많은 선으로 한꺼번에 보낸다 #HBM #반도체 #과학",
+   "published": "2026-11-28",
+   "privacy": "public",
+   "duration_sec": 170,
+   "views": 104,
+   "likes": 1,
+   "comments": 0,
+   "episode": "49-hbm",
+   "number": 49,
+   "opener": "question",
+   "a_total": {},
+   "a_week": {},
+   "published_at": "2026-11-28T22:00:18Z",
+   "publish_time": "2026-11-28T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "Oc2oF3JlxG4",
+   "title": "무한대가 나오던 중력 계산, 어떻게 유한해질까? | OpenAI 양자중력이론 #양자중력 #OpenAI #과학",
+   "published": "2026-11-28",
+   "privacy": "private",
+   "duration_sec": 172,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "episode": null,
+   "number": null,
+   "opener": "?",
+   "a_total": {},
+   "a_week": {},
+   "published_at": "2026-11-28T02:20:59Z",
+   "publish_time": "2026-11-28T02:20:59+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "eZGb4qyb950",
+   "title": "무한대가 나오던 중력 계산, 어떻게 유한해질까? | OpenAI 양자중력이론 #양자중력 #OpenAI #과학",
+   "published": "2026-11-28",
+   "privacy": "private",
+   "duration_sec": 171,
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "episode": null,
+   "number": null,
+   "opener": "?",
+   "a_total": {},
+   "a_week": {},
+   "published_at": "2026-11-28T01:36:14Z",
+   "publish_time": "2026-11-28T01:36:14+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "NgWLMrvF4Nk",
+   "title": "단층은 한 번 미끄러졌는데 지진파는 왜 두 번 올까? | P파와 S파 #지진파 #지진 #과학",
+   "published": "2026-11-27",
+   "privacy": "public",
+   "duration_sec": 169,
+   "views": 809,
+   "likes": 3,
+   "comments": 0,
+   "episode": "57-seismic-waves",
+   "number": 57,
+   "opener": "question",
+   "a_total": {
+    "views": 232,
+    "engagedViews": 139,
+    "estimatedMinutesWatched": 249,
+    "averageViewDuration": 106,
+    "averageViewPercentage": 63.1,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 232,
+    "engagedViews": 139,
+    "estimatedMinutesWatched": 249,
+    "averageViewDuration": 106,
+    "averageViewPercentage": 63.1,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-27T22:00:03Z",
+   "publish_time": "2026-11-27T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.4101,
+      0.67135
+     ],
+     [
+      0.02,
+      1.4028999999999998,
+      0.5998
+     ],
+     [
+      0.03,
+      1.3884999999999998,
+      0.5555
+     ],
+     [
+      0.04,
+      1.2518,
+      0.54395
+     ],
+     [
+      0.05,
+      1.1942,
+      0.5408
+     ],
+     [
+      0.1,
+      0.9856,
+      0.52525
+     ],
+     [
+      0.25,
+      0.7121999999999999,
+      0.5629
+     ],
+     [
+      0.5,
+      0.5611999999999999,
+      0.58215
+     ],
+     [
+      0.75,
+      0.46759999999999996,
+      0.6445
+     ],
+     [
+      1.0,
+      0.4029,
+      0.66185
+     ]
+    ],
+    "head_drop": 0.2159,
+    "head_rrp": 0.5823,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_SEARCH": [
+      2,
+      0
+     ],
+     "YT_OTHER_PAGE": [
+      9,
+      8
+     ],
+     "SHORTS": [
+      221,
+      131
+     ]
+    },
+    "views": 232,
+    "feed": 0.9526,
+    "search": 0.0086,
+    "other": 0.0388
+   },
+   "a_days": [
+    {
+     "day": "2026-11-27",
+     "views": 232,
+     "engagedViews": 139
+    }
+   ]
+  },
+  {
+   "video_id": "zcycUticZFI",
+   "title": "옆자리 친구에게 보낸 카톡은 어디를 거쳐 갈까? | 보내기 버튼 뒤에서 벌어지는 일 #카톡 #메신저 #과학",
+   "published": "2026-11-26",
+   "privacy": "public",
+   "duration_sec": 172,
+   "views": 89,
+   "likes": 0,
+   "comments": 0,
+   "episode": "53-messenger-send",
+   "number": 53,
+   "opener": "question",
+   "a_total": {
+    "views": 75,
+    "engagedViews": 48,
+    "estimatedMinutesWatched": 65,
+    "averageViewDuration": 81,
+    "averageViewPercentage": 47.41,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 75,
+    "engagedViews": 48,
+    "estimatedMinutesWatched": 65,
+    "averageViewDuration": 81,
+    "averageViewPercentage": 47.41,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-26T22:00:36Z",
+   "publish_time": "2026-11-26T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "9Dz3OgrWHZY",
+   "title": "난로 앞에선 따뜻할 뿐인데 햇볕엔 왜 탈까? | 자외선과 피부의 DNA #자외선 #피부 #과학",
+   "published": "2026-11-25",
+   "privacy": "public",
+   "duration_sec": 172,
+   "views": 215,
+   "likes": 3,
+   "comments": 0,
+   "episode": "50-uv-sunburn",
+   "number": 50,
+   "opener": "question",
+   "a_total": {
+    "views": 215,
+    "engagedViews": 134,
+    "estimatedMinutesWatched": 186,
+    "averageViewDuration": 82,
+    "averageViewPercentage": 47.71,
+    "likes": 3,
+    "shares": 3,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 215,
+    "engagedViews": 134,
+    "estimatedMinutesWatched": 186,
+    "averageViewDuration": 82,
+    "averageViewPercentage": 47.71,
+    "likes": 3,
+    "shares": 3,
+    "subscribersGained": 1
+   },
+   "published_at": "2026-11-25T22:00:19Z",
+   "publish_time": "2026-11-25T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "E6jaXwEQOe8",
+   "title": "주날개의 4분의 1 크기인 꼬리날개, 떼면 왜 뒤집힐까? | 멀리 있는 작은 날개가 비행기를 되돌린다 #꼬리날개 #비행기 #과학",
+   "published": "2026-11-24",
+   "privacy": "public",
+   "duration_sec": 170,
+   "views": 999,
+   "likes": 6,
+   "comments": 0,
+   "episode": "66-tail-stability",
+   "number": 66,
+   "opener": "question",
+   "a_total": {
+    "views": 993,
+    "engagedViews": 689,
+    "estimatedMinutesWatched": 791,
+    "averageViewDuration": 68,
+    "averageViewPercentage": 40.08,
+    "likes": 6,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 993,
+    "engagedViews": 689,
+    "estimatedMinutesWatched": 791,
+    "averageViewDuration": 68,
+    "averageViewPercentage": 40.08,
+    "likes": 6,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-24T22:00:05Z",
+   "publish_time": "2026-11-24T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.1147,
+      0.49585
+     ],
+     [
+      0.02,
+      1.1001,
+      0.45955
+     ],
+     [
+      0.03,
+      1.0914,
+      0.4315
+     ],
+     [
+      0.04,
+      1.0508,
+      0.41875
+     ],
+     [
+      0.05,
+      0.9869,
+      0.41295
+     ],
+     [
+      0.1,
+      0.8170999999999999,
+      0.4064
+     ],
+     [
+      0.25,
+      0.5443,
+      0.4667
+     ],
+     [
+      0.5,
+      0.3164,
+      0.4689
+     ],
+     [
+      0.75,
+      0.2148,
+      0.52635
+     ],
+     [
+      1.0,
+      0.11900000000000001,
+      0.52095
+     ]
+    ],
+    "head_drop": 0.1278,
+    "head_rrp": 0.4437,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      2,
+      2
+     ],
+     "YT_SEARCH": [
+      9,
+      7
+     ],
+     "YT_OTHER_PAGE": [
+      24,
+      18
+     ],
+     "NOTIFICATION": [
+      1,
+      1
+     ],
+     "SHORTS": [
+      957,
+      661
+     ]
+    },
+    "views": 993,
+    "feed": 0.9637,
+    "search": 0.0091,
+    "other": 0.0272
+   },
+   "a_days": [
+    {
+     "day": "2026-11-24",
+     "views": 179,
+     "engagedViews": 130
+    },
+    {
+     "day": "2026-11-25",
+     "views": 800,
+     "engagedViews": 549
+    },
+    {
+     "day": "2026-11-26",
+     "views": 6,
+     "engagedViews": 4
+    },
+    {
+     "day": "2026-11-27",
+     "views": 8,
+     "engagedViews": 6
+    }
+   ]
+  },
+  {
+   "video_id": "dAonj63knOs",
+   "title": "6미터 막대는 땅을 얼마나 깊이 뚫을까? | 신의 지팡이, 속도가 아니라 길이와 밀도 비 #신의지팡이 #물리 #과학",
+   "published": "2026-11-23",
+   "privacy": "public",
+   "duration_sec": 164,
+   "views": 1223,
+   "likes": 4,
+   "comments": 0,
+   "episode": "55-rods-from-god",
+   "number": 55,
+   "opener": "question",
+   "a_total": {
+    "views": 1218,
+    "engagedViews": 806,
+    "estimatedMinutesWatched": 1904,
+    "averageViewDuration": 141,
+    "averageViewPercentage": 86.08,
+    "likes": 4,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 1215,
+    "engagedViews": 804,
+    "estimatedMinutesWatched": 1900,
+    "averageViewDuration": 141,
+    "averageViewPercentage": 86.11,
+    "likes": 4,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-23T22:00:07Z",
+   "publish_time": "2026-11-23T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.5622,
+      0.72235
+     ],
+     [
+      0.02,
+      1.5249000000000001,
+      0.7182999999999999
+     ],
+     [
+      0.03,
+      1.4652,
+      0.71455
+     ],
+     [
+      0.04,
+      1.3843,
+      0.71145
+     ],
+     [
+      0.05,
+      1.3109,
+      0.708
+     ],
+     [
+      0.1,
+      1.1692,
+      0.6855
+     ],
+     [
+      0.25,
+      0.9254000000000001,
+      0.7838499999999999
+     ],
+     [
+      0.5,
+      0.8332999999999999,
+      0.91175
+     ],
+     [
+      0.75,
+      0.7761,
+      0.7378
+     ],
+     [
+      1.0,
+      0.5759000000000001,
+      0.70075
+     ]
+    ],
+    "head_drop": 0.2513,
+    "head_rrp": 0.7149,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      2,
+      2
+     ],
+     "YT_SEARCH": [
+      13,
+      9
+     ],
+     "YT_OTHER_PAGE": [
+      28,
+      19
+     ],
+     "SHORTS": [
+      1172,
+      774
+     ]
+    },
+    "views": 1215,
+    "feed": 0.9646,
+    "search": 0.0107,
+    "other": 0.0247
+   },
+   "a_days": [
+    {
+     "day": "2026-11-23",
+     "views": 496,
+     "engagedViews": 334
+    },
+    {
+     "day": "2026-11-24",
+     "views": 305,
+     "engagedViews": 193
+    },
+    {
+     "day": "2026-11-25",
+     "views": 394,
+     "engagedViews": 269
+    },
+    {
+     "day": "2026-11-26",
+     "views": 10,
+     "engagedViews": 4
+    }
+   ]
+  },
+  {
+   "video_id": "l426pW8bMZA",
+   "title": "물이 수백 톤인데 구름은 왜 하얗고, 왜 떨어지지 않을까? | 빛의 파장보다 크고 빗방울보다 작은 물방울 #구름 #날씨 #과학",
+   "published": "2026-11-22",
+   "privacy": "public",
+   "duration_sec": 167,
+   "views": 191,
+   "likes": 3,
+   "comments": 0,
+   "episode": "54-clouds",
+   "number": 54,
+   "opener": "question",
+   "a_total": {
+    "views": 190,
+    "engagedViews": 115,
+    "estimatedMinutesWatched": 287,
+    "averageViewDuration": 149,
+    "averageViewPercentage": 89.76,
+    "likes": 3,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 37,
+    "engagedViews": 21,
+    "estimatedMinutesWatched": 45,
+    "averageViewDuration": 128,
+    "averageViewPercentage": 77.15,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-22T22:00:18Z",
+   "publish_time": "2026-11-22T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "JASrq6B6WL8",
+   "title": "1초에 점 5억 개 가까이 칠하는 GPU는 어떻게 계산할까? | 같은 명령 하나로 수많은 데이터를 한꺼번에 #GPU #반도체 #과학",
+   "published": "2026-11-21",
+   "privacy": "public",
+   "duration_sec": 166,
+   "views": 271,
+   "likes": 4,
+   "comments": 0,
+   "episode": "48-gpu-compute",
+   "number": 48,
+   "opener": "question",
+   "a_total": {
+    "views": 261,
+    "engagedViews": 131,
+    "estimatedMinutesWatched": 160,
+    "averageViewDuration": 71,
+    "averageViewPercentage": 43.14,
+    "likes": 3,
+    "shares": 1,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 62,
+    "engagedViews": 32,
+    "estimatedMinutesWatched": 46,
+    "averageViewDuration": 86,
+    "averageViewPercentage": 52.1,
+    "likes": 1,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-21T22:00:38Z",
+   "publish_time": "2026-11-21T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "xGO_hHC5Rws",
+   "title": "1초에 15번 넘게 다시 채워야 하는 램은 어떻게 기억할까? | 새어 나가는 전하를 다시 채우는 RAM #램 #반도체 #과학",
+   "published": "2026-11-20",
+   "privacy": "public",
+   "duration_sec": 167,
+   "views": 410,
+   "likes": 4,
+   "comments": 0,
+   "episode": "47-ram-memory",
+   "number": 47,
+   "opener": "question",
+   "a_total": {
+    "views": 405,
+    "engagedViews": 231,
+    "estimatedMinutesWatched": 438,
+    "averageViewDuration": 112,
+    "averageViewPercentage": 67.18,
+    "likes": 4,
+    "shares": 0,
+    "subscribersGained": 4
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-20T22:00:27Z",
+   "publish_time": "2026-11-20T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.4328999999999998,
+      0.70905
+     ],
+     [
+      0.02,
+      1.3766,
+      0.68635
+     ],
+     [
+      0.03,
+      1.3333000000000002,
+      0.6692
+     ],
+     [
+      0.04,
+      1.2251,
+      0.66135
+     ],
+     [
+      0.05,
+      1.1515,
+      0.65725
+     ],
+     [
+      0.1,
+      0.9740000000000001,
+      0.64485
+     ],
+     [
+      0.25,
+      0.7879,
+      0.7303999999999999
+     ],
+     [
+      0.5,
+      0.6277,
+      0.69555
+     ],
+     [
+      0.75,
+      0.5108,
+      0.7942
+     ],
+     [
+      1.0,
+      0.4459,
+      0.90915
+     ]
+    ],
+    "head_drop": 0.2814,
+    "head_rrp": 0.6766,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      1,
+      0
+     ],
+     "YT_CHANNEL": [
+      3,
+      1
+     ],
+     "YT_SEARCH": [
+      14,
+      5
+     ],
+     "YT_OTHER_PAGE": [
+      24,
+      14
+     ],
+     "SHORTS": [
+      363,
+      211
+     ]
+    },
+    "views": 405,
+    "feed": 0.8963,
+    "search": 0.0346,
+    "other": 0.0691
+   },
+   "a_days": [
+    {
+     "day": "2026-11-20",
+     "views": 344,
+     "engagedViews": 201
+    },
+    {
+     "day": "2026-11-21",
+     "views": 31,
+     "engagedViews": 15
+    },
+    {
+     "day": "2026-11-22",
+     "views": 28,
+     "engagedViews": 15
+    },
+    {
+     "day": "2026-11-23",
+     "views": 0,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "6G8Itu-1bWc",
+   "title": "60도로 달궈진 여름 길, 아스팔트와 콘크리트는 왜 다르게 버틸까? | 식어서 굳는 풀, 물과 반응해 굳는 풀 #아스팔트 #콘크리트 #과학",
+   "published": "2026-11-19",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 554,
+   "likes": 3,
+   "comments": 0,
+   "episode": "35-asphalt-concrete",
+   "number": 35,
+   "opener": "question",
+   "a_total": {
+    "views": 552,
+    "engagedViews": 318,
+    "estimatedMinutesWatched": 625,
+    "averageViewDuration": 117,
+    "averageViewPercentage": 71.01,
+    "likes": 3,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 7,
+    "engagedViews": 4,
+    "estimatedMinutesWatched": 6,
+    "averageViewDuration": 93,
+    "averageViewPercentage": 56.39999999999999,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-19T22:00:04Z",
+   "publish_time": "2026-11-19T22:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3994,
+      0.72615
+     ],
+     [
+      0.02,
+      1.3459,
+      0.7357
+     ],
+     [
+      0.03,
+      1.2987,
+      0.7383500000000001
+     ],
+     [
+      0.04,
+      1.2673,
+      0.7349
+     ],
+     [
+      0.05,
+      1.1824,
+      0.7308
+     ],
+     [
+      0.1,
+      1.0377,
+      0.72235
+     ],
+     [
+      0.25,
+      0.8522,
+      0.7393
+     ],
+     [
+      0.5,
+      0.6761,
+      0.67655
+     ],
+     [
+      0.75,
+      0.5377000000000001,
+      0.7548999999999999
+     ],
+     [
+      1.0,
+      0.41509999999999997,
+      0.6785
+     ]
+    ],
+    "head_drop": 0.217,
+    "head_rrp": 0.7332,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      1,
+      1
+     ],
+     "YT_CHANNEL": [
+      6,
+      5
+     ],
+     "YT_SEARCH": [
+      15,
+      8
+     ],
+     "YT_OTHER_PAGE": [
+      12,
+      7
+     ],
+     "SHORTS": [
+      518,
+      297
+     ]
+    },
+    "views": 552,
+    "feed": 0.9384,
+    "search": 0.0272,
+    "other": 0.0344
+   },
+   "a_days": [
+    {
+     "day": "2026-11-19",
+     "views": 229,
+     "engagedViews": 139
+    },
+    {
+     "day": "2026-11-20",
+     "views": 166,
+     "engagedViews": 97
+    },
+    {
+     "day": "2026-11-21",
+     "views": 142,
+     "engagedViews": 72
+    },
+    {
+     "day": "2026-11-22",
+     "views": 8,
+     "engagedViews": 6
+    }
+   ]
+  },
+  {
+   "video_id": "Dnqg82uyaOs",
+   "title": "기상 레이더는 비구름을 어떻게 볼까? | 전파를 쏘고 메아리를 듣는다 #기상레이더 #날씨 #과학",
+   "published": "2026-11-19",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 24,
+   "likes": 0,
+   "comments": 0,
+   "episode": "64-weather-radar",
+   "number": 64,
+   "opener": "question",
+   "a_total": {
+    "views": 23,
+    "engagedViews": 11,
+    "estimatedMinutesWatched": 61,
+    "averageViewDuration": 334,
+    "averageViewPercentage": 202.98,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 5,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 3,
+    "averageViewDuration": 118,
+    "averageViewPercentage": 71.91,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-19T08:00:34Z",
+   "publish_time": "2026-11-19T08:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "A-A1nseADJA",
+   "title": "태풍은 왜 우리나라 앞에서 꺾일까 | 태풍의 길 #태풍 #편서풍 #과학",
+   "published": "2026-11-18",
+   "privacy": "public",
+   "duration_sec": 171,
+   "views": 1136,
+   "likes": 11,
+   "comments": 0,
+   "episode": "25-typhoon-track",
+   "number": 25,
+   "opener": "today",
+   "a_total": {
+    "views": 1126,
+    "engagedViews": 583,
+    "estimatedMinutesWatched": 1133,
+    "averageViewDuration": 115,
+    "averageViewPercentage": 67.46,
+    "likes": 11,
+    "shares": 5,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 13,
+    "engagedViews": 7,
+    "estimatedMinutesWatched": 14,
+    "averageViewDuration": 122,
+    "averageViewPercentage": 71.69,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-18T08:00:27Z",
+   "publish_time": "2026-11-18T08:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3911000000000002,
+      0.7081500000000001
+     ],
+     [
+      0.02,
+      1.3105000000000002,
+      0.6935
+     ],
+     [
+      0.03,
+      1.2384,
+      0.6778500000000001
+     ],
+     [
+      0.04,
+      1.1046,
+      0.6647
+     ],
+     [
+      0.05,
+      0.9948999999999999,
+      0.65465
+     ],
+     [
+      0.1,
+      0.8662000000000001,
+      0.66245
+     ],
+     [
+      0.25,
+      0.7719,
+      0.823
+     ],
+     [
+      0.5,
+      0.6638,
+      0.7501
+     ],
+     [
+      0.75,
+      0.5660000000000001,
+      0.78335
+     ],
+     [
+      1.0,
+      0.4288,
+      0.74075
+     ]
+    ],
+    "head_drop": 0.3962,
+    "head_rrp": 0.6798,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      88,
+      20
+     ],
+     "YT_CHANNEL": [
+      6,
+      6
+     ],
+     "YT_SEARCH": [
+      40,
+      14
+     ],
+     "YT_OTHER_PAGE": [
+      41,
+      21
+     ],
+     "SHORTS": [
+      951,
+      522
+     ]
+    },
+    "views": 1126,
+    "feed": 0.8446,
+    "search": 0.0355,
+    "other": 0.1199
+   },
+   "a_days": [
+    {
+     "day": "2026-11-18",
+     "views": 1055,
+     "engagedViews": 551
+    },
+    {
+     "day": "2026-11-19",
+     "views": 25,
+     "engagedViews": 9
+    },
+    {
+     "day": "2026-11-20",
+     "views": 23,
+     "engagedViews": 10
+    },
+    {
+     "day": "2026-11-21",
+     "views": 6,
+     "engagedViews": 4
+    }
+   ]
+  },
+  {
+   "video_id": "1viZ6pIGtuQ",
+   "title": "GPT는 그림을 어떻게 그릴까? | 그림도 한 조각씩 #GPT #이미지생성 #과학",
+   "published": "2026-11-16",
+   "privacy": "public",
+   "duration_sec": 166,
+   "views": 331,
+   "likes": 2,
+   "comments": 0,
+   "episode": "46-gpt-image",
+   "number": 46,
+   "opener": "today",
+   "a_total": {
+    "views": 331,
+    "engagedViews": 186,
+    "estimatedMinutesWatched": 210,
+    "averageViewDuration": 66,
+    "averageViewPercentage": 40.16,
+    "likes": 2,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 1,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-16T21:00:35Z",
+   "publish_time": "2026-11-16T21:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.0806,
+      0.41154999999999997
+     ],
+     [
+      0.02,
+      1.0645,
+      0.36624999999999996
+     ],
+     [
+      0.03,
+      1.043,
+      0.3272
+     ],
+     [
+      0.04,
+      0.9355,
+      0.30505
+     ],
+     [
+      0.05,
+      0.8817,
+      0.29295000000000004
+     ],
+     [
+      0.1,
+      0.7097,
+      0.27559999999999996
+     ],
+     [
+      0.25,
+      0.5376,
+      0.31955
+     ],
+     [
+      0.5,
+      0.34409999999999996,
+      0.31645
+     ],
+     [
+      0.75,
+      0.2419,
+      0.25980000000000003
+     ],
+     [
+      1.0,
+      0.11289999999999999,
+      0.20789999999999997
+     ]
+    ],
+    "head_drop": 0.1989,
+    "head_rrp": 0.3406,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      1,
+      0
+     ],
+     "YT_CHANNEL": [
+      2,
+      2
+     ],
+     "YT_SEARCH": [
+      10,
+      4
+     ],
+     "YT_OTHER_PAGE": [
+      21,
+      12
+     ],
+     "SHORTS": [
+      297,
+      168
+     ]
+    },
+    "views": 331,
+    "feed": 0.8973,
+    "search": 0.0302,
+    "other": 0.0725
+   },
+   "a_days": [
+    {
+     "day": "2026-11-16",
+     "views": 284,
+     "engagedViews": 164
+    },
+    {
+     "day": "2026-11-17",
+     "views": 30,
+     "engagedViews": 14
+    },
+    {
+     "day": "2026-11-18",
+     "views": 15,
+     "engagedViews": 7
+    },
+    {
+     "day": "2026-11-19",
+     "views": 0,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "amEyQA0_laE",
+   "title": "북극성은 영원하지 않다 | 지구 자전축의 세차운동과 장동 #북극성 #세차운동 #별자리 #천문학 #우주 #지구과학 #과학",
+   "published": "2026-11-16",
+   "privacy": "public",
+   "duration_sec": 174,
+   "views": 182,
+   "likes": 1,
+   "comments": 0,
+   "episode": "07-precession",
+   "number": 7,
+   "opener": "today",
+   "a_total": {
+    "views": 179,
+    "engagedViews": 95,
+    "estimatedMinutesWatched": 250,
+    "averageViewDuration": 157,
+    "averageViewPercentage": 90.5,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 22,
+    "engagedViews": 8,
+    "estimatedMinutesWatched": 17,
+    "averageViewDuration": 131,
+    "averageViewPercentage": 75.6,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-16T08:00:15Z",
+   "publish_time": "2026-11-16T08:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": true,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "ZKRqdFehV5k",
+   "title": "GPT는 문맥을 어떻게 읽을까? | 트랜스포머와 어텐션 #GPT #트랜스포머 #과학",
+   "published": "2026-11-15",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 364,
+   "likes": 0,
+   "comments": 1,
+   "episode": "45-gpt-transformer",
+   "number": 45,
+   "opener": "today",
+   "a_total": {
+    "views": 359,
+    "engagedViews": 173,
+    "estimatedMinutesWatched": 250,
+    "averageViewDuration": 85,
+    "averageViewPercentage": 51.71,
+    "likes": 0,
+    "shares": 4,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 8,
+    "engagedViews": 4,
+    "estimatedMinutesWatched": 8,
+    "averageViewDuration": 118,
+    "averageViewPercentage": 72.03,
+    "likes": 0,
+    "shares": 4,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-15T21:00:12Z",
+   "publish_time": "2026-11-15T21:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.2197,
+      0.6315500000000001
+     ],
+     [
+      0.02,
+      1.2023000000000001,
+      0.59435
+     ],
+     [
+      0.03,
+      1.1618000000000002,
+      0.5579
+     ],
+     [
+      0.04,
+      1.0347,
+      0.52925
+     ],
+     [
+      0.05,
+      0.9653,
+      0.50625
+     ],
+     [
+      0.1,
+      0.7918999999999999,
+      0.46765
+     ],
+     [
+      0.25,
+      0.659,
+      0.6394
+     ],
+     [
+      0.5,
+      0.5029,
+      0.47735
+     ],
+     [
+      0.75,
+      0.3642,
+      0.49925
+     ],
+     [
+      1.0,
+      0.23120000000000002,
+      0.6275
+     ]
+    ],
+    "head_drop": 0.2544,
+    "head_rrp": 0.5639,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      2,
+      2
+     ],
+     "YT_SEARCH": [
+      17,
+      10
+     ],
+     "YT_OTHER_PAGE": [
+      22,
+      13
+     ],
+     "SHORTS": [
+      318,
+      148
+     ]
+    },
+    "views": 359,
+    "feed": 0.8858,
+    "search": 0.0474,
+    "other": 0.0668
+   },
+   "a_days": [
+    {
+     "day": "2026-11-15",
+     "views": 305,
+     "engagedViews": 147
+    },
+    {
+     "day": "2026-11-16",
+     "views": 33,
+     "engagedViews": 15
+    },
+    {
+     "day": "2026-11-17",
+     "views": 12,
+     "engagedViews": 6
+    },
+    {
+     "day": "2026-11-18",
+     "views": 0,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "mGQZXRro-nU",
+   "title": "다 쓴 로켓, 버릴까? | 저궤도와 재사용 로켓 #로켓 #스페이스X #팰컨9 #스타링크 #우주 #물리 #과학",
+   "published": "2026-11-15",
+   "privacy": "public",
+   "duration_sec": 157,
+   "views": 264,
+   "likes": 1,
+   "comments": 0,
+   "episode": "31-reusable-rocket",
+   "number": 31,
+   "opener": "today",
+   "a_total": {
+    "views": 264,
+    "engagedViews": 115,
+    "estimatedMinutesWatched": 322,
+    "averageViewDuration": 166,
+    "averageViewPercentage": 106.13,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 1,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-15T08:00:13Z",
+   "publish_time": "2026-11-15T08:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": true,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "TwIRa9fy-Ys",
+   "title": "쓰나미는 어떻게 생기고, 어떻게 바다를 건널까? | 먼바다에서는 낮고 빠르게 #쓰나미 #지진해일 #과학 #tsunami",
+   "published": "2026-11-15",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 1456,
+   "likes": 13,
+   "comments": 0,
+   "episode": "58-tsunami",
+   "number": 58,
+   "opener": "question",
+   "a_total": {
+    "views": 1454,
+    "engagedViews": 692,
+    "estimatedMinutesWatched": 1368,
+    "averageViewDuration": 117,
+    "averageViewPercentage": 71.02,
+    "likes": 13,
+    "shares": 4,
+    "subscribersGained": 3
+   },
+   "a_week": {
+    "views": 8,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 26,
+    "averageViewPercentage": 15.82,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-15T01:50:46Z",
+   "publish_time": "2026-11-15T01:50:46+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3792,
+      0.7437
+     ],
+     [
+      0.02,
+      1.288,
+      0.78715
+     ],
+     [
+      0.03,
+      1.1983,
+      0.802
+     ],
+     [
+      0.04,
+      1.1288,
+      0.7899499999999999
+     ],
+     [
+      0.05,
+      1.0781,
+      0.77545
+     ],
+     [
+      0.1,
+      1.0145,
+      0.75145
+     ],
+     [
+      0.25,
+      0.8365,
+      0.7317
+     ],
+     [
+      0.5,
+      0.6960999999999999,
+      0.71575
+     ],
+     [
+      0.75,
+      0.5847,
+      0.50815
+     ],
+     [
+      1.0,
+      0.39649999999999996,
+      0.79245
+     ]
+    ],
+    "head_drop": 0.3011,
+    "head_rrp": 0.7796,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      25,
+      7
+     ],
+     "YT_CHANNEL": [
+      12,
+      9
+     ],
+     "YT_SEARCH": [
+      276,
+      102
+     ],
+     "YT_OTHER_PAGE": [
+      33,
+      18
+     ],
+     "SHORTS": [
+      1107,
+      556
+     ],
+     "SOUND_PAGE": [
+      1,
+      0
+     ]
+    },
+    "views": 1454,
+    "feed": 0.7613,
+    "search": 0.1898,
+    "other": 0.0489
+   },
+   "a_days": [
+    {
+     "day": "2026-11-14",
+     "views": 1057,
+     "engagedViews": 528
+    },
+    {
+     "day": "2026-11-15",
+     "views": 63,
+     "engagedViews": 25
+    },
+    {
+     "day": "2026-11-16",
+     "views": 43,
+     "engagedViews": 18
+    },
+    {
+     "day": "2026-11-17",
+     "views": 55,
+     "engagedViews": 24
+    }
+   ]
+  },
+  {
+   "video_id": "Z5oanb6farY",
+   "title": "GPT는 어떻게 배웠을까? | 다음 말 맞히기 3천억 번 #GPT #챗GPT #과학",
+   "published": "2026-11-14",
+   "privacy": "public",
+   "duration_sec": 163,
+   "views": 391,
+   "likes": 0,
+   "comments": 0,
+   "episode": "44-gpt-pretrained",
+   "number": 44,
+   "opener": "today",
+   "a_total": {
+    "views": 391,
+    "engagedViews": 187,
+    "estimatedMinutesWatched": 399,
+    "averageViewDuration": 126,
+    "averageViewPercentage": 77.79,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-14T21:00:04Z",
+   "publish_time": "2026-11-14T21:00:00+00:00",
+   "publish_src": "publish_at",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.5241,
+      0.70005
+     ],
+     [
+      0.02,
+      1.5027000000000001,
+      0.66675
+     ],
+     [
+      0.03,
+      1.4813,
+      0.64635
+     ],
+     [
+      0.04,
+      1.3422,
+      0.6416999999999999
+     ],
+     [
+      0.05,
+      1.2353,
+      0.6413
+     ],
+     [
+      0.1,
+      1.0963,
+      0.6465
+     ],
+     [
+      0.25,
+      0.9091,
+      0.70155
+     ],
+     [
+      0.5,
+      0.7219,
+      0.6648000000000001
+     ],
+     [
+      0.75,
+      0.6364,
+      0.66105
+     ],
+     [
+      1.0,
+      0.5294,
+      0.7754
+     ]
+    ],
+    "head_drop": 0.2888,
+    "head_rrp": 0.6592,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      4,
+      3
+     ],
+     "YT_SEARCH": [
+      6,
+      4
+     ],
+     "YT_OTHER_PAGE": [
+      32,
+      20
+     ],
+     "SHORTS": [
+      349,
+      160
+     ]
+    },
+    "views": 391,
+    "feed": 0.8926,
+    "search": 0.0153,
+    "other": 0.0921
+   },
+   "a_days": [
+    {
+     "day": "2026-11-14",
+     "views": 376,
+     "engagedViews": 179
+    },
+    {
+     "day": "2026-11-15",
+     "views": 9,
+     "engagedViews": 5
+    },
+    {
+     "day": "2026-11-16",
+     "views": 4,
+     "engagedViews": 2
+    },
+    {
+     "day": "2026-11-17",
+     "views": 0,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "95KbX5f-bKc",
+   "title": "GPT는 대답을 어떻게 쓸까? | 한 조각씩 뽑아서 써 내려간다 #GPT #챗GPT #과학",
+   "published": "2026-11-13",
+   "privacy": "public",
+   "duration_sec": 160,
+   "views": 108,
+   "likes": 0,
+   "comments": 0,
+   "episode": "43-gpt-generative",
+   "number": 43,
+   "opener": "today",
+   "a_total": {
+    "views": 108,
+    "engagedViews": 58,
+    "estimatedMinutesWatched": 101,
+    "averageViewDuration": 104,
+    "averageViewPercentage": 65.2,
+    "likes": 0,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-13T21:00:04Z",
+   "publish_time": "2026-11-13T21:00:04+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "pW8I_5kL8p4",
+   "title": "제임스웹은 얼마나 높이 있을까? | 산에서 우주까지 #제임스웹 #인공위성 #스타링크 #NASA #우주 #천문학 #과학",
+   "published": "2026-11-13",
+   "privacy": "public",
+   "duration_sec": 164,
+   "views": 1045,
+   "likes": 8,
+   "comments": 0,
+   "episode": "23-orbit-altitudes",
+   "number": 23,
+   "opener": "today",
+   "a_total": {
+    "views": 1045,
+    "engagedViews": 520,
+    "estimatedMinutesWatched": 1122,
+    "averageViewDuration": 128,
+    "averageViewPercentage": 78.34,
+    "likes": 8,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 5,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 54,
+    "averageViewPercentage": 33.11,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-13T10:00:16Z",
+   "publish_time": "2026-11-13T10:00:16+00:00",
+   "publish_src": "sweep",
+   "republished": true,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.5327000000000002,
+      0.70685
+     ],
+     [
+      0.02,
+      1.4923,
+      0.68275
+     ],
+     [
+      0.03,
+      1.4191999999999998,
+      0.66835
+     ],
+     [
+      0.04,
+      1.2962,
+      0.66575
+     ],
+     [
+      0.05,
+      1.1538,
+      0.66655
+     ],
+     [
+      0.1,
+      0.9981,
+      0.6936
+     ],
+     [
+      0.25,
+      0.8904000000000001,
+      0.8321500000000001
+     ],
+     [
+      0.5,
+      0.7423000000000001,
+      0.7802
+     ],
+     [
+      0.75,
+      0.6654000000000001,
+      0.87315
+     ],
+     [
+      1.0,
+      0.55,
+      0.8346500000000001
+     ]
+    ],
+    "head_drop": 0.3789,
+    "head_rrp": 0.678,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      3,
+      0
+     ],
+     "YT_CHANNEL": [
+      5,
+      5
+     ],
+     "YT_SEARCH": [
+      27,
+      10
+     ],
+     "RELATED_VIDEO": [
+      1,
+      1
+     ],
+     "YT_OTHER_PAGE": [
+      32,
+      20
+     ],
+     "PLAYLIST": [
+      2,
+      2
+     ],
+     "SHORTS": [
+      975,
+      482
+     ]
+    },
+    "views": 1045,
+    "feed": 0.933,
+    "search": 0.0258,
+    "other": 0.0412
+   },
+   "a_days": [
+    {
+     "day": "2026-11-13",
+     "views": 1005,
+     "engagedViews": 500
+    },
+    {
+     "day": "2026-11-14",
+     "views": 16,
+     "engagedViews": 7
+    },
+    {
+     "day": "2026-11-15",
+     "views": 9,
+     "engagedViews": 4
+    },
+    {
+     "day": "2026-11-16",
+     "views": 4,
+     "engagedViews": 4
+    }
+   ]
+  },
+  {
+   "video_id": "UpX7WyL4zaU",
+   "title": "여름은 태양에 가까워서 더울까? | 계절이 생기는 진짜 이유 #계절 #여름 #겨울 #지구 #지구과학 #천문학 #과학",
+   "published": "2026-11-12",
+   "privacy": "public",
+   "duration_sec": 161,
+   "views": 214,
+   "likes": 0,
+   "comments": 0,
+   "episode": "06-seasons",
+   "number": 6,
+   "opener": "today",
+   "a_total": {
+    "views": 211,
+    "engagedViews": 94,
+    "estimatedMinutesWatched": 384,
+    "averageViewDuration": 243,
+    "averageViewPercentage": 151.38,
+    "likes": 0,
+    "shares": 2,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 12,
+    "engagedViews": 4,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 21,
+    "averageViewPercentage": 13.600000000000001,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-12T22:16:09Z",
+   "publish_time": "2026-11-12T22:16:09+00:00",
+   "publish_src": "sweep",
+   "republished": true,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "71sYjWgDIiY",
+   "title": "잠수함은 어떻게 찾을까 | 소리와 자기장의 흔적 #잠수함 #초계기 #과학 #밀리터리 #밀덕 #탐지 #장보고함 #해군",
+   "published": "2026-11-12",
+   "privacy": "public",
+   "duration_sec": 171,
+   "views": 795,
+   "likes": 5,
+   "comments": 0,
+   "episode": "38-submarine-detection",
+   "number": 38,
+   "opener": "today",
+   "a_total": {
+    "views": 791,
+    "engagedViews": 407,
+    "estimatedMinutesWatched": 1335,
+    "averageViewDuration": 195,
+    "averageViewPercentage": 114.53,
+    "likes": 5,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 1,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 74,
+    "averageViewPercentage": 43.39,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-12T11:48:07Z",
+   "publish_time": "2026-11-12T11:48:07+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.774,
+      0.7453000000000001
+     ],
+     [
+      0.02,
+      1.7199,
+      0.7724
+     ],
+     [
+      0.03,
+      1.6658000000000002,
+      0.7892
+     ],
+     [
+      0.04,
+      1.5577,
+      0.79385
+     ],
+     [
+      0.05,
+      1.4816,
+      0.7959
+     ],
+     [
+      0.1,
+      1.3686,
+      0.8156
+     ],
+     [
+      0.25,
+      1.2555,
+      0.869
+     ],
+     [
+      0.5,
+      1.1278,
+      0.8471500000000001
+     ],
+     [
+      0.75,
+      1.0491,
+      0.7657
+     ],
+     [
+      1.0,
+      0.8428,
+      0.7081999999999999
+     ]
+    ],
+    "head_drop": 0.2924,
+    "head_rrp": 0.7793,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      0,
+      0
+     ],
+     "YT_SEARCH": [
+      30,
+      11
+     ],
+     "YT_OTHER_PAGE": [
+      18,
+      11
+     ],
+     "NOTIFICATION": [
+      1,
+      1
+     ],
+     "SHORTS": [
+      742,
+      384
+     ]
+    },
+    "views": 791,
+    "feed": 0.9381,
+    "search": 0.0379,
+    "other": 0.024
+   },
+   "a_days": [
+    {
+     "day": "2026-11-12",
+     "views": 623,
+     "engagedViews": 318
+    },
+    {
+     "day": "2026-11-13",
+     "views": 124,
+     "engagedViews": 68
+    },
+    {
+     "day": "2026-11-14",
+     "views": 25,
+     "engagedViews": 14
+    },
+    {
+     "day": "2026-11-15",
+     "views": 5,
+     "engagedViews": 3
+    }
+   ]
+  },
+  {
+   "video_id": "LdgJVPVKQsw",
+   "title": "구름 낀 밤, 위성 사진? | 합성개구레이더(SAR)의 원리 #SAR #인공위성 #과학 #밀리터리 #밀덕 #레이더 #radar #스텔스 #stealth #북한 #전쟁",
+   "published": "2026-11-12",
+   "privacy": "public",
+   "duration_sec": 170,
+   "views": 174,
+   "likes": 1,
+   "comments": 0,
+   "episode": "33-sar",
+   "number": 33,
+   "opener": "today",
+   "a_total": {
+    "views": 171,
+    "engagedViews": 101,
+    "estimatedMinutesWatched": 156,
+    "averageViewDuration": 92,
+    "averageViewPercentage": 54.22,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 7,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 2,
+    "averageViewDuration": 81,
+    "averageViewPercentage": 47.68,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-12T01:12:57Z",
+   "publish_time": "2026-11-12T01:12:57+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "zW5DTyYmRyA",
+   "title": "반대쪽 바다는 왜 부풀까? | 밀물과 썰물이 생기는 이유 #밀물썰물 #조석 #과학",
+   "published": "2026-11-11",
+   "privacy": "public",
+   "duration_sec": 174,
+   "views": 1463,
+   "likes": 17,
+   "comments": 0,
+   "episode": "28-tides",
+   "number": 28,
+   "opener": "today",
+   "a_total": {
+    "views": 1421,
+    "engagedViews": 708,
+    "estimatedMinutesWatched": 2069,
+    "averageViewDuration": 174,
+    "averageViewPercentage": 100.34,
+    "likes": 17,
+    "shares": 12,
+    "subscribersGained": 2
+   },
+   "a_week": {
+    "views": 43,
+    "engagedViews": 23,
+    "estimatedMinutesWatched": 35,
+    "averageViewDuration": 91,
+    "averageViewPercentage": 52.66,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-11T00:19:55Z",
+   "publish_time": "2026-11-11T00:19:55+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.7001,
+      0.74795
+     ],
+     [
+      0.02,
+      1.6421000000000001,
+      0.7785
+     ],
+     [
+      0.03,
+      1.5446,
+      0.7976000000000001
+     ],
+     [
+      0.04,
+      1.4173,
+      0.80315
+     ],
+     [
+      0.05,
+      1.3522,
+      0.8057000000000001
+     ],
+     [
+      0.1,
+      1.2235,
+      0.82835
+     ],
+     [
+      0.25,
+      1.1245,
+      0.9034
+     ],
+     [
+      0.5,
+      0.9929000000000001,
+      0.8138
+     ],
+     [
+      0.75,
+      0.8586,
+      0.7720499999999999
+     ],
+     [
+      1.0,
+      0.7354999999999999,
+      0.8917999999999999
+     ]
+    ],
+    "head_drop": 0.3479,
+    "head_rrp": 0.7866,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      1,
+      1
+     ],
+     "SUBSCRIBER": [
+      12,
+      3
+     ],
+     "YT_CHANNEL": [
+      10,
+      5
+     ],
+     "YT_SEARCH": [
+      232,
+      116
+     ],
+     "YT_OTHER_PAGE": [
+      44,
+      28
+     ],
+     "EXT_URL": [
+      1,
+      1
+     ],
+     "PLAYLIST": [
+      2,
+      2
+     ],
+     "SHORTS": [
+      1119,
+      552
+     ]
+    },
+    "views": 1421,
+    "feed": 0.7875,
+    "search": 0.1633,
+    "other": 0.0492
+   },
+   "a_days": [
+    {
+     "day": "2026-11-10",
+     "views": 810,
+     "engagedViews": 393
+    },
+    {
+     "day": "2026-11-11",
+     "views": 217,
+     "engagedViews": 108
+    },
+    {
+     "day": "2026-11-12",
+     "views": 144,
+     "engagedViews": 79
+    },
+    {
+     "day": "2026-11-13",
+     "views": 73,
+     "engagedViews": 39
+    }
+   ]
+  },
+  {
+   "video_id": "wiov4yp-Tao",
+   "title": "블랙홀 둘레엔 왜 원반이 생길까? | 강착원반과 찢어지는 별 #블랙홀 #강착원반 #과학 #인터스텔라 #우주 #평행우주 #중력",
+   "published": "2026-11-10",
+   "privacy": "public",
+   "duration_sec": 175,
+   "views": 177,
+   "likes": 1,
+   "comments": 0,
+   "episode": "36-accretion-disk",
+   "number": 36,
+   "opener": "today",
+   "a_total": {
+    "views": 176,
+    "engagedViews": 98,
+    "estimatedMinutesWatched": 158,
+    "averageViewDuration": 96,
+    "averageViewPercentage": 54.99000000000001,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-10T06:48:23Z",
+   "publish_time": "2026-11-10T06:48:23+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "zUVJKXOX8ks",
+   "title": "레이더를 피하려면? | 레이더의 원리와 스텔스 #레이더 #스텔스 #과학 #밀리터리 #kf21 #밀덕",
+   "published": "2026-11-08",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 1008,
+   "likes": 7,
+   "comments": 0,
+   "episode": "32-radar",
+   "number": 32,
+   "opener": "today",
+   "a_total": {
+    "views": 1008,
+    "engagedViews": 453,
+    "estimatedMinutesWatched": 1056,
+    "averageViewDuration": 138,
+    "averageViewPercentage": 83.76,
+    "likes": 7,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 83,
+    "averageViewPercentage": 50.61,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-08T23:06:29Z",
+   "publish_time": "2026-11-08T23:06:29+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.5497,
+      0.70595
+     ],
+     [
+      0.02,
+      1.5166,
+      0.68065
+     ],
+     [
+      0.03,
+      1.4834,
+      0.6655
+     ],
+     [
+      0.04,
+      1.3598,
+      0.6629
+     ],
+     [
+      0.05,
+      1.2804,
+      0.6641
+     ],
+     [
+      0.1,
+      1.0486,
+      0.688
+     ],
+     [
+      0.25,
+      0.9625,
+      0.85165
+     ],
+     [
+      0.5,
+      0.8057,
+      0.8210999999999999
+     ],
+     [
+      0.75,
+      0.7108,
+      0.8041
+     ],
+     [
+      1.0,
+      0.5695,
+      0.71495
+     ]
+    ],
+    "head_drop": 0.2693,
+    "head_rrp": 0.6758,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      5,
+      1
+     ],
+     "YT_CHANNEL": [
+      7,
+      4
+     ],
+     "YT_SEARCH": [
+      17,
+      8
+     ],
+     "YT_OTHER_PAGE": [
+      35,
+      17
+     ],
+     "NOTIFICATION": [
+      0,
+      0
+     ],
+     "SHORTS": [
+      944,
+      423
+     ]
+    },
+    "views": 1008,
+    "feed": 0.9365,
+    "search": 0.0169,
+    "other": 0.0466
+   },
+   "a_days": [
+    {
+     "day": "2026-11-08",
+     "views": 586,
+     "engagedViews": 252
+    },
+    {
+     "day": "2026-11-09",
+     "views": 111,
+     "engagedViews": 52
+    },
+    {
+     "day": "2026-11-10",
+     "views": 280,
+     "engagedViews": 132
+    },
+    {
+     "day": "2026-11-11",
+     "views": 17,
+     "engagedViews": 10
+    }
+   ]
+  },
+  {
+   "video_id": "9bkoBWHQA28",
+   "title": "군함은 왜 긴 줄을 끌까? | 예인 소나의 원리 #소나 #물리 #과학 #밀리터리 #군함 #이지스함 #해군",
+   "published": "2026-11-08",
+   "privacy": "public",
+   "duration_sec": 150,
+   "views": 1043,
+   "likes": 5,
+   "comments": 0,
+   "episode": "27-towed-array-sonar",
+   "number": 27,
+   "opener": "today",
+   "a_total": {
+    "views": 1043,
+    "engagedViews": 628,
+    "estimatedMinutesWatched": 1020,
+    "averageViewDuration": 96,
+    "averageViewPercentage": 64.42,
+    "likes": 5,
+    "shares": 0,
+    "subscribersGained": 2
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 4,
+    "averageViewDuration": 269,
+    "averageViewPercentage": 179.47,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-08T05:25:17Z",
+   "publish_time": "2026-11-08T05:25:17+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3971,
+      0.68055
+     ],
+     [
+      0.02,
+      1.3684,
+      0.6205499999999999
+     ],
+     [
+      0.03,
+      1.3429,
+      0.58205
+     ],
+     [
+      0.04,
+      1.2887,
+      0.5714
+     ],
+     [
+      0.05,
+      1.1547,
+      0.56945
+     ],
+     [
+      0.1,
+      0.8915000000000001,
+      0.5811999999999999
+     ],
+     [
+      0.25,
+      0.7448,
+      0.675
+     ],
+     [
+      0.5,
+      0.6124,
+      0.7126
+     ],
+     [
+      0.75,
+      0.5072,
+      0.69275
+     ],
+     [
+      1.0,
+      0.40509999999999996,
+      0.75325
+     ]
+    ],
+    "head_drop": 0.2424,
+    "head_rrp": 0.6048,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      2,
+      0
+     ],
+     "YT_CHANNEL": [
+      13,
+      11
+     ],
+     "YT_SEARCH": [
+      29,
+      14
+     ],
+     "YT_OTHER_PAGE": [
+      24,
+      13
+     ],
+     "NOTIFICATION": [
+      0,
+      0
+     ],
+     "SHORTS": [
+      975,
+      590
+     ]
+    },
+    "views": 1043,
+    "feed": 0.9348,
+    "search": 0.0278,
+    "other": 0.0374
+   },
+   "a_days": [
+    {
+     "day": "2026-11-07",
+     "views": 554,
+     "engagedViews": 327
+    },
+    {
+     "day": "2026-11-08",
+     "views": 465,
+     "engagedViews": 291
+    },
+    {
+     "day": "2026-11-09",
+     "views": 3,
+     "engagedViews": 2
+    },
+    {
+     "day": "2026-11-10",
+     "views": 3,
+     "engagedViews": 2
+    }
+   ]
+  },
+  {
+   "video_id": "UNmEDyYbvNM",
+   "title": "버섯구름은 왜 버섯 모양일까? | 떠오르는 뜨거운 공기 #버섯구름 #과학 #유체역학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 150,
+   "views": 20,
+   "likes": 0,
+   "comments": 0,
+   "episode": "22-mushroom-cloud",
+   "number": 22,
+   "opener": "today",
+   "a_total": {
+    "views": 20,
+    "engagedViews": 12,
+    "estimatedMinutesWatched": 16,
+    "averageViewDuration": 80,
+    "averageViewPercentage": 53.52,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T14:37:05Z",
+   "publish_time": "2026-11-07T14:37:05+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "H61JTJBgi2U",
+   "title": "쪼개도 합쳐도 에너지가? | 핵분열과 핵융합 #핵분열 #핵융합 #과학",
+   "published": "2026-11-07",
+   "privacy": "public",
+   "duration_sec": 166,
+   "views": 110,
+   "likes": 0,
+   "comments": 0,
+   "episode": "29-fission-fusion",
+   "number": 29,
+   "opener": "today",
+   "a_total": {
+    "views": 106,
+    "engagedViews": 35,
+    "estimatedMinutesWatched": 76,
+    "averageViewDuration": 123,
+    "averageViewPercentage": 74.43,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 14,
+    "engagedViews": 4,
+    "estimatedMinutesWatched": 4,
+    "averageViewDuration": 62,
+    "averageViewPercentage": 37.54,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-07T14:36:39Z",
+   "publish_time": "2026-11-07T14:36:39+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "EvFpfurSiwE",
+   "title": "망원경의 핵심은 확대? | 렌즈·거울·전파 접시 #망원경 #천문학 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 159,
+   "views": 26,
+   "likes": 0,
+   "comments": 0,
+   "episode": "34-telescope-types",
+   "number": 34,
+   "opener": "today",
+   "a_total": {
+    "views": 26,
+    "engagedViews": 9,
+    "estimatedMinutesWatched": 12,
+    "averageViewDuration": 79,
+    "averageViewPercentage": 49.85,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T10:05:53Z",
+   "publish_time": "2026-11-07T10:05:53+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "981IDPtVfWM",
+   "title": "다 쓴 로켓, 버릴까? | 저궤도와 재사용 로켓 #로켓 #우주 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 157,
+   "views": 10,
+   "likes": 0,
+   "comments": 0,
+   "episode": "31-reusable-rocket",
+   "number": 31,
+   "opener": "today",
+   "a_total": {
+    "views": 10,
+    "engagedViews": 5,
+    "estimatedMinutesWatched": 10,
+    "averageViewDuration": 128,
+    "averageViewPercentage": 81.56,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T10:05:40Z",
+   "publish_time": "2026-11-07T10:05:40+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "CHwURvIIRmA",
+   "title": "우주의 주차 자리는? | 라그랑주 점 5곳 #라그랑주점 #제임스웹 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 159,
+   "views": 13,
+   "likes": 2,
+   "comments": 0,
+   "episode": "24-lagrange-points",
+   "number": 24,
+   "opener": "today",
+   "a_total": {
+    "views": 13,
+    "engagedViews": 7,
+    "estimatedMinutesWatched": 17,
+    "averageViewDuration": 149,
+    "averageViewPercentage": 94.13,
+    "likes": 2,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T10:04:01Z",
+   "publish_time": "2026-11-07T10:04:01+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "ORlV-iqUq7M",
+   "title": "제임스웹은 얼마나 높이 있을까? | 산에서 우주까지 #제임스웹 #인공위성 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 164,
+   "views": 13,
+   "likes": 1,
+   "comments": 0,
+   "episode": "23-orbit-altitudes",
+   "number": 23,
+   "opener": "today",
+   "a_total": {
+    "views": 13,
+    "engagedViews": 9,
+    "estimatedMinutesWatched": 12,
+    "averageViewDuration": 83,
+    "averageViewPercentage": 50.84000000000001,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T10:03:50Z",
+   "publish_time": "2026-11-07T10:03:50+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "-fec9yosxdA",
+   "title": "양성자 지름의 수백분의 1을 재는 법 | LIGO 간섭계",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 176,
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "episode": "02-ligo-how-it-works",
+   "number": 2,
+   "opener": "question",
+   "a_total": {
+    "views": 2,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 27,
+    "averageViewPercentage": 15.620000000000001,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:39:33Z",
+   "publish_time": "2026-11-07T09:39:33+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "qVwxaxwkSBI",
+   "title": "엘니뇨와 라니냐는 무엇이 다를까 | 적도 바람과 한국의 겨울",
+   "published": "2026-11-07",
+   "privacy": "public",
+   "duration_sec": 179,
+   "views": 167,
+   "likes": 0,
+   "comments": 0,
+   "episode": "03-el-nino-la-nina",
+   "number": 3,
+   "opener": "question",
+   "a_total": {
+    "views": 155,
+    "engagedViews": 39,
+    "estimatedMinutesWatched": 42,
+    "averageViewDuration": 61,
+    "averageViewPercentage": 34.5,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {
+    "views": 9,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 64,
+    "averageViewPercentage": 36.18,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-07T09:39:24Z",
+   "publish_time": "2026-11-07T09:39:24+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "MLm34NyFBYk",
+   "title": "무역풍은 왜 늘 동쪽에서 불까 | 지구를 두른 바람의 띠",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 180,
+   "views": 46,
+   "likes": 1,
+   "comments": 0,
+   "episode": "05-global-winds",
+   "number": 5,
+   "opener": "today",
+   "a_total": {
+    "views": 46,
+    "engagedViews": 23,
+    "estimatedMinutesWatched": 47,
+    "averageViewDuration": 123,
+    "averageViewPercentage": 68.48,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:39:13Z",
+   "publish_time": "2026-11-07T09:39:13+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "xSC_L470sNs",
+   "title": "여름은 태양에 가까워서 더울까? | 계절이 생기는 진짜 이유",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 161,
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "episode": "06-seasons",
+   "number": 6,
+   "opener": "today",
+   "a_total": {
+    "views": 4,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 39,
+    "averageViewPercentage": 24.66,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:38:55Z",
+   "publish_time": "2026-11-07T09:38:55+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "YehxwqV7rAs",
+   "title": "북극성은 영원하지 않다 | 지구 자전축의 세차운동과 장동",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 174,
+   "views": 29,
+   "likes": 1,
+   "comments": 0,
+   "episode": "07-precession",
+   "number": 7,
+   "opener": "today",
+   "a_total": {
+    "views": 29,
+    "engagedViews": 14,
+    "estimatedMinutesWatched": 30,
+    "averageViewDuration": 130,
+    "averageViewPercentage": 75.01,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:38:43Z",
+   "publish_time": "2026-11-07T09:38:43+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "JvUyU13QIz4",
+   "title": "규모 6은 규모 3의 두 배일까? | 한 칸에 열 배, 로그",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 166,
+   "views": 3,
+   "likes": 0,
+   "comments": 0,
+   "episode": null,
+   "number": null,
+   "opener": "?",
+   "a_total": {
+    "views": 3,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:38:32Z",
+   "publish_time": "2026-11-07T09:38:32+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "3n4MJZM6trk",
+   "title": "두 블랙홀이 하나가 될 때, 공간이 출렁인다 | 중력파",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 178,
+   "views": 3,
+   "likes": 0,
+   "comments": 0,
+   "episode": "01-gravitational-waves",
+   "number": 1,
+   "opener": "question",
+   "a_total": {
+    "views": 3,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 33,
+    "averageViewPercentage": 19.01,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T09:37:56Z",
+   "publish_time": "2026-11-07T09:37:56+00:00",
+   "publish_src": "data",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "dbnYxnEgtpo",
+   "title": "적외선은 빨간빛일까? | 파장으로 보는 빛의 정체",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 177,
+   "views": 16,
+   "likes": 0,
+   "comments": 0,
+   "episode": "04-wavelength",
+   "number": 4,
+   "opener": "today",
+   "a_total": {
+    "views": 16,
+    "engagedViews": 8,
+    "estimatedMinutesWatched": 17,
+    "averageViewDuration": 124,
+    "averageViewPercentage": 70.59,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T07:16:48Z",
+   "publish_time": "2026-11-07T07:16:48+00:00",
+   "publish_src": "sweep",
+   "republished": false,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "1WnSLOOM5ys",
+   "title": "가장 큰 수소폭탄의 위력은? | 핵융합의 힘 #수소폭탄 #핵융합 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 164,
+   "views": 30,
+   "likes": 0,
+   "comments": 0,
+   "episode": "21-hydrogen-bomb",
+   "number": 21,
+   "opener": "today",
+   "a_total": {
+    "views": 30,
+    "engagedViews": 17,
+    "estimatedMinutesWatched": 17,
+    "averageViewDuration": 62,
+    "averageViewPercentage": 38.01,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T03:05:08Z",
+   "publish_time": "2026-11-07T03:05:08+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "R3LOd0XLZy0",
+   "title": "히로시마 원폭, 에너지가 된 질량은? | 핵분열 연쇄반응 #원자폭탄 #핵분열 #과학",
+   "published": "2026-11-07",
+   "privacy": "private",
+   "duration_sec": 171,
+   "views": 16,
+   "likes": 0,
+   "comments": 0,
+   "episode": "20-atomic-bomb",
+   "number": 20,
+   "opener": "today",
+   "a_total": {
+    "views": 16,
+    "engagedViews": 7,
+    "estimatedMinutesWatched": 15,
+    "averageViewDuration": 132,
+    "averageViewPercentage": 77.57,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-07T03:03:57Z",
+   "publish_time": "2026-11-07T03:03:57+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "4dK8tp_z9UU",
+   "title": "머리와 발, 어디가 더 빨리 늙을까? | 중력과 시간 #상대성이론 #물리 #과학",
+   "published": "2026-11-07",
+   "privacy": "public",
+   "duration_sec": 158,
+   "views": 1090,
+   "likes": 3,
+   "comments": 4,
+   "episode": "19-gravity-time",
+   "number": 19,
+   "opener": "today",
+   "a_total": {
+    "views": 1090,
+    "engagedViews": 424,
+    "estimatedMinutesWatched": 414,
+    "averageViewDuration": 56,
+    "averageViewPercentage": 35.73,
+    "likes": 3,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 2,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 34,
+    "averageViewPercentage": 21.68,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-07T02:42:49Z",
+   "publish_time": "2026-11-07T02:42:49+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.1226,
+      0.5114
+     ],
+     [
+      0.02,
+      1.1085,
+      0.44175
+     ],
+     [
+      0.03,
+      1.0825,
+      0.38595
+     ],
+     [
+      0.04,
+      0.9953,
+      0.35565
+     ],
+     [
+      0.05,
+      0.8797,
+      0.3369
+     ],
+     [
+      0.1,
+      0.7170000000000001,
+      0.30805
+     ],
+     [
+      0.25,
+      0.45990000000000003,
+      0.3883
+     ],
+     [
+      0.5,
+      0.2759,
+      0.33694999999999997
+     ],
+     [
+      0.75,
+      0.2075,
+      0.47805
+     ],
+     [
+      1.0,
+      0.1274,
+      0.65345
+     ]
+    ],
+    "head_drop": 0.2429,
+    "head_rrp": 0.4063,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      14,
+      5
+     ],
+     "YT_SEARCH": [
+      29,
+      15
+     ],
+     "YT_OTHER_PAGE": [
+      41,
+      23
+     ],
+     "SHORTS": [
+      1006,
+      381
+     ]
+    },
+    "views": 1090,
+    "feed": 0.9229,
+    "search": 0.0266,
+    "other": 0.0505
+   },
+   "a_days": [
+    {
+     "day": "2026-11-06",
+     "views": 919,
+     "engagedViews": 353
+    },
+    {
+     "day": "2026-11-07",
+     "views": 151,
+     "engagedViews": 65
+    },
+    {
+     "day": "2026-11-08",
+     "views": 1,
+     "engagedViews": 0
+    },
+    {
+     "day": "2026-11-09",
+     "views": 1,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "-T2Fe_DS6rU",
+   "title": "헬륨을 영하 271도로 식히면? | 벽을 타는 초유체 #헬륨 #초유체 #과학",
+   "published": "2026-11-07",
+   "privacy": "public",
+   "duration_sec": 167,
+   "views": 1359,
+   "likes": 5,
+   "comments": 0,
+   "episode": "17-superfluid-helium",
+   "number": 17,
+   "opener": "today",
+   "a_total": {
+    "views": 1340,
+    "engagedViews": 605,
+    "estimatedMinutesWatched": 956,
+    "averageViewDuration": 93,
+    "averageViewPercentage": 55.88000000000001,
+    "likes": 4,
+    "shares": 2,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 40,
+    "engagedViews": 18,
+    "estimatedMinutesWatched": 22,
+    "averageViewDuration": 74,
+    "averageViewPercentage": 44.48,
+    "likes": 0,
+    "shares": 1,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-07T02:35:41Z",
+   "publish_time": "2026-11-07T02:35:41+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3113,
+      0.6562
+     ],
+     [
+      0.02,
+      1.2765,
+      0.59185
+     ],
+     [
+      0.03,
+      1.2252,
+      0.548
+     ],
+     [
+      0.04,
+      1.1142,
+      0.53285
+     ],
+     [
+      0.05,
+      0.9868000000000001,
+      0.52825
+     ],
+     [
+      0.1,
+      0.8262,
+      0.5355
+     ],
+     [
+      0.25,
+      0.649,
+      0.7997
+     ],
+     [
+      0.5,
+      0.5397,
+      0.66595
+     ],
+     [
+      0.75,
+      0.4487,
+      0.76095
+     ],
+     [
+      1.0,
+      0.3295,
+      0.67915
+     ]
+    ],
+    "head_drop": 0.3245,
+    "head_rrp": 0.5714,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      3,
+      1
+     ],
+     "YT_CHANNEL": [
+      12,
+      7
+     ],
+     "YT_SEARCH": [
+      153,
+      80
+     ],
+     "YT_OTHER_PAGE": [
+      37,
+      16
+     ],
+     "EXT_URL": [
+      2,
+      2
+     ],
+     "SHORTS": [
+      1133,
+      499
+     ]
+    },
+    "views": 1340,
+    "feed": 0.8455,
+    "search": 0.1142,
+    "other": 0.0403
+   },
+   "a_days": [
+    {
+     "day": "2026-11-06",
+     "views": 1175,
+     "engagedViews": 524
+    },
+    {
+     "day": "2026-11-07",
+     "views": 32,
+     "engagedViews": 14
+    },
+    {
+     "day": "2026-11-08",
+     "views": 37,
+     "engagedViews": 17
+    },
+    {
+     "day": "2026-11-09",
+     "views": 7,
+     "engagedViews": 4
+    }
+   ]
+  },
+  {
+   "video_id": "q2wQUeYmqjA",
+   "title": "얼마나 차가워질 수 있을까? | 절대영도의 세상 #절대영도 #물리 #과학",
+   "published": "2026-11-07",
+   "privacy": "public",
+   "duration_sec": 165,
+   "views": 1286,
+   "likes": 7,
+   "comments": 0,
+   "episode": "16-absolute-zero",
+   "number": 16,
+   "opener": "today",
+   "a_total": {
+    "views": 1284,
+    "engagedViews": 553,
+    "estimatedMinutesWatched": 1168,
+    "averageViewDuration": 125,
+    "averageViewPercentage": 75.98,
+    "likes": 7,
+    "shares": 1,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-07T02:33:39Z",
+   "publish_time": "2026-11-07T02:33:39+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.4809999999999999,
+      0.72135
+     ],
+     [
+      0.02,
+      1.4304,
+      0.716
+     ],
+     [
+      0.03,
+      1.3797,
+      0.7114
+     ],
+     [
+      0.04,
+      1.3002,
+      0.70775
+     ],
+     [
+      0.05,
+      1.1970999999999998,
+      0.7043
+     ],
+     [
+      0.1,
+      1.0651000000000002,
+      0.69135
+     ],
+     [
+      0.25,
+      0.8825,
+      0.7349
+     ],
+     [
+      0.5,
+      0.7179000000000001,
+      0.8481000000000001
+     ],
+     [
+      0.75,
+      0.6492,
+      0.8484
+     ],
+     [
+      1.0,
+      0.5009,
+      0.6725
+     ]
+    ],
+    "head_drop": 0.2839,
+    "head_rrp": 0.7122,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "YT_CHANNEL": [
+      15,
+      5
+     ],
+     "YT_SEARCH": [
+      42,
+      17
+     ],
+     "YT_OTHER_PAGE": [
+      34,
+      23
+     ],
+     "EXT_URL": [
+      1,
+      1
+     ],
+     "NOTIFICATION": [
+      0,
+      0
+     ],
+     "SHORTS": [
+      1192,
+      507
+     ]
+    },
+    "views": 1284,
+    "feed": 0.9283,
+    "search": 0.0327,
+    "other": 0.039
+   },
+   "a_days": [
+    {
+     "day": "2026-11-06",
+     "views": 1234,
+     "engagedViews": 532
+    },
+    {
+     "day": "2026-11-07",
+     "views": 23,
+     "engagedViews": 12
+    },
+    {
+     "day": "2026-11-08",
+     "views": 11,
+     "engagedViews": 3
+    },
+    {
+     "day": "2026-11-09",
+     "views": 1,
+     "engagedViews": 1
+    }
+   ]
+  },
+  {
+   "video_id": "3KLu5lRaLPQ",
+   "title": "사고도 없는데 왜 막힐까? | 유령 체증의 정체 #교통체증 #물리 #과학 #한문철 #한문철tv",
+   "published": "2026-11-06",
+   "privacy": "public",
+   "duration_sec": 176,
+   "views": 1314,
+   "likes": 6,
+   "comments": 1,
+   "episode": "15-traffic-jam",
+   "number": 15,
+   "opener": "today",
+   "a_total": {
+    "views": 1313,
+    "engagedViews": 520,
+    "estimatedMinutesWatched": 869,
+    "averageViewDuration": 98,
+    "averageViewPercentage": 55.82,
+    "likes": 6,
+    "shares": 1,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 77,
+    "averageViewPercentage": 43.75,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-06T02:46:47Z",
+   "publish_time": "2026-11-06T02:46:47+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3063999999999998,
+      0.6586
+     ],
+     [
+      0.02,
+      1.2909,
+      0.5969
+     ],
+     [
+      0.03,
+      1.2697,
+      0.5586
+     ],
+     [
+      0.04,
+      1.1561,
+      0.54925
+     ],
+     [
+      0.05,
+      1.0597,
+      0.5484
+     ],
+     [
+      0.1,
+      0.9248999999999999,
+      0.55385
+     ],
+     [
+      0.25,
+      0.6936,
+      0.7586999999999999
+     ],
+     [
+      0.5,
+      0.5376,
+      0.52205
+     ],
+     [
+      0.75,
+      0.3815,
+      0.589
+     ],
+     [
+      1.0,
+      0.3102,
+      0.66765
+     ]
+    ],
+    "head_drop": 0.2467,
+    "head_rrp": 0.5824,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      1,
+      1
+     ],
+     "YT_CHANNEL": [
+      16,
+      9
+     ],
+     "YT_SEARCH": [
+      34,
+      14
+     ],
+     "YT_OTHER_PAGE": [
+      31,
+      13
+     ],
+     "EXT_URL": [
+      1,
+      1
+     ],
+     "NOTIFICATION": [
+      0,
+      0
+     ],
+     "SHORTS": [
+      1230,
+      482
+     ]
+    },
+    "views": 1313,
+    "feed": 0.9368,
+    "search": 0.0259,
+    "other": 0.0373
+   },
+   "a_days": [
+    {
+     "day": "2026-11-05",
+     "views": 2,
+     "engagedViews": 1
+    },
+    {
+     "day": "2026-11-06",
+     "views": 1274,
+     "engagedViews": 504
+    },
+    {
+     "day": "2026-11-07",
+     "views": 11,
+     "engagedViews": 7
+    },
+    {
+     "day": "2026-11-08",
+     "views": 2,
+     "engagedViews": 1
+    }
+   ]
+  },
+  {
+   "video_id": "vex6YCVxVFE",
+   "title": "감기 주사는 왜 없을까? | 범인이 200가지 #감기 #백신 #과학상식 #과학",
+   "published": "2026-11-05",
+   "privacy": "private",
+   "duration_sec": 173,
+   "views": 16,
+   "likes": 0,
+   "comments": 0,
+   "episode": "14-cold-vaccine",
+   "number": 14,
+   "opener": "today",
+   "a_total": {
+    "views": 16,
+    "engagedViews": 7,
+    "estimatedMinutesWatched": 8,
+    "averageViewDuration": 73,
+    "averageViewPercentage": 42.41,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-05T14:04:12Z",
+   "publish_time": "2026-11-05T14:04:12+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "QuJldGMtJFM",
+   "title": "단 몇 초에 태양 100억 년 치 에너지 | 감마선 폭발 #감마선폭발 #블랙홀 #천문 #gbr #gammaraybursts",
+   "published": "2026-11-05",
+   "privacy": "private",
+   "duration_sec": 176,
+   "views": 26,
+   "likes": 0,
+   "comments": 0,
+   "episode": "13-gamma-ray-burst",
+   "number": 13,
+   "opener": "today",
+   "a_total": {
+    "views": 26,
+    "engagedViews": 11,
+    "estimatedMinutesWatched": 45,
+    "averageViewDuration": 245,
+    "averageViewPercentage": 139.59,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-05T06:48:01Z",
+   "publish_time": "2026-11-05T06:48:01+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "J1LfK2E3qlE",
+   "title": "한국에서도 찍힌 붉은 오로라 | 오로라는 왜 극지방에서만 보일까 #오로라 #극광 #지구과학",
+   "published": "2026-11-05",
+   "privacy": "private",
+   "duration_sec": 162,
+   "views": 17,
+   "likes": 0,
+   "comments": 0,
+   "episode": "10-aurora",
+   "number": 10,
+   "opener": "today",
+   "a_total": {
+    "views": 17,
+    "engagedViews": 9,
+    "estimatedMinutesWatched": 5,
+    "averageViewDuration": 33,
+    "averageViewPercentage": 20.65,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "a_week": {},
+   "published_at": "2026-11-05T06:19:29Z",
+   "publish_time": "2026-11-05T06:19:29+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {},
+   "a_sources": {},
+   "a_days": []
+  },
+  {
+   "video_id": "k2TZcQiCmC0",
+   "title": "별은 반짝이는데 달은 왜 안 반짝일까? | 별의 반짝임 #별 #천문 #과학",
+   "published": "2026-11-05",
+   "privacy": "public",
+   "duration_sec": 176,
+   "views": 1182,
+   "likes": 18,
+   "comments": 0,
+   "episode": "09-twinkle",
+   "number": 9,
+   "opener": "today",
+   "a_total": {
+    "views": 1182,
+    "engagedViews": 548,
+    "estimatedMinutesWatched": 951,
+    "averageViewDuration": 102,
+    "averageViewPercentage": 58.3,
+    "likes": 18,
+    "shares": 5,
+    "subscribersGained": 2
+   },
+   "a_week": {
+    "views": 2,
+    "engagedViews": 1,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 58,
+    "averageViewPercentage": 33.01,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-05T06:18:20Z",
+   "publish_time": "2026-11-05T06:18:20+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.2974,
+      0.6937
+     ],
+     [
+      0.02,
+      1.2482,
+      0.69025
+     ],
+     [
+      0.03,
+      1.208,
+      0.6838
+     ],
+     [
+      0.04,
+      1.1369,
+      0.67725
+     ],
+     [
+      0.05,
+      1.0803,
+      0.67265
+     ],
+     [
+      0.1,
+      0.9672,
+      0.6586
+     ],
+     [
+      0.25,
+      0.7737,
+      0.6531
+     ],
+     [
+      0.5,
+      0.5109,
+      0.5945
+     ],
+     [
+      0.75,
+      0.3978,
+      0.5936
+     ],
+     [
+      1.0,
+      0.312,
+      0.845
+     ]
+    ],
+    "head_drop": 0.2171,
+    "head_rrp": 0.6835,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      36,
+      18
+     ],
+     "YT_CHANNEL": [
+      16,
+      10
+     ],
+     "YT_SEARCH": [
+      29,
+      10
+     ],
+     "RELATED_VIDEO": [
+      1,
+      1
+     ],
+     "YT_OTHER_PAGE": [
+      53,
+      28
+     ],
+     "EXT_URL": [
+      2,
+      1
+     ],
+     "SHORTS": [
+      1045,
+      480
+     ]
+    },
+    "views": 1182,
+    "feed": 0.8841,
+    "search": 0.0245,
+    "other": 0.0914
+   },
+   "a_days": [
+    {
+     "day": "2026-11-04",
+     "views": 424,
+     "engagedViews": 182
+    },
+    {
+     "day": "2026-11-05",
+     "views": 639,
+     "engagedViews": 312
+    },
+    {
+     "day": "2026-11-06",
+     "views": 70,
+     "engagedViews": 32
+    },
+    {
+     "day": "2026-11-07",
+     "views": 1,
+     "engagedViews": 0
+    }
+   ]
+  },
+  {
+   "video_id": "WMkrHHwlom0",
+   "title": "별인 줄 알았던 우주에서 가장 밝은 빛 | 퀘이사 #퀘이사 #블랙홀 #천문",
+   "published": "2026-11-05",
+   "privacy": "public",
+   "duration_sec": 175,
+   "views": 1403,
+   "likes": 14,
+   "comments": 0,
+   "episode": "12-quasar",
+   "number": 12,
+   "opener": "today",
+   "a_total": {
+    "views": 1398,
+    "engagedViews": 742,
+    "estimatedMinutesWatched": 1500,
+    "averageViewDuration": 120,
+    "averageViewPercentage": 68.79,
+    "likes": 14,
+    "shares": 0,
+    "subscribersGained": 5
+   },
+   "a_week": {
+    "views": 6,
+    "engagedViews": 5,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 23,
+    "averageViewPercentage": 13.489999999999998,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-05T05:35:10Z",
+   "publish_time": "2026-11-05T05:35:10+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.4088999999999998,
+      0.71455
+     ],
+     [
+      0.02,
+      1.3536000000000001,
+      0.70375
+     ],
+     [
+      0.03,
+      1.2969,
+      0.69325
+     ],
+     [
+      0.04,
+      1.2173,
+      0.6858500000000001
+     ],
+     [
+      0.05,
+      1.1484,
+      0.68065
+     ],
+     [
+      0.1,
+      1.0175,
+      0.6626000000000001
+     ],
+     [
+      0.25,
+      0.7976000000000001,
+      0.7186
+     ],
+     [
+      0.5,
+      0.6761,
+      0.778
+     ],
+     [
+      0.75,
+      0.5304,
+      0.6364
+     ],
+     [
+      1.0,
+      0.4291,
+      0.79785
+     ]
+    ],
+    "head_drop": 0.2605,
+    "head_rrp": 0.6956,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      8,
+      3
+     ],
+     "YT_CHANNEL": [
+      15,
+      8
+     ],
+     "YT_SEARCH": [
+      50,
+      30
+     ],
+     "YT_OTHER_PAGE": [
+      50,
+      32
+     ],
+     "EXT_URL": [
+      1,
+      1
+     ],
+     "NOTIFICATION": [
+      0,
+      0
+     ],
+     "SHORTS": [
+      1274,
+      668
+     ]
+    },
+    "views": 1398,
+    "feed": 0.9113,
+    "search": 0.0358,
+    "other": 0.0529
+   },
+   "a_days": [
+    {
+     "day": "2026-11-04",
+     "views": 569,
+     "engagedViews": 309
+    },
+    {
+     "day": "2026-11-05",
+     "views": 680,
+     "engagedViews": 353
+    },
+    {
+     "day": "2026-11-06",
+     "views": 34,
+     "engagedViews": 15
+    },
+    {
+     "day": "2026-11-07",
+     "views": 56,
+     "engagedViews": 33
+    }
+   ]
+  },
+  {
+   "video_id": "AWgwtgXLaAM",
+   "title": "별은 얼마나 밝아질 수 있을까? | 에딩턴 한계 #에딩턴한계 #천문 #과학",
+   "published": "2026-11-05",
+   "privacy": "public",
+   "duration_sec": 172,
+   "views": 1188,
+   "likes": 8,
+   "comments": 0,
+   "episode": "11-eddington-limit",
+   "number": 11,
+   "opener": "today",
+   "a_total": {
+    "views": 1187,
+    "engagedViews": 586,
+    "estimatedMinutesWatched": 993,
+    "averageViewDuration": 100,
+    "averageViewPercentage": 58.32000000000001,
+    "likes": 8,
+    "shares": 0,
+    "subscribersGained": 3
+   },
+   "a_week": {
+    "views": 3,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-05T05:32:33Z",
+   "publish_time": "2026-11-05T05:32:33+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.3378999999999999,
+      0.6724
+     ],
+     [
+      0.02,
+      1.2799,
+      0.6258
+     ],
+     [
+      0.03,
+      1.2473999999999998,
+      0.59355
+     ],
+     [
+      0.04,
+      1.1468,
+      0.58185
+     ],
+     [
+      0.05,
+      1.0512000000000001,
+      0.5779
+     ],
+     [
+      0.1,
+      0.9096,
+      0.5781499999999999
+     ],
+     [
+      0.25,
+      0.698,
+      0.70685
+     ],
+     [
+      0.5,
+      0.5205,
+      0.66015
+     ],
+     [
+      0.75,
+      0.4386,
+      0.8153
+     ],
+     [
+      1.0,
+      0.3635,
+      0.83065
+     ]
+    ],
+    "head_drop": 0.2867,
+    "head_rrp": 0.6103,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      6,
+      3
+     ],
+     "YT_CHANNEL": [
+      12,
+      5
+     ],
+     "YT_SEARCH": [
+      42,
+      18
+     ],
+     "YT_OTHER_PAGE": [
+      47,
+      29
+     ],
+     "EXT_URL": [
+      1,
+      1
+     ],
+     "SHORTS": [
+      1079,
+      530
+     ]
+    },
+    "views": 1187,
+    "feed": 0.909,
+    "search": 0.0354,
+    "other": 0.0556
+   },
+   "a_days": [
+    {
+     "day": "2026-11-04",
+     "views": 491,
+     "engagedViews": 235
+    },
+    {
+     "day": "2026-11-05",
+     "views": 579,
+     "engagedViews": 291
+    },
+    {
+     "day": "2026-11-06",
+     "views": 50,
+     "engagedViews": 33
+    },
+    {
+     "day": "2026-11-07",
+     "views": 2,
+     "engagedViews": 1
+    }
+   ]
+  },
+  {
+   "video_id": "GMkRzXt78TI",
+   "title": "중력파 - 두 블랙홀이 하나가 될 때, 공간이 출렁인다.",
+   "published": "2026-11-03",
+   "privacy": "public",
+   "duration_sec": 179,
+   "views": 664,
+   "likes": 12,
+   "comments": 1,
+   "episode": null,
+   "number": null,
+   "opener": "?",
+   "a_total": {
+    "views": 664,
+    "engagedViews": 406,
+    "estimatedMinutesWatched": 552,
+    "averageViewDuration": 81,
+    "averageViewPercentage": 45.29,
+    "likes": 12,
+    "shares": 0,
+    "subscribersGained": 1
+   },
+   "a_week": {
+    "views": 1,
+    "engagedViews": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+   },
+   "published_at": "2026-11-03T04:59:26Z",
+   "publish_time": "2026-11-03T04:59:26+00:00",
+   "publish_src": "data",
+   "republished": null,
+   "a_retention": {
+    "points": [
+     [
+      0.01,
+      1.2044,
+      0.5983
+     ],
+     [
+      0.02,
+      1.1576,
+      0.5459
+     ],
+     [
+      0.03,
+      1.1379000000000001,
+      0.5037
+     ],
+     [
+      0.04,
+      1.0788,
+      0.48155
+     ],
+     [
+      0.05,
+      1.0542,
+      0.46915
+     ],
+     [
+      0.1,
+      0.8547,
+      0.4397
+     ],
+     [
+      0.25,
+      0.5517,
+      0.54805
+     ],
+     [
+      0.5,
+      0.38670000000000004,
+      0.62
+     ],
+     [
+      0.75,
+      0.29309999999999997,
+      0.68035
+     ],
+     [
+      1.0,
+      0.2217,
+      0.7435
+     ]
+    ],
+    "head_drop": 0.1502,
+    "head_rrp": 0.5197,
+    "n_points": 100
+   },
+   "a_sources": {
+    "by_type": {
+     "NO_LINK_OTHER": [
+      0,
+      0
+     ],
+     "SUBSCRIBER": [
+      2,
+      1
+     ],
+     "YT_CHANNEL": [
+      20,
+      15
+     ],
+     "YT_SEARCH": [
+      9,
+      5
+     ],
+     "YT_OTHER_PAGE": [
+      35,
+      26
+     ],
+     "EXT_URL": [
+      1,
+      0
+     ],
+     "NOTIFICATION": [
+      1,
+      1
+     ],
+     "SHORTS": [
+      596,
+      358
+     ]
+    },
+    "views": 664,
+    "feed": 0.8976,
+    "search": 0.0136,
+    "other": 0.0888
+   },
+   "a_days": [
+    {
+     "day": "2026-11-02",
+     "views": 254,
+     "engagedViews": 146
+    },
+    {
+     "day": "2026-11-03",
+     "views": 381,
+     "engagedViews": 243
+    },
+    {
+     "day": "2026-11-04",
+     "views": 5,
+     "engagedViews": 5
+    },
+    {
+     "day": "2026-11-05",
+     "views": 11,
+     "engagedViews": 8
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "insightTrafficSourceType": "SHORTS",
+   "views": 21204,
+   "estimatedMinutesWatched": 21501
+  },
+  {
+   "insightTrafficSourceType": "YT_SEARCH",
+   "views": 1717,
+   "estimatedMinutesWatched": 1108
+  },
+  {
+   "insightTrafficSourceType": "YT_OTHER_PAGE",
+   "views": 833,
+   "estimatedMinutesWatched": 875
+  },
+  {
+   "insightTrafficSourceType": "YT_CHANNEL",
+   "views": 361,
+   "estimatedMinutesWatched": 341
+  },
+  {
+   "insightTrafficSourceType": "SUBSCRIBER",
+   "views": 355,
+   "estimatedMinutesWatched": 199
+  },
+  {
+   "insightTrafficSourceType": "EXT_URL",
+   "views": 18,
+   "estimatedMinutesWatched": 19
+  },
+  {
+   "insightTrafficSourceType": "RELATED_VIDEO",
+   "views": 6,
+   "estimatedMinutesWatched": 10
+  },
+  {
+   "insightTrafficSourceType": "PLAYLIST",
+   "views": 4,
+   "estimatedMinutesWatched": 3
+  },
+  {
+   "insightTrafficSourceType": "NOTIFICATION",
+   "views": 4,
+   "estimatedMinutesWatched": 2
+  },
+  {
+   "insightTrafficSourceType": "NO_LINK_OTHER",
+   "views": 2,
+   "estimatedMinutesWatched": 3
+  },
+  {
+   "insightTrafficSourceType": "SOUND_PAGE",
+   "views": 1,
+   "estimatedMinutesWatched": 0
+  }
+ ],
+ "daily": [
+  {
+   "day": "2026-11-02",
+   "views": 265,
+   "engagedViews": 155,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-03",
+   "views": 551,
+   "engagedViews": 344,
+   "subscribersGained": 2
+  },
+  {
+   "day": "2026-11-04",
+   "views": 1505,
+   "engagedViews": 741,
+   "subscribersGained": 4
+  },
+  {
+   "day": "2026-11-05",
+   "views": 1958,
+   "engagedViews": 992,
+   "subscribersGained": 7
+  },
+  {
+   "day": "2026-11-06",
+   "views": 4795,
+   "engagedViews": 2017,
+   "subscribersGained": 7
+  },
+  {
+   "day": "2026-11-07",
+   "views": 931,
+   "engagedViews": 514,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-08",
+   "views": 1279,
+   "engagedViews": 652,
+   "subscribersGained": 2
+  },
+  {
+   "day": "2026-11-09",
+   "views": 213,
+   "engagedViews": 99,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-10",
+   "views": 1277,
+   "engagedViews": 613,
+   "subscribersGained": 2
+  },
+  {
+   "day": "2026-11-11",
+   "views": 338,
+   "engagedViews": 168,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-12",
+   "views": 952,
+   "engagedViews": 483,
+   "subscribersGained": 2
+  },
+  {
+   "day": "2026-11-13",
+   "views": 1513,
+   "engagedViews": 766,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-14",
+   "views": 1568,
+   "engagedViews": 767,
+   "subscribersGained": 2
+  },
+  {
+   "day": "2026-11-15",
+   "views": 624,
+   "engagedViews": 290,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-16",
+   "views": 574,
+   "engagedViews": 298,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-17",
+   "views": 193,
+   "engagedViews": 96,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-18",
+   "views": 1262,
+   "engagedViews": 638,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-19",
+   "views": 396,
+   "engagedViews": 208,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-20",
+   "views": 583,
+   "engagedViews": 328,
+   "subscribersGained": 3
+  },
+  {
+   "day": "2026-11-21",
+   "views": 358,
+   "engagedViews": 167,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-22",
+   "views": 320,
+   "engagedViews": 185,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-23",
+   "views": 583,
+   "engagedViews": 372,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-24",
+   "views": 552,
+   "engagedViews": 352,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-25",
+   "views": 1399,
+   "engagedViews": 937,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-11-26",
+   "views": 178,
+   "engagedViews": 103,
+   "subscribersGained": 1
+  },
+  {
+   "day": "2026-11-27",
+   "views": 339,
+   "engagedViews": 195,
+   "subscribersGained": 0
+  }
+ ],
+ "benchmark": {
+  "channels": [
+   {
+    "label": "세모과학",
+    "tier": "mid",
+    "subs": 201000,
+    "n_shorts": 27,
+    "n_judged": 27,
+    "median_sec": 105,
+    "share_le60": 0.037037037037037035,
+    "median_views": 153420,
+    "p90_views": 1360781,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 6.0,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "Cosmoswag",
+    "tier": "mid",
+    "subs": 281000,
+    "n_shorts": 44,
+    "n_judged": 44,
+    "median_sec": 41.5,
+    "share_le60": 0.75,
+    "median_views": 223490.0,
+    "p90_views": 999210,
+    "lt50": 0.0,
+    "per_week": 0.25,
+    "median_gap_days": 7,
+    "same_day_share": 0.046511627906976744
+   },
+   {
+    "label": "과학을보다",
+    "tier": "mid",
+    "subs": 247000,
+    "n_shorts": 34,
+    "n_judged": 25,
+    "median_sec": 72.0,
+    "share_le60": 0.17647058823529413,
+    "median_views": 58762,
+    "p90_views": 130169,
+    "lt50": 0.0,
+    "per_week": 8.5,
+    "median_gap_days": 1,
+    "same_day_share": 0.45454545454545453
+   },
+   {
+    "label": "신박한천문학연구소",
+    "tier": "mid",
+    "subs": 184000,
+    "n_shorts": 49,
+    "n_judged": 46,
+    "median_sec": 8,
+    "share_le60": 0.9795918367346939,
+    "median_views": 24414.0,
+    "p90_views": 45024,
+    "lt50": 0.0,
+    "per_week": 4.75,
+    "median_gap_days": 1.0,
+    "same_day_share": 0.4166666666666667
+   },
+   {
+    "label": "엉뚱박사과학TV",
+    "tier": "mid",
+    "subs": 9910,
+    "n_shorts": 14,
+    "n_judged": 14,
+    "median_sec": 67.5,
+    "share_le60": 0.42857142857142855,
+    "median_views": 3688.0,
+    "p90_views": 13015,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 7,
+    "same_day_share": 0.07692307692307693
+   },
+   {
+    "label": "과학상잡",
+    "tier": "small",
+    "subs": 434,
+    "n_shorts": 25,
+    "n_judged": 25,
+    "median_sec": 55,
+    "share_le60": 0.92,
+    "median_views": 9993,
+    "p90_views": 22698,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 6.5,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "과학상식ForYou",
+    "tier": "small",
+    "subs": 311,
+    "n_shorts": 50,
+    "n_judged": 50,
+    "median_sec": 54.0,
+    "share_le60": 1.0,
+    "median_views": 1596.0,
+    "p90_views": 8721,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 3,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "1분과학쎈세",
+    "tier": "small",
+    "subs": 314,
+    "n_shorts": 32,
+    "n_judged": 32,
+    "median_sec": 36.0,
+    "share_le60": 1.0,
+    "median_views": 363.5,
+    "p90_views": 1279,
+    "lt50": 0.375,
+    "per_week": 3.0,
+    "median_gap_days": 0,
+    "same_day_share": 0.6451612903225806
+   },
+   {
+    "label": "1분 과학",
+    "tier": "small",
+    "subs": 89,
+    "n_shorts": 50,
+    "n_judged": 50,
+    "median_sec": 27.0,
+    "share_le60": 1.0,
+    "median_views": 1388.5,
+    "p90_views": 2031,
+    "lt50": 0.08,
+    "per_week": 0.0,
+    "median_gap_days": 1,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "지식냠냠",
+    "tier": "small",
+    "subs": 69,
+    "n_shorts": 49,
+    "n_judged": 49,
+    "median_sec": 33,
+    "share_le60": 1.0,
+    "median_views": 2038,
+    "p90_views": 4344,
+    "lt50": 0.02040816326530612,
+    "per_week": 0.0,
+    "median_gap_days": 1.0,
+    "same_day_share": 0.020833333333333332
+   },
+   {
+    "label": "우주 한 스푼",
+    "tier": "small",
+    "subs": 53,
+    "n_shorts": 37,
+    "n_judged": 37,
+    "median_sec": 51,
+    "share_le60": 0.8918918918918919,
+    "median_views": 1777,
+    "p90_views": 3113,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 1.0,
+    "same_day_share": 0.2222222222222222
+   },
+   {
+    "label": "우주쇼츠",
+    "tier": "small",
+    "subs": 48,
+    "n_shorts": 32,
+    "n_judged": 32,
+    "median_sec": 28.0,
+    "share_le60": 1.0,
+    "median_views": 1798.0,
+    "p90_views": 2254,
+    "lt50": 0.0,
+    "per_week": 0.0,
+    "median_gap_days": 1,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "Zap Facts",
+    "tier": "ref",
+    "subs": 47500,
+    "n_shorts": 50,
+    "n_judged": 50,
+    "median_sec": 40.0,
+    "share_le60": 1.0,
+    "median_views": 80581.0,
+    "p90_views": 366943,
+    "lt50": 0.0,
+    "per_week": 1.5,
+    "median_gap_days": 2,
+    "same_day_share": 0.0
+   },
+   {
+    "label": "Zack D. Films",
+    "tier": "ref",
+    "subs": 29900000,
+    "n_shorts": 50,
+    "n_judged": 40,
+    "median_sec": 35.0,
+    "share_le60": 0.92,
+    "median_views": 6113943.0,
+    "p90_views": 16151282,
+    "lt50": 0.0,
+    "per_week": 12.5,
+    "median_gap_days": 0,
+    "same_day_share": 0.7959183673469388
+   }
+  ],
+  "own": {
+   "label": "과학쑛츠",
+   "tier": "self",
+   "subs": 39,
+   "n_shorts": 38,
+   "n_judged": 36,
+   "median_sec": 167.0,
+   "share_le60": 0.0,
+   "median_views": 609.0,
+   "p90_views": 1314,
+   "lt50": 0.027777777777777776,
+   "per_week": 9.5,
+   "median_gap_days": 1,
+   "same_day_share": 0.3783783783783784
+  },
+  "length_effect": [
+   {
+    "bucket": "60초 이하",
+    "n": 77,
+    "channels": 4,
+    "mean_pct": 0.46173109835900533
+   },
+   {
+    "bucket": "61~120초",
+    "n": 51,
+    "channels": 4,
+    "mean_pct": 0.5255538212104559
+   },
+   {
+    "bucket": "121~180초",
+    "n": 19,
+    "channels": 4,
+    "mean_pct": 0.5864979234012282
+   }
+  ],
+  "errors": [
+   "공학쇼츠: 업로드 목록 실패 HTTP 404 playlistNotFound The playlist identified with the request's <code>playlistId</code> parameter cannot be found."
+  ]
+ },
+ "demographics": {
+  "start": "2026-11-02",
+  "end": "2026-11-29",
+  "rows": [
+   {
+    "ageGroup": "age13-17",
+    "gender": "male",
+    "viewerPercentage": 0.4
+   },
+   {
+    "ageGroup": "age18-24",
+    "gender": "male",
+    "viewerPercentage": 1.5
+   },
+   {
+    "ageGroup": "age25-34",
+    "gender": "female",
+    "viewerPercentage": 0.3
+   },
+   {
+    "ageGroup": "age25-34",
+    "gender": "male",
+    "viewerPercentage": 7.8
+   },
+   {
+    "ageGroup": "age35-44",
+    "gender": "female",
+    "viewerPercentage": 0.5
+   },
+   {
+    "ageGroup": "age35-44",
+    "gender": "male",
+    "viewerPercentage": 13.1
+   },
+   {
+    "ageGroup": "age45-54",
+    "gender": "female",
+    "viewerPercentage": 1.0
+   },
+   {
+    "ageGroup": "age45-54",
+    "gender": "male",
+    "viewerPercentage": 30.7
+   },
+   {
+    "ageGroup": "age55-64",
+    "gender": "female",
+    "viewerPercentage": 0.7
+   },
+   {
+    "ageGroup": "age55-64",
+    "gender": "male",
+    "viewerPercentage": 30.5
+   },
+   {
+    "ageGroup": "age65-",
+    "gender": "female",
+    "viewerPercentage": 0.3
+   },
+   {
+    "ageGroup": "age65-",
+    "gender": "male",
+    "viewerPercentage": 13.2
+   }
+  ]
+ },
+ "subscribed": {
+  "start": "2026-11-02",
+  "end": "2026-11-29",
+  "rows": [
+   {
+    "subscribedStatus": "UNSUBSCRIBED",
+    "views": 24239,
+    "engagedViews": 12348
+   },
+   {
+    "subscribedStatus": "SUBSCRIBED",
+    "views": 266,
+    "engagedViews": 131
+   }
+  ]
+ },
+ "deep_notes": [],
+ "deep_calls": 71,
+ "first_moment": {
+  "01-gravitational-waves": {
+   "changed_1s": 6.3,
+   "changed_2s": 15.9,
+   "first_sound_sec": 0.63,
+   "pass": false,
+   "src": "baseline"
+  },
+  "02-ligo-how-it-works": {
+   "changed_1s": 7.7,
+   "changed_2s": 12.9,
+   "first_sound_sec": 0.63,
+   "pass": false,
+   "src": "baseline"
+  },
+  "03-el-nino-la-nina": {
+   "changed_1s": 6.0,
+   "changed_2s": 25.9,
+   "first_sound_sec": 0.63,
+   "pass": false,
+   "src": "baseline"
+  },
+  "04-wavelength": {
+   "changed_1s": 6.4,
+   "changed_2s": 16.3,
+   "first_sound_sec": 0.63,
+   "pass": false,
+   "src": "baseline"
+  },
+  "05-global-winds": {
+   "changed_1s": 6.1,
+   "changed_2s": 28.3,
+   "first_sound_sec": 0.63,
+   "pass": false,
+   "src": "baseline"
+  },
+  "06-seasons": {
+   "changed_1s": 5.1,
+   "changed_2s": 12.0,
+   "first_sound_sec": 1.03,
+   "pass": false,
+   "src": "baseline"
+  },
+  "07-precession": {
+   "changed_1s": 6.7,
+   "changed_2s": 20.3,
+   "first_sound_sec": 1.03,
+   "pass": false,
+   "src": "baseline"
+  },
+  "08-log-scale": {
+   "changed_1s": 7.3,
+   "changed_2s": 28.1,
+   "first_sound_sec": 1.02,
+   "pass": false,
+   "src": "baseline"
+  },
+  "09-twinkle": {
+   "changed_1s": 3.6,
+   "changed_2s": 12.5,
+   "first_sound_sec": 1.03,
+   "pass": false,
+   "src": "baseline"
+  },
+  "10-aurora": {
+   "changed_1s": 5.8,
+   "changed_2s": 14.8,
+   "first_sound_sec": 0.34,
+   "pass": false,
+   "src": "baseline"
+  },
+  "11-eddington-limit": {
+   "changed_1s": 40.4,
+   "changed_2s": 38.2,
+   "first_sound_sec": 0.13,
+   "pass": true,
+   "src": "baseline"
+  },
+  "12-quasar": {
+   "changed_1s": 3.0,
+   "changed_2s": 6.7,
+   "first_sound_sec": 0.0,
+   "pass": false,
+   "src": "baseline"
+  },
+  "13-gamma-ray-burst": {
+   "changed_1s": 3.4,
+   "changed_2s": 8.1,
+   "first_sound_sec": 0.0,
+   "pass": false,
+   "src": "baseline"
+  },
+  "14-cold-vaccine": {
+   "changed_1s": 9.1,
+   "changed_2s": 26.1,
+   "first_sound_sec": 1.02,
+   "pass": false,
+   "src": "baseline"
+  },
+  "15-traffic-jam": {
+   "changed_1s": 10.0,
+   "changed_2s": 29.8,
+   "first_sound_sec": 0.52,
+   "pass": false,
+   "src": "baseline"
+  },
+  "16-absolute-zero": {
+   "changed_1s": 3.6,
+   "changed_2s": 31.7,
+   "first_sound_sec": 0.58,
+   "pass": false,
+   "src": "baseline"
+  },
+  "17-superfluid-helium": {
+   "changed_1s": 4.7,
+   "changed_2s": 11.9,
+   "first_sound_sec": 0.08,
+   "pass": false,
+   "src": "baseline"
+  },
+  "18-temperature-scales": {
+   "changed_1s": 6.1,
+   "changed_2s": 25.4,
+   "first_sound_sec": 0.48,
+   "pass": false,
+   "src": "baseline"
+  },
+  "19-gravity-time": {
+   "changed_1s": 2.8,
+   "changed_2s": 18.3,
+   "first_sound_sec": 0.52,
+   "pass": false,
+   "src": "baseline"
+  },
+  "20-atomic-bomb": {
+   "changed_1s": 1.4,
+   "changed_2s": 26.5,
+   "first_sound_sec": 0.57,
+   "pass": false,
+   "src": "baseline"
+  },
+  "21-hydrogen-bomb": {
+   "changed_1s": 3.4,
+   "changed_2s": 13.4,
+   "first_sound_sec": 0.59,
+   "pass": false,
+   "src": "baseline"
+  },
+  "22-mushroom-cloud": {
+   "changed_1s": 1.7,
+   "changed_2s": 45.1,
+   "first_sound_sec": 0.53,
+   "pass": false,
+   "src": "baseline"
+  },
+  "23-orbit-altitudes": {
+   "changed_1s": 1.9,
+   "changed_2s": 10.2,
+   "first_sound_sec": 0.54,
+   "pass": false,
+   "src": "baseline"
+  },
+  "24-lagrange-points": {
+   "changed_1s": 2.6,
+   "changed_2s": 8.4,
+   "first_sound_sec": 0.52,
+   "pass": false,
+   "src": "baseline"
+  },
+  "25-typhoon-track": {
+   "changed_1s": 5.0,
+   "changed_2s": 35.5,
+   "first_sound_sec": 0.5,
+   "pass": false,
+   "src": "baseline"
+  },
+  "27-towed-array-sonar": {
+   "changed_1s": 9.2,
+   "changed_2s": 13.6,
+   "first_sound_sec": 0.34,
+   "pass": false,
+   "src": "baseline"
+  },
+  "28-tides": {
+   "changed_1s": 3.5,
+   "changed_2s": 10.9,
+   "first_sound_sec": 0.5,
+   "pass": false,
+   "src": "baseline"
+  },
+  "29-fission-fusion": {
+   "changed_1s": 11.9,
+   "changed_2s": 23.3,
+   "first_sound_sec": 0.53,
+   "pass": false,
+   "src": "baseline"
+  },
+  "31-reusable-rocket": {
+   "changed_1s": 1.9,
+   "changed_2s": 30.3,
+   "first_sound_sec": 0.53,
+   "pass": false,
+   "src": "baseline"
+  },
+  "32-radar": {
+   "changed_1s": 6.3,
+   "changed_2s": 12.3,
+   "first_sound_sec": 0.17,
+   "pass": false,
+   "src": "baseline"
+  },
+  "33-sar": {
+   "changed_1s": 4.4,
+   "changed_2s": 12.6,
+   "first_sound_sec": 0.52,
+   "pass": false,
+   "src": "baseline"
+  },
+  "34-telescope-types": {
+   "changed_1s": 2.3,
+   "changed_2s": 14.9,
+   "first_sound_sec": 0.53,
+   "pass": false,
+   "src": "baseline"
+  },
+  "35-asphalt-concrete": {
+   "changed_1s": 28.9,
+   "changed_2s": 26.2,
+   "first_sound_sec": 0.22,
+   "pass": true,
+   "src": "validation"
+  },
+  "36-accretion-disk": {
+   "changed_1s": 0.1,
+   "changed_2s": 7.3,
+   "first_sound_sec": 0.5,
+   "pass": false,
+   "src": "baseline"
+  },
+  "38-submarine-detection": {
+   "changed_1s": 8.9,
+   "changed_2s": 14.3,
+   "first_sound_sec": 0.54,
+   "pass": false,
+   "src": "baseline"
+  },
+  "43-gpt-generative": {
+   "changed_1s": 6.6,
+   "changed_2s": 22.0,
+   "first_sound_sec": 0.2,
+   "pass": false,
+   "src": "baseline"
+  },
+  "44-gpt-pretrained": {
+   "changed_1s": 3.8,
+   "changed_2s": 23.5,
+   "first_sound_sec": 0.54,
+   "pass": false,
+   "src": "baseline"
+  },
+  "45-gpt-transformer": {
+   "changed_1s": 3.6,
+   "changed_2s": 18.9,
+   "first_sound_sec": 0.51,
+   "pass": false,
+   "src": "baseline"
+  },
+  "46-gpt-image": {
+   "changed_1s": 4.5,
+   "changed_2s": 29.7,
+   "first_sound_sec": 0.05,
+   "pass": false,
+   "src": "baseline"
+  },
+  "47-ram-memory": {
+   "changed_1s": 17.8,
+   "changed_2s": 24.6,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "48-gpu-compute": {
+   "changed_1s": 23.9,
+   "changed_2s": 22.4,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "49-hbm": {
+   "changed_1s": 26.0,
+   "changed_2s": 32.1,
+   "first_sound_sec": 0.22,
+   "pass": true,
+   "src": "validation"
+  },
+  "50-uv-sunburn": {
+   "changed_1s": 23.0,
+   "changed_2s": 24.2,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "51-route-finding": {
+   "changed_1s": 16.7,
+   "changed_2s": 23.7,
+   "first_sound_sec": 0.05,
+   "pass": true,
+   "src": "validation"
+  },
+  "52-phone-location": {
+   "changed_1s": 53.5,
+   "changed_2s": 53.2,
+   "first_sound_sec": 0.23,
+   "pass": true,
+   "src": "validation"
+  },
+  "53-messenger-send": {
+   "changed_1s": 15.9,
+   "changed_2s": 26.3,
+   "first_sound_sec": 0.05,
+   "pass": true,
+   "src": "validation"
+  },
+  "54-clouds": {
+   "changed_1s": 20.9,
+   "changed_2s": 25.5,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "55-rods-from-god": {
+   "changed_1s": 57.8,
+   "changed_2s": 89.3,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "57-seismic-waves": {
+   "changed_1s": 29.7,
+   "changed_2s": 27.8,
+   "first_sound_sec": 0.0,
+   "pass": true,
+   "src": "validation"
+  },
+  "58-tsunami": {
+   "changed_1s": 1.1,
+   "changed_2s": 0.8,
+   "first_sound_sec": 0.22,
+   "pass": false,
+   "src": "baseline"
+  },
+  "62-heartbeat-ecg": {
+   "changed_1s": 15.2,
+   "changed_2s": 25.7,
+   "first_sound_sec": 0.22,
+   "pass": true,
+   "src": "validation"
+  },
+  "64-weather-radar": {
+   "changed_1s": 3.5,
+   "changed_2s": 5.1,
+   "first_sound_sec": 0.05,
+   "pass": false,
+   "src": "baseline"
+  },
+  "66-tail-stability": {
+   "changed_1s": 25.5,
+   "changed_2s": 27.0,
+   "first_sound_sec": 0.05,
+   "pass": true,
+   "src": "validation"
+  }
+ }
+}
