@@ -95,15 +95,15 @@ function radarIcon(stage, a = 1, label = '레이더(멀리)') {
   });
 }
 /** 2 m(긴) 파면: tx 에 x = 0 을 떠난 평면파. 띠(무광 옅은 색)는 장의 세기, 마루의 가는 선만 빛(lit). */
-function bands(stage, t, tx, lam, a = 1, y0 = 440, y1 = 1070) {
+function bands(stage, t, tx, lam, a = 1, y0 = 430, y1 = 1215) {
   const c = stage.ctx, xf = M.V * (t - tx), L = M.LPX(lam);
   if (xf <= 0 || a <= 0) return;
   const xr = Math.min(xf, W);
   c.save(); c.beginPath(); c.rect(0, y0, xr, y1 - y0); c.clip();
-  const g = (al) => { const gg = c.createLinearGradient(0, y0, 0, y1); gg.addColorStop(0, rgba(PAL.warm, 0)); gg.addColorStop(0.12, rgba(PAL.warm, al)); gg.addColorStop(0.88, rgba(PAL.warm, al)); gg.addColorStop(1, rgba(PAL.warm, 0)); return gg; };
+  const g = (al) => { const gg = c.createLinearGradient(0, y0, 0, y1); gg.addColorStop(0, rgba(PAL.warm, 0)); gg.addColorStop(0.08, rgba(PAL.warm, al)); gg.addColorStop(0.92, rgba(PAL.warm, al)); gg.addColorStop(1, rgba(PAL.warm, 0)); return gg; };
   withAlpha(c, a, () => {
-    c.fillStyle = g(0.10); c.fillRect(0, y0, xr, y1 - y0);                 // 장이 지나는 곳 전체(음의 반 주기)
-    for (let xc = xf; xc > -L; xc -= L) { c.fillStyle = g(0.20); c.fillRect(xc - L / 4, y0, L / 2, y1 - y0); }
+    c.fillStyle = g(0.17); c.fillRect(0, y0, xr, y1 - y0);                 // 장이 지나는 곳 전체(음의 반 주기) — 무광 옅은 색
+    for (let xc = xf; xc > -L; xc -= L) { c.fillStyle = g(0.14); c.fillRect(xc - L / 4, y0, L / 2, y1 - y0); }
   });
   c.restore();
   lit(stage, cc => { cc.save(); cc.beginPath(); cc.rect(0, y0 + 30, xr, y1 - y0 - 60); cc.clip();
