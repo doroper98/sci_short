@@ -348,7 +348,7 @@ def build(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="script.json → 표준 음성(Supertonic 3 M3 ×0.95 + final_fall) 내레이션")
+    ap = argparse.ArgumentParser(description="script.json → 표준 음성(Supertonic 3, config/voice-reference.json + voice-overrides.json, final_fall) 내레이션")
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-sec", type=float, default=DEFAULT_MAX_SEC)

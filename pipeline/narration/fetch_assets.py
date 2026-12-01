@@ -250,6 +250,11 @@ def main(argv: list[str] | None = None) -> int:
             lines += check(mdir)
         if a.supertonic or a.all:
             lines += fetch_supertonic(mdir, a.source, a.keep_zip)
+            # 기본 자산에는 M3 만 있다. 설정 프리셋이 다르면(2026-12-01 부터 F4) 프리셋 파일도 받는다 — 밤 제작의 새 컨테이너가 --supertonic 만 돌려도 합성이 멈추지 않게.
+            style_file = supertonic_dir(mdir) / "voice_styles" / f"{vc.supertonic.voice_style}.json"
+            if not (a.styles or a.all) and not style_file.is_file():
+                fetch_styles(mdir)
+                lines += [f"styles: 설정 프리셋 {vc.supertonic.voice_style} 받음 ({style_file})"]
         if a.mms or a.all:
             lines += fetch_mms(mdir)
         if a.styles or a.all:

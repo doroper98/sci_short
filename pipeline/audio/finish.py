@@ -58,7 +58,7 @@ def main() -> int:
               f"(do not speed up the voice).", file=sys.stderr)
         return 2
     if tl.get("degraded") and not a.allow_degraded:
-        print(f"REFUSED: timeline is marked degraded (voice: {tl.get('voice')!r}). The standard M3 voice/alignment was not "
+        print(f"REFUSED: timeline is marked degraded (voice: {tl.get('voice')!r}). The standard voice/alignment was not "
               f"fully reproduced. Fix narration, or pass --allow-degraded for an internal preview only.", file=sys.stderr)
         return 2
     for f in (a.visual, a.mix, a.captions_srt):
