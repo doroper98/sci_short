@@ -1,0 +1,688 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님 — 전파는 소리가 없다). make_sound.mjs 가 model.mjs 의 같은 시계(plan)로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 모두 700 Hz 아래.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "tx_hook",
+   "at": 0.02,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -19
+   },
+   "means": "2 m 파면이 떠남"
+  },
+  {
+   "id": "touch_hook",
+   "at": 0.855,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "파면이 꼬리날개 앞전(부품)에 닿음"
+  },
+  {
+   "id": "res_hook",
+   "at": 0.855,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 1.8451111111111111,
+    "attack": 0.15,
+    "release": 0.5,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "부품의 공진(설명용 지속음 — 전파는 소리가 없음)"
+  },
+  {
+   "id": "echo_hook",
+   "at": 1.575,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 92,
+       "dur": 0.55,
+       "attack": 0.01,
+       "release": 0.45,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -14.249554713022857
+      }
+     }
+    ]
+   },
+   "means": "메아리가 레이더 쪽에 닿음(0.92 m²)"
+  },
+  {
+   "id": "rewind",
+   "at": 2.7,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 480,
+    "f_end": 150,
+    "gain_db": -26
+   },
+   "means": "되감기"
+  },
+  {
+   "id": "tx_short",
+   "at": 3.7,
+   "kind": "tone",
+   "params": {
+    "freq": 520,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -24
+   },
+   "means": "3 cm 빛줄기"
+  },
+  {
+   "id": "tx_o10",
+   "at": 8.285,
+   "kind": "tone",
+   "params": {
+    "freq": 90,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -20
+   },
+   "means": "10 m 파면이 탑을 떠남"
+  },
+  {
+   "id": "year",
+   "at": 13.989,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.1,
+    "click": 0.12,
+    "gain_db": -18
+   },
+   "means": "1962"
+  },
+  {
+   "id": "edge",
+   "at": 16.935,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "파면이 모서리 끝을 지남 — 모서리파"
+  },
+  {
+   "id": "facet_0",
+   "at": 23.001,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 1 의 튕김 방향"
+  },
+  {
+   "id": "facet_1",
+   "at": 23.613,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 2 의 튕김 방향"
+  },
+  {
+   "id": "facet_2",
+   "at": 24.225,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 3 의 튕김 방향"
+  },
+  {
+   "id": "facet_3",
+   "at": 24.836,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 4 의 튕김 방향"
+  },
+  {
+   "id": "facet_4",
+   "at": 25.448,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 5 의 튕김 방향"
+  },
+  {
+   "id": "facet_5",
+   "at": 26.06,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 6 의 튕김 방향"
+  },
+  {
+   "id": "facet_6",
+   "at": 26.672,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.12,
+    "gain_db": -24
+   },
+   "means": "면 7 의 튕김 방향"
+  },
+  {
+   "id": "dial_up",
+   "at": 29.272,
+   "kind": "whoosh",
+   "params": {
+    "dur": 5.097999999999995,
+    "f_start": 520,
+    "f_end": 70,
+    "gain_db": -27
+   },
+   "means": "파장 다이얼 3 cm → 20 m(음높이 = 파장)"
+  },
+  {
+   "id": "dial_back",
+   "at": 34.37,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3999999999999986,
+    "f_start": 70,
+    "f_end": 520,
+    "gain_db": -27
+   },
+   "means": "다이얼 20 m → 3 cm"
+  },
+  {
+   "id": "mirror",
+   "at": 38.431,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "거울처럼 튕김"
+  },
+  {
+   "id": "dial_l",
+   "at": 45.533,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3999999999999986,
+    "f_start": 520,
+    "f_end": 140,
+    "gain_db": -27
+   },
+   "means": "다이얼 3 cm → 2 m"
+  },
+  {
+   "id": "tx_rays",
+   "at": 51.218,
+   "kind": "tone",
+   "params": {
+    "freq": 520,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -22
+   },
+   "means": "3 cm 빛줄기"
+  },
+  {
+   "id": "tilt",
+   "at": 58.942,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2,
+    "f_start": 260,
+    "f_end": 200,
+    "gain_db": -28
+   },
+   "means": "면을 0° → 30° 기울임"
+  },
+  {
+   "id": "coat_hit",
+   "at": 64.897,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "3 cm 파면이 칠에 닿음 — 되돌아가는 것 없음"
+  },
+  {
+   "id": "quarter",
+   "at": 66.628,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "4분의 1 파장"
+  },
+  {
+   "id": "mm",
+   "at": 72.906,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -22
+   },
+   "means": "7.5 mm"
+  },
+  {
+   "id": "dial_long",
+   "at": 78.61,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 520,
+    "f_end": 140,
+    "gain_db": -27
+   },
+   "means": "다이얼 3 cm → 2 m"
+  },
+  {
+   "id": "tx_long",
+   "at": 79.61,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -20
+   },
+   "means": "2 m 파면이 떠남"
+  },
+  {
+   "id": "touch_long",
+   "at": 80.465,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "파면이 부품에 닿음"
+  },
+  {
+   "id": "res_long",
+   "at": 84.983,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 3,
+    "attack": 0.3,
+    "release": 0.8,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -28
+   },
+   "means": "공진(설명용 지속음 — 전파는 소리가 없음)"
+  },
+  {
+   "id": "tx_long2",
+   "at": 92.077,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -22
+   },
+   "means": "2 m 파면"
+  },
+  {
+   "id": "echo_long",
+   "at": 93.652,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 92,
+       "dur": 0.55,
+       "attack": 0.01,
+       "release": 0.45,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -14.249554713022857
+      }
+     }
+    ]
+   },
+   "means": "메아리가 레이더 쪽에 닿음(0.92 m²)"
+  },
+  {
+   "id": "coat_hit_l",
+   "at": 99.901,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "2 m 파면이 칠에 닿음 — 거의 다 되돌아감"
+  },
+  {
+   "id": "to20",
+   "at": 105.83,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5999999999999943,
+    "f_start": 140,
+    "f_end": 70,
+    "gain_db": -27
+   },
+   "means": "다이얼 2 m → 20 m"
+  },
+  {
+   "id": "vhf",
+   "at": 111.01,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "VHF 1~10 m"
+  },
+  {
+   "id": "back2",
+   "at": 112.773,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2000000000000028,
+    "f_start": 70,
+    "f_end": 140,
+    "gain_db": -27
+   },
+   "means": "다이얼 20 m → 2 m"
+  },
+  {
+   "id": "beam_s",
+   "at": 117.359,
+   "kind": "tone",
+   "params": {
+    "freq": 520,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -22
+   },
+   "means": "3 cm 빔"
+  },
+  {
+   "id": "beam_l",
+   "at": 120.864,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -20
+   },
+   "means": "2 m 빔(같은 안테나)"
+  },
+  {
+   "id": "grow",
+   "at": 125.591,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4830000000000183,
+    "f_start": 120,
+    "f_end": 260,
+    "gain_db": -28
+   },
+   "means": "안테나를 67배로"
+  },
+  {
+   "id": "shrink",
+   "at": 129.448,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9000000000000057,
+    "f_start": 260,
+    "f_end": 120,
+    "gain_db": -28
+   },
+   "means": "다시 5 m"
+  },
+  {
+   "id": "where",
+   "at": 132.514,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "이 폭 안 어딘가"
+  },
+  {
+   "id": "scan",
+   "at": 136.137,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.519999999999982,
+    "f_start": 120,
+    "f_end": 150,
+    "gain_db": -30
+   },
+   "means": "찾는 레이더의 빔이 돎"
+  },
+  {
+   "id": "found",
+   "at": 138.057,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 92,
+       "dur": 0.55,
+       "attack": 0.01,
+       "release": 0.45,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -14.249554713022857
+      }
+     }
+    ]
+   },
+   "means": "빔이 모형기를 지남 — 메아리"
+  },
+  {
+   "id": "fine",
+   "at": 142.176,
+   "kind": "tone",
+   "params": {
+    "freq": 520,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -24
+   },
+   "means": "정밀 레이더의 좁은 빔"
+  },
+  {
+   "id": "lock",
+   "at": 144.576,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -20
+   },
+   "means": "좁은 빔이 모형기를 짚음"
+  },
+  {
+   "id": "tx_close",
+   "at": 155.008,
+   "kind": "tone",
+   "params": {
+    "freq": 140,
+    "dur": 0.35,
+    "attack": 0.02,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.4
+    ],
+    "gain_db": -20
+   },
+   "means": "2 m 파면"
+  },
+  {
+   "id": "touch_close",
+   "at": 155.863,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.12,
+    "gain_db": -21
+   },
+   "means": "파면이 부품에 닿음"
+  },
+  {
+   "id": "echo_close",
+   "at": 156.583,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 92,
+       "dur": 0.55,
+       "attack": 0.01,
+       "release": 0.45,
+       "harmonics": [
+        1,
+        0.5,
+        0.25
+       ],
+       "gain_db": -14.249554713022857
+      }
+     }
+    ]
+   },
+   "means": "메아리가 레이더 쪽에 닿음"
+  }
+ ]
+}

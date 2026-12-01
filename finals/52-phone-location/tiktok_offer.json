@@ -1,0 +1,12 @@
+{
+ "offered_at": "2026-12-01T21:35:57+00:00",
+ "video_file": "phone-location.mp4",
+ "video_md5": "41f3b7fb62b3d4a21aa4d4694dbaa1b5",
+ "video_url": "https://raw.githubusercontent.com/doroper98/sci_short/ee2b35792032f7b81e2efde733dd2e2f6c500ff9/finals/52-phone-location/phone-location.mp4",
+ "title": "2만 km 위의 위성으로 내 위치를 어떻게 알까? | 네이버 지도와 GPS의 원리 #GPS #네이버지도 #과학",
+ "caption": "<2만 km 위의 위성으로 내 위치를 어떻게 알까? GPS>\n\nGPS 위성은 약 2만 km 높이에서 지금 시각과 자기 위치를 쉬지 않고 방송해요.\n휴대전화는 그 신호가 오는 데 걸린 시간에 전파의 빠르기를 곱해서 위성까지의 거리를 재요.\n\n위성 하나와의 거리를 알면 나는 그 위성을 가운데 둔 공의 겉면 어딘가에 있어요.\n위성이 셋이면 두 점으로 좁혀지고, 땅 위의 점이 내 위치예요.\n시계가 100만분의 1초만 틀려도 거리가 300 m 어긋나서, 넷째 위성으로 시계 오차까지 구해요.\n\n위성이 나를 지켜보는 걸까요?\n아니에요. 위성은 방송만 하고, 휴대전화는 받기만 해요.\n\"내 위치는 위성이 알려 주는 게 아니라, 휴대전화가 신호가 오는 데 걸린 시간으로 계산해요\"\n\n#GPS #네이버지도 #위성 #과학 #물리",
+ "number": 52,
+ "slug": "phone-location",
+ "account": "shortform_science",
+ "note": "안내만 했다. 게시는 사람이 틱톡 앱에서 한다."
+}
