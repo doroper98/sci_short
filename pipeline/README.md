@@ -9,7 +9,7 @@
 
 ```text
 pipeline/
-  narration/        표준 M3 음성 → narration.wav, timeline.json, captions.srt   (README: narration/README.md)
+  narration/        표준 음성(F4, config/voice-overrides.json) → narration.wav, timeline.json, captions.srt   (README: narration/README.md)
   render/           Node 캔버스 툴킷: stage·draw·timeline·captions·chrome·encode·hdr·look, fetch_fonts.py   (README: render/README.md)
     tests/          node --test, fixtures/timeline.sample.json, make_fixture.py
   audio/            sfx.py(설명용 소리), mix.py(덕킹 믹스), finish.py(마스터링·mux·validation.json), tests/
