@@ -894,7 +894,7 @@
     {
       "number": 61,
       "slug": "low-band-radar",
-      "title": "",
+      "title": "저주파 레이더 — 스텔스기를 찾는 긴 파장",
       "status": "final",
       "folder": "finals/61-low-band-radar",
       "video": "finals/61-low-band-radar/low-band-radar.mp4",
@@ -903,7 +903,7 @@
       "height": 1920,
       "bytes": 33215018,
       "sha256": "df2aeb66b5973506d39a6994cee3a95e93e59c26462d7fb31086e8e956f322fa",
-      "video_date": "uncommitted",
+      "video_date": "2026-12-01",
       "episode_code": "episodes/low-band-radar",
       "upload_info": "finals/61-low-band-radar/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 위에 옆에서 본 가상의 모형기와 왼쪽의 레이더, 아래에 같은 자의 '부품 1 m'·'파장 2 m' 막대. 흰 물음 두 줄 \"3 cm 파장에 숨는 스텔스기, / 2 m 파장은 어떻게 찾을까?\"와 그 아래 가장 큰 주황 주제어 \"저주파 레이더\". 답은 쓰지 않음. 실제 기종·나라·회사 없음)",
