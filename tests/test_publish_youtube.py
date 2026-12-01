@@ -674,7 +674,8 @@ class UploadFlowTest(unittest.TestCase):
         daily = yu.load_daily()
         nums = [o["number"] for o in daily["order"]]
         self.assertEqual(len(nums), len(set(nums)))
-        self.assertNotIn(26, nums)                                              # 사용자 "26은 보류"
+        for held in daily.get("held", {}):                                      # 보류한 편은 대기열에 없다
+            self.assertNotIn(int(held), nums)                                   # (26 은 2026-12-01 사용자가 보류를 풀어 대기열로)
         backlog = (yu.REPO / "docs" / "TOPIC_BACKLOG.md").read_text(encoding="utf-8")
         for o in daily["order"]:
             self.assertIn(f"| {o['number']} | {o['topic']} |", backlog)          # 사용자 문구 그대로
