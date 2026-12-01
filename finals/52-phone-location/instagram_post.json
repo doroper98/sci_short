@@ -1,0 +1,28 @@
+{
+ "media_id": "17914009737593261",
+ "permalink": "https://www.instagram.com/reel/Dga9Qi7AH2C/",
+ "posted_at": "2026-12-01T21:35:48+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "phone-location.mp4",
+ "video_bytes": 26068956,
+ "video_md5": "41f3b7fb62b3d4a21aa4d4694dbaa1b5",
+ "caption_chars": 453,
+ "hashtags": [
+  "#GPS",
+  "#네이버지도",
+  "#위성",
+  "#과학",
+  "#물리"
+ ],
+ "container_id": "17989123409923112",
+ "shortcode": "Dga9Qi7AH2C",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 52,
+ "slug": "phone-location",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
