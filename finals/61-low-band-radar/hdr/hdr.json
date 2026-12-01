@@ -1,0 +1,29 @@
+{
+  "file": "low-band-radar.hdr.mp4",
+  "bytes": 19653551,
+  "sha256": "bf31311b8c9f6d6d2fa4f6260ae0821be0a2076a9c335668d472664016a074ea",
+  "created": "2026-12-01T12:12:12+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 168.814,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 5064,
+  "lit_frames": 4791,
+  "sdr_white_code": 573,
+  "peak_code": 743,
+  "peak_nits_estimate": 1238,
+  "encode_seconds": 241.3,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
