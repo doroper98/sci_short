@@ -1,0 +1,28 @@
+{
+ "media_id": "18165486556503509",
+ "permalink": "https://www.instagram.com/reel/DgZbzmTozI6/",
+ "posted_at": "2026-12-01T07:24:44+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "heartbeat-ecg.mp4",
+ "video_bytes": 26398550,
+ "video_md5": "f6b89c787133fe21bf58eec5802e7231",
+ "caption_chars": 543,
+ "hashtags": [
+  "#심전도",
+  "#심장",
+  "#심장박동",
+  "#생명과학",
+  "#과학"
+ ],
+ "container_id": "17988930785923112",
+ "shortcode": "DgZbzmTozI6",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 62,
+ "slug": "heartbeat-ecg",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
