@@ -675,6 +675,44 @@
       "analysis": "docs/REFERENCE_ANALYSIS.md#17-소금이-녹는-과정-릴스--분자-움직임과-설명력의-참고",
       "style_family": "textbook diagram → powers-of-ten zoom with magnification counter → glossy 3D ball-and-stick molecules with depth of field (molecular explainer reel)",
       "note": "사용자가 2026-12-01 에 올린 짧은 영상(끝 화면의 계정 @gpt.mike, \"Reimagining Education\"). 사용자 말: \"짧은 영상인데 분자들의 움직임과 설명력이 매우 좋은거 같아. 우리도 소금은 물에 어떻게 녹을까, 물과 얼음 두 편을 대기열에 추가 하고 이 영상을 참고해.\" 76·77 번의 참고. 설명의 순서·분자 움직임·확대 장치만 참고하고 화면·문구·구성·상표·광택 화풍은 베끼지 않는다."
+    },
+    {
+      "id": "ref-18",
+      "title_ko": "물 분자는 실제로 어떻게 생겼을까: 공-막대 모형이 부서져 점으로 된 전자 구름 네 갈래로(설명력의 참고)",
+      "recorded_date": "2026-12-02",
+      "path": "references/videos/18-water-molecule-reel.mp4",
+      "original_filename": "ClipDown.app_AQMZZBpdyMV8tSMnXsyWUKXBW_IcuKNnzI5chto_1eurjcxxypcw-uoqbg_9OqK3txpGq3DuoJtJiuD5Tb2IrrsPNEmkE2WJ_zaEXYI.mp4",
+      "upload_name": "b844fa07-ClipDown.app_AQMZZBpdyMV8tSMnXsyWUKXBW_IcuKNnzI5chto_1eurjcxxypcw-uoqbg_9OqK3txpGq3DuoJtJiuD5Tb2IrrsPNEmkE2WJ_zaEXYI",
+      "bytes": 7988558,
+      "sha256": "ac3fab52e367cf4bee67e073f6ede4c4de9b4506820cfabdaa1caa191fb180f7",
+      "duration_seconds": 32.806939,
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "sample_rate": null,
+          "channels": null,
+          "duration": "32.800000"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "sample_rate": "44100",
+          "channels": 2,
+          "duration": "32.806939"
+        }
+      ],
+      "source": "user attachment (2026-12-02)",
+      "issues": [],
+      "analysis": "docs/REFERENCE_ANALYSIS.md#18-물-분자의-실제-모습-릴스--공-막대에서-전자-구름으로",
+      "style_family": "glossy ball-and-stick model breaking into a dotted electron cloud (four lobes: two warm, two cool) with lens flare; zoom out to many molecules (molecular explainer reel, text only in the title)",
+      "note": "사용자가 2026-12-02 에 올린 영상(화면의 계정 표기 gpt.mike — 17번과 같은 제작자). 사용자 말: \"이것도 매우 좋은 영상 같거든? 이것도 분석해서 우리 내일 올릴 영상(인스타도 내일)으로 먼저 껴넣어.\" 78번의 참고. 전환·점으로 된 구름·네 갈래의 색 나눔·확대만 참고하고 화면·문구·구성·상표·광택·렌즈 플레어는 베끼지 않는다."
     }
   ],
   "contact_sheets": [
@@ -694,7 +732,8 @@
     "references/contact-sheets/13-ligo-interferometer.jpg",
     "references/contact-sheets/15-pixel-illustration-reel.jpg",
     "references/contact-sheets/16-physics-branches-reel.jpg",
-    "references/contact-sheets/17-salt-dissolving-reel.jpg"
+    "references/contact-sheets/17-salt-dissolving-reel.jpg",
+    "references/contact-sheets/18-water-molecule-reel.jpg"
   ],
   "images": [
     {
