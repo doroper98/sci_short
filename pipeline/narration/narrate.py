@@ -109,7 +109,8 @@ def resolve_tts(script: Script) -> dict[str, tuple[str, str]]:
                 print(f"  발음 규정집 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in swapped))
             tts, dec = apply_decimal(s.text, tts)     # 소수점 꼴(2026-12-02 사용자 "백구쩜 오도") — 규정집 decimal_point
             if dec:
-                print(f"  소수점 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in dec))
+                print(f"  소수점 {s.id}: " + ", ".join(f"{a}→{b}" if b else f"{a} 의 읽기를 발음 텍스트에서 찾지 못함(그대로 합성)"
+                                                      for a, b in dec))
             out[s.id] = (lint_tts(tts), "explicit" if s.tts is not None else "auto")
         except (PronounceError, TtsLintError, RulebookError) as ex:
             errs.append(f"{s.id}: {ex}")

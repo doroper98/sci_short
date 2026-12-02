@@ -93,3 +93,15 @@ test('project + DrawQueue: nearer points are larger and drawn last', () => {
   new DrawQueue().push(near[2], () => order.push('near')).push(far[2], () => order.push('far')).flush();
   assert.deepEqual(order, ['far', 'near']);
 });
+
+test('wordStart: 쩜 and 점 are the same letter, spaces ignored (decimal_point rule, #198 review)', async () => {
+  const {Timeline} = await import('../timeline.mjs');
+  const tts = '향해 백구 쩜 오도씩 벌어집니다.';
+  const chars = [...tts].map((c, k) => ({c, start: 1 + k * 0.1, end: 1.1 + k * 0.1}));
+  const t2 = new Timeline({schema_version: 1, duration: 6, scenes: [{id: 'a', start: 0, end: 6, sentence_ids: ['s15']}],
+    sentences: [{id: 's15', scene: 'a', text: '향해 109.5도씩 벌어집니다.', tts, start: 1, end: 5, chars}], captions: []});
+  close(t2.wordStart('s15', '백구 쩜 오도씩'), 1 + 3 * 0.1);   // exact
+  close(t2.wordStart('s15', '백구점오도씩'), 1 + 3 * 0.1);      // old spelling in older scene code
+  close(t2.wordStart('s15', '쩜'), 1 + 6 * 0.1);
+  assert.throws(() => t2.wordStart('s15', '백사점오'), /not found/);
+});
