@@ -1,10 +1,10 @@
 {
   "file": "water-molecule.mp4",
-  "bytes": 38578770,
-  "sha256": "8392ca50e11cbe67499a1dfacd846d6669c32fd371bfaf522ebe03c8f1bfdaf5",
-  "created": "2026-12-02T08:51:17+00:00",
+  "bytes": 38647124,
+  "sha256": "d8fcc5d0dbc0da3b7651ca3904c4d1bdfe2ffc2111e53ecd059912c6f4b97d13",
+  "created": "2026-12-02T11:27:24+00:00",
   "title": "물 분자는 실제로 어떻게 생겼을까",
-  "timeline_duration": 176.167,
+  "timeline_duration": 176.818,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2705920,
-        "duration": "176.166667",
-        "bit_rate": "1577679",
+        "duration_ts": 2716160,
+        "duration": "176.833333",
+        "bit_rate": "1574336",
         "bits_per_raw_sample": "8",
-        "nb_frames": "5285",
+        "nb_frames": "5305",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 8456016,
-        "duration": "176.167000",
-        "bit_rate": "165573",
-        "nb_frames": "8258",
+        "duration_ts": 8487264,
+        "duration": "176.818000",
+        "bit_rate": "165419",
+        "nb_frames": "8286",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "176.167000",
-      "size": "38578770",
-      "bit_rate": "1751918",
+      "duration": "176.833333",
+      "size": "38647124",
+      "bit_rate": "1748409",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,21 +146,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-17.34",
+    "input_i": "-17.40",
     "input_tp": "-1.94",
     "input_lra": "4.20",
-    "input_thresh": "-27.64",
-    "output_i": "-14.17",
+    "input_thresh": "-27.69",
+    "output_i": "-14.19",
     "output_tp": "-1.50",
     "output_lra": "4.20",
-    "output_thresh": "-24.47",
+    "output_thresh": "-24.49",
     "normalization_type": "dynamic",
-    "target_offset": "0.17"
+    "target_offset": "0.19"
   },
   "encoded_audio": {
     "input_i": "-14.04",
-    "input_tp": "-1.30",
-    "input_lra": "4.20"
+    "input_tp": "-1.29",
+    "input_lra": "4.10"
   },
   "targets": {
     "lufs": -14.0,
