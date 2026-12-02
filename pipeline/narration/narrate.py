@@ -34,7 +34,7 @@ from pipeline.narration import forced_align as fa  # noqa: E402
 from pipeline.narration import prosody, synth  # noqa: E402
 from pipeline.narration import trim as trim_mod  # noqa: E402
 from pipeline.narration.pronounce import (  # noqa: E402
-    PronounceError, RulebookError, TtsLintError, apply_rulebook, auto_tts, lint_tts,
+    PronounceError, RulebookError, TtsLintError, apply_decimal, apply_rulebook, auto_tts, lint_tts,
 )
 from pipeline.narration.script_schema import Script, ScriptError, load_script, script_opener_problems  # noqa: E402
 from pipeline.narration.timeline import place_sentences, scene_bounds  # noqa: E402
@@ -107,6 +107,9 @@ def resolve_tts(script: Script) -> dict[str, tuple[str, str]]:
             tts, swapped = apply_rulebook(tts)
             if swapped:
                 print(f"  발음 규정집 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in swapped))
+            tts, dec = apply_decimal(s.text, tts)     # 소수점 꼴(2026-12-02 사용자 "백구쩜 오도") — 규정집 decimal_point
+            if dec:
+                print(f"  소수점 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in dec))
             out[s.id] = (lint_tts(tts), "explicit" if s.tts is not None else "auto")
         except (PronounceError, TtsLintError, RulebookError) as ex:
             errs.append(f"{s.id}: {ex}")

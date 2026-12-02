@@ -1,0 +1,23 @@
+"""소수점 꼴(2026-12-02 사용자: "백구쩜 오도" — 점도 쩜으로, 쩜 뒤에 살짝 쉬었다가)."""
+from pipeline.narration import pronounce as pr
+
+RULE = ("쩜", True, True)
+
+
+def test_explicit_and_auto_tts_get_the_same_form():
+    assert pr.apply_decimal("109.5도씩", "백구점오도씩", RULE) == ("백구 쩜 오도씩", [("구점오", "구 쩜 오")])
+    auto = pr.auto_tts("각도는 104.5도로")                         # 자동 변환은 "백사 점 오 도"
+    out, done = pr.apply_decimal("각도는 104.5도로", auto, RULE)
+    assert "백사 쩜 오" in out and done
+
+
+def test_only_as_many_as_decimals_in_text_and_not_other_words():
+    text, tts = "꼭짓점을 향해 109.5도", "꼭찌쩜을 향해 백구점오도"
+    assert pr.apply_decimal(text, tts, RULE)[0] == "꼭찌쩜을 향해 백구 쩜 오도"     # 꼭찌쩜은 그대로
+    assert pr.apply_decimal("만점이에요", "만점이에요", RULE) == ("만점이에요", [])   # 소수가 없으면 손대지 않음
+    assert pr.apply_decimal("2.45 GHz 와 0.5", "이점사오 기가헤르츠 와 영점오", RULE)[0] == "이 쩜 사오 기가헤르츠 와 영 쩜 오"
+
+
+def test_space_options_and_repo_rule():
+    assert pr.apply_decimal("1.5", "일점오", ("쩜", False, True))[0] == "일쩜 오"
+    assert pr.load_decimal_rule() == ("쩜", True, True)              # config/pronunciation.json

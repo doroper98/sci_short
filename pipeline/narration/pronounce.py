@@ -3,8 +3,8 @@
 규칙 근거(osint_generator docs/handoff/03_SCRIPT_NARRATION_TTS.md §4·§5, commit 131db009…):
 - 발음 텍스트에는 숫자·%·~·/·:·→·괄호·대괄호가 없어야 한다(lint_tts).
 - 한자어 숫자는 붙여 쓴다: "백육십"(O) / "백 육십"(X) — TTS-AP-058.
-- 소수점은 표준 표기 "점"(TTS-AP-061: 된소리 표기 "쩜"을 섞지 말고 엔진에 맡긴다;
-  이 저장소 docs/NARRATION_AND_CAPTIONS.md 의 예 "이 점 사오 기가헤르츠"). DECIMAL_WORD 로 바꿀 수 있다.
+- 소수점: read_number 는 표준 표기 "점"(원 저장소 TTS-AP-061)을 쓰고, 합성 전에 apply_decimal 이 규정집 decimal_point
+  꼴("쩜", 앞뒤 띄어쓰기 — 2026-12-02 사용자 결정)로 바꾼다. DECIMAL_WORD 로 바꿀 수 있다.
 - 6월·10월 = 유월·시월(TTS-AP-060).
 - 고유어 수사가 필요한 개수 단위(개·명·번·살·마리·시간·시…)는 자동 변환하지 않고 오류를 낸다 → 대본에 명시 tts 를 쓴다.
 auto_tts 가 모르는 것은 그대로 두고, lint_tts 가 남은 숫자·라틴 문자·기호를 잡는다.
@@ -185,6 +185,48 @@ def apply_rulebook(tts: str, rules: tuple[tuple[str, str], ...] | None = None) -
             tts = tts.replace(a, b)
             done.append((a, b))
     return tts, done
+
+
+# ── 소수점 읽기(2026-12-02 사용자, F1 로 다시 만든 78 을 듣고): "109.5 도 를 \"백구점오도\" 로 발음하네? 원래는
+# \"백구쩜 오도\" 라고 해야 하는데 말이지. 점도 쩜으로, \"오\" 도 쩜 뒤에 살짝 쉬었다가 해야 맞는거 같아. 규정집에 잘 적어두고
+# 재발 안되게 해" — 그 전(osint TTS-AP-061)에는 "점"으로 적고 엔진에 맡겼다. 규정집 config/pronunciation.json 의 decimal_point
+# 가 말하는 꼴(쩜, 앞뒤 띄어쓰기)로, 표시 텍스트에 소수(예: 109.5)가 있는 문장의 발음 텍스트에서 "숫자말 점/쩜 숫자말"을 바꾼다.
+# 명시 tts 와 자동 변환 모두에 적용한다. 낱말 규정과 달리 글자 수가 바뀔 수 있다(띄어쓰기) — 글자 시각은 바뀐 tts 로 정렬된다.
+_DEC_TEXT = re.compile(r"\d\.\d")
+_DEC_TTS = re.compile(r"(?P<i>[영일이삼사오육칠팔구십백천만억])\s*[점쩜]\s*(?P<f>[영공일이삼사오육칠팔구])")
+
+
+@lru_cache(maxsize=4)
+def load_decimal_rule(path: str | None = None) -> tuple[str, bool, bool] | None:
+    """config/pronunciation.json decimal_point → (say, space_before, space_after). 없으면 None(예전처럼 엔진에 맡김)."""
+    p = Path(path) if path else RULEBOOK
+    if not p.is_file():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8")).get("decimal_point")
+    if not d:
+        return None
+    say = d.get("say")
+    if not isinstance(say, str) or not _HANGUL.match(say):
+        raise RulebookError(f"decimal_point.say 는 한글 낱말이어야 한다: {say!r}")
+    return say, bool(d.get("space_before", False)), bool(d.get("space_after", True))
+
+
+def apply_decimal(text: str, tts: str, rule: tuple[str, bool, bool] | None = None) -> tuple[str, list[tuple[str, str]]]:
+    """표시 텍스트의 소수 개수만큼, 발음 텍스트의 '숫자말 점 숫자말'을 규정집의 소수점 꼴로 바꾼다 → (tts, [(전, 후)])."""
+    rule = load_decimal_rule() if rule is None else rule
+    n = len(_DEC_TEXT.findall(text))
+    if not rule or n == 0:
+        return tts, []
+    say, sb, sa = rule
+    done: list[tuple[str, str]] = []
+
+    def repl(m: re.Match) -> str:
+        new = m["i"] + (" " if sb else "") + say + (" " if sa else "") + m["f"]
+        if new != m.group(0):
+            done.append((m.group(0), new))
+        return new
+
+    return _DEC_TTS.sub(repl, tts, count=n), done
 
 
 def lint_tts(tts: str) -> str:
