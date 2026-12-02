@@ -16,9 +16,24 @@ def test_overrides_apply_and_whitelist(tmp_path):
     assert c.supertonic.speed == 0.85 and c.final_fall.semitones == 6.0 and c.final_fall.curve == "ease_in"
     assert c.overrides == {"supertonic.speed": 0.85, "final_fall.semitones": 6, "final_fall.curve": "ease_in"}
     bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps({"supertonic": {"total_step": 8}}))
+    bad.write_text(json.dumps({"supertonic": {"max_chunk_len": 80}}))     # 허용 목록 밖
     with pytest.raises(vc.VoiceConfigError):
         vc.load_voice_config(overrides_path=bad)
+
+
+def test_total_step_and_candidates_overrides(tmp_path):
+    """2026-12-02: 문장 끝 갈라짐을 줄이려고 total_step·candidates 를 voice-overrides 로만 바꿀 수 있게 했다."""
+    o = tmp_path / "o.json"
+    o.write_text(json.dumps({"supertonic": {"total_step": 32, "candidates": 3}}))
+    c = vc.load_voice_config(overrides_path=o)
+    assert c.supertonic.total_step == 32 and c.supertonic.candidates == 3
+    base = vc.load_voice_config(overrides_path=tmp_path / "none.json")
+    assert base.supertonic.candidates == 1                      # 원 저장소 그대로
+    for bad in ({"total_step": 3}, {"total_step": 16.0}, {"candidates": 0}, {"candidates": 7}, {"candidates": True}):
+        b = tmp_path / "b.json"
+        b.write_text(json.dumps({"supertonic": bad}))
+        with pytest.raises(vc.VoiceConfigError):
+            vc.load_voice_config(overrides_path=b)
 
 
 def test_repo_overrides_file_is_valid():

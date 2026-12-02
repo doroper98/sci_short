@@ -130,9 +130,11 @@ def synth_cached(sid: str, tts: str, vc: VoiceConfig, mdir: Path, raw_dir: Path)
             and sha256_file(mp3) == old.get("audio_sha256"):
         return mp3, old, True
     t = time.perf_counter()
-    parts, sr = synth.synth_one(tts, mp3, cfg, mdir)
+    pick: dict = {}
+    parts, sr = synth.synth_one(tts, mp3, cfg, mdir, pick)
     rec = {"kind": "supertonic_synthesis", "fingerprint": fp, "tts": tts, "voice": voice, "voice_label": synth.voice_label(cfg),
-           "cache_salt": salt, "seed": synth.seed(tts, cfg), "chunks": parts, "synth_sample_rate": sr,
+           "cache_salt": salt, "seed": pick.get("seed", synth.seed(tts, cfg)), "candidates": pick,
+           "chunks": parts, "synth_sample_rate": sr,
            "mp3_args": list(synth.MP3_ARGS), "audio_sha256": sha256_file(mp3),
            "elapsed_ms": round((time.perf_counter() - t) * 1000), "ported_from": f"osint_generator@{SOURCE_COMMIT}"}
     side.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")

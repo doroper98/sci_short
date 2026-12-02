@@ -71,7 +71,7 @@ def voice_label(cfg: SupertonicConfig) -> str:
 def cache_salt(cfg: SupertonicConfig) -> str:
     """캐시 키 소금 — 소리를 바꾸는 값 전부."""
     return (f"|st|{cfg.voice_style}|{cfg.speed}|{cfg.total_step}|{cfg.silence_sec}|{cfg.max_chunk_len}"
-            f"|{cfg.seed_salt}|{cfg.revision[:8]}")
+            f"|{cfg.seed_salt}|{cfg.revision[:8]}") + (f"|best{cfg.candidates}" if cfg.candidates > 1 else "")
 
 
 def cache_key(tts: str, salt: str) -> str:
@@ -79,8 +79,10 @@ def cache_key(tts: str, salt: str) -> str:
     return hashlib.sha1((tts + salt).encode()).hexdigest()[:10]
 
 
-def seed(tts: str, cfg: SupertonicConfig) -> int:
-    h = hashlib.sha1(f"{tts}|{cfg.voice_style}|{cfg.speed}|{cfg.total_step}|{cfg.seed_salt}".encode()).digest()
+def seed(tts: str, cfg: SupertonicConfig, k: int = 0) -> int:
+    """k = 0 은 원 저장소와 같은 씨앗. k ≥ 1 은 후보 씨앗(sci_short 2026-12-02, candidates)."""
+    salt = cfg.seed_salt if k == 0 else f"{cfg.seed_salt}#{k}"
+    h = hashlib.sha1(f"{tts}|{cfg.voice_style}|{cfg.speed}|{cfg.total_step}|{salt}".encode()).digest()
     return int.from_bytes(h[:SEED_BYTES], "big")
 
 
@@ -108,12 +110,32 @@ def engine(cfg: SupertonicConfig, mdir: Path):  # noqa: ANN201
     return _engine(str(base), cfg.voice_style)
 
 
-def synth_wav(tts: str, cfg: SupertonicConfig, mdir: Path) -> tuple[np.ndarray, int, list[str]]:
-    """발음 텍스트 → (wav float32, 표본율, 조각)."""
+def synth_wav(tts: str, cfg: SupertonicConfig, mdir: Path, k: int = 0) -> tuple[np.ndarray, int, list[str]]:
+    """발음 텍스트 → (wav float32, 표본율, 조각). k = 후보 번호(씨앗)."""
     eng, style = engine(cfg, mdir)
     wav, parts = eng.synth(tts, style, cfg.total_step, cfg.speed, cfg.silence_sec, cfg.max_chunk_len,
-                           np.random.default_rng(seed(tts, cfg)))
+                           np.random.default_rng(seed(tts, cfg, k)))
     return wav, eng.sample_rate, parts
+
+
+def synth_best(tts: str, cfg: SupertonicConfig, mdir: Path) -> tuple[np.ndarray, int, list[str], dict]:
+    """candidates 개 씨앗으로 합성해 문장 끝이 가장 안정적인 것(stability.end_instability 최소, 같으면 앞 번호)을 고른다.
+    2026-12-02 사용자: "동일한 현상이 계속 되긴 했는데, 이번에 근본적으로 좀 개선해줘바." — 같은 엔진·같은 목소리에서
+    씨앗에 따라 '~니다' 끝이 갈라지거나 긁히는 정도가 달라 고른다(실측: 7문장 끝 0.6초 급변 F4 84 → 반복 32 + 3개 중 최선 38)."""
+    from pipeline.narration import stability  # noqa: PLC0415
+
+    n = max(1, int(getattr(cfg, "candidates", 1)))
+    best = None
+    scores = []
+    for k in range(n):
+        wav, sr, parts = synth_wav(tts, cfg, mdir, k)
+        sc = stability.end_instability(wav, sr) if n > 1 else None
+        scores.append(None if sc is None else sc.to_dict())
+        key = 0.0 if sc is None else sc.score
+        if best is None or key < best[0]:
+            best = (key, k, wav, sr, parts)
+    _, k, wav, sr, parts = best
+    return wav, sr, parts, {"candidates": n, "chosen": k, "seed": seed(tts, cfg, k), "scores": scores}
 
 
 def write_mp3(wav: np.ndarray, sr: int, path: Path) -> None:
@@ -123,9 +145,12 @@ def write_mp3(wav: np.ndarray, sr: int, path: Path) -> None:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(w), *MP3_ARGS, str(path)], check=True)
 
 
-def synth_one(tts: str, path: Path, cfg: SupertonicConfig, mdir: Path) -> tuple[list[str], int]:
-    """→ (조각, 합성 표본율). mp3 는 임시 이름에 쓴 뒤 바꾼다(중간에 끊긴 파일이 캐시로 남지 않게 — 원본과 다른 점)."""
-    wav, sr, parts = synth_wav(tts, cfg, mdir)
+def synth_one(tts: str, path: Path, cfg: SupertonicConfig, mdir: Path, pick: dict | None = None) -> tuple[list[str], int]:
+    """→ (조각, 합성 표본율). mp3 는 임시 이름에 쓴 뒤 바꾼다(중간에 끊긴 파일이 캐시로 남지 않게 — 원본과 다른 점).
+    pick 사전을 주면 synth_best 의 고른 결과를 거기에 적는다(candidates > 1)."""
+    wav, sr, parts, info = synth_best(tts, cfg, mdir)
+    if pick is not None:
+        pick.update(info)
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(path.stem + ".part.mp3")
     write_mp3(wav, sr, part)

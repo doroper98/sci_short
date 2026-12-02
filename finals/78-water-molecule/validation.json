@@ -1,10 +1,10 @@
 {
   "file": "water-molecule.mp4",
-  "bytes": 35351296,
-  "sha256": "c7ee162d9fb4521a4da8abe95dd1a0b83fcbf2978393e2f305254fe247791d65",
-  "created": "2026-12-02T04:58:38+00:00",
+  "bytes": 38578770,
+  "sha256": "8392ca50e11cbe67499a1dfacd846d6669c32fd371bfaf522ebe03c8f1bfdaf5",
+  "created": "2026-12-02T08:51:17+00:00",
   "title": "물 분자는 실제로 어떻게 생겼을까",
-  "timeline_duration": 156.045,
+  "timeline_duration": 176.167,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2396672,
-        "duration": "156.033333",
-        "bit_rate": "1642618",
+        "duration_ts": 2705920,
+        "duration": "176.166667",
+        "bit_rate": "1577679",
         "bits_per_raw_sample": "8",
-        "nb_frames": "4681",
+        "nb_frames": "5285",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 7490160,
-        "duration": "156.045000",
-        "bit_rate": "161173",
-        "nb_frames": "7314",
+        "duration_ts": 8456016,
+        "duration": "176.167000",
+        "bit_rate": "165573",
+        "nb_frames": "8258",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "156.045000",
-      "size": "35351296",
-      "bit_rate": "1812364",
+      "duration": "176.167000",
+      "size": "38578770",
+      "bit_rate": "1751918",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,28 +146,28 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-16.61",
-    "input_tp": "-1.95",
-    "input_lra": "4.10",
-    "input_thresh": "-26.91",
-    "output_i": "-14.18",
+    "input_i": "-17.34",
+    "input_tp": "-1.94",
+    "input_lra": "4.20",
+    "input_thresh": "-27.64",
+    "output_i": "-14.17",
     "output_tp": "-1.50",
-    "output_lra": "4.80",
+    "output_lra": "4.20",
     "output_thresh": "-24.47",
     "normalization_type": "dynamic",
-    "target_offset": "0.18"
+    "target_offset": "0.17"
   },
   "encoded_audio": {
-    "input_i": "-14.00",
-    "input_tp": "-1.16",
-    "input_lra": "4.70"
+    "input_i": "-14.04",
+    "input_tp": "-1.30",
+    "input_lra": "4.20"
   },
   "targets": {
     "lufs": -14.0,
     "tp": -1.5,
     "lra": 11.0
   },
-  "voice": "supertonic-3 F4 ×0.85 + final_fall 6st",
+  "voice": "supertonic-3 F1 ×0.85 + final_fall 6st",
   "degraded": false,
   "allow_degraded_used": false,
   "alignment_sources": [
