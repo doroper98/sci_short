@@ -1,0 +1,984 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님 — 전자 구름은 소리가 없다). make_sound.mjs 가 model.mjs 의 같은 시계(plan)로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 모두 700 Hz 아래.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "break",
+   "at": 0.02,
+   "kind": "swell",
+   "params": {
+    "dur": 1.5,
+    "freqs": [
+     110,
+     165
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -21
+   },
+   "means": "공이 점으로 부서져 전자 구름으로 퍼짐"
+  },
+  {
+   "id": "break_tick",
+   "at": 0.02,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "부서지기 시작"
+  },
+  {
+   "id": "rewind",
+   "at": 3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2000000000000002,
+    "f_start": 460,
+    "f_end": 150,
+    "gain_db": -28
+   },
+   "means": "되감기(공-막대로)"
+  },
+  {
+   "id": "solid",
+   "at": 14.053,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "공이 단단한 면을 잃음"
+  },
+  {
+   "id": "stick_off",
+   "at": 16.301,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -25
+   },
+   "means": "막대가 사라짐"
+  },
+  {
+   "id": "zoom_atom",
+   "at": 18.499,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3999999999999986,
+    "f_start": 180,
+    "f_end": 520,
+    "gain_db": -30
+   },
+   "means": "산소 원자로 확대"
+  },
+  {
+   "id": "nucleus",
+   "at": 20.249,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -22
+   },
+   "means": "핵(작은 점)"
+  },
+  {
+   "id": "ratio",
+   "at": 22.495,
+   "kind": "tone",
+   "params": {
+    "freq": 130,
+    "dur": 0.7,
+    "attack": 0.03,
+    "release": 0.35,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "약 2만 배"
+  },
+  {
+   "id": "size",
+   "at": 25.557,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -28
+   },
+   "means": "원자 경계 = 크기"
+  },
+  {
+   "id": "strike",
+   "at": 34.113,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "click": 0.1,
+    "gain_db": -21
+   },
+   "means": "정해진 길 지움"
+  },
+  {
+   "id": "meas_1",
+   "at": 38.648,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 1: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_2",
+   "at": 39.631,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 2: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_3",
+   "at": 41.005,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 3: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_4",
+   "at": 41.526,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 4: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_5",
+   "at": 42.099,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 5: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_6",
+   "at": 42.459,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 6: 한 점에서 찾아짐"
+  },
+  {
+   "id": "meas_7",
+   "at": 42.871,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -19
+   },
+   "means": "측정 7: 한 점에서 찾아짐"
+  },
+  {
+   "id": "rain_bed",
+   "at": 44.605,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1.5,
+      0.25
+     ],
+     [
+      4.146000000000006,
+      0.6
+     ],
+     [
+      4.5460000000000065,
+      0
+     ]
+    ],
+    "low": 220,
+    "high": 650,
+    "gain_db": -30
+   },
+   "means": "수많은 측정이 쌓이는 바탕"
+  },
+  {
+   "id": "rain_01",
+   "at": 44.726,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -23.733694772179103
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_02",
+   "at": 44.856,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -23.991149076637175
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_03",
+   "at": 44.992,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -24.261041845144604
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_04",
+   "at": 45.126,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -24.526222044394714
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_05",
+   "at": 45.257,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -24.786259199311125
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_06",
+   "at": 45.392,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -25.05331989494757
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_07",
+   "at": 45.523,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -25.31275287431817
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_08",
+   "at": 45.656,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -25.574798912924397
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_09",
+   "at": 45.788,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -25.837532201213982
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_10",
+   "at": 45.921,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -26.099970953924984
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_11",
+   "at": 46.053,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -26.361624278426433
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_12",
+   "at": 46.185,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -26.62222784791704
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_13",
+   "at": 46.316,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -26.88166082728764
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_14",
+   "at": 46.446,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -27.139862798983653
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_15",
+   "at": 46.578,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -27.400624964555035
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_16",
+   "at": 46.709,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -27.659604812266277
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_17",
+   "at": 46.84,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -27.920215933951205
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_18",
+   "at": 46.971,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -28.17887103730658
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_19",
+   "at": 47.102,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -28.438621208838725
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_20",
+   "at": 47.232,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -28.696407809846995
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_21",
+   "at": 47.363,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -28.95495718248185
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_22",
+   "at": 47.494,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -29.214012552136317
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_23",
+   "at": 47.625,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -29.473370009563695
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_24",
+   "at": 47.756,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -29.73287851087752
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_25",
+   "at": 47.886,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -29.99034791972424
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_26",
+   "at": 48.016,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -30.247923059291473
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_27",
+   "at": 48.146,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -30.505513303247355
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_28",
+   "at": 48.276,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -30.763020473065687
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_29",
+   "at": 48.406,
+   "kind": "tick",
+   "params": {
+    "freq": 445,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -31.020399255580536
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_30",
+   "at": 48.537,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -31.27923561159965
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_31",
+   "at": 48.667,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -31.537701910096956
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "rain_32",
+   "at": 48.798,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.035,
+    "click": 0.1,
+    "gain_db": -31.795790598878128
+   },
+   "means": "측정이 빨라짐(표본)"
+  },
+  {
+   "id": "box_near",
+   "at": 50.799,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -21
+   },
+   "means": "가까운 창: 점이 많음"
+  },
+  {
+   "id": "box_far",
+   "at": 52.18,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "먼 창: 점이 적음"
+  },
+  {
+   "id": "zoom_mol",
+   "at": 56.396,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3999999999999986,
+    "f_start": 520,
+    "f_end": 180,
+    "gain_db": -30
+   },
+   "means": "분자 전체로"
+  },
+  {
+   "id": "ten",
+   "at": 58.772,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.5,
+    "attack": 0.03,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "전자 10개"
+  },
+  {
+   "id": "inner",
+   "at": 61.841,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.5,
+    "attack": 0.03,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "안쪽 1쌍"
+  },
+  {
+   "id": "pair_up",
+   "at": 64.828,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "둘씩 짝"
+  },
+  {
+   "id": "bond",
+   "at": 68.035,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "결합 전자쌍(한색) 생김"
+  },
+  {
+   "id": "lone",
+   "at": 74.342,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 1.2,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -24
+   },
+   "means": "비공유 전자쌍(난색) 생김"
+  },
+  {
+   "id": "push",
+   "at": 84.49,
+   "kind": "swell",
+   "params": {
+    "dur": 1.6,
+    "freqs": [
+     98,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -23
+   },
+   "means": "네 쌍이 서로 밀어냄"
+  },
+  {
+   "id": "tetra",
+   "at": 89.757,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "정사면체"
+  },
+  {
+   "id": "a109",
+   "at": 92.46,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.5,
+    "attack": 0.03,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "109.5°"
+  },
+  {
+   "id": "swell_lone",
+   "at": 97.649,
+   "kind": "swell",
+   "params": {
+    "dur": 1.2,
+    "freqs": [
+     87,
+     131
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -23
+   },
+   "means": "비공유 쌍이 더 넓게 퍼짐"
+  },
+  {
+   "id": "shove",
+   "at": 98.871,
+   "kind": "tick",
+   "params": {
+    "freq": 250,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -22
+   },
+   "means": "결합 쌍을 더 세게 밈"
+  },
+  {
+   "id": "close",
+   "at": 102.727,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "glide_to": 196,
+    "dur": 1.7349999999999994,
+    "attack": 0.1,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "각이 109.5° → 104.5° 로 좁아짐"
+  },
+  {
+   "id": "a104",
+   "at": 104.462,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -21
+   },
+   "means": "104.5°"
+  },
+  {
+   "id": "merge",
+   "at": 116.234,
+   "kind": "swell",
+   "params": {
+    "dur": 1.6,
+    "freqs": [
+     110,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -25
+   },
+   "means": "네 갈래가 한 덩어리로"
+  },
+  {
+   "id": "shift",
+   "at": 127.18,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3000000000000114,
+    "f_start": 300,
+    "f_end": 150,
+    "gain_db": -29
+   },
+   "means": "결합 구름이 산소 쪽으로 쏠림"
+  },
+  {
+   "id": "neg",
+   "at": 131.842,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "δ−(산소 쪽)"
+  },
+  {
+   "id": "pos",
+   "at": 134.249,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "δ+(수소 쪽)"
+  },
+  {
+   "id": "hbond_1",
+   "at": 137.786,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "이웃 분자와 맞물림"
+  },
+  {
+   "id": "hbond_2",
+   "at": 137.966,
+   "kind": "tick",
+   "params": {
+    "freq": 270,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "이웃 분자와 맞물림"
+  },
+  {
+   "id": "hbond_3",
+   "at": 138.146,
+   "kind": "tick",
+   "params": {
+    "freq": 240,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "이웃 분자와 맞물림"
+  },
+  {
+   "id": "zoom_out",
+   "at": 143.138,
+   "kind": "whoosh",
+   "params": {
+    "dur": 3.125,
+    "f_start": 520,
+    "f_end": 120,
+    "gain_db": -24
+   },
+   "means": "물 한 방울까지 멀어짐"
+  },
+  {
+   "id": "count",
+   "at": 146.363,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.8,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -24
+   },
+   "means": "10²¹ 개보다 많이"
+  }
+ ]
+}

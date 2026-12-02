@@ -696,7 +696,7 @@
       "height": 1920,
       "bytes": 13362493,
       "sha256": "2defe7739ccefba6b8bb85151bb92e9d87a7fe8867f2983405e2e127945496d7",
-      "video_date": "2026-11-19",
+      "video_date": "2026-11-20",
       "episode_code": "episodes/ram-memory",
       "upload_info": "finals/47-ram-memory/upload.md",
       "thumbnail": "0초 프레임(위에서 본 램의 칸 배열 — 칸마다 담긴 전하가 산과 해 그림을 이룸. 흰 물음 두 줄 \"1초에 15번 넘게 다시 채워야 하는 / 램은 어떻게 기억할까?\"와 그 아래 가장 큰 주황 주제어 \"RAM\". 답은 쓰지 않음)",
@@ -966,6 +966,25 @@
       "thumbnail": "0초 프레임(연기 줄이 흐르는 풍동 속의 옆모습 비행기 모형 둘 — 아래 모형은 주황 꼬리날개가 달려 있고, 위 모형은 꼬리날개 자리가 점선이며 떼어 낸 조각이 바람에 실려 가는 중. 흰 물음 두 줄 \"주날개의 4분의 1 크기인데, / 떼면 왜 뒤집힐까?\"와 그 아래 가장 큰 주황 주제어 \"꼬리날개\". 답은 쓰지 않음)",
       "hdr": "finals/66-tail-stability/hdr/tail-stability.hdr.mp4",
       "hdr_bytes": 30191279
+    },
+    {
+      "number": 78,
+      "slug": "water-molecule",
+      "title": "물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름",
+      "status": "final",
+      "folder": "finals/78-water-molecule",
+      "video": "finals/78-water-molecule/water-molecule.mp4",
+      "duration_sec": 156.0,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 35351296,
+      "sha256": "c7ee162d9fb4521a4da8abe95dd1a0b83fcbf2978393e2f305254fe247791d65",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/water-molecule",
+      "upload_info": "finals/78-water-molecule/upload.md",
+      "thumbnail": "0초 프레임(숯색 바탕 가운데의 큰 공-막대 물 분자 — 무광의 빨간 산소 공, 흰 수소 공 둘, 회색 막대. 흰 물음 두 줄 \"공과 막대로 그리던 물 분자, / 실제로는?\"과 그 아래 가장 큰 주황 주제어 \"물 분자\". 답은 쓰지 않음)",
+      "hdr": "finals/78-water-molecule/hdr/water-molecule.hdr.mp4",
+      "hdr_bytes": 21777323
     }
   ],
   "legacy": [

@@ -104,6 +104,7 @@ class IgConfig:
     hashtags_max: int = 5                     # 2026-11-07 사용자 규칙: 해시태그 5개 이내
     youtube_link: str | None = None           # 2026-11-08 사용자: 설명 마지막 태그 앞에 유튜브 프로필 링크(게시할 때 붙인다)
     max_lead_hours: float = DEFAULT_MAX_LEAD_HOURS   # 2026-11-22: 유튜브 공개 시각이 지금 + 이 시간 안인 아침 대기열 편만 대상
+    pin_first: tuple[str, ...] = ()            # 2026-12-02: 이 폴더 이름(예 "78-water-molecule")의 편을 아침·17시 모두 맨 앞에 — 유튜브 공개 뒤(on_youtube)·인스타 기록 없을 때만. 게시되면 저절로 빠진다
     poll_sec: float = 30
     wait_sec: float = 900
     timeout_sec: float = 300
@@ -122,6 +123,11 @@ def load_config(path: Path = DEFAULT_CONFIG) -> IgConfig:
     unknown = set(data) - set(IgConfig.__dataclass_fields__)
     if unknown:
         raise UploadError(f"설정에 모르는 키: {', '.join(sorted(unknown))} ({path})")
+    if "pin_first" in data:
+        pins = data["pin_first"]
+        if not isinstance(pins, list) or not all(isinstance(x, str) and re.fullmatch(r"\d{2,3}-[a-z0-9-]+", x) for x in pins):
+            raise UploadError(f"pin_first 는 finals 폴더 이름(예: \"78-water-molecule\")의 목록입니다(현재 {pins!r})")
+        data["pin_first"] = tuple(pins)
     cfg = IgConfig(**data)
     if cfg.transfer not in ("upload", "url"):
         raise UploadError(f"transfer 는 upload 또는 url 입니다(현재 {cfg.transfer!r})")
@@ -713,14 +719,17 @@ def held_for_youtube(finals: Path, morning: set[int], skip: Callable[[Path], boo
             and not on_youtube(d, morning, now=now, lead_hours=lead_hours)]
 
 
-def order_new_first(backlog: list[Path], morning: set[int], *, slot: str, prefer: list[Path] | None = None) -> list[Path]:
+def order_new_first(backlog: list[Path], morning: set[int], *, slot: str, prefer: list[Path] | None = None,
+                    pin_first: tuple[str, ...] | list[str] = ()) -> list[Path]:
     """고르는 순서(2026-11-22). 아침: ① prefer(이번 실행에서 올린 편, 대상인 것만) ② 아침 대기열 편을 유튜브 공개가 늦은
     것부터(오늘 공개된 편이 맨 앞) ③ 옛 편 번호순. 저녁: ① 아침 대기열 편을 유튜브 공개가 이른 것부터(가장 오래 밀린 편)
     ② 옛 편 번호순. backlog 는 이미 on_youtube 로 거른 목록이어야 한다."""
     new = [d for d in backlog if parse_dir_name(d)[0] in morning]
     when = {d: youtube_public_at(d) or _UNKNOWN_TIME for d in new}
     new.sort(key=lambda d: (when[d], parse_dir_name(d)[0] or 0), reverse=(slot == "morning"))
-    first = [p.resolve() for p in (prefer or []) if p.resolve() in backlog] if slot == "morning" else []
+    pinned = [d for name in pin_first for d in backlog if d.name == name]       # 2026-12-02: 사용자가 날을 정한 편(config pin_first)
+    first = pinned + [p.resolve() for p in (prefer or []) if p.resolve() in backlog and p.resolve() not in pinned] \
+        if slot == "morning" else list(pinned)
     first += [d for d in new if d not in first]
     return first + [d for d in backlog if d not in first]
 
@@ -780,7 +789,7 @@ def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None
         return {"ok": True, "counts": empty, "results": [], "slot": slot,
                 "note": f"최근 {RECENT_HOURS}시간 안에 게시한 편이 있어 쉽니다(예비 실행이 두 번 게시하지 않게)"}
     backlog = ig_backlog(finals, morning, now=now, lead_hours=lead)
-    cands = order_new_first(backlog, morning, slot=slot, prefer=prefer)
+    cands = order_new_first(backlog, morning, slot=slot, prefer=prefer, pin_first=cfg.pin_first)
     if not cands:
         return {"ok": True, "counts": empty, "results": [], "slot": slot, "held": [_rel(d) for d in held],
                 "note": "인스타가 유튜브를 따라잡았습니다 — 올릴 편이 없습니다" + (" (17시 게시는 쉽니다)" if slot == "evening" else "")

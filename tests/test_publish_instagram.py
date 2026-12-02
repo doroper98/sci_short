@@ -337,6 +337,28 @@ class YoutubeFirstTest(unittest.TestCase):
             order = ig.order_new_first(ig.ig_backlog(root, morning, now=NOW, lead_hours=3), morning, slot="evening")
             self.assertEqual([p.name for p in order], ["58-tsunami", "64-radar", "48-gpu", "14-old"])
 
+    def test_pin_first_goes_first_in_both_slots_only_once_public(self) -> None:
+        """2026-12-02: 사용자가 '내일(인스타도 내일)'로 날을 정한 편은 config pin_first 로 아침·17시 모두 맨 앞."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _episode(root, name="14-old", slug="old")
+            _yt(_episode(root, name="58-tsunami", slug="tsunami"), uploaded_at="2026-11-15T01:47:55+00:00")
+            pin = _yt(_episode(root, name="78-water", slug="water"), publish_at=_z(-1))
+            _yt(_episode(root, name="48-gpu", slug="gpu"), publish_at=_z(-0.5))
+            morning = {48, 58, 78}
+            cfg = _cfg(pin_first=("78-water",))
+            pm = ig.ig_next(cfg, root, slot="evening", dry_run=True, morning=morning, now=NOW)
+            self.assertEqual(self._picked(pm), ["78-water"])                     # 가장 오래 밀린 58 보다 먼저
+            am = ig.ig_next(cfg, root, slot="morning", dry_run=True, morning=morning, now=NOW)
+            self.assertEqual(self._picked(am), ["78-water"])                     # 더 늦게 공개된 48 보다 먼저
+            _yt(pin, publish_at=_z(6))                                             # 아직 유튜브 공개 전(여유 3시간 밖)
+            pm = ig.ig_next(cfg, root, slot="evening", dry_run=True, morning=morning, now=NOW)
+            self.assertEqual(self._picked(pm), ["58-tsunami"])                   # 유튜브보다 먼저 나가지 않는다
+            with self.assertRaises(ig.UploadError):
+                p = root / "bad.json"
+                p.write_text(json.dumps({"pin_first": "78-water"}), encoding="utf-8")
+                ig.load_config(p)
+
     def test_uploaded_at_only_and_unreadable_record(self) -> None:
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
