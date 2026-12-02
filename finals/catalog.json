@@ -974,17 +974,17 @@
       "status": "final",
       "folder": "finals/78-water-molecule",
       "video": "finals/78-water-molecule/water-molecule.mp4",
-      "duration_sec": 176.2,
+      "duration_sec": 176.8,
       "width": 1080,
       "height": 1920,
-      "bytes": 38578770,
-      "sha256": "8392ca50e11cbe67499a1dfacd846d6669c32fd371bfaf522ebe03c8f1bfdaf5",
+      "bytes": 38647124,
+      "sha256": "d8fcc5d0dbc0da3b7651ca3904c4d1bdfe2ffc2111e53ecd059912c6f4b97d13",
       "video_date": "uncommitted",
       "episode_code": "episodes/water-molecule",
       "upload_info": "finals/78-water-molecule/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 가운데의 큰 공-막대 물 분자 — 무광의 빨간 산소 공, 흰 수소 공 둘, 회색 막대. 흰 물음 두 줄 \"공과 막대로 그리던 물 분자, / 실제로는?\"과 그 아래 가장 큰 주황 주제어 \"물 분자\". 답은 쓰지 않음)",
       "hdr": "finals/78-water-molecule/hdr/water-molecule.hdr.mp4",
-      "hdr_bytes": 23956167
+      "hdr_bytes": 23872503
     }
   ],
   "legacy": [

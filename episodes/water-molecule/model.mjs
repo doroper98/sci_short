@@ -143,11 +143,11 @@ export function plan(tl) {
   P.lone0 = w(tl, 's13', '나머지'); P.lone1 = P.lone0 + 1.5; P.loneLab = w(tl, 's13', '비공유');
   // angle
   P.push = w(tl, 's14', '밀어내고'); P.apart = w(tl, 's14', '되도록');
-  P.equal0 = w(tl, 's15', '똑같다면'); P.equal1 = P.equal0 + 1.1; P.tet = w(tl, 's15', '정사면체의'); P.a109 = w(tl, 's15', '백구점오도씩');
+  P.equal0 = w(tl, 's15', '똑같다면'); P.equal1 = P.equal0 + 1.1; P.tet = w(tl, 's15', '정사면체의'); P.a109 = w(tl, 's15', '백구');   // 2026-12-02 소수점 꼴 '백구 쩜 오도씩'(규정집 decimal_point)
   P.ghost = tl.sentence('s15').end;
   P.hold = tl.sentence('s16').start - 0.4;              // 이때부터 시점 고정(각도가 바뀌는 동안)
   P.swell0 = w(tl, 's16', '넓게'); P.swell1 = P.swell0 + 1.0; P.shove = w(tl, 's16', '결합한');
-  P.close0 = w(tl, 's17', '두'); P.close1 = w(tl, 's17', '백사점오도로', 0.25);
+  P.close0 = w(tl, 's17', '두'); P.close1 = w(tl, 's17', '백사', 0.25);
   P.holdEnd = tl.sentence('s17').end + 0.6;
   // whole
   P.split = w(tl, 's18', '네'); P.whole0 = w(tl, 's19', '그리면'); P.whole1 = P.whole0 + 1.6; P.lump = w(tl, 's19', '한 덩어리');

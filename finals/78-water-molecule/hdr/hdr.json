@@ -1,12 +1,12 @@
 {
   "file": "water-molecule.hdr.mp4",
-  "bytes": 23956167,
-  "sha256": "a87106efca51b5750a65a56676b671d943dfd28c97cefada6744c03700959b50",
-  "created": "2026-12-02T08:56:14+00:00",
+  "bytes": 23872503,
+  "sha256": "51f059c1198e9c345b0120c4c701720a622ec70a50e4e15f1e1a9129451dbe83",
+  "created": "2026-12-02T11:32:17+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
-  "duration": 176.167,
+  "duration": 176.833,
   "settings": {
     "sdr_white_nits": 203,
     "peak_boost": 4,
@@ -19,11 +19,11 @@
     "max_cll": 812,
     "max_fall": 300
   },
-  "frames": 5285,
+  "frames": 5305,
   "lit_frames": 250,
   "sdr_white_code": 573,
-  "peak_code": 689,
-  "peak_nits_estimate": 703,
-  "encode_seconds": 238.1,
+  "peak_code": 695,
+  "peak_nits_estimate": 749,
+  "encode_seconds": 237.8,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
