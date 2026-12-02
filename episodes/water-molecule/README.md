@@ -18,5 +18,5 @@ SCISHORT_ROOT=$PWD node episodes/water-molecule/render.mjs --stills --safe   # �
 
 HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `lit(stage, c => …)` 안에서 그립니다. `hdr` 단계가 `outputs/water-molecule/final/hdr/water-molecule.hdr.mp4` 를 만듭니다. 규칙은 [docs/HDR.md](../../docs/HDR.md).
 
-`scenes.mjs`의 장면 id는 `script.json`의 `scene` 값과 같아야 합니다. 예시는 "얼음은 왜 물에 뜰까"이며 내용은 바꿉니다.
+`scenes.mjs`의 장면 id는 `script.json`의 `scene` 값과 같아야 합니다. 78번 "물 분자는 실제로 어떻게 생겼을까"(2026-12-02, 참고 영상 18). 점 구름·기하·시계는 `model.mjs`, 소리 사건은 `make_sound.mjs` 가 `sound.json` 을 만든다.
 자세한 순서와 API는 [pipeline/README.md](../../pipeline/README.md).
