@@ -28,6 +28,18 @@ def test_steady_end_scores_low_and_octave_breaks_score_high():
     assert s2.jumps >= 8 and s2.score > s1.score + 5
 
 
+def test_loud_unvoiced_ending_is_scored():
+    """끝음절이 큰 잡음으로 끝나 무성으로 읽혀도 점수에 들어간다(창의 끝 = 들리는 마지막 프레임, PR #195 리뷰)."""
+    clean = _tone(lambda t: 200.0 + 0 * t)
+    noisy = clean.copy()
+    rng = np.random.default_rng(0)
+    n0, n1 = int(0.95 * SR), int(1.12 * SR)                  # 끝 약 0.17초를 같은 크기의 잡음으로
+    noisy[n0:n1] = (rng.standard_normal(n1 - n0) * 0.25).astype(np.float32)
+    noisy[n1:] = 0.0
+    sc, sn = stability.end_instability(clean, SR), stability.end_instability(noisy, SR)
+    assert sn.creak > 0.3 and sn.score > sc.score + 5
+
+
 def test_candidate_seeds_keep_k0_identical_to_original():
     st = load_voice_config(overrides_path=None).supertonic
     assert synth.seed("가나다", st, 0) == synth.seed("가나다", st)
