@@ -195,14 +195,21 @@ def apply_rulebook(tts: str, rules: tuple[tuple[str, str], ...] | None = None) -
 _DEC_TEXT = re.compile(r"(?<![\d.])(?P<int>\d{1,3}(?:,\d{3})+|\d+)\.(?P<frac>\d+)")
 
 
-def _decimal_pattern(int_part: str, frac: str) -> re.Pattern:
+_NUM_BEFORE = "영일이삼사오육칠팔구십백천만억"   # 읽기 바로 앞에 붙으면 더 큰 수의 일부로 본다
+_NUM_AFTER = "영일이삼사오육칠팔구"              # 읽기 바로 뒤에 붙으면 더 긴 소수부의 일부로 본다
+
+
+def _decimal_pattern(int_part: str, frac: str, before: str = "", after: str = "") -> re.Pattern:
     """표시 텍스트의 소수 하나(예: 109.5)의 읽기만 찾는 꼴 — '백구 점 오'(글자 사이 띄어쓰기·점/쩜 허용, 0 은 영/공).
-    '차이점이' 같은 낱말 속 글자를 숫자로 보지 않게 소수 전체의 읽기로 찾는다(#198 Codex 리뷰 P2)."""
+    '차이점이' 같은 낱말 속 글자를 숫자로 보지 않게 소수 전체의 읽기로 찾는다(#198 Codex 리뷰 P2).
+    읽기 바로 앞뒤에 숫자 음절이 붙으면 다른 수의 일부로 보고 건너뛴다. 단, 표시 텍스트에서 소수 바로 앞(before)·뒤(after)
+    글자와 같은 음절은 그 글자를 읽은 것이므로 허용한다 — '1.5일' → '일 점 오일', '0.5이상' → '영 점 오이상'(#200 Codex 리뷰 P2)."""
     ints = read_int(int(int_part.replace(",", "")))
     fr = [("[영공]" if c == "0" else re.escape(DIGITS[int(c)])) for c in frac]
     i_pat = r"\s*".join(re.escape(ch) for ch in ints)
-    return re.compile(rf"(?<![영일이삼사오육칠팔구십백천만억])(?P<i>{i_pat})\s*[점쩜]\s*(?P<f>{'\\s*'.join(fr)})"
-                      r"(?![영일이삼사오육칠팔구])")
+    nb = "".join(c for c in _NUM_BEFORE if c != before)
+    na = "".join(c for c in _NUM_AFTER if c != after)
+    return re.compile(rf"(?<![{nb}])(?P<i>{i_pat})\s*[점쩜]\s*(?P<f>{'\\s*'.join(fr)})(?![{na}])")
 
 
 @lru_cache(maxsize=4)
@@ -230,7 +237,9 @@ def apply_decimal(text: str, tts: str, rule: tuple[str, bool, bool] | None = Non
     done: list[tuple[str, str | None]] = []
     pos = 0
     for d in _DEC_TEXT.finditer(text):
-        m = _decimal_pattern(d["int"], d["frac"]).search(tts, pos)
+        before = text[d.start() - 1] if d.start() > 0 else ""
+        after = text[d.end()] if d.end() < len(text) else ""
+        m = _decimal_pattern(d["int"], d["frac"], before, after).search(tts, pos)
         if not m:
             done.append((d.group(0), None))
             continue
