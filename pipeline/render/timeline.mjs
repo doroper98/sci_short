@@ -65,7 +65,10 @@ export class Timeline {
     const s = this.sentence(sid), chars = s.chars || [];
     const joined = chars.map(c => c.c).join(''), i = joined.indexOf(word);
     if (i < 0) {
-      const j = chars.filter(c => c.c.trim()).map(c => c.c).join('').indexOf(word.replace(/\s+/g, ''));
+      // 띄어쓰기를 무시하고, 소수점 '쩜'과 '점'을 같은 글자로 본다(2026-12-02 규정집 decimal_point — 옛 장면 코드의
+      // '백구점오도씩' 참조가 다시 합성한 '백구 쩜 오도씩'에서도 찾아지게, #198 Codex 리뷰 P1). 바꿈은 한 글자 대 한 글자.
+      const norm = x => x.replace(/쩜/g, '점');
+      const j = norm(chars.filter(c => c.c.trim()).map(c => c.c).join('')).indexOf(norm(word.replace(/\s+/g, '')));
       if (j < 0) throw new Error(`word "${word}" not found in chars of ${sid}`);
       return chars.filter(c => c.c.trim())[j].start;
     }

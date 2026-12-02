@@ -192,8 +192,17 @@ def apply_rulebook(tts: str, rules: tuple[tuple[str, str], ...] | None = None) -
 # 재발 안되게 해" — 그 전(osint TTS-AP-061)에는 "점"으로 적고 엔진에 맡겼다. 규정집 config/pronunciation.json 의 decimal_point
 # 가 말하는 꼴(쩜, 앞뒤 띄어쓰기)로, 표시 텍스트에 소수(예: 109.5)가 있는 문장의 발음 텍스트에서 "숫자말 점/쩜 숫자말"을 바꾼다.
 # 명시 tts 와 자동 변환 모두에 적용한다. 낱말 규정과 달리 글자 수가 바뀔 수 있다(띄어쓰기) — 글자 시각은 바뀐 tts 로 정렬된다.
-_DEC_TEXT = re.compile(r"\d\.\d")
-_DEC_TTS = re.compile(r"(?P<i>[영일이삼사오육칠팔구십백천만억])\s*[점쩜]\s*(?P<f>[영공일이삼사오육칠팔구])")
+_DEC_TEXT = re.compile(r"(?<![\d.])(?P<int>\d{1,3}(?:,\d{3})+|\d+)\.(?P<frac>\d+)")
+
+
+def _decimal_pattern(int_part: str, frac: str) -> re.Pattern:
+    """표시 텍스트의 소수 하나(예: 109.5)의 읽기만 찾는 꼴 — '백구 점 오'(글자 사이 띄어쓰기·점/쩜 허용, 0 은 영/공).
+    '차이점이' 같은 낱말 속 글자를 숫자로 보지 않게 소수 전체의 읽기로 찾는다(#198 Codex 리뷰 P2)."""
+    ints = read_int(int(int_part.replace(",", "")))
+    fr = [("[영공]" if c == "0" else re.escape(DIGITS[int(c)])) for c in frac]
+    i_pat = r"\s*".join(re.escape(ch) for ch in ints)
+    return re.compile(rf"(?<![영일이삼사오육칠팔구십백천만억])(?P<i>{i_pat})\s*[점쩜]\s*(?P<f>{'\\s*'.join(fr)})"
+                      r"(?![영일이삼사오육칠팔구])")
 
 
 @lru_cache(maxsize=4)
@@ -211,22 +220,28 @@ def load_decimal_rule(path: str | None = None) -> tuple[str, bool, bool] | None:
     return say, bool(d.get("space_before", False)), bool(d.get("space_after", True))
 
 
-def apply_decimal(text: str, tts: str, rule: tuple[str, bool, bool] | None = None) -> tuple[str, list[tuple[str, str]]]:
-    """표시 텍스트의 소수 개수만큼, 발음 텍스트의 '숫자말 점 숫자말'을 규정집의 소수점 꼴로 바꾼다 → (tts, [(전, 후)])."""
+def apply_decimal(text: str, tts: str, rule: tuple[str, bool, bool] | None = None) -> tuple[str, list[tuple[str, str | None]]]:
+    """표시 텍스트의 소수마다(앞에서부터) 발음 텍스트에서 그 소수의 읽기를 찾아 규정집의 소수점 꼴로 바꾼다
+    → (tts, [(전, 후)]). 읽기를 찾지 못한 소수는 (소수, None) 으로 알린다(합성은 멈추지 않음)."""
     rule = load_decimal_rule() if rule is None else rule
-    n = len(_DEC_TEXT.findall(text))
-    if not rule or n == 0:
+    if not rule:
         return tts, []
     say, sb, sa = rule
-    done: list[tuple[str, str]] = []
-
-    def repl(m: re.Match) -> str:
-        new = m["i"] + (" " if sb else "") + say + (" " if sa else "") + m["f"]
+    done: list[tuple[str, str | None]] = []
+    pos = 0
+    for d in _DEC_TEXT.finditer(text):
+        m = _decimal_pattern(d["int"], d["frac"]).search(tts, pos)
+        if not m:
+            done.append((d.group(0), None))
+            continue
+        i_txt = re.sub(r"\s+", "", m["i"])
+        f_txt = re.sub(r"\s+", "", m["f"])
+        new = i_txt + (" " if sb else "") + say + (" " if sa else "") + f_txt
+        tts = tts[:m.start()] + new + tts[m.end():]
+        pos = m.start() + len(new)
         if new != m.group(0):
             done.append((m.group(0), new))
-        return new
-
-    return _DEC_TTS.sub(repl, tts, count=n), done
+    return tts, done
 
 
 def lint_tts(tts: str) -> str:
