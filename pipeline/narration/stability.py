@@ -67,12 +67,16 @@ def end_instability(wav: np.ndarray, sr: int) -> EndStability:
     v = np.flatnonzero(f0 > 0)
     if len(v) == 0:
         return EndStability(jumps=999, creak=1.0, median_f0=med)
-    e = int(v[-1])
+    loud = _gate(x, f0, t)
+    a = np.flatnonzero(loud)
+    # 창의 끝 = 들리는(진폭 문턱을 넘는) 마지막 프레임. 마지막 유성 프레임에 맞추면, 끝음절이 큰 비주기 잡음으로 갈라져
+    # WORLD 가 무성(f0 = 0)으로 읽는 후보의 끝이 점수에서 빠진다(2026-12-02 PR #195 Codex 리뷰 지적).
+    e = int(max(v[-1], a[-1])) if len(a) else int(v[-1])
     seg = f0[max(0, e - END_FRAMES):e + 1]
     lg = np.log2(seg[seg > 0])
     jumps = int(np.sum(np.abs(np.diff(lg)) > JUMP_OCT)) if len(lg) > 1 else 0
     s2 = max(0, e - CREAK_FRAMES)
-    gg = _gate(x, f0, t)[s2:e + 1]
+    gg = loud[s2:e + 1]
     tail = f0[s2:e + 1]
     creak = float(np.mean(((tail <= 0) | (tail < CREAK_RATIO * med))[gg])) if gg.any() else 0.0
     return EndStability(jumps=jumps, creak=creak, median_f0=med)
