@@ -5,8 +5,8 @@ import * as M from './model.mjs';
 import {plan, at, keyAt, keyInv, slowKicker, OUTLINE_N, B_STEP} from './plan.mjs';
 import {CAM, synapse, camMix} from './syn.mjs';
 import {
-  PAL, CORE, so, fadeIn, fadeOut, win, uText, label, tag, scaleBar, bigNumber, panel,
-  rgba, clamp, lerp, smooth, easeInOut, line, circle, withAlpha, lit,
+  PAL, CORE, so, fadeIn, fadeOut, win, uText, label, tag, scaleBar, bigNumber, panel, midBand,
+  rgba, rect, clamp, lerp, smooth, easeInOut, line, circle, withAlpha, lit,
 } from './kit.mjs';
 
 let P = null, P_TL = null;
@@ -61,14 +61,14 @@ function drawTags(stage, t, tl, id, anc, meterOn) {
       });
       continue;
     }
-    tagA(stage, anc, s, name, dx, dy, a, {...o, yMin: meterOn ? 530 : 300});
+    tagA(stage, anc, s, name, dx, dy, a, {...o, yMin: meterOn ? 580 : 300});
   }
 }
 
 // =====================================================================================================
 // 전압 계기(14절) — 받는 세포의 전압 epsp(모형 단위), 가로 = 모형 시간 0 → 2/1000초
 // =====================================================================================================
-const MT = {x: 60, y: 296, w: 960, h: 196, x0: 104, x1: 976, yb: 432, yt: 350, vmax: 2.2, msMax: 2};
+const MT = {x: 60, y: 296, w: 960, h: 240, x0: 104, x1: 976, yb: 470, yt: 356, vmax: 2.2, msMax: 2};
 const mx = ms => MT.x0 + clamp(ms / MT.msMax) * (MT.x1 - MT.x0);
 const my = v => MT.yb - clamp(v / MT.vmax) * (MT.yb - MT.yt);
 const EVN = [['arrive', '신호 도착'], ['caOpen', '칼슘'], ['fuse', '방출'], ['open', '수용체 열림']];
@@ -82,6 +82,7 @@ function curve(stage, fires, grow, msTo, col, w = 4, o = {}) {
 function meter(stage, t, A, o = {}) {
   const a = o.a ?? 1; if (a <= 0.01 || !A) return;
   const c = stage.ctx, tau = A.tau, fires = A.fires, grow = A.grow;
+  withAlpha(c, a * 0.6, () => rect(c, MT.x, MT.y, MT.w, MT.h, 16, '#0E0E10'));   // 판 뒤를 한 겹 더 어둡게(3D 층이 비쳐 어수선하지 않게)
   panel(stage, MT.x, MT.y, MT.w, MT.h, '', a);
   withAlpha(c, a, () => {
     stage.text('받는 세포의 전압 · 모형', MT.x + 24, MT.y + 36, {size: 26, weight: 700, color: PAL.muted});
@@ -123,7 +124,7 @@ function meter(stage, t, A, o = {}) {
     }
     // 0 ~ 1/1000초 꺾쇠(s14)
     if (o.bracket > 0.01) withAlpha(c, o.bracket, () => {
-      const y = MT.yt - 2; line(c, [[mx(0), y + 8], [mx(0), y], [mx(1), y], [mx(1), y + 8]], PAL.warmHi, 3, {cap: 'butt'});
+      const y = my(1.45); line(c, [[mx(0), y + 8], [mx(0), y], [mx(1), y], [mx(1), y + 8]], PAL.warmHi, 3, {cap: 'butt'});
     });
   });
 }
@@ -149,7 +150,9 @@ export const scenes3d = {
     const s14 = tl.sentence('s14'), tN = tl.wordStart('s14', '천분의'), aB = fadeIn(t, tN - 0.2, 0.4);
     meter(stage, t, R.A, {names: true, bracket: aB});
     drawTags(stage, t, tl, 'receive', R.anc, true);
-    bigNumber(stage, '약 1/1000초', 540, 640, {alpha: aB * fadeOut(t, tl.scene('receive').end - 0.4, 0.3), size: 80, sub: '신호 도착에서 새 전기 신호까지'});
+    const aN = aB * fadeOut(t, tl.scene('receive').end - 0.4, 0.3);
+    if (aN > 0.01) withAlpha(stage.ctx, aN, () => midBand(stage.ctx, 560, 736, 0.62));   // 주머니 무리 위의 큰 숫자가 읽히게
+    bigNumber(stage, '약 1/1000초', 540, 640, {alpha: aN, size: 80, sub: '신호 도착에서 새 전기 신호까지'});
   },
 
   async strength(stage, t, p, ctx) {

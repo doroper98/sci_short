@@ -43,9 +43,10 @@ export function sched(tl) {
   const o = {start: sc('origin').start, end: sc('origin').end};
   o.s02 = S('s02'); o.s03 = S('s03'); o.s04 = S('s04'); o.s05 = S('s05');
   {
-    const a = w('s02', '붙어', 0.2), b = w('s02', '만납니다', 0.85);
-    o.sep = [0, 1, 2, 3].map(i => lerp(a, b, i / 3.2));            // 맞닿은 곳이 차례로 떨어지는 시각(4곳)
-    o.sepDur = 0.55;
+    const a = w('s02', '붙어', 0.2), b = o.s02.end - 0.5;
+    o.sep = [0, 1, 2, 3].map(i => lerp(a, b, i / 3));               // 맞닿은 곳이 차례로 떨어지는 시각(4곳) — 문장 끝까지 고르게
+    o.sepDur = 0.7;
+    o.reveal0 = o.start; o.reveal1 = Math.max(o.start + 1.2, a - 0.1);   // 세포가 세포체에서 가지 끝으로 그려짐(신경세포들은 …)
     o.sigStart = o.s03.start + 0.15;                                 // 신호 점이 축삭을 따라 내려옴
     o.ring = w('s03', '자리에', 0.55);                               // 추적 고리
     o.sigArrive = o.ring;                                            // 신호가 끝(고리)에 닿는 시각
@@ -54,9 +55,10 @@ export function sched(tl) {
     o.sigPost = o.cross + 0.45;                                      // 받는 세포의 가지를 따라
     o.sigEnd = Math.min(o.sigPost + 1.8, o.s04.start + 0.6);
     o.wordIn = o.s04.start - 0.1;                                    // syn · haptein 이 좌우에서 다가옴
-    o.wordMeet = Math.max(o.wordIn + 1.0, w('s04', '붙잡는다는', 0.6) + 0.25);   // 맞물림
+    o.wordMeet = Math.max(o.wordIn + 1.0, w('s04', '붙잡는다는', 0.6));   // 맞물림
     o.wordMerge = o.wordMeet + 0.35;                                 // synapse 가 됨
     o.rulerIn = o.s05.start - 0.25;
+    o.near0 = o.rulerIn;                                             // 줌 전: 그림이 틈(고리) 쪽으로 천천히 다가감
     o.zoom0 = w('s05', '머리카락', 0.3);                             // 줌 자: ×1 → ×4,000
     o.zoom1 = Math.max(o.zoom0 + 2.2, w('s05', '보이지', 0.8));
     o.land0 = o.zoom1 + 0.25; o.land1 = o.land0 + 0.8;               // 자가 틈 위로 내려앉음(20 nm)
@@ -87,10 +89,10 @@ export function sched(tl) {
     c.levels = w('s18', '스물려섯', 0.25);                           // 큰 숫자 '26단계'
     c.bits0 = Math.max(c.fly1 + 0.3, w('s18', '시냅스', 0.6) - 0.2);  // 비트 자 표식이 2 → 26
     c.bits1 = Math.max(c.bits0 + 1.4, w('s18', '칠비트', 0.85) + 0.1);
-    c.bar0 = c.s19.start - 0.2;                                      // 저장 막대(로그 자) 나타남
-    c.fill0 = w('s19', '사람', 0.4); c.fill1 = Math.max(c.fill0 + 1.4, w('s19', '일페타바이트', 0.7) + 0.2);
+    c.bar0 = Math.min(c.s19.start - 0.2, c.s18.end + 0.2);                                      // 저장 막대(로그 자) 나타남
+    c.fill0 = Math.min(w('s19', '사람', 0.4), c.bar0 + 0.7); c.fill1 = Math.max(c.fill0 + 1.4, w('s19', '일페타바이트', 0.7) + 0.2);
     c.pbTag = c.fill1 - 0.1;
-    c.phone = c.s20.start - 0.1;                                     // 256 GB 표식
+    c.phone = Math.min(c.s20.start - 0.1, c.s19.end + 0.15, c.fill1 + 0.9);                                     // 256 GB 표식
     c.grid0 = w('s20', '스마트폰', 0.4); c.grid1 = Math.max(c.grid0 + 1.8, c.s20.end + 0.2);
     c.dim = c.s21.start;
     c.mark0 = w('s21', '백조', 0.25); c.mark1 = Math.max(c.mark0 + 1.4, w('s21', '작으니', 0.55));
@@ -266,14 +268,14 @@ let S3P;
 async function s3() { if (S3P === undefined) S3P = import('./scenes3d.mjs').catch(() => null); return S3P; }
 
 /** 흑백 단면을 그린다(3D 가 있으면 em, 없으면 임시 판). 돌려주는 값: {cleft:[x,y], pxPerNm}. */
-async function emSection(stage, t, k) {
-  const S3 = await s3();
+async function emSection(stage, t, k, drift = 0) {
+  const S3 = await s3(), scale = 0.9 * Math.pow(2.6 / 0.9, k) * (1 + 0.05 * drift);   // 줌이 끝난 뒤에도 아주 천천히 다가감(멈춘 화면 없이)
   if (S3 && typeof S3.em === 'function') {
-    const r = await S3.em(stage, t, k);
+    const r = await S3.em(stage, t, k, {scale});
     if (r && r.anchors && r.anchors.cleft && r.pxPerNm) return {cleft: r.anchors.cleft.slice(0, 2), gapTop: r.anchors.gapTop?.slice(0, 2), gapBot: r.anchors.gapBot?.slice(0, 2), pxPerNm: r.pxPerNm, real: true};
-    return {cleft: [540, 864], pxPerNm: 0.9 * Math.pow(2.6 / 0.9, k), real: true};
+    return {cleft: [540, 864], pxPerNm: scale, real: true};
   }
-  const P = 0.9 * Math.pow(2.6 / 0.9, k);
+  const P = scale;
   emFallback(stage, 540, 864, P);
   return {cleft: [540, 864], pxPerNm: P, real: false};
 }
@@ -313,14 +315,18 @@ async function origin(stage, t, p, ctx) {
   const C = [540, 864];
   const J = O.J[O.hero], tp = O.tips[O.hero];
   const ringC = [(J[0] + tp[0]) / 2, (J[1] + tp[1]) / 2];
-  const z2 = Math.pow(4000, k * 0.22);                      // 그림의 확대(고리 속으로 — 단면으로 넘겨주기 전까지)
-  const focus = [lerp(ringC[0], C[0], smooth(k / 0.6)), lerp(ringC[1], C[1], smooth(k / 0.6))];
-  const picA = fadeIn(t, T.start - 0.05, 0.6) * (1 - smooth((portal - 0.55) / 0.4));
+  const near = smooth((t - T.near0) / Math.max(0.5, T.zoom0 - T.near0));
+  const z2 = Math.pow(4000, k * 0.22) * (1 + 0.25 * near);                      // 그림의 확대(고리 속으로 — 단면으로 넘겨주기 전까지)
+  const fq = Math.max(smooth(k / 0.6), 0.25 * near);
+  const focus = [lerp(ringC[0], C[0], fq), lerp(ringC[1], C[1], fq)];
+  const picA = fadeIn(t, T.start - 0.05, 0.3) * (1 - smooth((portal - 0.55) / 0.4));
   // ---- 2D 세포 그림 ----
   let sepQ = [0, 0, 0, 0];
   if (picA > 0.01) {
     c.save(); c.globalAlpha *= picA;
     c.translate(focus[0], focus[1]); c.scale(z2, z2); c.translate(-ringC[0], -ringC[1]);
+    const rv = easeInOut((t - T.reveal0) / (T.reveal1 - T.reveal0));
+    if (rv < 1) { const R = lerp(60, 760, rv); c.beginPath(); c.arc(O.PRE[0], O.PRE[1], R, 0, TAU); c.moveTo(O.POST[0] + R, O.POST[1]); c.arc(O.POST[0], O.POST[1], R, 0, TAU); c.clip(); }
     ({sepQ} = originCells(stage, t, T));
     // 신호: 축삭을 따라 내려와 → 틈을 건너고 → 받는 세포의 가지를 따라
     const u1 = (t - T.sigStart) / (T.sigArrive - T.sigStart);
@@ -348,7 +354,7 @@ async function origin(stage, t, p, ctx) {
   if (portal > 0.001) {
     const R0 = 36 * z2, R = lerp(R0, 1250, Math.pow(portal, 1.6));
     c.save(); c.beginPath(); c.arc(focus[0], focus[1], R, 0, TAU); c.clip();
-    em = await emSection(stage, t, k);
+    em = await emSection(stage, t, k, Math.max(0, t - T.zoom1));
     c.restore();
     if (portal < 0.98) withAlpha(c, 1 - portal, () => ring(c, focus[0], focus[1], R, PAL.warmHi, 3));
   }
@@ -391,7 +397,7 @@ async function origin(stage, t, p, ctx) {
 }
 
 /** 줌 자: 고정된 길이(720 px)의 자가 나타내는 길이 = 80,000 nm / 배율. 끝나면 틈 위로 내려앉아 20 nm 자가 된다. */
-const RUL = {x0: 180, x1: 900, y: 1150};
+const RUL = {x0: 180, x1: 900, y: 1176};
 function fmtLen(nm) {
   if (nm >= 50000) return `${(nm / 1e6).toFixed(2)} mm`;
   if (nm >= 1000) return `${nm >= 10000 ? Math.round(nm / 1000) : (nm / 1000).toFixed(1)} µm`;
@@ -424,8 +430,11 @@ function zoomRuler(stage, t, k, T, a, em) {
       if (gap > 0.01) uText(stage, '틈의 너비', (RUL.x0 + RUL.x1) / 2, RUL.y + 36, {size: 26, weight: 500, color: PAL.muted, align: 'center', alpha: gap, ...so});
     });
     // 자의 몸(양 끝 꺾쇠) — 내려앉으면 세로 꺾쇠
-    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, h = lerp(14, 12, land);
-    line(c, [[A[0] + nx * h, A[1] + ny * h], A, B, [B[0] + nx * h, B[1] + ny * h]], PAL.ink, 3.5);
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, h = lerp(14, -26, land);
+    if (land > 0.3) withAlpha(c, smooth((land - 0.3) / 0.7) * 0.7, () => {   // 두 막의 바깥면을 따라 가는 점선(틈의 위아래 경계)
+      line(c, [[A[0], A[1]], [A[0] + 300, A[1]]], PAL.warmHi, 2, {dash: [6, 6]}); line(c, [[B[0], B[1]], [B[0] + 300, B[1]]], PAL.warmHi, 2, {dash: [6, 6]});
+    });
+    line(c, [[A[0] + nx * h, A[1] + ny * h], A, B, [B[0] + nx * h, B[1] + ny * h]], mix(PAL.ink, PAL.warmHi, land), lerp(3.5, 4.5, land));
     if (land > 0.01) {
       // 틈 위의 20 nm: 큰 숫자
       const na = smooth((land - 0.5) / 0.5), my = (bTop + bBot) / 2, ny0 = my + 150;
@@ -533,11 +542,12 @@ function count(stage, t, p, ctx) {
   }
   // 큰 숫자: 신경세포 860억 → 시냅스 100조+
   const bnA = fadeOut(t, T.s07.start - 0.2, 0.4);
-  const b1 = fadeIn(t, T.brain + 0.2, 0.4) * fadeOut(t, T.grid0, 0.3), b2 = fadeIn(t, T.grid0 + 0.3, 0.4);
+  const b1 = T.grid0 - T.brain > 1.4 ? fadeIn(t, T.brain + 0.2, 0.4) * fadeOut(t, T.grid0, 0.3) : 0, b2 = fadeIn(t, T.grid0 + 0.3, 0.4);
   if (b1 > 0.01) bigNumber(stage, '신경세포 860억', 540, 362, {alpha: b1 * bnA, size: 68, color: PAL.coolHi});
   if (b2 > 0.01) bigNumber(stage, '시냅스 100조+', 540, 362, {alpha: b2 * bnA, size: 68, sub: '100조 ÷ 860억 ≈ 1,160'});
   const la = fadeIn(t, T.out1 - 0.2, 0.4);
   label(stage, '세포 1개', N.cell[0], N.cell[1] + 58, {alpha: la * lerp(1, 0.55, dimQ), size: 28});
+  note(stage, '뇌 전체 860억 개', N.cell[0], N.cell[1] + 96, {alpha: la * lerp(1, 0.55, dimQ), size: 24});
   label(stage, '시냅스 약 1,160개', 540 + 66, 1150, {alpha: fadeIn(t, T.grid1 - 0.4, 0.4) * fadeOut(t, T.num - 0.3, 0.4), size: 30, color: PAL.warmHi});
   // s07: 세포를 '잇는' 시냅스 — 세포 점에서 격자로 가는 가는 선이 차례로 뻗는다
   const lk = (t - T.link) / 0.8;
@@ -572,7 +582,7 @@ function count(stage, t, p, ctx) {
 // capacity — 세기는 몇 단계인가, 그래서 용량은
 // =====================================================================================================
 const NLEV = 26, VOL = 60;
-const levelD = L => 54 * Math.pow(VOL, (L - (NLEV - 1)) / (3 * (NLEV - 1)));   // 지름: 부피 60배를 등비로 26단계(가장 큰 것 54 px)
+const levelD = L => 60 * Math.pow(VOL, (L - (NLEV - 1)) / (3 * (NLEV - 1)));   // 지름: 부피 60배를 등비로 26단계(가장 큰 것 54 px)
 const CAP = (() => {
   // 등각 상자 6 × 6 × 5 µm, 1 µm = 46 px
   const U = 52, BX = 6, BZ = 6, BY = 5, O0 = [540, 730];
@@ -710,6 +720,9 @@ function capacity(stage, t, p, ctx) {
         c.restore();
       }
     });
+    // 막대의 값(큰 숫자 — 계기의 읽음). s20 의 큰 숫자가 나오면 물러난다
+    const rv = fadeIn(t, T.fill1 - 0.15, 0.35) * fadeOut(t, T.grid0, 0.3);   // 차오르는 동안의 중간값은 쓰지 않는다(새 숫자 금지)
+    if (rv > 0.01) bigNumber(stage, '약 1 PB', 540, 800, {alpha: rv, size: 84, sub: '연구진의 어림'});
     // 끝점(계기 끝점 — lit). 어림의 띠가 되면 좌우로 번진 흐린 끝
     if (fq > 0) {
       const xe = barX(lb), blur = bandQ;
@@ -718,9 +731,9 @@ function capacity(stage, t, p, ctx) {
     }
     // 이름표: 연구진의 어림 · 약 1 PB (위), 100조 개로 잡으면 · 약 60 TB (아래), 어림값(띠)
     const pbA = fadeIn(t, T.pbTag, 0.4) * barA;
-    if (pbA > 0.01) tag(stage, '연구진의 어림 · 약 1 PB', barX(PB), BAR.y - BAR.h / 2 - 4, 930, BAR.y - 108, {alpha: pbA, align: 'right', color: PAL.warmHi, size: 30});
+    if (pbA > 0.01) tag(stage, '연구진의 어림 · 약 1 PB', barX(PB), BAR.y - BAR.h / 2 - 4, barX(PB) - 14, BAR.y - 106, {alpha: pbA, align: 'right', color: PAL.warmHi, size: 30});
     const tbA = smooth(mq / 0.4) * barA;
-    if (tbA > 0.01) tag(stage, '시냅스 100조 개로 잡으면 · 약 60 TB', barX(m2), BAR.y + BAR.h / 2 + 4, 540, BAR.y + 104, {alpha: tbA, align: 'center', color: PAL.coolHi, size: 30});
+    if (tbA > 0.01) tag(stage, '시냅스 100조 개로 잡으면 · 약 60 TB', barX(m2), BAR.y + BAR.h / 2 + 4, barX(m2) - 6, BAR.y + 104, {alpha: tbA, align: 'right', color: PAL.coolHi, size: 30});
     if (bandQ > 0.01) withAlpha(c, bandQ * barA, () => {
       const xa = barX(TB60), xb = barX(PB), y = BAR.y - BAR.h / 2 - 18;
       line(c, [[xa, y + 8], [xa, y], [xb, y], [xb, y + 8]], PAL.ink, 2.5);
