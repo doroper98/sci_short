@@ -1,0 +1,29 @@
+{
+  "file": "constellation-drift.hdr.mp4",
+  "bytes": 18484604,
+  "sha256": "2c86dfb5143f0ef76437908144cda5dad0c7e6e04980f89b067f6f39eab8bfe3",
+  "created": "2026-12-03T16:25:52+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 167.603,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 5028,
+  "lit_frames": 5025,
+  "sdr_white_code": 573,
+  "peak_code": 738,
+  "peak_nits_estimate": 1175,
+  "encode_seconds": 284.0,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
