@@ -1,0 +1,29 @@
+{
+  "file": "data-center.hdr.mp4",
+  "bytes": 15908756,
+  "sha256": "14a8479c11645b2157a3efc27627ff9c89dcc0d880e27bb8868722a0444241c0",
+  "created": "2026-12-03T12:16:46+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 166.376,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4991,
+  "lit_frames": 3900,
+  "sdr_white_code": 573,
+  "peak_code": 752,
+  "peak_nits_estimate": 1360,
+  "encode_seconds": 262.0,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
