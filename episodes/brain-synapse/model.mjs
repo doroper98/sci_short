@@ -45,7 +45,7 @@ export const G = {
   CUT_FAR: 460,
   // ---- v2-2 속의 자세한 것(모두 무광, z ≤ 0 쪽, 이름표 없음). 배치는 layout() 의 scaffold·filaments·tubules·struts.
   SCAFFOLD: {n: 220, r: [5, 9], y: [-18, -50], rmax: 150, zmax: -6, near: 26, seed: 80221},   // 받는 막 아래 단백질 층(수용체 밑이 더 빽빽)
-  FILAMENTS: {n: 28, nNeck: 16, r: 3.2, zmax: -8, seed: 80222},                              // 받는 쪽 속의 뼈대 섬유(일부는 목으로)
+  FILAMENTS: {n: 22, nNeck: 12, r: 2.8, zmax: -8, seed: 80222},                              // 받는 쪽 속의 뼈대 섬유(일부는 목으로). 시안에서 28·3.2 → 22·2.8(머리카락처럼 어수선해서)
   TUBULES: {n: 5, r: 6, y: [1700, 520], seed: 80223},                                         // 축삭 속의 긴 대롱
   STRUTS: {n: 16, r: 1.3, rr: [150, 185], zmax: -4, seed: 80224},                            // 틈을 가로지르는 가는 기둥
   VES_VAR: {r: 0.07, br: 0.06},                                                                // 주머니의 고르지 않음(반지름 ±7%, 밝기 ±6%)
@@ -212,7 +212,7 @@ function detailLayout(receptors) {
     const r = lerp(S.r[0], S.r[1], rs() ** 1.4), sx = 0.8 + 0.45 * rs(), sy = 0.62 + 0.3 * rs(), sz = 0.8 + 0.45 * rs();
     const x = (rs() * 2 - 1) * S.rmax, z = -rs() * S.rmax, yTop = -12 - r * sy;
     const y = lerp(Math.min(yTop, S.y[0]), S.y[1], rs() ** 1.6);   // 막 쪽에 몰림
-    if (Math.hypot(x, z) > S.rmax || z > S.zmax) continue;
+    if (Math.hypot(x, z) > S.rmax || z > S.zmax || z + r * Math.max(sx, sz) > -1) continue;   // 잘린 면에 걸치지 않게
     if (Math.hypot(x, z) + r > postInR(y) - 2) continue;
     const under = receptors.some(q => Math.hypot(q.x - x, q.z - z) < S.near);
     if (!under && rs() > 0.4) continue;
@@ -228,8 +228,8 @@ function detailLayout(receptors) {
     const a = Math.PI + (i + 0.5 + 0.6 * (rf() - 0.5)) / F.n * Math.PI, rho0 = 30 + 110 * Math.sqrt(rf());
     const p0 = [rho0 * Math.cos(a), -46 - 10 * rf(), Math.min(F.zmax - F.r, rho0 * Math.sin(a))];
     let p3;
-    if (neck) { const b = Math.PI + rf() * Math.PI, rr = 10 + 32 * Math.sqrt(rf()); p3 = [rr * Math.cos(b), -560 - 160 * rf(), Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }
-    else { const b = a + (rf() - 0.5) * 1.2, y = -150 - 140 * rf(), rr = (postInR(y) - 30) * (0.25 + 0.6 * rf()); p3 = [rr * Math.cos(b), y, Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }
+    if (neck) { const b = Math.PI + rf() * Math.PI, rr = 14 + 40 * Math.sqrt(rf()); p3 = [rr * Math.cos(b), -640 - 200 * rf(), Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }
+    else { const b = a + (rf() - 0.5) * 1.2, y = -90 - 170 * rf(), rr = postInR(y) - F.r - 3; p3 = [rr * Math.cos(b), y, Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }   // 머리 속 섬유는 벽에 가 닿는다
     const pts = [p0];
     const nMid = neck ? 4 : 2;
     for (let j = 1; j <= nMid; j++) {

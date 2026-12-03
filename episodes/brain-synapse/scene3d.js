@@ -25,13 +25,15 @@ export const PAL = {
   postOut: '#56779A', postIn: '#35506C', postSec: '#8FAAC6',
   ves: '#D9B08C', vesSec: '#EBD0B4', vesIn: '#8A6048',
   ca: '#D8C6B0', rec: '#B7C3CF', mito: '#7E5248', mitoSec: '#A87A6C',
-  scaffold: '#4A6684', scaffoldSec: '#7F98B2', filament: '#6F8FB0', tubule: '#8A5A46', tubuleSec: '#B0806A', strut: '#9A9088',   // v2-2
+  scaffold: '#4F6C8B', scaffoldSec: '#7F98B2', filament: '#55708E', tubule: '#74493A', tubuleSec: '#9C705C', strut: '#9A9088',   // v2-2
   nt: '#FFB347', ion: '#8FD6FF', glow: '#FFC670', fog: '#1C1B1F',
 };
 const LIGHT = {sky: 0.62, ground: 0.24, dif: 0.66, wrap: 0.30, rim: 0.62, dir: new THREE.Vector3(-0.45, 0.75, 0.50).normalize(),
   fogNear: -120, fogFar: 1000, fogMax: 0.78, glowK: 0.42, maskK: 0.6, cleftAo: 0.5, postK: 0.55, secGlow: 0.75,
   // v2-3: 속을 향한 면이 받는 막 빛(받는 쪽 0.12 → 0.55, 깊이 320 nm 로 감쇠), 단백질 층·섬유는 그 0.6배. 그릇 명암·붙은 주머니 그늘.
-  preInK: 0.12, postInK: 0.55, detailInK: 0.33, inDepth: 320, outDepth: 600, backK: 0.70, shadowR: 30, shadowK: 0.75, maxCol: 240 / 255};
+  preInK: 0.12, postInK: 0.55, detailInK: 0.33, inDepth: 320, outDepth: 600, backK: 0.55, shadowR: 30, shadowK: 0.75, maxCol: 240 / 255,
+  // 받는 쪽 막 빛은 더하지 않고 따뜻한 색 쪽으로 섞는다(파란 면에 난색을 더하면 흰색·회색이 되어 '따뜻하게'로 읽히지 않는다)
+  warmTone: 0.74, warmMixIn: 1.6, warmMixOut: 0.8, depthAo: 0.62};
 
 // ---------------------------------------------------------------- 재질
 const U = {   // 모든 재질이 같은 객체를 나눠 쓴다
@@ -39,7 +41,7 @@ const U = {   // 모든 재질이 같은 객체를 나눠 쓴다
   uCamDist: {value: 1000}, uSky: {value: LIGHT.sky}, uGround: {value: LIGHT.ground}, uDif: {value: LIGHT.dif}, uWrap: {value: LIGHT.wrap}, uRim: {value: LIGHT.rim},
   uLight: {value: LIGHT.dir}, uGlowColor: {value: hex(PAL.glow)}, uGlowK: {value: LIGHT.glowK}, uMaskK: {value: LIGHT.maskK},
   uPores: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uShadow: {value: Array.from({length: 10}, () => new THREE.Vector4())},
-  uInDepth: {value: LIGHT.inDepth}, uBackK: {value: LIGHT.backK}, uMaxCol: {value: LIGHT.maxCol}, uGrow: {value: 0}, uPreGlow: {value: 0}, uPreFront: {value: -100}, uPostGlow: {value: 0}, uCleftAo: {value: LIGHT.cleftAo},
+  uBackK: {value: LIGHT.backK}, uMaxCol: {value: LIGHT.maxCol}, uWarmTone: {value: LIGHT.warmTone}, uDepthAo: {value: LIGHT.depthAo}, uGrow: {value: 0}, uPreGlow: {value: 0}, uPreFront: {value: -100}, uPostGlow: {value: 0}, uCleftAo: {value: LIGHT.cleftAo},
 };
 // 명암·안개·막 빛은 정점에서 계산한다(SwiftShader 에서는 조각 셰이더의 계산이 그리기 시간의 큰 몫이다). 면이 촘촘해 무광 명암에는 충분하다.
 const VS = `
@@ -49,7 +51,7 @@ uniform vec3 uFog;
 uniform vec3 uColor;
 #else
 uniform vec3 uAlbedo, uSection, uLight, uGlowColor;
-uniform float uAo, uSky, uGround, uDif, uWrap, uRim, uGlowK, uMaskK, uPreGlow, uPreFront, uPostGlow, uCleftAo, uInK, uInDepth, uBackK, uMaxCol;
+uniform float uAo, uSky, uGround, uDif, uWrap, uRim, uGlowK, uMaskK, uPreGlow, uPreFront, uPostGlow, uCleftAo, uInK, uInDepth, uBackK, uMaxCol, uWarmTone, uWarmMix, uDepthAo;
 #endif
 varying vec3 vW; varying vec3 vCol; varying vec3 vSec; varying float vGlowM; varying float vGlowS;
 #ifdef INST_AO
@@ -101,12 +103,15 @@ void main() {
   { float back = smoothstep(0.15, 0.95, -wp.z / max(length(wp.xz), 1.0));
     ao *= mix(1.0, uBackK, back);
 #ifdef PREGLOW
-    ao *= mix(1.22, 0.80, smoothstep(30.0, 430.0, wp.y));
+    ao *= mix(1.30, 0.75, smoothstep(30.0, 430.0, wp.y));
 #endif
 #ifdef POSTGLOW
-    ao *= mix(1.25, 0.62, smoothstep(-30.0, -560.0, wp.y));
+    ao *= mix(1.35, 0.55, smoothstep(-30.0, -560.0, wp.y));
 #endif
   }
+#endif
+#ifdef DEPTH_AO
+  ao *= mix(1.0, uDepthAo, smoothstep(10.0, 170.0, -wp.z));   // 속의 것: 잘린 면에서 멀수록(깊을수록) 어둡게
 #endif
 #ifdef CLEFT_AO
   // 틈 안쪽(막과 막이 마주 보는 좁은 곳)은 빛이 덜 든다 — 틈이 어두운 띠로 읽히게
@@ -122,8 +127,18 @@ void main() {
   glow = min(1.2, uPostGlow) * exp(-pd / 600.0);
   gIn = min(1.2, uPostGlow) * exp(-pd / uInDepth) * uInK;   // v2-3: 받는 쪽 속이 EPSP 에 따라 따뜻하게(깊을수록 빨리 잦아듦)
 #endif
-  vCol = min(mix(uAlbedo * uDim * (amb + uDif * dif) * rim * ao + uGlowColor * gIn * uGlowK, uFog, fog), vec3(uMaxCol));
-  vSec = min(mix(uSection * uDim + uGlowColor * glow * uGlowK * 0.75, uFog, fog), vec3(uMaxCol));
+  float shade = amb + uDif * dif;
+  vec3 base = uAlbedo * uDim * shade * rim * ao;
+#ifdef POSTGLOW
+  vec3 warm = uGlowColor * uWarmTone * uDim * (0.5 + 0.42 * shade) * rim * mix(1.0, ao, 0.5);
+  vec3 lit = mix(base, warm, clamp(gIn * uWarmMix, 0.0, 0.9));
+  vec3 sec = mix(uSection * uDim, uGlowColor * uWarmTone * 1.12 * uDim, clamp(glow * uWarmMix * 0.85, 0.0, 0.9));
+#else
+  vec3 lit = base + uGlowColor * gIn * uGlowK;
+  vec3 sec = uSection * uDim + uGlowColor * glow * uGlowK * 0.75;
+#endif
+  vCol = min(mix(lit, uFog, fog), vec3(uMaxCol));
+  vSec = min(mix(sec, uFog, fog), vec3(uMaxCol));
   vGlowM = clamp(gIn * uMaskK * (1.0 - fog), 0.0, 1.0);          // 빛 지도도 화면과 같은 비율(속을 향한 면은 조금만)
   vGlowS = clamp(glow * 0.75 * uMaskK * (1.0 - fog), 0.0, 1.0);
 #endif
@@ -173,7 +188,8 @@ function reg(group, m) { (groups[group] ||= []).push(m); m.userData.group = grou
 function matte(group, {albedo, section = albedo, ao = 1, inK = 1, defines = {}}) {
   if (defines.INNER && inK === 1) inK = defines.POSTGLOW ? LIGHT.postInK : LIGHT.preInK;
   return reg(group, new THREE.ShaderMaterial({
-    uniforms: {...U, uAlbedo: {value: hex(albedo)}, uSection: {value: hex(section)}, uAo: {value: ao}, uDim: {value: 1}, uInK: {value: inK}},
+    uniforms: {...U, uAlbedo: {value: hex(albedo)}, uSection: {value: hex(section)}, uAo: {value: ao}, uDim: {value: 1}, uInK: {value: inK},
+      uInDepth: {value: inK === 1 ? LIGHT.outDepth : LIGHT.inDepth}, uWarmMix: {value: inK === 1 ? LIGHT.warmMixOut : LIGHT.warmMixIn}},
     vertexShader: VS, fragmentShader: FS, defines, side: THREE.DoubleSide, extensions: {clipCullDistance: true},
   }));
 }
@@ -305,7 +321,7 @@ function merge(list) {
   g.computeVertexNormals();
   const n = L.scaffold.length;
   g.setAttribute('aAo', new THREE.InstancedBufferAttribute(new Float32Array(n), 1));
-  const mesh = new THREE.InstancedMesh(g, matte('scaffold', {albedo: PAL.scaffold, section: PAL.scaffoldSec, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1, INST_AO: 1}}), n);
+  const mesh = new THREE.InstancedMesh(g, matte('scaffold', {albedo: PAL.scaffold, section: PAL.scaffoldSec, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1, INST_AO: 1, DEPTH_AO: 1}}), n);
   const eu = new THREE.Euler(), qq = new THREE.Quaternion(), mm = new THREE.Matrix4();
   L.scaffold.forEach((b, i) => {
     eu.set(b.rot[0], b.rot[1], b.rot[2]); qq.setFromEuler(eu);
@@ -318,14 +334,13 @@ function merge(list) {
 {
   const parts = L.filaments.map(f => {
     const curve = new THREE.CatmullRomCurve3(f.pts.map(p => new THREE.Vector3(...p)), false, 'centripetal');
-    const ts = f.neck ? 28 : 16, g = new THREE.TubeGeometry(curve, ts, f.r, 6, false), P = g.attributes.position;
-    for (let i = 0; i <= ts; i++) {
-      const t = i / ts, c = curve.getPointAt(t), k = Math.min(1, 0.25 + 0.75 * M.smoothstep(0, 0.07, t), 0.25 + 0.75 * M.smoothstep(1, 0.93, t));
-      for (let j = 0; j <= 6; j++) { const v = i * 7 + j; P.setXYZ(v, c.x + (P.getX(v) - c.x) * k, c.y + (P.getY(v) - c.y) * k, c.z + (P.getZ(v) - c.z) * k); }
-    }
-    return g;
-  });
-  add(merge(parts), matte('filaments', {albedo: PAL.filament, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1}}), scene, 3);
+    const ts = f.neck ? 28 : 16, g = new THREE.TubeGeometry(curve, ts, f.r, 6, false);
+    const caps = [0, 1].map(t => { const c = curve.getPointAt(t), s = new THREE.SphereGeometry(f.r, 6, 4); s.translate(c.x, c.y, c.z); return s; });   // 끝을 둥글게 닫는다
+    return [g, ...caps];
+  }).flat();
+  const fm = matte('filaments', {albedo: PAL.filament, ao: 0.85, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1, DEPTH_AO: 1}});
+  fm.uniforms.uDepthAo = {value: 0.82};   // 섬유는 깊어도 덜 어둡게(검은 실처럼 보이지 않게)
+  add(merge(parts), fm, scene, 3);
 }
 // 축삭 속의 긴 대롱(곧게)
 {

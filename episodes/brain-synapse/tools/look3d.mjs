@@ -20,7 +20,7 @@ export const CAM = {
   mid: {target: [20, 0, 0], az: -24, el: 15, scale: 1.5, cx: 540, cy: 860},
   zoom: {target: [40, 6, 0], az: -16, el: 13, scale: 3.2, cx: 540, cy: 1090},     // 틈이 화면 세로 약 57%
   recv: {target: [30, -14, 0], az: -16, el: 13, scale: 4.2, cx: 540, cy: 731},     // 틈이 화면 세로 약 35%
-  top: {target: [10, -8, -70], az: -20, el: 34, scale: 2.4, cx: 540, cy: 900},
+  top: {target: [10, -10, -90], az: -20, el: 34, scale: 2.4, cx: 540, cy: 680},
   hook: {target: [0, 0, 0], az: -12, el: 13, scale: 1.0, cx: 540, cy: 1000},
 };
 export const HIDE_PRE = ['pre', 'vesicles', 'channels', 'mito', 'nt', 'ca', 'tubules', 'struts'];
