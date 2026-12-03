@@ -11,9 +11,12 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(k);
 const cacheDir = path.resolve(opt('--cache', DEFAULT_CACHE));
 
 if (argv[0] === '--worker') {   // 자식: 받은 목록을 차례로 굽는다
-  const list = JSON.parse(fs.readFileSync(argv[1], 'utf8')), R = await open3d({cacheDir});
-  let n = 0;
-  for (const p of list) { await R.frame(p); n++; if (n % 10 === 0 || n === list.length) process.stdout.write(`${n}\n`); }
+  const list = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+  let R = await open3d({cacheDir}), n = 0;
+  for (const p of list) {
+    try { await R.frame(p); }
+    catch (e) { console.error(`[bake3d] 다시 시도(브라우저를 새로 띄움): ${e.message.split('\n')[0]}`); await R.close().catch(() => {}); R = await open3d({cacheDir}); await R.frame(p); }   // 드물게 페이지의 fetch 가 끊긴다
+    n++; if (n % 10 === 0 || n === list.length) process.stdout.write(`${n}\n`); }
   await R.close();
   process.exit(0);
 }
