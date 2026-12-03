@@ -114,9 +114,11 @@ export function posterTitle(stage, q) {
   const c = stage.ctx, yTop = POSTER.qy - 90, yBot = POSTER.ay + POSTER.AS * 0.45 + 30;
   if (q < 1) unlitRect(stage, 0, 80, W, yBot - 80, 1);
   if (q < 1) withAlpha(c, 1 - q, () => midBand(c, yTop, yBot, 0.6));
-  const sh = 'rgba(0,0,0,0.92)', s1 = lerp(POSTER.QS, 46, q), LH = POSTER.QS * 1.3 * (1 - smooth((q - 0.3) / 0.7));
-  if (q <= 0.55) POSTER.q.forEach((s, i) => stage.text(s, 540, lerp(POSTER.qy + i * LH, 228, q), {role: 'display', weight: 700, size: s1, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22}));
-  else withAlpha(c, 1 - smooth((q - 0.55) / 0.45), () => stage.text(POSTER.q.join(' '), 540, lerp(POSTER.qy, 228, q), {role: 'display', weight: 700, size: s1, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22, maxWidth: 960}));
+  // 두 줄은 줄 간격을 그대로 둔 채 사라지고(q 0.05~0.45), 한 줄로 이은 물음이 머리글 자리(y 228, 52 px)에 나타난다(q 0.40~0.70).
+  // 두 줄을 한 줄로 '접으면' 접히는 동안 글자가 겹쳐 보인다(62번에서 그랬다) — 겹치지 않게 서로 넘긴다. 뒤는 장면 모음의 머리글이 같은 글·같은 자리로 이어받는다.
+  const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), aOne = smooth((q - 0.4) / 0.3);
+  if (aTwo > 0.01) withAlpha(c, aTwo, () => POSTER.q.forEach((s, i) => stage.text(s, 540, POSTER.qy + i * POSTER.QS * 1.3 - 24 * q, {role: 'display', weight: 700, size: POSTER.QS, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22})));
+  if (aOne > 0.01 && q < 1) withAlpha(c, aOne, () => stage.text(POSTER.q.join(' '), 540, 228, {role: 'display', weight: 700, size: 52, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
   const sa = lerp(POSTER.AS, 40, q);
   withAlpha(c, 1 - smooth(q / 0.6), () => stage.text(POSTER.a, 540, lerp(POSTER.ay, 300, q), {role: 'display', weight: 700, size: sa, color: PAL.warm, align: 'center', shadow: sh, shadowBlur: 28, tracking: -0.02 * sa}));
 }
