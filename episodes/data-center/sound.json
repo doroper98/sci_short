@@ -1,0 +1,945 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 model.mjs 의 같은 시계(plan)로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 모두 700 Hz 아래.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "power_on",
+   "at": 0.02,
+   "kind": "swell",
+   "params": {
+    "dur": 1.4,
+    "freqs": [
+     98,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -21
+   },
+   "means": "전기가 들어옴(첫 소리 0.3초 안)"
+  },
+  {
+   "id": "power_tick",
+   "at": 0.02,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "전원"
+  },
+  {
+   "id": "heat_up",
+   "at": 0.3,
+   "kind": "swell",
+   "params": {
+    "dur": 1.8,
+    "freqs": [
+     110,
+     165
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -25
+   },
+   "means": "홀의 공기가 열로 차오름"
+  },
+  {
+   "id": "rewind",
+   "at": 3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 460,
+    "f_end": 150,
+    "gain_db": -28
+   },
+   "means": "되감기"
+  },
+  {
+   "id": "zoom_out",
+   "at": 6.945,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5999999999999996,
+    "f_start": 420,
+    "f_end": 160,
+    "gain_db": -30
+   },
+   "means": "건물로 물러남"
+  },
+  {
+   "id": "calc",
+   "at": 11.734,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "계산"
+  },
+  {
+   "id": "store",
+   "at": 12.635,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "저장"
+  },
+  {
+   "id": "trade",
+   "at": 13.596,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "주고받기"
+  },
+  {
+   "id": "eniac_kw",
+   "at": 21.751,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.8,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -24
+   },
+   "means": "에니악 150 kW"
+  },
+  {
+   "id": "zoom_chip",
+   "at": 24.867,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1999999999999993,
+    "f_start": 180,
+    "f_end": 520,
+    "gain_db": -30
+   },
+   "means": "칩으로 확대"
+  },
+  {
+   "id": "switching",
+   "at": 25.8,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      14.478,
+      1
+     ],
+     [
+      15.078,
+      0
+     ]
+    ],
+    "low": 220,
+    "high": 600,
+    "gain_db": -33
+   },
+   "means": "스위치가 켜지고 꺼지는 바탕(표본 아님)"
+  },
+  {
+   "id": "current",
+   "at": 28.323,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "전류"
+  },
+  {
+   "id": "heat_chip",
+   "at": 30.846,
+   "kind": "swell",
+   "params": {
+    "dur": 1.4,
+    "freqs": [
+     110,
+     165
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -25
+   },
+   "means": "열이 됨"
+  },
+  {
+   "id": "signal",
+   "at": 34.714,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "아주 약한 빛 신호"
+  },
+  {
+   "id": "equal",
+   "at": 37.961,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "들어간 전기 ≈ 나온 열"
+  },
+  {
+   "id": "zoom_back",
+   "at": 40.878,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2999999999999972,
+    "f_start": 520,
+    "f_end": 180,
+    "gain_db": -30
+   },
+   "means": "홀로 돌아옴"
+  },
+  {
+   "id": "vent",
+   "at": 47.166,
+   "kind": "swell",
+   "params": {
+    "dur": 1.6,
+    "freqs": [
+     98,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -25
+   },
+   "means": "열을 밖으로"
+  },
+  {
+   "id": "zoom_rack",
+   "at": 50.22,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2999999999999972,
+    "f_start": 180,
+    "f_end": 520,
+    "gain_db": -30
+   },
+   "means": "랙으로 확대"
+  },
+  {
+   "id": "one_u",
+   "at": 53.924,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "한 칸"
+  },
+  {
+   "id": "slot_01",
+   "at": 56.331,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_03",
+   "at": 56.508,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_05",
+   "at": 56.684,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_07",
+   "at": 56.861,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_09",
+   "at": 57.037,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_11",
+   "at": 57.214,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_13",
+   "at": 57.39,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_15",
+   "at": 57.567,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_17",
+   "at": 57.744,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_19",
+   "at": 57.92,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_21",
+   "at": 58.097,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_23",
+   "at": 58.273,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_25",
+   "at": 58.45,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "slot_27",
+   "at": 58.626,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "서버가 칸에 꽂힘"
+  },
+  {
+   "id": "net",
+   "at": 59.829,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "통신 장비"
+  },
+  {
+   "id": "fiber",
+   "at": 62.413,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -25
+   },
+   "means": "광케이블 빛 신호"
+  },
+  {
+   "id": "substation",
+   "at": 68,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 0.7,
+    "attack": 0.03,
+    "release": 0.35,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "변전 설비"
+  },
+  {
+   "id": "ups",
+   "at": 72.07,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "배터리"
+  },
+  {
+   "id": "rack_in",
+   "at": 73.132,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "랙으로 들어옴"
+  },
+  {
+   "id": "kw_avg",
+   "at": 74.86,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.5,
+    "attack": 0.03,
+    "release": 0.25,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "보통 랙 kW"
+  },
+  {
+   "id": "kw_ai",
+   "at": 77.543,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.8,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -23
+   },
+   "means": "인공지능 랙 120 kW"
+  },
+  {
+   "id": "kw_eniac",
+   "at": 79.888,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.8,
+    "attack": 0.03,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -23
+   },
+   "means": "에니악 150 kW"
+  },
+  {
+   "id": "airflow",
+   "at": 83.44,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      23.392000000000003,
+      1
+     ],
+     [
+      23.992000000000004,
+      0
+     ]
+    ],
+    "low": 120,
+    "high": 450,
+    "gain_db": -31
+   },
+   "means": "공기 흐름(설명용 바탕)"
+  },
+  {
+   "id": "flip",
+   "at": 94.083,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4000000000000057,
+    "f_start": 300,
+    "f_end": 180,
+    "gain_db": -28
+   },
+   "means": "랙이 돌아 마주 봄"
+  },
+  {
+   "id": "cold_aisle",
+   "at": 96.008,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "찬 통로"
+  },
+  {
+   "id": "hot_aisle",
+   "at": 96.97,
+   "kind": "tick",
+   "params": {
+    "freq": 250,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "뜨거운 통로"
+  },
+  {
+   "id": "crah",
+   "at": 101.944,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "냉각기"
+  },
+  {
+   "id": "pour",
+   "at": 109.384,
+   "kind": "swell",
+   "params": {
+    "dur": 3.7299999999999898,
+    "freqs": [
+     98,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -27
+   },
+   "means": "같은 열을 붓는다"
+  },
+  {
+   "id": "ratio",
+   "at": 111.33,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "물의 3,509배"
+  },
+  {
+   "id": "plate_on",
+   "at": 119.612,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "냉각판이 붙음"
+  },
+  {
+   "id": "water",
+   "at": 119.856,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      1.88599999999999,
+      1
+     ],
+     [
+      2.48599999999999,
+      0
+     ]
+    ],
+    "low": 150,
+    "high": 500,
+    "gain_db": -31
+   },
+   "means": "물이 흘러 열을 실어 감"
+  },
+  {
+   "id": "total",
+   "at": 123.69,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.7,
+    "attack": 0.03,
+    "release": 0.35,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -26
+   },
+   "means": "전체 전기"
+  },
+  {
+   "id": "it",
+   "at": 125.715,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "IT 장비 몫"
+  },
+  {
+   "id": "divide",
+   "at": 127.038,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -23
+   },
+   "means": "나눗셈"
+  },
+  {
+   "id": "pue",
+   "at": 128.221,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "PUE"
+  },
+  {
+   "id": "one",
+   "at": 130.741,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "click": 0.1,
+    "gain_db": -24
+   },
+   "means": "값 1"
+  },
+  {
+   "id": "avg",
+   "at": 135.291,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 0.6,
+    "attack": 0.03,
+    "release": 0.3,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -25
+   },
+   "means": "세계 평균 약 1.5"
+  },
+  {
+   "id": "outside",
+   "at": 141.681,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3000000000000114,
+    "f_start": 400,
+    "f_end": 160,
+    "gain_db": -28
+   },
+   "means": "바깥 공기가 들어옴"
+  },
+  {
+   "id": "chiller_rest",
+   "at": 141.681,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "glide_to": 110,
+    "dur": 1.3,
+    "attack": 0.1,
+    "release": 0.4,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "냉동기가 쉼"
+  },
+  {
+   "id": "send",
+   "at": 149.404,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -22
+   },
+   "means": "빛 보냄"
+  },
+  {
+   "id": "arrive",
+   "at": 150.904,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "1,000 km 에 닿음"
+  },
+  {
+   "id": "return",
+   "at": 152.404,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -22
+   },
+   "means": "돌아옴(실제 약 0.01초)"
+  },
+  {
+   "id": "send_2",
+   "at": 153.004,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 보냄"
+  },
+  {
+   "id": "arrive_2",
+   "at": 154.504,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -27
+   },
+   "means": "1,000 km 에 닿음"
+  },
+  {
+   "id": "return_2",
+   "at": 156.004,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -26
+   },
+   "means": "돌아옴(실제 약 0.01초)"
+  },
+  {
+   "id": "send_3",
+   "at": 156.604,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.04,
+    "click": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 보냄"
+  },
+  {
+   "id": "close",
+   "at": 157.634,
+   "kind": "swell",
+   "params": {
+    "dur": 2,
+    "freqs": [
+     98,
+     147
+    ],
+    "attack": 0.4,
+    "cutoff": 600,
+    "gain_db": -27
+   },
+   "means": "전기 → 계산 → 열을 밖으로"
+  }
+ ]
+}

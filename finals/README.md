@@ -57,6 +57,7 @@
 | 27 | 예인 소나 — 긴 줄로 바닷속 소리를 듣는 법 | 149.2초 | [27-towed-array-sonar/](27-towed-array-sonar/) | [upload.md](27-towed-array-sonar/upload.md) | 2026-11-19 |
 | 28 | 밀물과 썰물 — 달은 가까운 쪽을 더 세게, 먼 쪽을 더 약하게 당긴다 | 173.8초 | [28-tides/](28-tides/) | [upload.md](28-tides/upload.md) | 2026-11-19 |
 | 29 | 핵분열과 핵융합 — 쪼개도 합쳐도 에너지가 나오는 까닭 | 165.4초 | [29-fission-fusion/](29-fission-fusion/) | [upload.md](29-fission-fusion/upload.md) | 2026-11-19 |
+| 30 | 데이터 센터는 무슨 일을 할까 — 전기로 계산하고, 생긴 열을 밖으로 | 166.4초 | [30-data-center/](30-data-center/) | [upload.md](30-data-center/upload.md) | 2026-12-03 |
 | 31 | 로켓은 어떻게 돌아올까 — 저궤도와 재사용 로켓 | 156.5초 | [31-reusable-rocket/](31-reusable-rocket/) | [upload.md](31-reusable-rocket/upload.md) | 2026-11-19 |
 | 32 | 레이더 — 전파의 메아리로 보고, 메아리를 줄여 숨는다 | 164.3초 | [32-radar/](32-radar/) | [upload.md](32-radar/upload.md) | 2026-11-19 |
 | 33 | 합성개구레이더(SAR) — 움직이며 받은 메아리를 이어 붙여, 거대한 안테나를 만든다 | 169.9초 | [33-sar/](33-sar/) | [upload.md](33-sar/upload.md) | 2026-11-19 |
@@ -85,9 +86,9 @@
 | 64 | 기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다 | 164.8초 | [64-weather-radar/](64-weather-radar/) | [upload.md](64-weather-radar/upload.md) | 2026-11-19 |
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-22 |
 | 78 | 물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름 | 176.8초 | [78-water-molecule/](78-water-molecule/) | [upload.md](78-water-molecule/upload.md) | 2026-12-02 |
-| 79 | 뇌의 기억 용량은 얼마나 될까 — 시냅스의 수와 세기 | 171.7초 | [79-brain-synapse/](79-brain-synapse/) | [upload.md](79-brain-synapse/upload.md) | uncommitted |
+| 79 | 뇌의 기억 용량은 얼마나 될까 — 시냅스의 수와 세기 | 171.7초 | [79-brain-synapse/](79-brain-synapse/) | [upload.md](79-brain-synapse/upload.md) | 2026-12-03 |
 
-합계 57편, 159.4분, 1296 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 58편, 162.2분, 1318 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
