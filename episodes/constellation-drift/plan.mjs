@@ -85,7 +85,7 @@ export function plan(tl) {
       years: [[s.start, 0], [a, 0], [a + d, -2000], [a + 2 * d, 2000], [a + 3 * d, 0], [tA, 0], [tV, 12000], [s.end, 12000]],
       cam: [[s.start, 'dipper'], [tSky, 'dipper'], [tSky + 1.6, 'polar']],
       zoom: [[s.start, 1], [tSky, 1.03, 'l'], [tSky + 1.6, 1], [s.end, 1.04, 'l']],
-      ev: {ghosts: a, sky: tSky, polaris: tSky + 1.2, pole: w('s14', '자전축이', 0.1), turn: tA, vega: tV - 0.6, arrive: tV}});
+      ev: {ghosts: a, sky: tSky, trails: tSky + 1.2, center: tSky + 1.5, polaris: tSky + 2.6, circle: Math.max(tSky + 3, tA - 0.8), turn: tA, vega: tV - 0.6, arrive: tV}});
   }
   // ---- future (s15~s19)
   {
@@ -176,7 +176,7 @@ export function sounds(P) {
   tick('o_arrow', E('origin').arrow, '아르크투루스의 화살표가 자람', 300);
   tick('o_proper', E('origin').proper, "이름표 '고유 운동'", 330);
   tick('a_sky', E('axis').sky, '북쪽 하늘로 물러남', 250);
-  tick('a_pole', E('axis').pole, "이름표 '하늘의 북극'", 330);
+  tick('a_center', E('axis').center, "밤하늘이 도는 중심(이름표)", 330);
   stop('a_arrive', E('axis').arrive, '하늘의 북극이 직녀성 곁에 닿음', 220);
   tick('f_arrows', E('future').arrows, '일곱 별의 화살표', 300);
   tick('f_five', E('future').five, '함께 가는 다섯의 고리', 330);

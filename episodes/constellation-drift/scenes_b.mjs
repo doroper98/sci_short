@@ -147,7 +147,8 @@ export function sched(tl) {
     m.sub0 = Math.max(m.arr1 + 0.5, w('s09', '이웃한', 0.45)); m.sub1 = m.sub0 + 1.4;           // 태양의 속도를 뺌 → 서로에 대한 화살표
     m.num2 = Math.max(m.sub1 - 0.4, w('s09', '수십', 0.7) - 0.2);       // 큰 숫자 '서로에 대해 초속 수십 km'
     m.tr0 = m.s10.start - 0.55; m.tr1 = m.tr0 + 1.3;                    // 별 하나와 지구만 남아 옆모습으로
-    m.split0 = Math.max(m.tr1, w('s10', '옆으로', 0.25) - 0.1); m.split1 = m.split0 + 0.8;   // 화살표를 두 몫으로
+    m.rad0 = Math.max(m.tr1 - 0.2, w('s10', '지구에서', 0.2) - 0.1);   // 지구 쪽 갈래(다가오거나 멀어지는 몫)
+    m.split0 = Math.max(m.rad0 + 0.8, w('s10', '옆으로', 0.4) - 0.1); m.split1 = m.split0 + 0.8;   // 화살표를 두 몫으로
     m.tag10 = m.split1 - 0.2;
     m.slide0 = Math.max(m.split1 + 0.2, w('s10', '하늘에서', 0.55) - 0.15); m.slide1 = m.slide0 + 2.2;   // 별이 미끄러지고 하늘의 점이 옆으로
     m.tr2 = m.s11.start - 0.6; m.tr2e = m.tr2 + 1.2;                    // 두 별의 옆모습으로
@@ -339,7 +340,7 @@ function depth(stage, t, p, ctx) {
 // =====================================================================================================
 // motion — 도식 넷 + 보름달 자
 // =====================================================================================================
-const GAL = {cx: 540, cy: 680, R: 360, sunR: 0.58, omega: 4.2 * D2R, Z: 9, zc: [600, 720], scale: 1.4};   // scale = px per km/s(확대 뒤)
+const GAL = {cx: 540, cy: 680, R: 360, sunR: 0.58, omega: 4.2 * D2R, Z: 9, zc: [600, 680], scale: 1.4};   // scale = px per km/s(확대 뒤)
 // 확대 뒤 화면(태양 기준 px)과 태양에 대한 속도(km/s, 도식) — 줄마다 y 를 달리 해 화살표가 겹치지 않게
 const GROUP9 = [
   {dx: 0, dy: 0, rv: [0, 0], sun: true},
@@ -353,7 +354,7 @@ const V_SUN = 230;   // km/s(공통 몫 — 화면 왼쪽으로, 은하를 시�
 // s10 · s11 · s12 의 자리
 const S10 = {earth: [300, 1080], star: [300, 540], arrow: (() => { const v = GROUP9[1].rv, L = Math.hypot(...v); return [v[0] / L * 250, v[1] / L * 250]; })(),
   sky: {x: 800, y: 870, r: 140}};
-const S11 = {earth: [360, 1100], pxly: 7.1, near: {d: 20, ang: -24}, far: {d: 100, ang: 10}, lat: 6, barK: 13.2, bars: {x0: 600, y: [972, 1036]}};
+const S11 = {earth: [360, 1112], pxly: 7.8, near: {d: 20, ang: -26}, far: {d: 100, ang: 10}, lat: 6, barK: 13.2, bars: {x0: 590, y: [690, 760]}};
 const S12 = {x: 540, y: 690, r: 210};
 const BARNARD = DATA.byHip.get(HIPS.barnard);
 const MOON_YEARS = M.moonTime(BARNARD);                 // ≈ 180.16
@@ -403,21 +404,23 @@ function motion(stage, t, p, ctx) {
   const sunW = [GAL.cx + GAL.R * GAL.sunR * Math.cos(th), GAL.cy + GAL.R * GAL.sunR * Math.sin(th)];
   const kz = easeInOut((t - m.zoom0) / (m.zoom1 - m.zoom0)), z = Math.pow(GAL.Z, kz);
   const sunS = [lerp(sunW[0], GAL.zc[0], kz), lerp(sunW[1], GAL.zc[1], kz)];
-  const toS = pw => [sunS[0] + (pw[0] - sunW[0]) * z, sunS[1] + (pw[1] - sunW[1]) * z];
-  const aIn = fadeIn(t, m.gal, 0.7);
+  // 확대하는 동안 화면도 돌려, 확대가 끝날 때 태양이 가는 방향(공통 몫)이 화면 왼쪽이 되게 한다(은하는 그사이 걷힘)
+  const vr = -galPhase(m, m.zoom1) * kz, cv = Math.cos(vr), sv = Math.sin(vr);
+  const toS = pw => { const dx = (pw[0] - sunW[0]) * z, dy = (pw[1] - sunW[1]) * z; return [sunS[0] + dx * cv - dy * sv, sunS[1] + dx * sv + dy * cv]; };
+  const aIn = fadeIn(t, m.gal, 0.5);
   const aGal = aIn * (1 - smooth((kz - 0.2) / 0.7));
   if (aGal > 0.01) {
-    c.save(); c.translate(sunS[0], sunS[1]); c.scale(z, z); c.translate(-sunW[0], -sunW[1]);
+    c.save(); c.translate(sunS[0], sunS[1]); c.rotate(vr); c.scale(z, z); c.translate(-sunW[0], -sunW[1]);
     drawGalaxy(c, GAL.cx, GAL.cy, GAL.R, phi, aGal);
     withAlpha(c, aGal * 0.8, () => dashedCircle(c, GAL.cx, GAL.cy, GAL.R * GAL.sunR, rgba(PAL.muted, 0.5), 1.5 / z, [5 / z, 7 / z]));
     c.restore();
   }
   // 무리 둘레의 고리(확대의 연결 고리): 은하에서 반지름 40 → 확대 뒤 360
   const aRing = win(t, m.ring, m.zoom1 + 0.2, 0.35) * aIn;
-  if (aRing > 0.01) withAlpha(c, aRing, () => { const rr = 40 * z; c.beginPath(); c.arc(toS(sunW)[0] + 75 * z / GAL.Z, toS(sunW)[1], rr, 0, TAU); c.strokeStyle = rgba(PAL.ink, 0.75); c.lineWidth = 2.5; c.stroke(); });
+  if (aRing > 0.01) withAlpha(c, aRing, () => { const rr = 40 * z; c.beginPath(); const rc = toS([sunW[0] + 75 / GAL.Z * Math.cos(phi), sunW[1] + 75 / GAL.Z * Math.sin(phi)]); c.arc(rc[0], rc[1], rr, 0, TAU); c.strokeStyle = rgba(PAL.ink, 0.75); c.lineWidth = 2.5; c.stroke(); });
   // 무리의 별(세계 = 태양 둘레의 작은 묶음, 확대 뒤 GROUP9 의 자리) — 은하와 함께 돈다(확대 전)
   const aG = aIn * (1 - smooth((t - m.tr0) / 0.8));                    // K·태양 외의 별: s10 으로 넘어갈 때 걷힘
-  const drift = Math.max(0, t - m.sub1) * 0.45;                        // 서로에 대한 속도로 천천히 어긋남(px/(px/s))
+  const drift = Math.max(0, t - m.sub1) * 0.3;                        // 서로에 대한 속도로 천천히 어긋남(px/(px/s))
   const kSub = easeInOut((t - m.sub0) / (m.sub1 - m.sub0));
   const posOf = s => {
     const ca = Math.cos(phi), sa = Math.sin(phi), ox = s.dx / GAL.Z, oy = s.dy / GAL.Z;   // 은하와 함께 돈 방향
@@ -432,7 +435,6 @@ function motion(stage, t, p, ctx) {
   // 별마다 속도 화살표(확대 뒤): 공통 몫(왼쪽 230) + 저마다 다른 몫 → 태양 것을 빼면 작은 화살표만
   if (t > m.arr0 - 0.05 && t < m.tr1 + 0.1) {
     GROUP9.forEach((s, i) => {
-      if (s.key) return;
       const grow = easeInOut((t - m.arr0 - i * 0.06) / 0.7), a = aG * smooth((t - m.arr0 - i * 0.06) / 0.25);
       const v = arrOf(s), q = P9[i];
       fatArrow(c, q, [q[0] + v[0] * grow, q[1] + v[1] * grow], PAL.line, {w: 4.5, alpha: a});
@@ -441,7 +443,7 @@ function motion(stage, t, p, ctx) {
   // 태양의 속도 화살표(은하 도식에서: 접선 방향, 무광) — 확대 동안 걷힘
   const aSunArr = fadeIn(t, m.sun + 0.2, 0.4) * (1 - smooth((t - m.zoom0) / 0.5));
   if (aSunArr > 0.01) {
-    const tg = [-Math.sin(th), Math.cos(th)], L = 120 * easeInOut((t - m.sun - 0.2) / 0.8);
+    const tg = [-Math.sin(th + vr), Math.cos(th + vr)], L = 120 * easeInOut((t - m.sun - 0.2) / 0.8);
     fatArrow(c, sunS, [sunS[0] + tg[0] * L, sunS[1] + tg[1] * L], PAL.line, {w: 6, alpha: aSunArr});
   }
   // 별(lit). 태양은 s10 부터 지구 원반으로 바뀌고, K 는 s10·s11 의 별이 된다.
@@ -461,7 +463,7 @@ function motion(stage, t, p, ctx) {
 
   // ---------------- s10: 옆모습 — 시선 방향 몫과 옆 방향 몫 ----------------
   const a10 = smooth(tr) * (1 - tr2);
-  const kSplit = easeInOut((t - m.split0) / (m.split1 - m.split0)), kSlide = easeInOut((t - m.slide0) / (m.slide1 - m.slide0));
+  const kRad = easeInOut((t - m.rad0) / 0.8), kSplit = easeInOut((t - m.split0) / (m.split1 - m.split0)), kSlide = easeInOut((t - m.slide0) / (m.slide1 - m.slide0));
   const A10 = S10.arrow, st0 = S10.star;
   let kNow = kStar;
   if (a10 > 0.01) {
@@ -474,15 +476,16 @@ function motion(stage, t, p, ctx) {
       if (kSlide > 0.01) dashedCircle(c, st0[0], st0[1], 9, rgba(PAL.coolHi, 0.7), 2, [3, 4]);
       // 두 몫으로 가름 — 시선 방향(점선 무채색), 옆 방향(난색). 평행사변형의 나머지 두 변은 가는 점선.
       const rad = [0, A10[1]], tan = [A10[0], 0];
+      // '지구에서 볼 때' → 지구 쪽 갈래(점선 무채색), '옆으로' → 옆 갈래(난색). 평행사변형의 나머지 두 변은 가는 점선.
+      if (kRad > 0.01) fatArrow(c, st0, [st0[0] + rad[0] * kRad, st0[1] + rad[1] * kRad], '#8E8B85', {w: 5, dash: [10, 7], alpha: kRad, edge: false});
       if (kSplit > 0.01) {
         withAlpha(c, kSplit * 0.6, () => line(c, [[st0[0] + rad[0], st0[1] + rad[1]], [st0[0] + A10[0], st0[1] + A10[1]], [st0[0] + tan[0], st0[1] + tan[1]]], rgba(PAL.muted, 0.6), 1.5, {dash: [4, 6]}));
-        fatArrow(c, st0, [st0[0] + rad[0] * kSplit, st0[1] + rad[1] * kSplit], PAL.grey, {w: 5, dash: [10, 7], alpha: kSplit, edge: false});
         fatArrow(c, st0, [st0[0] + tan[0] * kSplit, st0[1] + tan[1] * kSplit], PAL.warm, {w: 7, alpha: kSplit});
       }
     });
     // K 의 전체 화살표(확대 화면의 작은 화살표에서 자라 나옴) — 가르면 옅어짐
     const v9 = arrOf(GROUP9[1]), av = [lerp(v9[0], A10[0], tr), lerp(v9[1], A10[1], tr)];
-    fatArrow(c, lerp2(P9[1], st0, tr), add2(lerp2(P9[1], st0, tr), av), PAL.line, {w: lerp(4.5, 6, tr), alpha: (aG + (1 - aG) * a10) * (1 - 0.65 * kSplit) * (1 - tr2)});
+    fatArrow(c, lerp2(P9[1], st0, tr), add2(lerp2(P9[1], st0, tr), av), PAL.line, {w: lerp(4.5, 6, tr), alpha: a10 * (1 - 0.65 * kSplit)});
     // 지구에서 본 하늘(작은 원): 별 점은 시선 각만큼 옆으로만 움직인다
     const SK = S10.sky, ang = Math.atan2(A10[0] * kSlide, -(st0[1] - E[1]) - A10[1] * kSlide);   // 시선이 돈 각
     const ang1 = Math.atan2(A10[0], -(st0[1] - E[1]) - A10[1]), pxPerRad = 120 / ang1;
@@ -494,8 +497,8 @@ function motion(stage, t, p, ctx) {
     drawStar(stage, SK.x - 60 + ang * pxPerRad, SK.y, 2.2, {ci: GROUP9[1].ci, scale: 1.3, alpha: a10});
     note(stage, '지구에서 본 하늘', SK.x, SK.y - SK.r - 30, {alpha: a10, size: 26});
     // 이름표(셋까지): '지구'는 두 갈래로 가를 때 '지구 쪽' 갈래의 이름표에 자리를 넘긴다
-    label(stage, '지구', E[0] - 26, E[1] + 2, {alpha: a10 * fadeIn(t, m.tr1 - 0.3, 0.4) * (1 - smooth((t - m.split0) / 0.4)), align: 'right', size: 28});
-    note(stage, '지구 쪽 · 다가오거나 멀어지는 몫', st0[0] - 14, st0[1] + A10[1] - 34, {alpha: a10 * fadeIn(t, m.split0 + 0.3, 0.4), size: 24, align: 'left', color: PAL.muted});
+    label(stage, '지구', E[0] - 26, E[1] + 2, {alpha: a10 * fadeIn(t, m.tr1 - 0.3, 0.4) * (1 - smooth((t - m.rad0) / 0.4)), align: 'right', size: 28});
+    note(stage, '지구 쪽 · 다가오거나 멀어지는 몫', st0[0] - 14, st0[1] + A10[1] - 34, {alpha: a10 * fadeIn(t, m.rad0 + 0.3, 0.4), size: 24, align: 'left', color: PAL.muted});
     tag(stage, '옆으로 가는 만큼', st0[0] + A10[0] * 0.55, st0[1] - 3, st0[0] + 210, st0[1] - 110,
       {alpha: a10 * fadeIn(t, m.tag10, 0.4), color: PAL.warmHi, align: 'left', sub: '= 하늘에서 자리의 변화'});
     // 옆 갈래만 하늘로 이어진다: 옆 화살표 끝 → 하늘 원 안의 자취(난색 점선)
@@ -511,7 +514,7 @@ function motion(stage, t, p, ctx) {
   }
   // 큰 숫자: s08 '초속 약 230 km' → s09 '서로에 대해 초속 수십 km'
   bigNumber(stage, `초속 약 ${V_SUN} km`, 540, 1150, {size: 60, alpha: win(t, m.num, m.num2 - 0.35, 0.35) * aIn});
-  bigNumber(stage, '서로에 대해 초속 수십 km', 540, 1130, {size: 52, alpha: win(t, m.num2, m.tr0 + 0.4, 0.4),
+  bigNumber(stage, '서로에 대해 초속 수십 km', 540, 1140, {size: 52, alpha: win(t, m.num2, m.tr0 + 0.4, 0.4),
     sub: `이웃 별 중앙값 ${MEDIAN_KMS} km/s`});
 
   // ---------------- s11: 같은 옆 빠르기, 가까운 별 · 먼 별 ----------------
@@ -569,7 +572,7 @@ function motion(stage, t, p, ctx) {
         circle(c, x + mx * R, y + my * R, mr * R, 'rgba(96,93,88,0.38)');
       }
     });
-    note(stage, '보름달', x, y + r + 34, {alpha: aM * (1 - smooth((t - m.noteIn) / 0.4)), size: 28, weight: 700, color: PAL.ink});
+    note(stage, '보름달', x - r - 24, y, {align: 'right', alpha: aM * (1 - smooth((t - m.noteIn) / 0.4)), size: 28, weight: 700, color: PAL.ink});
     // 바너드별: 위치각 방향(북 위·동 왼쪽)으로 지름을 건넘
     const pa = BARNARD_PA * D2R, dir = [-Math.sin(pa), -Math.cos(pa)];
     const q = clamp((t - m.cross0) / (m.cross1 - m.cross0));   // 일정한 빠르기(고유 운동은 일정)
@@ -607,7 +610,7 @@ export function titlesB(tl) {
   const KD = '옆에서 보면', KM = '왜 움직여 보일까 · 도식';
   return {
     depth: [[d.start, KD, '별들은 한곳에 있지 않다'], [d.s06.start, KD, '80광년에서 120광년까지'], [d.s07.start, KD, '지금 지구에서 본 모습']],
-    motion: [[m.start, KM, '별들은 은하를 돈다'], [m.s09.start, KM, '서로 조금씩 어긋난다'], [m.s10.start, KM, '옆으로 가는 몫만 보인다'],
+    motion: [[m.start, KM, '별들은 은하를 돈다'], [m.s09.start, KM, '서로 조금씩 엇갈린다'], [m.s10.start, KM, '옆으로 가는 만큼만 보인다'],
       [m.s11.start, KM, '가까울수록 많이'], [m.s12.start, '왜 움직여 보일까', '그래도 아주 느리다']],
   };
 }

@@ -103,8 +103,8 @@ function origin(stage, t, p, ctx) {
   tag(stage, '아르크투루스', ar.x + 8, ar.y - 8, ar.x + 70, ar.y - 70, {alpha: fadeIn(t, E.halley, 0.4), align: 'left'});
   const aH = win(t, E.halley + 0.4, s4.start, 0.4);
   if (aH > 0.01) withAlpha(c, aH, () => {
-    uText(stage, '핼리 · 18세기 초', LOUPE.x + 20, 350, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
-    uText(stage, '옛 기록과 견주어 발표', LOUPE.x + 20, 388, {size: 24, weight: 500, color: PAL.muted, align: 'center', ...so});
+    uText(stage, '1718년 · 핼리', LOUPE.x + 20, 350, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
+    uText(stage, '옛 기록의 자리에서 벗어났다고 발표', LOUPE.x + 20, 388, {size: 24, weight: 500, color: PAL.muted, align: 'center', ...so});
   });
   const aN = win(t, E.replayEnd - 0.2, s4.start + 0.3, 0.4);
   if (aN > 0.01) note(stage, '약 1,850년에 70′ — 보름달 지름의 두 배 남짓', LOUPE.x + 10, LOUPE.y + LOUPE.r + 36, {alpha: aN, size: 24, align: 'left'});
@@ -114,16 +114,36 @@ function origin(stage, t, p, ctx) {
 }
 
 // ---------------------------------------------------------------- axis (s13~s14)
-function poleCircle(stage, cam, years, a) {
+function poleCircle(stage, cam, years, a, aCircle = a) {
   if (a <= 0.01) return;
   const c = stage.ctx, pts = [];
   for (let y = 0; y <= M.PRECESSION_PERIOD_YR + 1; y += 300) { const q = skyXY(M.poleAt(y).unit, cam); pts.push([q.x, q.y]); }
   withAlpha(c, a, () => {
-    line(c, pts, rgba(PAL.muted, 0.55), 2, {dash: [4, 9]});
+    if (aCircle > 0.01) line(c, pts, rgba(PAL.coolHi, 0.6 * aCircle), 2, {dash: [4, 9]});
     if (years > 50) { const tr = []; for (let y = 0; y <= years; y += 200) { const q = skyXY(M.poleAt(y).unit, cam); tr.push([q.x, q.y]); } const q = skyXY(M.poleAt(years).unit, cam); tr.push([q.x, q.y]); line(c, tr, PAL.cool, 4); }
     const q = skyXY(M.poleAt(years).unit, cam);
     line(c, [[q.x - 16, q.y], [q.x + 16, q.y]], PAL.ink, 3); line(c, [[q.x, q.y - 16], [q.x, q.y + 16]], PAL.ink, 3);
     c.beginPath(); c.arc(q.x, q.y, 24, 0, 2 * Math.PI); c.strokeStyle = rgba(PAL.ink, 0.6); c.lineWidth = 2; c.stroke();
+  });
+}
+/** 밤하늘이 도는 중심(poleAt(years)) 둘레의 별 자취: 지금 자리에서 phi(도)만큼 거슬러 간 원호(무광, 옛 끝이 옅다). 하늘이 도는 쪽은 화면에서 반시계. */
+const rotAbout = (u, k, th) => { const c = Math.cos(th), s = Math.sin(th), d = u[0] * k[0] + u[1] * k[1] + u[2] * k[2];
+  const x = [k[1] * u[2] - k[2] * u[1], k[2] * u[0] - k[0] * u[2], k[0] * u[1] - k[1] * u[0]]; return [0, 1, 2].map(i => u[i] * c + x[i] * s + k[i] * d * (1 - c)); };
+const TRAIL_STARS = DATA.stars.filter(s => s.mag < 4.3);
+function diurnal(stage, years, cam, phi, a) {
+  if (a <= 0.01 || phi < 0.3) return;
+  const c = stage.ctx, k = M.poleAt(years).unit, n = Math.max(3, Math.ceil(phi / 2));
+  withAlpha(c, a, () => {
+    for (const st of TRAIL_STARS) {
+      const u = M.at(st, years).unit, now = skyXY(u, cam);
+      if (!now.front || now.x < WIN.x - 60 || now.x > WIN.x + WIN.w + 60 || now.y < WIN.y - 60 || now.y > WIN.y + WIN.h + 60) continue;
+      let prev = now; const w = clamp(3.2 - 0.5 * st.mag, 1.2, 3);
+      for (let i = 1; i <= n; i++) {
+        const q = skyXY(rotAbout(u, k, phi * D2R * i / n), cam);
+        line(c, [[prev.x, prev.y], [q.x, q.y]], rgba(PAL.muted, 0.6 * (1 - (i - 0.5) / n)), w, {cap: 'butt'});
+        prev = q;
+      }
+    }
   });
 }
 function axis(stage, t, p, ctx) {
@@ -134,13 +154,14 @@ function axis(stage, t, p, ctx) {
   const aG = win(t, E.ghosts, E.sky, 0.5);
   figure(stage, 'big-dipper', -2000, cam, {color: PAL.warmHi, width: 9, alpha: 0.45 * aG});
   figure(stage, 'big-dipper', 2000, cam, {color: PAL.coolHi, width: 9, alpha: 0.45 * aG});
+  // 밤하늘이 도는 중심 둘레의 별 자취(2시간 = 30°), 중심 표식, 그 중심이 옮겨 가는 원(세차)
+  diurnal(stage, A.years, cam, 30 * smooth((t - E.trails) / 1.6), fadeIn(t, E.trails, 0.4));
   figure(stage, 'big-dipper', A.years, cam, {color: PAL.line, width: 3});
-  const aP = fadeIn(t, E.sky + 0.8, 0.6);
-  poleCircle(stage, cam, A.years, aP);
+  poleCircle(stage, cam, A.years, fadeIn(t, E.trails, 0.6), fadeIn(t, E.circle, 0.8));
   endWindow(stage);
   const pol = starXY(HIP.polaris, A.years, cam), vg = starXY(HIP.vega, A.years, cam), q = skyXY(M.poleAt(A.years).unit, cam);
   tag(stage, '북극성', pol.x + 6, pol.y + 6, pol.x + 60, pol.y + 70, {alpha: fadeIn(t, E.polaris, 0.4), align: 'left'});
-  tag(stage, '하늘의 북극', q.x + 6, q.y - 26, q.x + 40, q.y - 86, {alpha: fadeIn(t, E.pole, 0.4), align: 'center'});
+  tag(stage, '밤하늘이 도는 중심', q.x + 18, q.y - 18, q.x + 60, q.y - 80, {alpha: fadeIn(t, E.center, 0.4), align: 'left', sub: '별 자취: 2시간 동안'});
   tag(stage, '직녀성', vg.x - 6, vg.y + 8, vg.x - 50, vg.y + 84, {alpha: fadeIn(t, E.vega, 0.4), align: 'center'});
   gauge(stage, A);
 }
@@ -219,8 +240,8 @@ export function titlesA(tl) {
   return {
     hook: [[0, '실제 별의 자리와 움직임으로 계산', '10만 년 뒤에도 국자 모양일까?']],
     origin: [[tl.scene('origin').start, K.o, '2천 년으로는 거의 그대로'], [S('s03'), K.o, '그런데 움직인 별이 있다'], [S('s04'), K.o, '고유 운동']],
-    axis: [[tl.scene('axis').start, K.a, '모양이 아니라 방향이 바뀐다'], [S('s14'), K.a, '자전축이 팽이처럼 돈다']],
-    future: [[tl.scene('future').start, K.f, '다섯은 함께, 둘은 반대로'], [S('s17'), K.f, '5만 년 뒤, 10만 년 뒤'], [S('s18'), K.f, '먼 별자리는 그대로'], [S('s19'), K.f, '10만 년 전의 북두칠성']],
+    axis: [[tl.scene('axis').start, K.a, '모양이 아니라 도는 중심이 바뀐다'], [S('s14'), K.a, '자전축이 팽이처럼 원을 그린다']],
+    future: [[tl.scene('future').start, K.f, '고유 운동이 쌓이면'], [S('s16'), K.f, '다섯은 함께, 둘은 반대로'], [S('s17'), K.f, '5만 년 뒤, 10만 년 뒤'], [S('s18'), K.f, '먼 별들은 자리가 거의 그대로'], [S('s19'), K.f, '10만 년 전의 북두칠성']],
     close: [],
   };
 }
