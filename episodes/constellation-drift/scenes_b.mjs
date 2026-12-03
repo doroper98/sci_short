@@ -329,6 +329,8 @@ function depth(stage, t, p, ctx) {
     const off = (1 - smooth((t - d.ret0) / 0.5)) * aAll;
     const qm = pts.get(HIPS.merak), qd = pts.get(HIPS.dubhe);
     if (qm) tag(stage, `메라크 · ${Math.round(D7BY.get(HIPS.merak).dly)}광년`, qm[0] + 6, qm[1] + 4, qm[0] + 120, qm[1] + 60, {alpha: smooth((t - d.merak) / 0.4) * off, color: PAL.warmHi, align: 'left'});
+    const qa = pts.get(HIPS.alkaid);   // s06: 무리 밖의 두 별(104·123광년)이 더 멀다는 것이 한눈에 — 두 이름표를 함께('지구'는 이때 걷힘)
+    if (qa) tag(stage, `알카이드 · ${Math.round(D7BY.get(HIPS.alkaid).dly)}광년`, qa[0] - 6, qa[1] + 4, qa[0] - 60, qa[1] + 62, {alpha: smooth((t - d.dubhe - 0.25) / 0.4) * off, color: PAL.coolHi, align: 'right', size: 28});
     if (qd) tag(stage, `두베 · ${Math.round(D7BY.get(HIPS.dubhe).dly)}광년`, qd[0] + 6, qd[1], qd[0] + 110, qd[1] - 24, {alpha: smooth((t - d.dubhe) / 0.4) * off, color: PAL.coolHi, align: 'left'});
   }
   label(stage, '지금 지구에서 본 모습', 540, WIN.y + WIN.h - 52, {alpha: smooth((t - d.nowTag) / 0.5) * aAll});
@@ -629,6 +631,7 @@ export function soundsB(tl) {
   tick('d_ring', d.ring, 330, '무리 다섯의 고리 · 두 별의 고리', -29);
   tick('d_merak', d.merak, 392, "이름표 '메라크 · 80광년'");
   tick('d_dubhe', d.dubhe, 294, "이름표 '두베 · 123광년'");
+  tick('d_alkaid', d.dubhe + 0.25, 262, "이름표 '알카이드 · 104광년'", -31);
   BD.stars.forEach((s, i) => tick(`d_arrow${i + 1}`, d.arrows + 0.08 * i, FIVE.includes(s.hip) ? 440 : 262, `${s.ko}의 3차원 속도 화살표가 자람`, -32));
   ev('d_return', d.ret0, 'whoosh', {dur: r3(d.ret1 - d.ret0), f_start: 520, f_end: 180, q: 1.4, gain_db: -31}, '카메라가 지구 자리로 되돌아옴');
   ev('d_now', d.ret1 - 0.05, 'tone', {freq: 262, dur: 0.6, wave: 'sine', attack: 0.02, release: 0.5, harmonics: [1, 0.25], gain_db: -27}, '일곱 별이 다시 국자로 겹침 — 지금 지구에서 본 모습');
