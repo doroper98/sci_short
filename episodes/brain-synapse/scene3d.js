@@ -29,7 +29,7 @@ export const PAL = {
   nt: '#FFB347', ion: '#8FD6FF', glow: '#FFC670', fog: '#1C1B1F',
 };
 const LIGHT = {sky: 0.62, ground: 0.24, dif: 0.66, wrap: 0.30, rim: 0.62, dir: new THREE.Vector3(-0.45, 0.75, 0.50).normalize(),
-  fogNear: -120, fogFar: 1000, fogMax: 0.78, glowK: 0.42, maskK: 0.17, maskMax: 0.2, cleftAo: 0.5, postK: 0.55, secGlow: 0.75,
+  fogNear: -120, fogFar: 1000, fogMax: 0.78, glowK: 0.42, maskK: 0.17, cleftAo: 0.5, postK: 0.55, secGlow: 0.75,
   // v2-3: 속을 향한 면이 받는 막 빛(받는 쪽 0.12 → 0.55, 깊이 320 nm 로 감쇠), 단백질 층·섬유는 그 0.6배. 그릇 명암·붙은 주머니 그늘.
   preInK: 0.12, postInK: 0.55, detailInK: 0.33, inDepth: 320, outDepth: 600, backK: 0.55, shadowR: 30, shadowK: 0.75, maxCol: 240 / 255,
   // 받는 쪽 막 빛은 더하지 않고 따뜻한 색 쪽으로 섞는다(파란 면에 난색을 더하면 흰색·회색이 되어 '따뜻하게'로 읽히지 않는다)

@@ -99,15 +99,15 @@ function meter(stage, t, A, o = {}) {
     if (o.ghost > 0.01) withAlpha(c, o.ghost, () => {
       const g = curve(stage, fires, 0, MT.msMax, rgba(PAL.coolHi, 0.9), 3, {dash: [9, 8]});
       let k = 0; g.forEach((p, i) => { if (p[1] < g[k][1]) k = i; });
-      stage.text('처음', g[k][0] + 18, g[k][1] + 6, {size: 26, weight: 700, color: PAL.coolHi, ...so});
+      stage.text('처음', g[k][0] + 24, g[k][1] + 34, {size: 26, weight: 700, color: PAL.coolHi, ...so});   // 점선 아래로 떼어
     });
     // 지금 곡선
     const msNow = clamp(tau, 0, MT.msMax);
     if (tau > 0) {
       const pts = curve(stage, fires, grow, msNow, PAL.warmHi, 4);
-      if (o.ghost > 0.01 && M.epsp(tau, fires, grow) > 1.2) {
-        let k = 0; pts.forEach((p, i) => { if (p[1] < pts[k][1]) k = i; });
-        withAlpha(c, o.ghost * fadeIn(t, o.ghostLabelT ?? 0, 0.4), () => stage.text('되풀이한 뒤', pts[k][0] - 18, pts[k][1] - 12, {size: 26, weight: 700, color: PAL.warmHi, align: 'right', ...so}));
+      if (o.ghost > 0.01 && M.epsp(tau, fires, grow) > 1.2) {   // 끝점 옆(오른쪽, 오른쪽 끝에 가까우면 왼쪽) — 판의 제목 줄(y + 36)에 닿지 않게
+        const [ex, ey] = pts[pts.length - 1], right = ex < MT.x1 - 220, yy = Math.max(MT.y + 74, ey + 9);
+        withAlpha(c, o.ghost * fadeIn(t, o.ghostLabelT ?? 0, 0.4), () => stage.text('되풀이한 뒤', ex + (right ? 18 : -18), yy, {size: 26, weight: 700, color: PAL.warmHi, align: right ? 'left' : 'right', ...so}));
       }
     }
     // 지금 시각 표식 + 끝점(빛)
