@@ -54,13 +54,15 @@ export function plan(tl) {
   const out = {scenes: {}, list: [], duration: tl.duration};
   const add = o => { o.years = mono(o.years); o.cam = mono(o.cam); o.zoom = mono(o.zoom || [[o.t0, 1]]); out.scenes[o.id] = o; out.list.push(o); return o; };
 
-  // ---- hook (s01): 결과 먼저 — 0 → +10만 년(2초), 멈춤, 지금으로 되감기, 천천히 다가감
+  // ---- hook (s01): 결과 먼저 — 0 → +10만 년(2초), 멈춤, 물음의 말과 같이 지금으로 되감기, 천천히 다가감
   {
     const s = sc('hook');
+    // 되감기는 물음의 말과 같이 간다: "북두칠성은 여전히 국자 모양의" 동안 천천히 돌아와 '별자리일까요' 에 지금의 국자가 된다
+    const tBack = Math.max(4.4, Math.min(w('s01', '별자리일까요', 0.8), s.end - 1.2));
     add({id: 'hook', t0: s.start, t1: s.end,
-      years: [[0, 0], [2.0, 100000], [2.4, 100000], [3.6, 0], [s.end, 0]],
-      cam: [[0, 'dipperLow']], zoom: [[3.6, 1], [s.end, 1.12, 'l']],
-      ev: {arrive: 2.0, back: 3.6}});
+      years: [[0, 0], [2.0, 100000], [2.6, 100000], [tBack, 0], [s.end, 0]],
+      cam: [[0, 'dipperLow']], zoom: [[tBack, 1], [s.end, 1.12, 'l']],
+      ev: {arrive: 2.0, back: tBack}});
   }
   // ---- origin (s02~s04)
   {
@@ -105,11 +107,12 @@ export function plan(tl) {
         dipper: tD, past: tP, s18: s18.start, s19: s19.start},
       swap: [[tO, 'orion'], [tD, 'big-dipper']]});
   }
-  // ---- close (s20): 10만 년 전 → 지금(국자로 맞춰짐) → 아주 천천히 다시 흐름
+  // ---- close (s20): 10만 년 전 → 지금(국자로 맞춰져 멈춤)
   {
-    const s = sc('close'), back = s.start + 2.2;
+    // '제각기 움직이는 별들을' 동안 별이 움직이고, '지금' 이라는 말에 지금의 국자로 맞춰져 멈춘다(말·그림·시계가 같은 때)
+    const s = sc('close'), back = Math.max(s.start + 2.2, Math.min(w('s20', '지금', 0.6), s.end - 1.5));
     add({id: 'close', t0: s.start, t1: s.end,
-      years: [[s.start, -100000], [back, 0], [back + 0.5, 0], [s.end, 15000, 'l']],
+      years: [[s.start, -100000], [back, 0], [s.end, 0]],
       cam: [[s.start, 'dipper'], [s.start + 1.6, 'dipperLow']], zoom: [[s.start, 1.05], [s.start + 1.6, 1], [s.end, 1.06, 'l']],
       ev: {now: back}});
   }

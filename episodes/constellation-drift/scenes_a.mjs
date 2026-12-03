@@ -100,7 +100,8 @@ function origin(stage, t, p, ctx) {
   loupe(stage, t, A, E, win(t, E.loupe, s4.start + 0.3, 0.45));
   // 이름표(셋까지): 아르크투루스, 핼리 · 18세기 초 / 고유 운동
   const ar = starXY(HIP.arcturus, A.years, cam);
-  tag(stage, '아르크투루스', ar.x + 8, ar.y - 8, ar.x + 70, ar.y - 70, {alpha: fadeIn(t, E.halley, 0.4), align: 'left'});
+  const aEnd = fadeOut(t, s4.end - 0.25, 0.35);   // 끝의 구도 이동(arc → dipper) 전에 이름표와 화살표를 걷는다 — 창 밖으로 끌려 나가지 않게
+  tag(stage, '아르크투루스', ar.x + 8, ar.y - 8, ar.x + 70, ar.y - 70, {alpha: fadeIn(t, E.halley, 0.4) * aEnd, align: 'left'});
   const aH = win(t, E.halley + 0.4, s4.start, 0.4);
   if (aH > 0.01) withAlpha(c, aH, () => {
     uText(stage, '1718년 · 핼리', LOUPE.x + 20, 350, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
@@ -109,7 +110,7 @@ function origin(stage, t, p, ctx) {
   const aN = win(t, E.replayEnd - 0.2, s4.start + 0.3, 0.4);
   if (aN > 0.01) note(stage, '약 1,850년에 70′ — 보름달 지름의 두 배 남짓', LOUPE.x + 10, LOUPE.y + LOUPE.r + 36, {alpha: aN, size: 24, align: 'left'});
   const tip = starXY(HIP.arcturus, A.years + 10000 * smooth((t - E.arrow) / 1.4), cam);
-  tag(stage, '고유 운동', tip.x + 4, tip.y, tip.x + 180, tip.y - 6, {alpha: fadeIn(t, E.proper, 0.4), color: PAL.warmHi, align: 'left', sub: 'proper motion — proprius(제 것)'});
+  tag(stage, '고유 운동', tip.x + 4, tip.y, tip.x + 180, tip.y - 6, {alpha: fadeIn(t, E.proper, 0.4) * aEnd, color: PAL.warmHi, align: 'left', sub: 'proper motion — proprius(제 것)'});
   gauge(stage, A);
 }
 
