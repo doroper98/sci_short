@@ -748,6 +748,18 @@ def ig_backlog(finals: Path, morning: set[int] | None = None, *, now: dt.datetim
 
 
 RECENT_HOURS = 6          # 2026-11-09: 예약 실행이 늦거나 예비 실행이 겹쳐도 한 자리에 두 번 게시하지 않게
+# 2026-12-03: GitHub 예약 실행이 하루 한두 번만 돌아 05~10시·16~21시 창을 둘 다 놓쳤다(78 물 분자가 유튜브 07:00 공개 뒤
+# 인스타에 나가지 않음 — 사용자 "인스타에 자동으로 올라가는게 되도록 빨리 수정해"). 창 밖 실행도 게시하되, 최근 이 시간 안에
+# 유튜브에 공개된 새 편(아침 대기열 편)만 고른다. 새 편은 하루 한 편이라 하루 게시 수는 늘지 않고, 옛 편 따라잡기는 창 안에서만.
+FRESH_HOURS = 24
+
+
+def fresh_on_youtube(dir_: Path, morning: set[int], *, now: dt.datetime | None = None, hours: float = FRESH_HOURS) -> bool:
+    """아침 대기열 편이고 유튜브 공개 시각이 지금 − hours 뒤인가(공개 전 여부는 on_youtube 가 따로 본다)."""
+    if parse_dir_name(dir_)[0] not in morning:
+        return False
+    t = youtube_public_at(dir_)
+    return t is not None and t >= (now or _utcnow()) - dt.timedelta(hours=hours)
 
 
 def recently_posted(finals: Path, hours: float, now: dt.datetime | None = None) -> bool:
@@ -769,8 +781,9 @@ def recently_posted(finals: Path, hours: float, now: dt.datetime | None = None) 
 def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None = None, dry_run: bool,
             send: Transport | None = None, env: dict[str, str] | None = None,
             sleep: Callable[[float], None] = time.sleep, morning: set[int] | None = None,
-            now: dt.datetime | None = None) -> dict[str, Any]:
+            now: dt.datetime | None = None, fresh_only: bool = False) -> dict[str, Any]:
     """일정 게시 한 번(2026-11-08 사용자 결정). 한 번에 최대 한 편.
+    fresh_only(시간 창 밖 실행, 2026-12-03): 최근 FRESH_HOURS 안에 유튜브에 공개된 새 편만 고른다(옛 편은 고르지 않음).
 
     유튜브보다 먼저 나가지 않는다(2026-11-22, 사용자 "이것과 관련해서는 니가 다 판단해서 해"): 아침 대기열 편은 유튜브
     공개 시각이 지금 + cfg.max_lead_hours 안일 때만 고른다(on_youtube). 예약 공개는 다음 날 07:00 공개분을 미리 올리므로
@@ -790,6 +803,13 @@ def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None
                 "note": f"최근 {RECENT_HOURS}시간 안에 게시한 편이 있어 쉽니다(예비 실행이 두 번 게시하지 않게)"}
     backlog = ig_backlog(finals, morning, now=now, lead_hours=lead)
     cands = order_new_first(backlog, morning, slot=slot, prefer=prefer, pin_first=cfg.pin_first)
+    label = "아침" if slot == "morning" else "17시"
+    if fresh_only:
+        cands = [d for d in cands if fresh_on_youtube(d, morning, now=now)]
+        label = f"시간 창 밖 실행({FRESH_HOURS}시간 안에 유튜브에 공개된 새 편만)"
+        if not cands:
+            return {"ok": True, "counts": empty, "results": [], "slot": slot, "held": [_rel(d) for d in held],
+                    "note": f"{label} — 올릴 편이 없습니다" + held_note}
     if not cands:
         return {"ok": True, "counts": empty, "results": [], "slot": slot, "held": [_rel(d) for d in held],
                 "note": "인스타가 유튜브를 따라잡았습니다 — 올릴 편이 없습니다" + (" (17시 게시는 쉽니다)" if slot == "evening" else "")
@@ -803,7 +823,7 @@ def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None
     counts = {s: sum(1 for r in results if r["status"] == s) for s in empty}
     left = len([d for d in backlog if read_record(d) is None]) - (1 if dry_run and results[-1]["status"] == "dry-run" else 0)
     return {"ok": counts["error"] == 0, "counts": counts, "results": results, "slot": slot, "held": [_rel(d) for d in held],
-            "note": f"{'아침' if slot == 'morning' else '17시'} 게시 · 인스타에 아직 없는 편 {max(left, 0)}편" + held_note}
+            "note": f"{label} 게시 · 인스타에 아직 없는 편 {max(left, 0)}편" + held_note}
 
 
 def mark_posted(dir_: Path, ref: str, *, note: str = "") -> IgRecord:
@@ -838,6 +858,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-repost", action="store_true", help="기록이 있는데 영상이 바뀐 경우에도 새 게시물로 올린다")
     ap.add_argument("--next", choices=("morning", "evening"), help="일정 게시 한 번(아침: 유튜브에 공개된 새 편 먼저, 17시: 밀린 새 편 → 옛 편)")
     ap.add_argument("--prefer", type=Path, action="append", default=[], help="--next morning 에서 먼저 올릴 편(이번 유튜브 업로드 — 유튜브 공개 전이면 걸러진다)")
+    ap.add_argument("--fresh-only", action="store_true",
+                    help=f"--next 와 함께: 시간 창 밖 실행 — 최근 {FRESH_HOURS}시간 안에 유튜브에 공개된 새 편만 고른다(옛 편 따라잡기 안 함)")
     ap.add_argument("--env-file", type=Path, help="KEY=VALUE 파일(.env)에서 비밀값을 읽는다")
     ap.add_argument("--report", type=Path, help="결과 JSON 을 이 파일에도 쓴다(GitHub Actions 용)")
     a = ap.parse_args(argv)
@@ -866,7 +888,7 @@ def main(argv: list[str] | None = None) -> int:
                     _log("연결된 인스타 비즈니스 계정을 찾지 못했습니다 — 페이지 연결·토큰 권한 확인")
                 out = {"ok": bool(info["candidates"]), **info, "config_ig_user_id": cfg.ig_user_id, "matches_config": None}
         elif a.next:
-            out = ig_next(cfg, a.finals, slot=a.next, prefer=a.prefer, dry_run=a.dry_run, env=env)
+            out = ig_next(cfg, a.finals, slot=a.next, prefer=a.prefer, dry_run=a.dry_run, env=env, fresh_only=a.fresh_only)
             _log(out["note"])
         elif a.mark_posted:
             if len(a.episodes) != 1:

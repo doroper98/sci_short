@@ -3,6 +3,9 @@
 #   유튜브와 속도가 같아지면(즉 유튜브가 올렸던 항목들을 다 올리게 된 시점) 그뒤론 아침 7시 업로드 1회만 실시하는걸로 하자"
 # - 16:57 KST 시작(예약 실행 지연 감안). 아직 인스타에 없는 편이 없으면 쉰다 → 따라잡은 뒤에는 아침 1회만 남는다.
 # - 인스타는 게시 즉시 공개다. 실패하면 instagram-alert 이슈(저장소 주인 할당).
+# - 2026-12-03(사용자 "인스타에 자동으로 올라가는게 되도록 빨리 수정해" — 예약 실행이 하루 한두 번만 돌아 창을 놓쳐 78 이 안 나감):
+#   16~21시 창 밖의 예약 실행도 쉬지 않고 --fresh-only 로 돈다 — 최근 24시간 안에 유튜브에 공개된 새 편만 고른다(옛 편은 창 안에서만).
+#   대기 중에 앞 실행(youtube-daily 포함)이 남긴 게시 기록을 보도록 시작할 때 최신 main 을 당긴다.
 name: instagram-evening
 
 on:
@@ -28,15 +31,17 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.w.outputs.go }}
+      window: ${{ steps.w.outputs.window }}
     steps:
       - id: w
-        name: 시간 창 확인(16~21시 KST, 수동 실행은 언제나)
+        name: 시간 창 확인(16~21시 KST 는 옛 편까지, 창 밖 예약 실행은 오늘 공개된 새 편만 · 수동 실행은 언제나 창 안)
         run: |
           H=$(TZ=Asia/Seoul date +%-H)
+          echo "go=true" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 16 ] || [ "$H" -ge 21 ]; }; then
-            echo "go=false" >> "$GITHUB_OUTPUT"; echo "시간 창 밖(${H}시 KST) — 쉼" >> "$GITHUB_STEP_SUMMARY"
+            echo "window=false" >> "$GITHUB_OUTPUT"; echo "시간 창 밖(${H}시 KST) — 24시간 안에 유튜브에 공개된 새 편만" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "go=true" >> "$GITHUB_OUTPUT"
+            echo "window=true" >> "$GITHUB_OUTPUT"
           fi
   evening:
     needs: gate
@@ -48,17 +53,21 @@ jobs:
       DRY_RUN: ${{ inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
+      - name: 최신 기록으로 (대기 중에 앞 실행이 남긴 게시 기록을 보게 — 두 번 게시하지 않게)
+        run: git pull --ff-only origin "$GITHUB_REF_NAME" || echo "::warning::최신 $GITHUB_REF_NAME 을 당기지 못했습니다 — 체크아웃한 커밋 그대로 진행"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: ffprobe 설치
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - name: 옛 편 한 편 게시 (즉시 공개)
+      - name: 한 편 게시 (즉시 공개 · 창 안은 밀린 새 편 → 옛 편, 창 밖은 24시간 안에 유튜브에 공개된 새 편만)
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IN_WINDOW: ${{ needs.gate.outputs.window }}
         run: |
           if [ -z "$IG_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then echo "IG_ACCESS_TOKEN 없음 — 건너뜀" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           ARGS=(--next evening --report instagram-report.json)
+          if [ "$IN_WINDOW" != "true" ]; then ARGS+=(--fresh-only); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python -m publish.instagram "${ARGS[@]}"
       - name: 기록 커밋 (instagram_post.json)

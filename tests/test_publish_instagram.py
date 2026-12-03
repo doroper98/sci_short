@@ -359,6 +359,33 @@ class YoutubeFirstTest(unittest.TestCase):
                 p.write_text(json.dumps({"pin_first": "78-water"}), encoding="utf-8")
                 ig.load_config(p)
 
+    def test_fresh_only_outside_window_posts_only_todays_new_episode(self) -> None:
+        """2026-12-03: 예약 실행이 05~10시·16~21시 창을 둘 다 놓쳐 78 이 인스타에 안 나갔다 — 창 밖 실행(fresh_only)도
+        최근 24시간 안에 유튜브에 공개된 새 편은 올린다. 옛 편·오래 밀린 새 편·공개 전 편은 고르지 않는다."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _episode(root, name="14-old", slug="old")                                          # 옛 편(대기열 밖)
+            _yt(_episode(root, name="58-tsunami", slug="tsunami"), publish_at=_z(-40))         # 40시간 전 공개(오래 밀림)
+            today = _yt(_episode(root, name="78-water", slug="water"), publish_at=_z(-12.5))   # 오늘 07:00 공개
+            tomorrow = _yt(_episode(root, name="39-next", slug="next"), publish_at=_z(10))     # 내일 공개분
+            morning = {39, 58, 78}
+            for slot in ("morning", "evening"):
+                out = ig.ig_next(_cfg(), root, slot=slot, prefer=[tomorrow], dry_run=True, morning=morning, now=NOW,
+                                 fresh_only=True)
+                self.assertEqual(self._picked(out), ["78-water"], slot)
+                self.assertIn("시간 창 밖", out["note"])
+            ig.write_record(today, ig.IgRecord(media_id="m", permalink=None, posted_at="2026-11-22T00:00:00+00:00",
+                                               ig_user_id="1", username="u", video_file="v", video_bytes=1, video_md5="m",
+                                               caption_chars=1, hashtags=[]))
+            out = ig.ig_next(_cfg(), root, slot="morning", dry_run=True, morning=morning, now=NOW, fresh_only=True)
+            self.assertEqual(out["results"], [])                                  # 이미 게시 → 옛 편으로 넘어가지 않음
+            self.assertIn("올릴 편이 없습니다", out["note"])
+            out = ig.ig_next(_cfg(), root, slot="evening", dry_run=True, morning=morning, now=NOW)
+            self.assertEqual(self._picked(out), ["58-tsunami"])                   # 창 안 실행은 예전처럼 따라잡기
+            self.assertFalse(ig.fresh_on_youtube(root / "14-old", morning, now=NOW))
+            self.assertTrue(ig.fresh_on_youtube(tomorrow, morning, now=NOW))      # 공개 전 여부는 on_youtube 가 본다
+            self.assertNotIn(tomorrow.resolve(), ig.ig_backlog(root, morning, now=NOW, lead_hours=3))
+
     def test_uploaded_at_only_and_unreadable_record(self) -> None:
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

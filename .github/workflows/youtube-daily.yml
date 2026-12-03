@@ -42,7 +42,10 @@
 #   지금 + 3시간(config/instagram.json max_lead_hours) 안일 때만 고른다 — --prefer 로 넘긴 '이번에 올린 편'이 내일 07:00 공개분이면
 #   코드가 거르고 오늘 공개된 편을 고른다(11-22 에 54 구름이 하루 먼저 나가고 48 GPU 가 빠진 일). 아침 순서: prefer → 새 편(공개가
 #   늦은 것부터) → 옛 편. 17시(instagram-evening)는 밀린 새 편(공개가 이른 것부터) → 옛 편.
-#   05~10시에 시작한 예약 실행이 하루도 없으면 그날 인스타 아침 게시는 건너뛴다(17시 instagram-evening 과 다음 아침은 그대로).
+#   2026-12-03(사용자 "인스타에 자동으로 올라가는게 되도록 빨리 수정해" — 예약 실행이 02:35 한 번만 돌아 78 이 인스타에 안 나감):
+#   창 밖 실행(아침 쪽이 아닌 실행)도 인스타·틱톡 단계를 돌리되 --fresh-only 로 최근 24시간 안에 유튜브에 공개된 새 편만 고른다.
+#   옛 편 따라잡기는 지금처럼 아침 쪽 실행과 17시(instagram-evening) 창 안에서만 한다. 하루 게시 수는 늘지 않는다(새 편은 하루 한 편,
+#   그리고 최근 6시간 안에 게시했으면 쉼). 실행이 대기열에서 기다리는 동안 앞 실행이 남긴 기록을 보도록 시작할 때 최신 main 을 당긴다.
 #   2026-11-16 한 주 시험(17:00 공개) 때 인스타가 유튜브보다 먼저 나갈 수 있던 미결은 위 2026-11-22 규칙으로 풀렸다.
 # - 틱톡(2026-11-08 사용자 결정 "반자동: 직접 게시"): 올리지 않는다. 같은 편의 영상 주소·설명을 이슈에 넣고
 #   사용자가 휴대전화로 올린다(publish/tiktok.py, docs/TIKTOK.md). 유튜브가 쉰 날은 옛 편 하나를 '틱톡 게시' 이슈로.
@@ -87,7 +90,7 @@ jobs:
       morning_side: ${{ steps.w.outputs.morning_side }}
     steps:
       - id: w
-        name: 자리 정하기(예약 실행은 언제나 auto · 인스타·틱톡은 아침 쪽 실행만)
+        name: 자리 정하기(예약 실행은 언제나 auto · 인스타·틱톡의 옛 편 따라잡기는 아침 쪽 실행만)
         env:
           INPUT_SLOT: ${{ inputs.slot }}
         run: |
@@ -116,6 +119,8 @@ jobs:
       SLOT: ${{ needs.gate.outputs.slot }}
     steps:
       - uses: actions/checkout@v4
+      - name: 최신 기록으로 (대기 중에 앞 실행이 남긴 업로드·게시 기록을 보게 — 두 번 게시하지 않게)
+        run: git pull --ff-only origin "$GITHUB_REF_NAME" || echo "::warning::최신 $GITHUB_REF_NAME 을 당기지 못했습니다 — 체크아웃한 커밋 그대로 진행"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -132,22 +137,27 @@ jobs:
           if [ "$SWEEP_ONLY" = "true" ]; then ARGS=(--sweep --report upload-report.json); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python -m publish.youtube "${ARGS[@]}"
-      - name: 인스타 릴스 아침 게시 (즉시 공개)
-        if: ${{ always() && inputs.sweep_only != true && needs.gate.outputs.morning_side == 'true' }}
+      - name: 인스타 릴스 아침 게시 (즉시 공개 · 창 밖 실행은 오늘 공개된 새 편만)
+        if: ${{ always() && inputs.sweep_only != true }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MORNING_SIDE: ${{ needs.gate.outputs.morning_side }}
         run: |
           if [ -z "$IG_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then echo "IG_ACCESS_TOKEN 없음 — 인스타 건너뜀" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           ARGS=(--next morning --report instagram-report.json)
+          if [ "$MORNING_SIDE" != "true" ]; then ARGS+=(--fresh-only); fi
           while read -r p; do
             if [ -n "$p" ]; then ARGS+=(--prefer "$p"); fi
           done < <(python .github/scripts/uploaded_dirs.py upload-report.json)
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python -m publish.instagram "${ARGS[@]}"
-      - name: 틱톡 직접 게시 안내 (올리지 않음)
-        if: ${{ always() && inputs.sweep_only != true && needs.gate.outputs.morning_side == 'true' }}
+      - name: 틱톡 직접 게시 안내 (올리지 않음 · 창 밖 실행은 오늘 공개된 새 편만)
+        if: ${{ always() && inputs.sweep_only != true }}
+        env:
+          MORNING_SIDE: ${{ needs.gate.outputs.morning_side }}
         run: |
           ARGS=(--next --report tiktok-report.json)
+          if [ "$MORNING_SIDE" != "true" ]; then ARGS+=(--fresh-only); fi
           while read -r p; do
             if [ -n "$p" ]; then ARGS+=(--prefer "$p"); fi
           done < <(python .github/scripts/uploaded_dirs.py upload-report.json)

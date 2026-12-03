@@ -31,8 +31,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from publish.instagram import (DEFAULT_MAX_LEAD_HOURS, IgConfig, held_for_youtube, on_youtube, order_new_first,
-                               parse_instagram_caption, validate_caption)
+from publish.instagram import (DEFAULT_MAX_LEAD_HOURS, FRESH_HOURS, IgConfig, fresh_on_youtube, held_for_youtube, on_youtube,
+                               order_new_first, parse_instagram_caption, validate_caption)
 from publish.instagram import load_config as load_ig_config
 from publish.youtube import (DEFAULT_FINALS, REPO, UploadError, _rel, episode_dirs, load_episode, load_meta,
                              md5_file, morning_numbers, parse_dir_name, parse_upload_md, probe_video)
@@ -144,9 +144,10 @@ def video_url(video: Path, env: dict[str, str]) -> str:
 
 def tt_next(cfg: TtConfig, finals: Path, *, prefer: list[Path] | None = None, dry_run: bool,
             env: dict[str, str] | None = None, morning: set[int] | None = None, now: dt.datetime | None = None,
-            lead_hours: float = DEFAULT_MAX_LEAD_HOURS) -> dict[str, Any]:
+            lead_hours: float = DEFAULT_MAX_LEAD_HOURS, fresh_only: bool = False) -> dict[str, Any]:
     """lead_hours 는 인스타의 max_lead_hours 와 같은 값을 쓴다(main 이 config/instagram.json 에서 읽음) — 두 곳이
-    같은 아침 실행에서 같은 편을 고르게, 설정은 한 곳에만 둔다."""
+    같은 아침 실행에서 같은 편을 고르게, 설정은 한 곳에만 둔다.
+    fresh_only(시간 창 밖 실행, 2026-12-03): 인스타와 같이 최근 FRESH_HOURS 안에 유튜브에 공개된 새 편만 안내한다."""
     env = dict(os.environ) if env is None else env
     empty = {"offered": 0, "dry-run": 0, "error": 0}
     if not cfg.enabled:
@@ -159,6 +160,11 @@ def tt_next(cfg: TtConfig, finals: Path, *, prefer: list[Path] | None = None, dr
     held_note = f" · 유튜브 공개 전이라 미룬 편 {len(held)}편" if held else ""
     backlog = tt_backlog(finals, morning, now=now, lead_hours=lead_hours)
     cands = order_new_first(backlog, morning, slot="morning", prefer=prefer)
+    if fresh_only:
+        cands = [d for d in cands if fresh_on_youtube(d, morning, now=now)]
+        if not cands:
+            return {"ok": True, "counts": empty, "results": [],
+                    "note": f"시간 창 밖 실행 — {FRESH_HOURS}시간 안에 유튜브에 공개된 새 편 중 안내할 편이 없습니다" + held_note}
     first = [d for d in cands if parse_dir_name(d)[0] in morning or d in [p.resolve() for p in (prefer or [])]]
     if not cands:
         return {"ok": True, "counts": empty, "results": [], "note": "틱톡에 안내할 편이 없습니다(모두 안내함)" + held_note}
@@ -210,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m publish.tiktok", description="틱톡 직접 게시 안내(아무것도 올리지 않는다)")
     ap.add_argument("--next", action="store_true", help="오늘 틱톡에 올릴 편 하나를 고른다")
     ap.add_argument("--prefer", type=Path, action="append", default=[], help="먼저 고를 편(오늘 유튜브에 올린 편)")
+    ap.add_argument("--fresh-only", action="store_true",
+                    help=f"시간 창 밖 실행 — 최근 {FRESH_HOURS}시간 안에 유튜브에 공개된 새 편만 고른다")
     ap.add_argument("--finals", type=Path, default=DEFAULT_FINALS)
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     ap.add_argument("--dry-run", action="store_true", help="고르기만 하고 기록을 쓰지 않는다")
@@ -220,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         if not a.next:
             raise UploadError("--next 를 주십시오")
         out = tt_next(load_config(a.config), a.finals, prefer=a.prefer, dry_run=a.dry_run,
-                      lead_hours=load_ig_config().max_lead_hours)
+                      lead_hours=load_ig_config().max_lead_hours, fresh_only=a.fresh_only)
         for r in out["results"]:
             print(f"[tiktok] {r['dir']}: {r['status']}" + (f" — {r.get('error')}" if r.get("error") else f" · {r.get('title', '')}"),
                   file=sys.stderr)
