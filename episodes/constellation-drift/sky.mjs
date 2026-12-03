@@ -28,8 +28,8 @@ export const CAMS = {
   dipper: {center: {ra: 186, dec: 56.5}, scale: 1420, cx: 540, cy: 700, rotate: 0},
   dipperLow: {center: {ra: 186, dec: 56.5}, scale: 1420, cx: 540, cy: 790, rotate: 0},     // 포스터·맺음 글이 창 위쪽을 덮을 때
   dipperWide: {center: {ra: 186, dec: 56.5}, scale: 1000, cx: 540, cy: 700, rotate: 0},
-  arc: {center: {ra: 199, dec: 40.5}, scale: 880, cx: 560, cy: 690, rotate: 0},             // 북두칠성 + 아르크투루스
-  polar: {center: EP, scale: 600, cx: 500, cy: 640, rotate: -90},                           // 황도의 극 둘레(북두칠성이 아래, 직녀성 왼쪽)
+  arc: {center: {ra: 199, dec: 40.5}, scale: 760, cx: 560, cy: 690, rotate: 0},             // 북두칠성 + 아르크투루스
+  polar: {center: EP, scale: 560, cx: 500, cy: 600, rotate: -90},                           // 황도의 극 둘레(북두칠성이 아래, 직녀성 왼쪽)
   orion: {center: {ra: 83.8, dec: -1}, scale: 1500, cx: 540, cy: 690, rotate: 0},
 };
 const slerp = (a, b, k) => {
