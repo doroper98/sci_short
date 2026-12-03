@@ -1023,6 +1023,25 @@
       "thumbnail": "0초 프레임(3D 시냅스 — 위는 신호를 보내는 세포의 끝, 가운데 좁은 틈, 아래는 받는 세포의 돌기. 신경전달물질이 틈으로 쏟아지는 순간. 흰 물음 두 줄 \"뇌의 기억 용량은 / 얼마나 될까?\"와 그 아래 가장 큰 주황 주제어 \"시냅스\". 답은 쓰지 않음)",
       "hdr": "finals/79-brain-synapse/hdr/brain-synapse.hdr.mp4",
       "hdr_bytes": 36492314
+    },
+    {
+      "number": 80,
+      "slug": "constellation-drift",
+      "title": "10만 년 뒤에도 북두칠성은 국자 모양일까 — 별자리의 변화와 고유 운동",
+      "status": "final",
+      "folder": "finals/80-constellation-drift",
+      "video": "finals/80-constellation-drift/constellation-drift.mp4",
+      "duration_sec": 167.6,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 25197833,
+      "sha256": "236f8103e2baa14359c8b1966332b4a71e2c5efc997a8ca659f97ed93ba45951",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/constellation-drift",
+      "upload_info": "finals/80-constellation-drift/upload.md",
+      "thumbnail": "0초 프레임(밤하늘 창 속의 북두칠성 — 선으로 이은 일곱 별과 둘레의 별들, 아래의 시간 자 \"지금\". 흰 물음 두 줄 \"10만 년 뒤에도 / 국자 모양일까?\"와 그 아래 가장 큰 주황 주제어 \"별자리\". 답은 쓰지 않음)",
+      "hdr": "finals/80-constellation-drift/hdr/constellation-drift.hdr.mp4",
+      "hdr_bytes": 18484604
     }
   ],
   "legacy": [
