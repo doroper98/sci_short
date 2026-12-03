@@ -109,7 +109,7 @@ export function headList(stage, t, L, a = 1) {
 // 포스터(0초 = 썸네일): 흰 물음 두 줄 위, 주제어(시냅스)가 가장 크게. 답은 쓰지 않는다.
 // q = 0 포스터 → 1 머리글 자리로 줄어들며 사라짐(첫 문장이 끝날 무렵).
 // ---------------------------------------------------------------------------------------------------
-export const POSTER = {q: ['뇌의 용량은', '얼마나 될까?'], a: '시냅스', qy: 172, ay: 402, QS: 64, AS: 168};
+export const POSTER = {q: ['뇌의 기억 용량은', '얼마나 될까?'], a: '시냅스', qy: 172, ay: 402, QS: 64, AS: 168};
 export function posterTitle(stage, q) {
   const c = stage.ctx, yTop = POSTER.qy - 90, yBot = POSTER.ay + POSTER.AS * 0.45 + 30;
   if (q < 1) unlitRect(stage, 0, 80, W, yBot - 80, 1);
@@ -126,7 +126,7 @@ export const MORPH = tl => [tl.sentence('s01').end + 0.1, tl.sentence('s01').end
 // ---------------------------------------------------------------------------------------------------
 // 맺음: 핵심 명제(두 줄) + 끝 한 줄. a = 나타나는 정도, aLine = 끝 한 줄의 정도.
 // ---------------------------------------------------------------------------------------------------
-export const CLOSING = ['뇌의 용량은 세포의 수가 아니라,', '시냅스의 수와 세기에 담겨 있습니다'];
+export const CLOSING = ['뇌의 용량은 세포의 수가 아니라,', '시냅스의 수와 세기에 달려 있습니다'];
 export const END_LINE = '다음 원리도 이어서 — 과학쑛츠';
 export function closing(stage, a, aLine = a, y0 = 250) {
   if (a <= 0.01) return;
