@@ -25,17 +25,21 @@ export const PAL = {
   postOut: '#56779A', postIn: '#35506C', postSec: '#8FAAC6',
   ves: '#D9B08C', vesSec: '#EBD0B4', vesIn: '#8A6048',
   ca: '#D8C6B0', rec: '#B7C3CF', mito: '#7E5248', mitoSec: '#A87A6C',
+  scaffold: '#4A6684', scaffoldSec: '#7F98B2', filament: '#6F8FB0', tubule: '#8A5A46', tubuleSec: '#B0806A', strut: '#9A9088',   // v2-2
   nt: '#FFB347', ion: '#8FD6FF', glow: '#FFC670', fog: '#1C1B1F',
 };
 const LIGHT = {sky: 0.62, ground: 0.24, dif: 0.66, wrap: 0.30, rim: 0.62, dir: new THREE.Vector3(-0.45, 0.75, 0.50).normalize(),
-  fogNear: -120, fogFar: 1000, fogMax: 0.78, glowK: 0.42, maskK: 0.6, cleftAo: 0.5, postK: 0.55, secGlow: 0.75};
+  fogNear: -120, fogFar: 1000, fogMax: 0.78, glowK: 0.42, maskK: 0.6, cleftAo: 0.5, postK: 0.55, secGlow: 0.75,
+  // v2-3: 속을 향한 면이 받는 막 빛(받는 쪽 0.12 → 0.55, 깊이 320 nm 로 감쇠), 단백질 층·섬유는 그 0.6배. 그릇 명암·붙은 주머니 그늘.
+  preInK: 0.12, postInK: 0.55, detailInK: 0.33, inDepth: 320, outDepth: 600, backK: 0.70, shadowR: 30, shadowK: 0.75, maxCol: 240 / 255};
 
 // ---------------------------------------------------------------- 재질
 const U = {   // 모든 재질이 같은 객체를 나눠 쓴다
   uCutZ: {value: 1e5}, uMask: {value: 0}, uFog: {value: hex(PAL.fog)}, uFogNear: {value: LIGHT.fogNear}, uFogFar: {value: LIGHT.fogFar}, uFogMax: {value: LIGHT.fogMax},
   uCamDist: {value: 1000}, uSky: {value: LIGHT.sky}, uGround: {value: LIGHT.ground}, uDif: {value: LIGHT.dif}, uWrap: {value: LIGHT.wrap}, uRim: {value: LIGHT.rim},
   uLight: {value: LIGHT.dir}, uGlowColor: {value: hex(PAL.glow)}, uGlowK: {value: LIGHT.glowK}, uMaskK: {value: LIGHT.maskK},
-  uPores: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uGrow: {value: 0}, uPreGlow: {value: 0}, uPreFront: {value: -100}, uPostGlow: {value: 0}, uCleftAo: {value: LIGHT.cleftAo},
+  uPores: {value: [0, 1, 2, 3].map(() => new THREE.Vector4())}, uShadow: {value: Array.from({length: 10}, () => new THREE.Vector4())},
+  uInDepth: {value: LIGHT.inDepth}, uBackK: {value: LIGHT.backK}, uMaxCol: {value: LIGHT.maxCol}, uGrow: {value: 0}, uPreGlow: {value: 0}, uPreFront: {value: -100}, uPostGlow: {value: 0}, uCleftAo: {value: LIGHT.cleftAo},
 };
 // 명암·안개·막 빛은 정점에서 계산한다(SwiftShader 에서는 조각 셰이더의 계산이 그리기 시간의 큰 몫이다). 면이 촘촘해 무광 명암에는 충분하다.
 const VS = `
@@ -45,7 +49,7 @@ uniform vec3 uFog;
 uniform vec3 uColor;
 #else
 uniform vec3 uAlbedo, uSection, uLight, uGlowColor;
-uniform float uAo, uSky, uGround, uDif, uWrap, uRim, uGlowK, uMaskK, uPreGlow, uPreFront, uPostGlow, uCleftAo;
+uniform float uAo, uSky, uGround, uDif, uWrap, uRim, uGlowK, uMaskK, uPreGlow, uPreFront, uPostGlow, uCleftAo, uInK, uInDepth, uBackK, uMaxCol;
 #endif
 varying vec3 vW; varying vec3 vCol; varying vec3 vSec; varying float vGlowM; varying float vGlowS;
 #ifdef INST_AO
@@ -92,6 +96,18 @@ void main() {
 #ifdef INST_AO
   ao = aAo;
 #endif
+#ifdef INNER
+  // v2-3 그릇 명암: 잘린 면 쪽 가장자리는 밝고 깊은 뒤쪽은 어둡게. 보내는 쪽은 바닥이 천장보다 밝게, 받는 쪽은 꼭대기가 밝고 목으로 갈수록 어둡게.
+  { float back = smoothstep(0.15, 0.95, -wp.z / max(length(wp.xz), 1.0));
+    ao *= mix(1.0, uBackK, back);
+#ifdef PREGLOW
+    ao *= mix(1.22, 0.80, smoothstep(30.0, 430.0, wp.y));
+#endif
+#ifdef POSTGLOW
+    ao *= mix(1.25, 0.62, smoothstep(-30.0, -560.0, wp.y));
+#endif
+  }
+#endif
 #ifdef CLEFT_AO
   // 틈 안쪽(막과 막이 마주 보는 좁은 곳)은 빛이 덜 든다 — 틈이 어두운 띠로 읽히게
   ao *= 1.0 - (1.0 - uCleftAo) * (1.0 - smoothstep(160.0, 300.0, length(wp.xz))) * (1.0 - smoothstep(12.0, 45.0, abs(wp.y)));
@@ -100,15 +116,14 @@ void main() {
 #ifdef PREGLOW
   glow = uPreGlow * smoothstep(uPreFront - 70.0, uPreFront + 10.0, wp.y);
 #endif
+  float gIn = glow * uInK;    // 속을 향한 면·속의 것은 uInK 배(보내는 쪽 안쪽면 0.12 — 막 자체, 곧 잘린 띠와 겉면이 빛난다)
 #ifdef POSTGLOW
-  glow = min(1.2, uPostGlow) * exp(-max(0.0, -10.0 - wp.y) / 600.0);
+  float pd = max(0.0, -10.0 - wp.y);
+  glow = min(1.2, uPostGlow) * exp(-pd / 600.0);
+  gIn = min(1.2, uPostGlow) * exp(-pd / uInDepth) * uInK;   // v2-3: 받는 쪽 속이 EPSP 에 따라 따뜻하게(깊을수록 빨리 잦아듦)
 #endif
-  float gIn = glow;
-#ifdef INNER
-  gIn *= 0.12;                // 속을 향한 면은 조금만(막 자체 — 잘린 띠와 겉면 — 이 빛난다)
-#endif
-  vCol = mix(uAlbedo * uDim * (amb + uDif * dif) * rim * ao + uGlowColor * gIn * uGlowK, uFog, fog);
-  vSec = mix(uSection * uDim + uGlowColor * glow * uGlowK * 0.75, uFog, fog);
+  vCol = min(mix(uAlbedo * uDim * (amb + uDif * dif) * rim * ao + uGlowColor * gIn * uGlowK, uFog, fog), vec3(uMaxCol));
+  vSec = min(mix(uSection * uDim + uGlowColor * glow * uGlowK * 0.75, uFog, fog), vec3(uMaxCol));
   vGlowM = clamp(gIn * uMaskK * (1.0 - fog), 0.0, 1.0);          // 빛 지도도 화면과 같은 비율(속을 향한 면은 조금만)
   vGlowS = clamp(glow * 0.75 * uMaskK * (1.0 - fog), 0.0, 1.0);
 #endif
@@ -129,6 +144,7 @@ void main() {
 const FS = `
 uniform float uMask;
 uniform vec4 uPores[4];
+uniform vec4 uShadow[10];
 varying vec3 vW; varying vec3 vCol; varying vec3 vSec; varying float vGlowM; varying float vGlowS;
 void main() {
 #ifdef PORES
@@ -141,16 +157,23 @@ void main() {
   if (vW.y > -1330.0 && length(vW.xz) < 190.0) discard;
 #endif
   if (uMask > 0.5) { gl_FragColor = vec4(vec3(gl_FrontFacing ? vGlowM : vGlowS), 1.0); return; }
+#ifdef SHADOWS
+  // v2-3: 붙은 주머니 밑 바닥의 닿은 그늘(보내는 쪽 안쪽 바닥만)
+  if (gl_FrontFacing && vW.y < 40.0) { float k = 1.0;
+    for (int i = 0; i < 10; i++) { vec4 s = uShadow[i]; if (s.z > 0.0) k *= mix(s.w, 1.0, smoothstep(s.z * 0.3, s.z, distance(vW.xz, s.xy))); }
+    gl_FragColor = vec4(vCol * k, 1.0); return; }
+#endif
 #ifdef DEND_BLEND
   if (vW.y < -845.0) { gl_FragColor = vec4(vCol, 1.0); return; }   // 내려 붙인 나팔은 접히는 곳이 있어 뒷면도 앞면 색으로
 #endif
   gl_FragColor = vec4(gl_FrontFacing ? vCol : vSec, 1.0);
 }`;
 const groups = {};   // 무리 이름 → [재질] (dim 용)
-function reg(group, m) { (groups[group] ||= []).push(m); return m; }
-function matte(group, {albedo, section = albedo, ao = 1, defines = {}}) {
+function reg(group, m) { (groups[group] ||= []).push(m); m.userData.group = group; return m; }
+function matte(group, {albedo, section = albedo, ao = 1, inK = 1, defines = {}}) {
+  if (defines.INNER && inK === 1) inK = defines.POSTGLOW ? LIGHT.postInK : LIGHT.preInK;
   return reg(group, new THREE.ShaderMaterial({
-    uniforms: {...U, uAlbedo: {value: hex(albedo)}, uSection: {value: hex(section)}, uAo: {value: ao}, uDim: {value: 1}},
+    uniforms: {...U, uAlbedo: {value: hex(albedo)}, uSection: {value: hex(section)}, uAo: {value: ao}, uDim: {value: 1}, uInK: {value: inK}},
     vertexShader: VS, fragmentShader: FS, defines, side: THREE.DoubleSide, extensions: {clipCullDistance: true},
   }));
 }
@@ -186,7 +209,8 @@ function orient(g) {
 }
 /** 안쪽을 보는 면(법선 뒤집기 + 감김 맞춤). */
 function inward(g) { const N = g.attributes.normal; for (let i = 0; i < N.array.length; i++) N.array[i] *= -1; return orient(g); }
-const add = (geo, mat, parent = scene, order = 0) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; parent.add(m); return m; };
+const STATIC = [];   // hide 로 끄고 켜는 그물(무리 이름은 재질의 userData.group)
+const add = (geo, mat, parent = scene, order = 0) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = order; parent.add(m); STATIC.push(m); return m; };
 /** 윤곽을 y 로 둘로 나눈다(경계 점은 양쪽에) — 구멍·이음매 discard 가 필요한 좁은 띠만 따로 그리려고. */
 const splitAt = (prof, test) => { let k = prof.findIndex(p => !test(p)); if (k < 0) k = prof.length; return [prof.slice(0, Math.min(prof.length, k + 1)), prof.slice(Math.max(0, k))]; };
 const O = {particles: 0, blobs: 1, hero: 2, ves: 3, inner: 4, outer: 5, far: 6};   // 그리는 차례(앞 → 뒤)
@@ -197,7 +221,7 @@ const SEG = 96;
 {
   const side = face => (face === 'in' ? {INNER: 1} : {CLEFT_AO: 1});
   const mk = (albedo, ao, prof, face) => { const [lo, hi] = splitAt(prof, p => p[0] < 30);
-    add(latheShell(lo, SEG, face), matte('pre', {albedo, section: PAL.preSec, ao, defines: {CUT: 1, PORES: 1, PREGLOW: 1, ...side(face)}}), scene, face === 'in' ? O.inner : O.outer);
+    add(latheShell(lo, SEG, face), matte('pre', {albedo, section: PAL.preSec, ao, defines: {CUT: 1, PORES: 1, PREGLOW: 1, ...side(face), ...(face === 'in' ? {SHADOWS: 1} : {})}}), scene, face === 'in' ? O.inner : O.outer);
     add(latheShell(hi, SEG, face), matte('pre', {albedo, section: PAL.preSec, ao, defines: {CUT: 1, PREGLOW: 1, ...side(face)}}), scene, face === 'in' ? O.inner : O.outer); };
   mk(PAL.preOut, 1, PR.preN, 'out'); mk(PAL.preIn, 0.62, PR.preIn, 'in');
   const mp = (albedo, ao, prof, face) => { const [hi, lo] = splitAt(prof, p => p[0] > -835);
@@ -236,7 +260,7 @@ function placeVesicles(scale, hideInside) {
   for (const v of L.vesicles) {
     sph.center.set(v.x, v.y, v.z); sph.radius = Gm.VES_R + 1;
     if (!frustum.intersectsSphere(sph)) continue;
-    lod.mesh.setMatrixAt(n, mtx.makeTranslation(v.x, v.y, v.z)); ao.array[n] = v.ao; n++;
+    lod.mesh.setMatrixAt(n, mtx.makeScale(v.rs, v.rs, v.rs).setPosition(v.x, v.y, v.z)); ao.array[n] = v.ao * v.br; n++;
   }
   lod.mesh.count = n; lod.mesh.visible = n > 0; lod.mesh.instanceMatrix.needsUpdate = true; ao.needsUpdate = true;
 }
@@ -255,6 +279,64 @@ for (const m of [caMesh, recMesh]) { m.frustumCulled = false; m.renderOrder = O.
 // 입자(빛나는 것)
 const mkParticles = (group, r, color, n) => { const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 1), particleMat(group, color), n); m.count = 0; m.frustumCulled = false; m.renderOrder = O.particles; scene.add(m); return m; };
 const ntMesh = mkParticles('nt', Gm.NT_R, PAL.nt, 640), caPMesh = mkParticles('ca', Gm.ION_R, PAL.ion, 160), ionMesh = mkParticles('ions', Gm.ION_R, PAL.ion, 960);
+for (const m of [caMesh, recMesh, ntMesh, caPMesh, ionMesh]) STATIC.push(m);
+
+// ---------------------------------------------------------------- v2-2 속의 자세한 것(무광, 낮은 대비)
+/** 여러 BufferGeometry(위치·법선·색인)를 하나로 잇는다. */
+function merge(list) {
+  const pos = [], nor = [], idx = []; let off = 0;
+  for (const g of list) {
+    const P = g.attributes.position.array, N = g.attributes.normal.array;
+    for (let i = 0; i < P.length; i++) { pos.push(P[i]); nor.push(N[i]); }
+    if (g.index) for (const i of g.index.array) idx.push(i + off); else for (let i = 0; i < P.length / 3; i++) idx.push(i + off);
+    off += P.length / 3;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+  return g;
+}
+// 단백질 층: 울퉁불퉁한 덩이(한 벌의 기하를 덩이마다 다르게 늘이고 돌린다)
+{
+  const g = new THREE.SphereGeometry(1, 10, 7), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), k = 1 + 0.13 * Math.sin(3.1 * x + 1.7 * y) * Math.cos(2.3 * z - 0.9 * y) + 0.07 * Math.sin(5.3 * y + 2.1 * z);
+    P.setXYZ(i, x * k, y * k, z * k);
+  }
+  g.computeVertexNormals();
+  const n = L.scaffold.length;
+  g.setAttribute('aAo', new THREE.InstancedBufferAttribute(new Float32Array(n), 1));
+  const mesh = new THREE.InstancedMesh(g, matte('scaffold', {albedo: PAL.scaffold, section: PAL.scaffoldSec, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1, INST_AO: 1}}), n);
+  const eu = new THREE.Euler(), qq = new THREE.Quaternion(), mm = new THREE.Matrix4();
+  L.scaffold.forEach((b, i) => {
+    eu.set(b.rot[0], b.rot[1], b.rot[2]); qq.setFromEuler(eu);
+    mesh.setMatrixAt(i, mm.compose(new THREE.Vector3(b.x, b.y, b.z), qq, new THREE.Vector3(b.r * b.sx, b.r * b.sy, b.r * b.sz)));
+    g.attributes.aAo.array[i] = b.br * (1 - 0.22 * M.clamp((-18 - b.y) / 32));   // 아래(막에서 먼 것)는 조금 어둡게
+  });
+  mesh.frustumCulled = false; mesh.renderOrder = 3; mesh.uniformsNeedUpdate = true; scene.add(mesh); STATIC.push(mesh);
+}
+// 뼈대 섬유: 굽은 대롱(끝은 가늘게 닫힌다)
+{
+  const parts = L.filaments.map(f => {
+    const curve = new THREE.CatmullRomCurve3(f.pts.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+    const ts = f.neck ? 28 : 16, g = new THREE.TubeGeometry(curve, ts, f.r, 6, false), P = g.attributes.position;
+    for (let i = 0; i <= ts; i++) {
+      const t = i / ts, c = curve.getPointAt(t), k = Math.min(1, 0.25 + 0.75 * M.smoothstep(0, 0.07, t), 0.25 + 0.75 * M.smoothstep(1, 0.93, t));
+      for (let j = 0; j <= 6; j++) { const v = i * 7 + j; P.setXYZ(v, c.x + (P.getX(v) - c.x) * k, c.y + (P.getY(v) - c.y) * k, c.z + (P.getZ(v) - c.z) * k); }
+    }
+    return g;
+  });
+  add(merge(parts), matte('filaments', {albedo: PAL.filament, inK: LIGHT.detailInK, defines: {CUT: 1, GROW: 1, POSTGLOW: 1}}), scene, 3);
+}
+// 축삭 속의 긴 대롱(곧게)
+{
+  const parts = L.tubules.map(t => { const g = new THREE.CapsuleGeometry(t.r, t.y1 - t.y0 - 2 * t.r, 4, 10); g.translate(t.x, (t.y0 + t.y1) / 2, t.z); return g; });
+  add(merge(parts), matte('tubules', {albedo: PAL.tubule, section: PAL.tubuleSec, ao: 0.9, defines: {CUT: 1}}), scene, 3);
+}
+// 틈을 가로지르는 가는 기둥
+{
+  const parts = L.struts.map(t => { const g = new THREE.CylinderGeometry(t.r, t.r, t.y1 - t.y0, 6, 1, false); g.translate(t.x, (t.y0 + t.y1) / 2, t.z); return g; });
+  add(merge(parts), matte('struts', {albedo: PAL.strut, defines: {CUT: 1, CLEFT_AO: 1}}), scene, 1);
+}
 
 // ---------------------------------------------------------------- 한 프레임
 const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), vP = new THREE.Vector3(), vS = new THREE.Vector3();
@@ -285,19 +367,28 @@ function setCamera(c) {
 const bufC = new Uint8Array(W * H * 4), bufM = new Uint8Array(MW * MH * 4), maskR = new Uint8Array(MW * MH);
 const smooth01 = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-/** p: {id, cam:{target,az,el,scale,cx,cy}, cut, tau, fires, grow, phase, dim:{amount, keep:[…]}, anchors:[…]} → {anchors, pxPerNm, ms} */
+/** p: {id, cam:{target,az,el,scale,cx,cy}, cut, tau, fires, grow, phase, dim:{amount, keep:[…]}, hide:[무리…], anchors:[…]} → {anchors, pxPerNm, ms}
+ *  무리: pre, post, vesicles, channels, receptors, mito, nt, ca, ions, scaffold, filaments, tubules, struts */
 window.frame = async p => {
   const t0 = performance.now();
   const grow = p.grow || 0, st = M.state(p.tau ?? -1, p.fires || [], grow, p.phase || 0);
   setCamera(p.cam);
   const cutZ = Gm.CUT_FAR * (1 - smooth01(p.cut ?? 1));
   U.uCutZ.value = cutZ; U.uGrow.value = grow;
-  placeVesicles(p.cam.scale, cutZ > Gm.CUT_FAR - 1);   // 자르지 않으면 끝 속의 주머니는 보이지 않는다
+  const hide = new Set(p.hide || []);   // v2-1: 그리지 않을 무리(빛 지도에서도)
+  for (const m of STATIC) m.visible = !hide.has(m.material.userData.group);
+  placeVesicles(p.cam.scale, cutZ > Gm.CUT_FAR - 1 || hide.has('vesicles'));   // 자르지 않으면 끝 속의 주머니는 보이지 않는다
+  U.uCleftAo.value = hide.has('pre') ? 1 : LIGHT.cleftAo;   // 보내는 쪽을 치우면 틈이 아니다
   U.uPreGlow.value = st.preGlow; U.uPreFront.value = st.preFront; U.uPostGlow.value = st.postGlow * LIGHT.postK;   // 기본 전달 꼭대기 ≈ 0.55, 강화 뒤 ≈ 1.1 — 두 배 차이가 보이게
   U.uPores.value.forEach((v, i) => { const r = st.pores[i]; if (r) v.set(r.x, r.z, r.r, 1); else v.set(0, 0, 0, 0); });
   // 무리 어둡게
   const dim = p.dim || {amount: 0, keep: []};
   for (const [name, mats] of Object.entries(groups)) { const k = (dim.keep || []).includes(name) ? 1 : 1 - 0.45 * (dim.amount || 0); for (const m of mats) m.uniforms.uDim.value = k; }
+  // 붙은 주머니 밑의 그늘(보내는 쪽 바닥): 바닥에 붙은 보통 주머니 + 주인공 자리
+  { const sh = U.uShadow.value; let k = 0;
+    for (const v of L.vesicles) if (v.docked && k < 10) sh[k++].set(v.x, v.z, LIGHT.shadowR * v.rs, LIGHT.shadowK);
+    for (const h of st.hero) if (k < 10) { const lift = h.visible ? M.smoothstep(70, 36, h.y) * Math.min(1, h.squash * 1.5) * h.scale : 0; sh[k++].set(h.x, h.z, LIGHT.shadowR, 1 - (1 - LIGHT.shadowK) * lift); }
+    while (k < 10) sh[k++].set(0, 0, 0, 1); }
   // 주인공 주머니
   st.hero.forEach((h, i) => { const g = heroG[i]; g.visible = h.visible && h.scale > 0.01; g.position.set(h.x, h.y, h.z); g.scale.set(h.spread * h.scale, h.squash * h.scale, h.spread * h.scale); });
   // 통로·수용체
@@ -311,7 +402,7 @@ window.frame = async p => {
   // 보통 주머니·미토콘드리아는 빛나는 것을 가리지 않는다(모두 끝 속, 입자보다 뒤) — 빛 지도에서는 빼서 시간을 던다
   const vesVis = VES_LOD.map(l => l.mesh.visible); VES_LOD.forEach(l => { l.mesh.visible = false; }); mitoMesh.visible = false;
   U.uMask.value = 1; renderer.setRenderTarget(rtM); renderer.clear(true, true, false); renderer.render(scene, cam);
-  VES_LOD.forEach((l, i) => { l.mesh.visible = vesVis[i]; }); mitoMesh.visible = true;
+  VES_LOD.forEach((l, i) => { l.mesh.visible = vesVis[i]; }); mitoMesh.visible = !hide.has('mito');
   renderer.readRenderTargetPixels(rtC, 0, 0, W, H, bufC);
   renderer.readRenderTargetPixels(rtM, 0, 0, MW, MH, bufM);
   for (let i = 0, j = 0; i < maskR.length; i++, j += 4) maskR[i] = bufM[j];

@@ -43,6 +43,12 @@ export const G = {
   BIND_R: 110,
   MITO: {c: [-120, 470, -170], r: 78, len: 300, tilt: 25},   // len = 끝에서 끝(둥근 끝 포함) — 막을 뚫지 않는 읽기
   CUT_FAR: 460,
+  // ---- v2-2 속의 자세한 것(모두 무광, z ≤ 0 쪽, 이름표 없음). 배치는 layout() 의 scaffold·filaments·tubules·struts.
+  SCAFFOLD: {n: 220, r: [5, 9], y: [-18, -50], rmax: 150, zmax: -6, near: 26, seed: 80221},   // 받는 막 아래 단백질 층(수용체 밑이 더 빽빽)
+  FILAMENTS: {n: 28, nNeck: 16, r: 3.2, zmax: -8, seed: 80222},                              // 받는 쪽 속의 뼈대 섬유(일부는 목으로)
+  TUBULES: {n: 5, r: 6, y: [1700, 520], seed: 80223},                                         // 축삭 속의 긴 대롱
+  STRUTS: {n: 16, r: 1.3, rr: [150, 185], zmax: -4, seed: 80224},                            // 틈을 가로지르는 가는 기둥
+  VES_VAR: {r: 0.07, br: 0.06},                                                                // 주머니의 고르지 않음(반지름 ±7%, 밝기 ±6%)
 };
 
 export const T = {
@@ -178,8 +184,78 @@ export function layout() {
     if (ntLocal.some(q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < 3.6)) continue;
     ntLocal.push(p);
   }
+  // v2-2: 주머니마다 반지름·밝기의 작은 편차(위치마다 고정된 해시 — 위의 추출 순서를 바꾸지 않는다)
+  ves.forEach((v, i) => { v.rs = 1 + G.VES_VAR.r * (2 * hash01(4101, i) - 1); v.br = 1 + G.VES_VAR.br * (2 * hash01(4102, i) - 1); });
   LAYOUT = {vesicles: ves, hero, sliced, caChannels: G.CA_X.map(x => ({x, z: G.CA_Z})), receptors, nBase: base, mito: {...G.MITO, axis: [ma, mb]}, ntLocal};
+  Object.assign(LAYOUT, detailLayout(receptors));
   return LAYOUT;
+}
+
+// ---------------------------------------------------------------- v2-2 속의 자세한 것(배치, 결정적 — 무리마다 따로 시드)
+/** 윤곽 [[y, r], …](y 가 한쪽으로만 변함)에서 높이 y 의 반지름. */
+function radiusAt(prof, y) {
+  for (let i = 1; i < prof.length; i++) {
+    const a = prof[i - 1], b = prof[i];
+    if ((y - a[0]) * (y - b[0]) <= 0 && a[0] !== b[0]) return lerp(a[1], b[1], (y - a[0]) / (b[0] - a[0]));
+  }
+  return prof[prof.length - 1][1];
+}
+/** 받는 쪽 안쪽면의 반지름(강화 전) — y ≤ −16. */
+export const postInR = y => radiusAt(profiles().postIn.slice(6), Math.min(-16, y));
+/** 보내는 쪽 안쪽면의 반지름 — y ≥ 16. */
+export const preInR = y => radiusAt(profiles().preIn.slice(6), Math.max(16, y));
+
+function detailLayout(receptors) {
+  // 단백질 층: 받는 막 안쪽면(y −16) 바로 아래, 위 끝이 막 속(−12)을 넘지 않게. 수용체(기본 자리) 밑은 늘 받고, 그 밖은 0.4 의 확률.
+  const S = G.SCAFFOLD, rs = mulberry32(S.seed), scaffold = [];
+  for (let k = 0; k < 200000 && scaffold.length < S.n; k++) {
+    const r = lerp(S.r[0], S.r[1], rs() ** 1.4), sx = 0.8 + 0.45 * rs(), sy = 0.62 + 0.3 * rs(), sz = 0.8 + 0.45 * rs();
+    const x = (rs() * 2 - 1) * S.rmax, z = -rs() * S.rmax, yTop = -12 - r * sy;
+    const y = lerp(Math.min(yTop, S.y[0]), S.y[1], rs() ** 1.6);   // 막 쪽에 몰림
+    if (Math.hypot(x, z) > S.rmax || z > S.zmax) continue;
+    if (Math.hypot(x, z) + r > postInR(y) - 2) continue;
+    const under = receptors.some(q => Math.hypot(q.x - x, q.z - z) < S.near);
+    if (!under && rs() > 0.4) continue;
+    const rx = r * Math.max(sx, sz);
+    if (scaffold.some(q => Math.hypot(q.x - x, (q.y - y) * 1.5, q.z - z) < 0.72 * (rx + q.rx))) continue;
+    scaffold.push({x, y, z, r, sx, sy, sz, rx, rot: [(rs() - 0.5) * 0.6, rs() * 6.283, (rs() - 0.5) * 0.6], br: 0.9 + 0.2 * rs()});
+  }
+  // 뼈대 섬유: 단백질 층 아래에서 시작. 앞의 nNeck 가닥은 목(y −560 ~ −720)으로 모여 내려가고, 나머지는 머리 속에서 끝난다.
+  const F = G.FILAMENTS, rf = mulberry32(F.seed), filaments = [];
+  const inside = (p, m) => { const R = postInR(p[1]) - m - F.r, d = Math.hypot(p[0], p[2]); if (d > R) { p[0] *= R / d; p[2] *= R / d; } p[2] = Math.min(F.zmax - F.r, p[2]); return p; };
+  for (let i = 0; i < F.n; i++) {
+    const neck = i < F.nNeck;
+    const a = Math.PI + (i + 0.5 + 0.6 * (rf() - 0.5)) / F.n * Math.PI, rho0 = 30 + 110 * Math.sqrt(rf());
+    const p0 = [rho0 * Math.cos(a), -46 - 10 * rf(), Math.min(F.zmax - F.r, rho0 * Math.sin(a))];
+    let p3;
+    if (neck) { const b = Math.PI + rf() * Math.PI, rr = 10 + 32 * Math.sqrt(rf()); p3 = [rr * Math.cos(b), -560 - 160 * rf(), Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }
+    else { const b = a + (rf() - 0.5) * 1.2, y = -150 - 140 * rf(), rr = (postInR(y) - 30) * (0.25 + 0.6 * rf()); p3 = [rr * Math.cos(b), y, Math.min(F.zmax - F.r - 2, rr * Math.sin(b))]; }
+    const pts = [p0];
+    const nMid = neck ? 4 : 2;
+    for (let j = 1; j <= nMid; j++) {
+      const q = j / (nMid + 1), e = neck ? q ** 0.8 : q;
+      const p = [lerp(p0[0], p3[0], e) + (rf() * 2 - 1) * 26 * Math.sin(Math.PI * q), lerp(p0[1], p3[1], q), lerp(p0[2], p3[2], e) + (rf() * 2 - 1) * 20 * Math.sin(Math.PI * q)];
+      pts.push(inside(p, 4));
+    }
+    pts.push(inside(p3, 2));
+    filaments.push({pts, neck, r: F.r * (0.85 + 0.3 * rf())});
+  }
+  // 축삭 속의 긴 대롱: 곧게, 아래 끝은 조금씩 다른 높이
+  const Tb = G.TUBULES, rt = mulberry32(Tb.seed), tubules = [];
+  const tubXZ = [[-42, -28], [6, -58], [46, -24], [-18, -78], [30, -76]];
+  for (let i = 0; i < Tb.n; i++) {
+    const [x, z] = tubXZ[i % tubXZ.length];
+    tubules.push({x: x + (rt() * 2 - 1) * 4, z: z + (rt() * 2 - 1) * 4, y0: Tb.y[1] + 90 * rt(), y1: Tb.y[0], r: Tb.r});
+  }
+  // 틈을 가로지르는 기둥: 축 거리 150~185, 뒤쪽 반원(z ≤ −4)에 고르게(조금 흩어지게). 위아래 끝은 두 막의 바깥면 속까지.
+  const St = G.STRUTS, rq = mulberry32(St.seed), struts = [];
+  const preY = r => r <= 150 ? 10 : lerp(10, 12, (r - 150) / 40), postY = r => r <= 150 ? -10 : lerp(-10, -12, (r - 150) / 35);
+  for (let i = 0; i < St.n; i++) {
+    const a = Math.PI + (i + 0.5 + 0.5 * (rq() - 0.5)) / St.n * Math.PI, rho = lerp(St.rr[0], St.rr[1], rq());
+    const x = rho * Math.cos(a), z = Math.min(St.zmax - St.r, rho * Math.sin(a));
+    struts.push({x, z, y0: postY(rho) - 1.5, y1: preY(rho) + 1.5, r: St.r * (0.85 + 0.3 * rq())});
+  }
+  return {scaffold, filaments, tubules, struts};
 }
 
 // ---------------------------------------------------------------- 4.2 사건
@@ -440,6 +516,7 @@ export function state(tau, fires = [], grow = 0, phase = 0) {
  * receptor<i>(수용체 꼭대기, 넓어진 자리), caChannel<i>(칼슘 통로 가운데), preTop(보내는 끝의 왼쪽 위 겉면, z = 0), pre(보내는 끝의 가운데),
  * postHead(받는 쪽 머리의 왼쪽 겉면, 가장 넓은 높이), post(머리 가운데), neck(목), dend(가지돌기 몸통 꼭대기), mito, ves<i>(보통 주머니),
  * preMem / postMem(틈 쪽 막 바깥면, 축 위), [x,y,z] 배열은 그대로.
+ * v2 에서 더한 것: scaffold(받는 막 아래 단백질 층의 가운데), filament(목으로 가는 뼈대 섬유의 한 점), tubule<i>(축삭 속 대롱, y 1100), strut<i>(틈을 가로지르는 기둥).
  */
 export function anchor(name, st = null) {
   if (Array.isArray(name)) return name;
@@ -450,6 +527,11 @@ export function anchor(name, st = null) {
   if ((m = /^receptor(\d+)$/.exec(name))) { const r = L.receptors[+m[1]]; if (!r) return null; const [x, z] = recPos(r, grow); return [x, G.REC_Y + G.REC_BLOB[1] / 2 + 2, z]; }
   if ((m = /^caChannel(\d)$/.exec(name))) { const c = L.caChannels[+m[1]]; return c ? [c.x, G.CA_Y, c.z] : null; }
   if ((m = /^ves(\d+)$/.exec(name))) { const v = L.vesicles[+m[1]]; return v ? [v.x, v.y, v.z] : null; }
+  // v2: 속의 자세한 것(강화로 넓어진 자리)
+  if ((m = /^strut(\d+)$/.exec(name))) { const s = L.struts[+m[1]]; return s ? [s.x, 0, s.z] : null; }
+  if ((m = /^tubule(\d)$/.exec(name))) { const s = L.tubules[+m[1]]; return s ? [s.x, 1100, s.z] : null; }
+  if (name === 'scaffold') return growXZ(10, -30, -40, grow);
+  if (name === 'filament') { const fl = L.filaments.find(q => q.neck), p = fl.pts[2]; return growXZ(p[0], p[1], p[2], grow); }
   const f = growF(-110, grow);
   switch (name) {
     case 'cleft': return [(G.HERO[0].x + G.HERO[1].x) / 2, 0, -8];
