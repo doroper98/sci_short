@@ -85,6 +85,7 @@ class NextTest(unittest.TestCase):
             self.assertEqual(r["video_url"], "https://raw.githubusercontent.com/doroper98/sci_short/abc123/"
                              + today.relative_to(yu.REPO).as_posix() + "/today.mp4")
             self.assertEqual(tt.read_record(today).account, "sci_short")
+            self.assertIn("/def456/", tt.video_url(today / "today.mp4", dict(ENV, PUBLISH_SHA="def456")))   # 당긴 최신 커밋
             nxt = tt.tt_next(cfg, root, prefer=[today], dry_run=False, env=ENV, morning=morning)
             self.assertEqual(nxt["results"][0]["dir"], yu._rel(old))       # 오늘 편은 이미 안내 → 옛 편
             done = tt.tt_next(cfg, root, dry_run=False, env=ENV, morning=morning)
@@ -104,6 +105,22 @@ class NextTest(unittest.TestCase):
             self.assertEqual(Path(out["results"][0]["dir"]).name, "48-gpu")
             self.assertIn("미룬 편 1편", out["note"])
             self.assertNotIn(tomorrow.resolve(), tt.tt_backlog(root, {48, 54}, now=now, lead_hours=3))
+
+    @mock.patch.object(tt, "recently_offered", lambda *a: False)
+    def test_fresh_only_offers_only_recent_new_episode(self) -> None:
+        """2026-12-03: 창 밖 실행(fresh_only)은 24시간 안에 유튜브에 공개된 새 편만 안내한다(옛 편은 창 안 실행에서)."""
+        now = yu._parse_time("2026-12-03T10:00:00Z")
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            _ep(root, "01-old")
+            _yt(_ep(root, "58-tsunami"), publish_at="2026-12-01T22:00:00Z")
+            _yt(_ep(root, "78-water"), publish_at="2026-12-02T22:00:00Z")
+            out = tt.tt_next(tt.TtConfig(), root, dry_run=True, env=ENV, morning={58, 78}, now=now, fresh_only=True)
+            self.assertEqual([Path(r["dir"]).name for r in out["results"]], ["78-water"])
+            later = yu._parse_time("2026-12-04T10:00:00Z")                  # 36시간 뒤 — 오늘 공개된 새 편 없음
+            out = tt.tt_next(tt.TtConfig(), root, dry_run=True, env=ENV, morning={58, 78}, now=later, fresh_only=True)
+            self.assertEqual(out["results"], [])
+            self.assertIn("시간 창 밖", out["note"])
 
     def test_disabled_and_bad_caption(self) -> None:
         with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
