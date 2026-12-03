@@ -780,7 +780,7 @@ export function titles2d(tl) {
   return {
     origin: [
       [o.start, '신경세포가 만나는 곳', '붙어 있지 않고, 틈을 둔다'],
-      [o.s03.start, '1897 · 셰링턴', '시냅스라는 이름'],
+      [o.s03.start, '이름의 기원', '시냅스라는 이름'],
       [o.s04.start, '그리스어', '함께 붙잡다'],
       [o.s05.start, '틈의 너비', '머리카락의 수천분의 1'],
     ],
