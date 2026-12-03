@@ -54,8 +54,9 @@ function drawTags(stage, t, tl, id, anc, meterOn) {
     const a = win(t, t0, t1, 0.3); if (a <= 0.01) continue;
     if (o.bracket) {   // 틈: 양쪽 막(gapTop·gapBot)을 가리키는 꺾쇠 + 글
       const A = anc.gapTop, B = anc.gapBot; if (!A || !B || !A[2]) continue;
-      const x = Math.min(A[0], B[0]) - 14, c = stage.ctx;
-      withAlpha(c, a, () => {
+      const x = Math.min(A[0], B[0]) - 14, c = stage.ctx, aa = a * smooth((x - 200) / 80);   // 줌으로 왼쪽 가장자리에 가까워지면 글이 잘리기 전에 사라진다
+      if (aa <= 0.01) continue;
+      withAlpha(c, aa, () => {
         line(c, [[x + 8, A[1]], [x, A[1]], [x, B[1]], [x + 8, B[1]]], PAL.ink, 2.5, {cap: 'butt'});
         uText(stage, s, x - 14, (A[1] + B[1]) / 2 + 10, {size: 30, weight: 700, color: PAL.ink, align: 'right', ...so});
       });
