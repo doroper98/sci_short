@@ -85,6 +85,7 @@ class NextTest(unittest.TestCase):
             self.assertEqual(r["video_url"], "https://raw.githubusercontent.com/doroper98/sci_short/abc123/"
                              + today.relative_to(yu.REPO).as_posix() + "/today.mp4")
             self.assertEqual(tt.read_record(today).account, "sci_short")
+            self.assertIn("/def456/", tt.video_url(today / "today.mp4", dict(ENV, PUBLISH_SHA="def456")))   # 당긴 최신 커밋
             nxt = tt.tt_next(cfg, root, prefer=[today], dry_run=False, env=ENV, morning=morning)
             self.assertEqual(nxt["results"][0]["dir"], yu._rel(old))       # 오늘 편은 이미 안내 → 옛 편
             done = tt.tt_next(cfg, root, dry_run=False, env=ENV, morning=morning)

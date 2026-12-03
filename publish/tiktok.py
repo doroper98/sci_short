@@ -138,7 +138,8 @@ def recently_offered(finals: Path, hours: float) -> bool:
 def video_url(video: Path, env: dict[str, str]) -> str:
     """사용자가 휴대전화로 받을 주소. 이 실행 커밋의 GitHub raw(저장소 공개)."""
     rel = video.resolve().relative_to(REPO).as_posix()
-    repo, sha = env.get("GITHUB_REPOSITORY") or "doroper98/sci_short", env.get("GITHUB_SHA") or "main"
+    repo = env.get("GITHUB_REPOSITORY") or "doroper98/sci_short"
+    sha = env.get("PUBLISH_SHA") or env.get("GITHUB_SHA") or "main"   # PUBLISH_SHA: 당긴 최신 커밋(publish.instagram.public_video_url 참고)
     return f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(rel)}"
 
 

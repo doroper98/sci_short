@@ -479,7 +479,9 @@ def public_video_url(video: Path, cfg: IgConfig, env: dict[str, str]) -> str:
     rel = video.resolve().relative_to(REPO).as_posix()
     if cfg.public_base_url:
         return cfg.public_base_url.rstrip("/") + "/" + urllib.parse.quote(rel)
-    repo, sha = env.get("GITHUB_REPOSITORY"), env.get("GITHUB_SHA")
+    # PUBLISH_SHA: 워크플로가 체크아웃 뒤 최신 main 을 당기면 그 커밋(2026-12-03). 대기 중에 병합된 편의 영상은 GITHUB_SHA
+    # (실행을 일으킨 커밋)에 없으므로 당긴 커밋의 주소를 써야 한다(#202 Codex 리뷰).
+    repo, sha = env.get("GITHUB_REPOSITORY"), env.get("PUBLISH_SHA") or env.get("GITHUB_SHA")
     if not (repo and sha):
         raise UploadError("transfer=url 인데 영상 주소를 만들 수 없습니다 — public_base_url 을 정하거나 GitHub Actions 에서 실행")
     return f"https://raw.githubusercontent.com/{repo}/{sha}/{urllib.parse.quote(rel)}"

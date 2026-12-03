@@ -453,6 +453,10 @@ class PostFlowTest(unittest.TestCase):
             rel = (ep / "test-episode.mp4").relative_to(yu.REPO).as_posix()
             self.assertEqual(url, f"https://raw.githubusercontent.com/doroper98/sci_short/abc123/{rel}")
             self.assertNotIn("upload_type", api.forms["container"])
+            # 2026-12-03(#202 Codex 리뷰): 워크플로가 최신 main 을 당겼으면 그 커밋(PUBLISH_SHA)의 주소 — 대기 중에 병합된 편의
+            # 영상은 실행을 일으킨 커밋(GITHUB_SHA)에 없다
+            pulled = ig.public_video_url(ep / "test-episode.mp4", _cfg(transfer="url"), dict(env, PUBLISH_SHA="def456"))
+            self.assertEqual(pulled, f"https://raw.githubusercontent.com/doroper98/sci_short/def456/{rel}")
 
     def test_account_mismatch_stops_before_container(self) -> None:
         api = FakeGraph(username="someone_else")

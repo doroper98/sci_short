@@ -54,7 +54,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 최신 기록으로 (대기 중에 앞 실행이 남긴 게시 기록을 보게 — 두 번 게시하지 않게)
-        run: git pull --ff-only origin "$GITHUB_REF_NAME" || echo "::warning::최신 $GITHUB_REF_NAME 을 당기지 못했습니다 — 체크아웃한 커밋 그대로 진행"
+        run: |
+          git pull --ff-only origin "$GITHUB_REF_NAME" || echo "::warning::최신 $GITHUB_REF_NAME 을 당기지 못했습니다 — 체크아웃한 커밋 그대로 진행"
+          # 영상 주소(raw)는 당긴 커밋으로 — 대기 중에 병합된 편의 영상은 GITHUB_SHA 커밋에 없다(#202 Codex 리뷰)
+          echo "PUBLISH_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
