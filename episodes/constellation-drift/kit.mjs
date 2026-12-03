@@ -124,18 +124,18 @@ export function posterTitle(stage, q) {
 export const MORPH = tl => [tl.sentence('s01').end + 0.1, tl.sentence('s01').end + 0.9];
 
 // ---------------------------------------------------------------------------------------------------
-// 맺음: 핵심 명제(두 줄) + 끝 한 줄. a = 나타나는 정도, aLine = 끝 한 줄의 정도.
+// 맺음: 핵심 명제(세 줄 — 둘째·셋째 줄 강조색) + 끝 한 줄. a = 나타나는 정도, aLine = 끝 한 줄의 정도.
 // ---------------------------------------------------------------------------------------------------
-export const CLOSING = ['별자리는 제각기 움직이는 별들을,', '지금 지구에서 본 모습입니다'];
+export const CLOSING = ['별자리는 서로 다른 거리에서', '제각기 움직이는 별들을,', '지금 지구에서 본 모습입니다'];
 export const END_LINE = '다음 원리도 이어서 — 과학쑛츠';
 export function closing(stage, a, aLine = a, y0 = 250) {
   if (a <= 0.01) return;
-  const c = stage.ctx;
-  unlitRect(stage, 0, y0, W, 260, 1);
+  const c = stage.ctx, h = 300;
+  unlitRect(stage, 0, y0, W, h, 1);
   withAlpha(c, a, () => {
-    midBand(c, y0, y0 + 260, 0.8);
-    CLOSING.forEach((s, i) => stage.text(s, 540, y0 + 66 + i * 62, {role: 'display', weight: 700, size: 44, color: i === 1 ? PAL.warmHi : PAL.ink, align: 'center', maxWidth: 1000, ...so}));
-    stage.text(END_LINE, 540, y0 + 202, {size: 32, weight: 500, color: PAL.muted, align: 'center', alpha: aLine});
+    midBand(c, y0, y0 + h, 0.8);
+    CLOSING.forEach((s, i) => stage.text(s, 540, y0 + 62 + i * 58, {role: 'display', weight: 700, size: 44, color: i >= 1 ? PAL.warmHi : PAL.ink, align: 'center', maxWidth: 1000, ...so}));
+    stage.text(END_LINE, 540, y0 + 244, {size: 32, weight: 500, color: PAL.muted, align: 'center', alpha: aLine});
   });
 }
 

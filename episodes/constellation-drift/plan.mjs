@@ -59,7 +59,7 @@ export function plan(tl) {
     const s = sc('hook');
     add({id: 'hook', t0: s.start, t1: s.end,
       years: [[0, 0], [2.0, 100000], [2.4, 100000], [3.6, 0], [s.end, 0]],
-      cam: [[0, 'dipperLow']], zoom: [[3.6, 1], [s.end + 0.4, 1.12, 'l']],
+      cam: [[0, 'dipperLow']], zoom: [[3.6, 1], [s.end, 1.12, 'l']],
       ev: {arrive: 2.0, back: 3.6}});
   }
   // ---- origin (s02~s04)
@@ -67,19 +67,19 @@ export function plan(tl) {
     const s = sc('origin'), s2 = S('s02'), s3 = S('s03'), s4 = S('s04');
     const z0 = camZoom(CAMS.dipperLow, 1.12);
     const a = s2.start + 0.2, d = Math.max(0.6, (s2.end - a) / 4);
-    const tH = w('s03', '핼리는', 0.35), tB = w('s03', '밝혔습니다', 0.9);
+    const tH = w('s03', '핼리는', 0.35), tB = w('s03', '발표했습니다', 0.9);
     const tArrow = s4.start + 0.2, tEach = w('s04', '별마다', 0.05), tGo = w('s04', '고유', 0.75);
     add({id: 'origin', t0: s.start, t1: s.end,
       years: [[s.start, 0], [a, 0], [a + d, -2000], [a + 2 * d, 0], [a + 3 * d, -2000], [a + 4 * d, 0],
         [tH + 0.15, 0], [tH + 1.0, -1850], [tH + 1.5, -1850], [Math.max(tH + 2.5, tB), 0], [s.end, 0]],
-      cam: [[s.start, z0], [s2.start + 1.8, 'arc']],
-      zoom: [[s.start, 1], [s3.start, 1], [s4.end, 1.05, 'l']],
+      cam: [[s.start, z0], [s2.start + 1.8, 'arc'], [s4.end + 0.1, 'arc'], [Math.max(s4.end + 0.6, s.end), 'dipper']],   // 끝: 다음 장면(depth)의 '지구에서 본 모습'과 같은 구도로
+      zoom: [[s.start, 1], [s3.start, 1], [s4.end, 1.05, 'l'], [Math.max(s4.end + 0.6, s.end), 1]],
       ev: {old: a, halley: tH, loupe: tH + 0.15, rewound: tH + 1.0, replay: tH + 1.5, replayEnd: Math.max(tH + 2.5, tB), arrow: tArrow, each: tEach, proper: tGo}});
   }
   // ---- axis (s13~s14): 수천 년에는 모양 그대로(±2천 년) → 북쪽 하늘로 물러나 하늘의 북극이 원을 따라 움직임
   {
     const s = sc('axis'), s13 = S('s13'), s14 = S('s14');
-    const tSky = Math.max(s13.start + 2.4, w('s13', '하늘의', 0.75) - 0.6), a = s13.start + 0.1, d = Math.max(0.5, (tSky - 0.2 - a) / 3);
+    const tSky = Math.max(s13.start + 2.4, w('s13', '밤하늘이', 0.75) - 0.6), a = s13.start + 0.1, d = Math.max(0.5, (tSky - 0.2 - a) / 3);
     const tA = w('s14', '천천히', 0.3), tV = w('s14', '직녀성이', 0.7);
     add({id: 'axis', t0: s.start, t1: s.end,
       years: [[s.start, 0], [a, 0], [a + d, -2000], [a + 2 * d, 2000], [a + 3 * d, 0], [tA, 0], [tV, 12000], [s.end, 12000]],
@@ -94,7 +94,7 @@ export function plan(tl) {
     const t50 = w('s17', '오만', 0.1), tK = w('s17', '꺾이고', 0.45), t10 = w('s17', '십만', 0.6);
     const tHold = Math.max(t50 + 0.8, Math.min(tK + 0.6, t10 - 0.8));
     const tO = s18.start - 0.25, tOr = w('s18', '오리온자리는', 0.4);
-    const oA = Math.max(tO + 0.8, tOr - 0.4), tD = s19.start - 0.3, tP = Math.max(s19.start + 1.6, w('s19', '손잡이가', 0.5));
+    const oA = Math.max(tO + 0.8, tOr - 0.4), tD = s19.start - 0.3, tP = Math.max(s19.start + 1.6, w('s19', '올려다본', 0.4));
     add({id: 'future', t0: s.start, t1: s.end,
       years: [[s.start, 0], [t5, 0], [s16.end, 20000, 'i'], [t50, 50000, 'o'], [tHold, 50000], [t10, 100000],
         [oA, 100000], [oA + 1.6, 0], [oA + 2.4, 0], [oA + 4.0, 100000],
@@ -160,7 +160,7 @@ export function sounds(P) {
       const y = keyAt(sc.years, t), v = Math.abs((keyAt(sc.years, t + dt / 2) - keyAt(sc.years, t - dt / 2)) / dt);
       if (v > 300) {
         if (!run) run = {t0: t, pts: []};
-        run.pts.push([t, Math.round(160 + 260 * Math.min(1, Math.abs(y) / 100000)), Math.round((0.3 + 0.7 * Math.min(1, v / 60000)) * 1000) / 1000]);
+        run.pts.push([t, Math.round(160 + 260 * Math.min(1, Math.abs(y) / 100000)), Math.round((v < 3000 ? 0.12 + 0.18 * v / 3000 : 0.3 + 0.7 * Math.min(1, v / 60000)) * 1000) / 1000]);
       } else if (run) { run.pts.push([t, run.pts[run.pts.length - 1][1], 0]); flush(); }
       const k0 = Math.floor(prevY / 10000), k1 = Math.floor(y / 10000);
       if (k0 !== k1) { const mark = Math.max(k0, k1) * 10000; if (mark !== 0) tick(`${sc.id}_mark${r3(t)}`, t, `시간 자의 ${Math.abs(mark / 10000)}만 년 눈금을 지남`, 180, -30); else tick(`${sc.id}_now${r3(t)}`, t, "시간 자의 '지금'을 지남", 262, -27); }

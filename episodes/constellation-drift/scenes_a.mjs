@@ -24,7 +24,7 @@ function constellation(stage, key, years, cam, {alpha = 1, ghostA = null, trailA
   withAlpha(stage.ctx, alpha, () => {
     const ga = ghostA ?? 0.75 * smooth((Math.abs(years) - 1500) / 6000);
     ghost(stage, key, cam, {alpha: ga});
-    trails(stage, hips, 0, years, cam, {colorOf, alpha: trailA, width: 3.5});
+    trails(stage, hips, 0, years, cam, {colorOf, alpha: trailA, width: 5});
     figure(stage, key, years, cam, {color: lineCol, width: 3.2});
   });
 }
@@ -92,7 +92,7 @@ function origin(stage, t, p, ctx) {
   if (aEach > 0.01) {
     const bright = DATA.stars.filter(s => s.mag < 3.2 && s.hip !== HIP.arcturus).map(s => s.hip)
       .filter(h => { const q = starXY(h, 0, cam); return q.front && q.x > WIN.x && q.x < WIN.x + WIN.w && q.y > WIN.y && q.y < WIN.y + WIN.h; });
-    arrows(stage, bright, A.years, cam, {span: 10000, colorOf: () => PAL.grey, alpha: 0.9 * aEach, grow: smooth((t - E.each) / 1.2), width: 3});
+    arrows(stage, bright, A.years, cam, {span: 30000, colorOf: () => PAL.grey, alpha: 0.9 * aEach, grow: smooth((t - E.each) / 1.2), width: 3});
   }
   arrows(stage, [HIP.arcturus], A.years, cam, {span: 10000, colorOf: warmOnly, grow: smooth((t - E.arrow) / 1.4), width: 4.5});
   endWindow(stage);
@@ -103,13 +103,13 @@ function origin(stage, t, p, ctx) {
   tag(stage, '아르크투루스', ar.x + 8, ar.y - 8, ar.x + 70, ar.y - 70, {alpha: fadeIn(t, E.halley, 0.4), align: 'left'});
   const aH = win(t, E.halley + 0.4, s4.start, 0.4);
   if (aH > 0.01) withAlpha(c, aH, () => {
-    uText(stage, '핼리 · 18세기 초', 540, 340, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
-    uText(stage, '옛 기록과 견주어 별이 움직였다고 발표', 540, 378, {size: 24, weight: 500, color: PAL.muted, align: 'center', ...so});
+    uText(stage, '핼리 · 18세기 초', LOUPE.x + 20, 350, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
+    uText(stage, '옛 기록과 견주어 발표', LOUPE.x + 20, 388, {size: 24, weight: 500, color: PAL.muted, align: 'center', ...so});
   });
   const aN = win(t, E.replayEnd - 0.2, s4.start + 0.3, 0.4);
   if (aN > 0.01) note(stage, '약 1,850년에 70′ — 보름달 지름의 두 배 남짓', LOUPE.x + 10, LOUPE.y + LOUPE.r + 36, {alpha: aN, size: 24, align: 'left'});
   const tip = starXY(HIP.arcturus, A.years + 10000 * smooth((t - E.arrow) / 1.4), cam);
-  tag(stage, '고유 운동', tip.x, tip.y, tip.x + 140, tip.y - 40, {alpha: fadeIn(t, E.proper, 0.4), color: PAL.warmHi, align: 'left', sub: 'proper motion — proprius(제 것)'});
+  tag(stage, '고유 운동', tip.x + 4, tip.y, tip.x + 180, tip.y - 6, {alpha: fadeIn(t, E.proper, 0.4), color: PAL.warmHi, align: 'left', sub: 'proper motion — proprius(제 것)'});
   gauge(stage, A);
 }
 
@@ -132,16 +132,16 @@ function axis(stage, t, p, ctx) {
   sky(stage, A.years, cam, {boost: [...DIPPER, HIP.polaris, HIP.vega]});
   // s13: 2천 년 전·뒤의 선이 지금 선과 겹친다(수천 년에는 모양 그대로)
   const aG = win(t, E.ghosts, E.sky, 0.5);
-  figure(stage, 'big-dipper', -2000, cam, {color: PAL.warmHi, width: 7, alpha: 0.3 * aG});
-  figure(stage, 'big-dipper', 2000, cam, {color: PAL.coolHi, width: 7, alpha: 0.3 * aG});
+  figure(stage, 'big-dipper', -2000, cam, {color: PAL.warmHi, width: 9, alpha: 0.45 * aG});
+  figure(stage, 'big-dipper', 2000, cam, {color: PAL.coolHi, width: 9, alpha: 0.45 * aG});
   figure(stage, 'big-dipper', A.years, cam, {color: PAL.line, width: 3});
   const aP = fadeIn(t, E.sky + 0.8, 0.6);
   poleCircle(stage, cam, A.years, aP);
   endWindow(stage);
   const pol = starXY(HIP.polaris, A.years, cam), vg = starXY(HIP.vega, A.years, cam), q = skyXY(M.poleAt(A.years).unit, cam);
   tag(stage, '북극성', pol.x + 6, pol.y + 6, pol.x + 60, pol.y + 70, {alpha: fadeIn(t, E.polaris, 0.4), align: 'left'});
-  tag(stage, '하늘의 북극', q.x - 26, q.y - 6, q.x - 60, q.y - 64, {alpha: fadeIn(t, E.pole, 0.4), align: 'right'});
-  tag(stage, '직녀성', vg.x - 6, vg.y + 6, vg.x - 30, vg.y + 74, {alpha: fadeIn(t, E.vega, 0.4), align: 'center'});
+  tag(stage, '하늘의 북극', q.x + 6, q.y - 26, q.x + 40, q.y - 86, {alpha: fadeIn(t, E.pole, 0.4), align: 'center'});
+  tag(stage, '직녀성', vg.x - 6, vg.y + 8, vg.x - 50, vg.y + 84, {alpha: fadeIn(t, E.vega, 0.4), align: 'center'});
   gauge(stage, A);
 }
 
@@ -149,14 +149,14 @@ function axis(stage, t, p, ctx) {
 function bentAngle(stage, years, cam, a) {
   if (a <= 0.01) return;
   const c = stage.ctx, m = starXY(HIP.mizar, years, cam), k0 = starXY(HIP.alkaid, 0, cam), m0 = starXY(HIP.mizar, 0, cam), k1 = starXY(HIP.alkaid, years, cam);
-  const a0 = Math.atan2(k0.y - m0.y, k0.x - m0.x), a1 = Math.atan2(k1.y - m.y, k1.x - m.x), L = 120;
+  const a0 = Math.atan2(k0.y - m0.y, k0.x - m0.x), a1 = Math.atan2(k1.y - m.y, k1.x - m.x), L = 170;
   withAlpha(c, a, () => {
     line(c, [[m.x, m.y], [m.x + L * Math.cos(a0), m.y + L * Math.sin(a0)]], PAL.coolHi, 2.5, {dash: [8, 7]});
-    c.beginPath(); c.arc(m.x, m.y, 70, Math.min(a0, a1), Math.max(a0, a1)); c.strokeStyle = PAL.ink; c.lineWidth = 3; c.stroke();
+    c.beginPath(); c.arc(m.x, m.y, 95, Math.min(a0, a1), Math.max(a0, a1)); c.strokeStyle = PAL.ink; c.lineWidth = 3; c.stroke();
   });
   const deg = Math.round(Math.abs(a1 - a0) / D2R / 5) * 5;
-  const lx = m.x + 90 * Math.cos((a0 + a1) / 2), ly = m.y + 90 * Math.sin((a0 + a1) / 2);
-  tag(stage, `손잡이 끝 약 ${deg}° 꺾임`, lx - 10, ly, lx - 60, ly + 70, {alpha: a, align: 'right', color: PAL.ink});
+  const ax = m.x + 95 * Math.cos((a0 + a1) / 2), ay = m.y + 95 * Math.sin((a0 + a1) / 2);
+  tag(stage, `손잡이 끝 약 ${deg}° 꺾임`, ax, ay, clamp(ax + 60, 240, 840), Math.min(ay + 120, 1010), {alpha: a, align: 'center', color: PAL.ink});
 }
 function dipperView(stage, t, A, E, cam, alpha) {
   const c = stage.ctx;
@@ -164,7 +164,7 @@ function dipperView(stage, t, A, E, cam, alpha) {
     sky(stage, A.years, cam);
     const aAr = win(t, E.arrows, E.fifty - 0.4, 0.5);
     constellation(stage, 'big-dipper', A.years, cam);
-    arrows(stage, DIPPER, A.years, cam, {span: 30000, alpha: 0.95 * aAr, grow: smooth((t - E.arrows) / 1.2), width: 4});
+    arrows(stage, DIPPER, A.years, cam, {span: 50000, alpha: 0.95 * aAr, grow: smooth((t - E.arrows) / 1.2), width: 4});
     const aF = win(t, E.five, E.fifty - 0.2, 0.4), aT = win(t, E.two, E.fifty - 0.2, 0.4);
     for (const h of GROUP.five) ringAt(stage, h, A.years, cam, {r: 20, color: PAL.warmHi, alpha: aF, width: 2.5});
     for (const h of GROUP.two) ringAt(stage, h, A.years, cam, {r: 20, color: PAL.coolHi, alpha: aT, width: 2.5});
@@ -187,8 +187,8 @@ function future(stage, t, p, ctx) {
     const ab = win(t, E.fifty + 0.15, E.hold + 0.15, 0.35);
     bentAngle(stage, A.years, cam, ab);
     // 이름표(셋): 함께 가는 다섯 / 두베 / 알카이드
-    const cen = GROUP.five.map(h => starXY(h, A.years, cam)).reduce((s, q) => ({x: s.x + q.x / 5, y: s.y + q.y / 5}), {x: 0, y: 0});
-    tag(stage, '함께 가는 다섯', cen.x, cen.y + 30, cen.x - 40, cen.y + 150, {alpha: win(t, E.five + 0.1, E.fifty - 0.3, 0.4), color: PAL.warmHi, align: 'center'});
+    const cen = starXY(HIP.alioth, A.years, cam);
+    tag(stage, '함께 가는 다섯', cen.x, cen.y + 20, cen.x + 20, cen.y + 140, {alpha: win(t, E.five + 0.1, E.fifty - 0.3, 0.4), color: PAL.warmHi, align: 'center'});
     const du = starXY(HIP.dubhe, A.years, cam), al = starXY(HIP.alkaid, A.years, cam);
     const aT = win(t, E.two + 0.1, E.fifty - 0.3, 0.4);
     tag(stage, '두베', du.x + 14, du.y - 10, du.x + 60, du.y - 70, {alpha: aT, color: PAL.coolHi, align: 'left'});

@@ -157,3 +157,14 @@ export const GROUP = { five: [hip×5], two: [hip×2] };      // 북두칠성: �
 - `tools/dev_clip.mjs --every 2` 로 2초 간격 정지화면 묶음과 빛 지도 묶음을 만들어 **Read 로 직접 열어** 본다: 한글 깨짐·겹침·잘림, 자막(1260~1400)과의 겹침, 이름표가 맞는 별을 가리키는가, 2초 넘게 멈춘 구간, 휴대전화 크기에서 별과 선이 보이는가(가로 360 px 로 줄여 봄), 빛 지도에 별만 밝은가.
 - 0~4초 dev 클립으로 첫 순간을 잰다. 5만 년·10만 년의 모양이 `outputs/constellation-drift/preview/big-dipper.png` 와 같은지 견준다.
 - 하지 말 것: `model.mjs`·`stars.json`·`script.json`·`brief.md` 수정, 음성 재합성, `pipeline/`·다른 `episodes/` 수정, `finals/` 작성, 전체 완성 렌더(`run.sh render` 이후), `git commit`·`push`.
+
+## sky.mjs 실제 API (작업자 A, 2026-12-03 — 3절의 시그니처는 그대로, 아래는 더한 것·바뀐 값)
+
+- 3절의 이름과 인자 순서는 모두 그대로다. 옵션 객체에 더한 것만 있다(기본값이 3절과 같아 B 가 바꿀 것은 없음).
+- `CAMS` 실제 값: `dipper` (186°, 56.5°) 1,420 px/rad (540, 700) · **`dipperLow`**(더함: 같은 카메라를 cy 790 — 포스터·맺음 글이 창 위쪽을 덮을 때, hook·close) · `dipperWide` 1,000 · `arc` (199°, 40.5°) 680 (560, 660) · `polar` 황도의 극, 560 (500, 600), rotate −90(북두칠성 아래, 직녀성 왼쪽) · `orion` (83.8°, −1°) 1,500 (540, 690).
+- 더한 내보내기: `FEAT`(featured 별자리 id → 객체), `HIP`(dubhe·merak·phecda·megrez·alioth·mizar·alkaid·arcturus·polaris·vega·betelgeuse·rigel·barnard), `DIPPER`(일곱 hip), `inFive(hip)`, `groupColor(hip)`(다섯 = PAL.warm, 둘 = PAL.cool), `camZoom(cam, z)`, `skyXY(unit, cam)`(하늘 방향 → 화면, 별이 아닌 점 — 하늘의 북극 등), `starColor(ci)`, `starRadius(mag, scale)`, `ringAt(stage, hip, years, cam, {r, color, width, alpha, dash})`, `handleAngle(years, cam)`, `gaugeX(years)`, `winPath(ctx)`.
+- 옵션에 더한 것: `drawStar(…, {color})`(색지수 대신 색), `drawStars(…, {only, skip, alpha})`, `figure(…, {gap = 7})`(별 둘레를 비우는 px), `ghost(…, {years = 0, color, width})`, `arrows(…, {grow = 1, width = 4, start = 9})`, `timeGauge(…, {emph = 0})`, `yearReadout(…, {text})`(글을 직접 줄 때).
+- `drawStar` 는 창 밖에서도 그린다(depth 장면용, `lit` 안에서 자르지 않음). `drawStars`·`trails` 는 `lit` 안에서 창으로 다시 자른다.
+- `drawStars` 의 `boost` 별은 반지름 ×1.3 + 1 px(휴대전화 크기에서 북두칠성이 읽히게).
+- 시대 색 `tone(years)`: 지금 `#15161B`, +10만 년 `#2A3B52`, −10만 년 `#4A3A2E`, `k = smooth(|years| / 70000)` — 3절 값 그대로. hook 0~4초 클립에서 첫 순간 1.0초 29.8%, 2.0초 30.3%(문턱 10%·20%)라 밝기 차를 키우지 않았다.
+- 같은 시계는 `plan.mjs`(작업자 A 장면만): `state(P, t, id)` → `{years, speed, running, cam, view}`, 사건 시각 `P.scenes[id].ev`. B 의 장면은 이것을 쓰지 않아도 된다(시간 자는 `sky.timeGauge(stage, 0)`).

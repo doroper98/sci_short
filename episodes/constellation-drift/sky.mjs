@@ -28,7 +28,7 @@ export const CAMS = {
   dipper: {center: {ra: 186, dec: 56.5}, scale: 1420, cx: 540, cy: 700, rotate: 0},
   dipperLow: {center: {ra: 186, dec: 56.5}, scale: 1420, cx: 540, cy: 790, rotate: 0},     // 포스터·맺음 글이 창 위쪽을 덮을 때
   dipperWide: {center: {ra: 186, dec: 56.5}, scale: 1000, cx: 540, cy: 700, rotate: 0},
-  arc: {center: {ra: 199, dec: 40.5}, scale: 760, cx: 560, cy: 690, rotate: 0},             // 북두칠성 + 아르크투루스
+  arc: {center: {ra: 199, dec: 40.5}, scale: 680, cx: 560, cy: 660, rotate: 0},             // 북두칠성 + 아르크투루스
   polar: {center: EP, scale: 560, cx: 500, cy: 600, rotate: -90},                           // 황도의 극 둘레(북두칠성이 아래, 직녀성 왼쪽)
   orion: {center: {ra: 83.8, dec: -1}, scale: 1500, cx: 540, cy: 690, rotate: 0},
 };
@@ -115,7 +115,7 @@ export function drawStars(stage, years, cam, {minMag = 5.5, boost = [], dim = 1,
     const r = starRadius(p.mag, sc);
     if (!inWin(p.x, p.y, r + 2)) continue;
     const b = boost.includes(s.hip);
-    list.push([p.x, p.y, b ? r * 1.12 + 0.6 : r, starColor(s.ci), alpha * (b ? 1 : dim * clamp(0.45 + 0.25 * (4.5 - p.mag), 0.45, 1))]);
+    list.push([p.x, p.y, b ? r * 1.3 + 1 : r, starColor(s.ci), alpha * (b ? 1 : dim * clamp(0.45 + 0.25 * (4.5 - p.mag), 0.45, 1))]);
   }
   lit(stage, c => { c.save(); const base = c.globalAlpha; winPath(c); c.clip(); for (const [x, y, r, col, a] of list) dotStar(c, x, y, r, col, a, base); c.restore(); });
 }
@@ -147,7 +147,7 @@ export function trails(stage, hips, y0, y1, cam, {colorOf = groupColor, width = 
   for (const h of hips) {
     const pts = []; for (let i = 0; i <= n; i++) pts.push(starXY(h, y0 + i * step, cam)); pts.push(starXY(h, y1, cam));
     const col = colorOf(h), m = pts.length - 1;
-    for (let i = 0; i < m - 1; i++) line(c, [[pts[i].x, pts[i].y], [pts[i + 1].x, pts[i + 1].y]], rgba(col, alpha * (0.25 + 0.65 * (i + 1) / m)), width, {cap: 'butt'});
+    for (let i = 0; i < m - 1; i++) line(c, [[pts[i].x, pts[i].y], [pts[i + 1].x, pts[i + 1].y]], rgba(col, alpha * (0.4 + 0.6 * (i + 1) / m)), width, {cap: 'butt'});
     heads.push([pts[Math.max(0, m - 1)], pts[m], col]);
   }
   lit(stage, g => {
