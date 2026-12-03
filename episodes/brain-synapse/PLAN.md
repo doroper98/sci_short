@@ -472,3 +472,11 @@ export function sounds(P);       // → 소리 사건 목록(모형의 events �
 - **capacity s17**: 상자 이름표 "쥐의 뇌 한 조각 · 6 × 6 × 5 µm · 2015"(연도는 여기에만).
 - **capacity s18**: 26칸의 이름은 "구별되는 크기 · 26단계"(발견된 26무리가 아니라, 구별할 수 있는 단계 수라는 뜻). 수용체 모형 값은 12 → 24(26 과 겹치지 않게 — 이미 그렇게 잡혀 있음).
 - **capacity s19~s21**: 저장 막대는 로그 자(10 GB … 1 TB … 1 PB). s19 에서 막대 끝에 "연구진의 어림 · 약 1 PB"(곱셈으로 1 PB 가 나온 것처럼 그리지 않는다 — 점이 불어나는 그림은 뺀다). s20 전화기 격자 4,000대. **s21 에서 같은 자 위에 둘째 표식 "시냅스 100조 개로 잡으면 · 약 60 TB"**(4.7비트 × 10^14 ≈ 59 TB)가 나타나고, 두 표식 사이가 흐린 띠(어림의 폭)로 이어진다. 이름표 "어림값".
+
+---
+
+# 3D 작업자 → 2D 작업자: 이어 붙이는 계약 (2026-12-03)
+
+- **`em`**: `import {em} from './scenes3d.mjs'` → `await em(stage, t, k, {alpha = 1, scale} = {})` → `{anchors: {preMem, postMem, cleft, gapTop, gapBot}, pxPerNm}`(anchor = `[x_px, y_px, 보임 0|1]`; `gapTop`/`gapBot` = 왼쪽(x −150 nm)에서 두 막의 바깥면 — 20 nm 자를 여기 둔다). **async — origin 장면 함수도 `async` 로 쓰고 `await` 한다.** `k` 0..1 = 줌 진행(scale = 0.9 · (2.6/0.9)^k, `scale` 을 주면 그 값). 정면에 가까운 단면(cut 1, az −4, el 6, 틈이 화면 (540, 864)), 채도 0.15(desat 0.85), 빛 지도 없음, 모형 쉼. 바탕·글자는 그리지 않는다(3D 층만).
+- **`titles2d(tl)`** → `{origin: [[시각, 키커, 제목], …], count: […], capacity: […]}`(첫 항목의 시각은 `-Infinity` 가능. 배열 하나를 주면 2D 장면 모두에 시각으로 골라 쓴다). **`sounds2d(tl)`** → sound.json 의 `events` 항목 배열(`{id, at, kind, params, means}` — id 는 `o_`·`n_`·`c_` 처럼 장면 머리를 붙여 3D 쪽과 겹치지 않게).
+- 장면 함수 이름: `export const scenes2d = {origin, count, capacity}`(async 가능). 머리글·자막 띠·진행 막대·포스터는 `scenes.mjs` 의 overlays 가 그린다 — 2D 장면은 그리지 않는다.

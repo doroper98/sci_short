@@ -19,12 +19,12 @@ const theme = kit.resolveTheme(ep.theme), stage = kit.createStage({theme});
 const film = theme.name === 'film', useLook = film && ep.look !== false;
 const lookOpt = kit.loadLook(ep.look && typeof ep.look === 'object' ? ep.look : {});   // 한 번만 만든다(편별 덮어쓰기)
 const defaultBackground = film ? s => kit.filmBackground(s, lookOpt) : (s, tt) => kit.background(s, tt);
-function frame(t) {
+async function frame(t) {                                   // async: the 3D layer comes from a headless browser (three3d.mjs, syn.mjs)
   const scene = tl.sceneAt(t), ctx = {tl, events, theme, scene, local: scene.local, kit};
   (ep.background || defaultBackground)(stage, t, ctx);
   const draw = ep.scenes[scene.id];
   if (!draw) throw new Error(`scenes.mjs has no scene "${scene.id}" (timeline scenes: ${tl.scenes.map(s => s.id).join(', ')})`);
-  stage.ctx.save(); draw(stage, t, scene.p, ctx); stage.ctx.restore();
+  stage.ctx.save(); await draw(stage, t, scene.p, ctx); stage.ctx.restore();
   ep.overlays?.(stage, t, ctx);
   kit.drawCaptions(stage, tl, t, {...(ep.captionLayout?.default || {}), ...(ep.captionLayout?.[scene.id] || {})});
   if (useLook) kit.filmLook(stage, t, lookOpt);   // 맨 마지막(안내선 전): 번짐 → 비네트 → 그레인
@@ -41,3 +41,4 @@ if (process.argv.includes('--video')) {
     .concat(events.map(e => ({t: Math.min(tl.duration - 0.01, e.time + 0.12), label: 'event-' + e.id}))).sort((a, b) => a.t - b.t);
   await kit.renderStills({stage, times, frame, outDir: path.join(out, 'stills')});
 }
+await ep.close?.();

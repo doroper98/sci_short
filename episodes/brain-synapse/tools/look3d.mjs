@@ -14,16 +14,9 @@ const argv = process.argv, arg = (k, d) => { const i = argv.indexOf(k); return i
 const OUT = path.join(ROOT, 'outputs/brain-synapse/look3d');
 fs.mkdirSync(OUT, {recursive: true});
 const FIRES = [{t0: 0, slots: [1, 0]}];
-// v2-1: 단면을 비스듬히, 속을 내려다보게(PLAN v2-1 의 제안값에서 시안을 보고 고른 값)
-export const CAM = {
-  wide: {target: [0, -60, 0], az: -30, el: 17, scale: 0.72, cx: 540, cy: 880},
-  mid: {target: [20, 0, 0], az: -24, el: 15, scale: 1.5, cx: 540, cy: 860},
-  zoom: {target: [40, 6, 0], az: -16, el: 13, scale: 3.2, cx: 540, cy: 1090},     // 틈이 화면 세로 약 57%
-  recv: {target: [30, -14, 0], az: -16, el: 13, scale: 4.2, cx: 540, cy: 731},     // 틈이 화면 세로 약 35%
-  top: {target: [10, -10, -90], az: -20, el: 34, scale: 2.4, cx: 540, cy: 680},
-  hook: {target: [0, 0, 0], az: -12, el: 13, scale: 1.0, cx: 540, cy: 1000},
-};
-export const HIDE_PRE = ['pre', 'vesicles', 'channels', 'mito', 'nt', 'ca', 'tubules', 'struts'];
+// 구도는 syn.mjs 한곳에 둔다(장면과 시안이 같은 값을 쓰게).
+const {CAM, HIDE_PRE} = await import(pathToFileURL(path.join(HERE, 'syn.mjs')));
+export {CAM, HIDE_PRE};
 const shot = (name, cam, o = {}) => ({name, p: {cam, cut: 1, tau: -1, fires: FIRES, grow: 0, phase: 0, ...o}});
 const tn = t => String(Math.round(t * 100)).padStart(3, '0');
 export const SHOTS = [

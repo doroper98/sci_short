@@ -33,7 +33,7 @@ const LIGHT = {sky: 0.62, ground: 0.24, dif: 0.66, wrap: 0.30, rim: 0.62, dir: n
   // v2-3: 속을 향한 면이 받는 막 빛(받는 쪽 0.12 → 0.55, 깊이 320 nm 로 감쇠), 단백질 층·섬유는 그 0.6배. 그릇 명암·붙은 주머니 그늘.
   preInK: 0.12, postInK: 0.55, detailInK: 0.33, inDepth: 320, outDepth: 600, backK: 0.55, shadowR: 30, shadowK: 0.75, maxCol: 240 / 255,
   // 받는 쪽 막 빛은 더하지 않고 따뜻한 색 쪽으로 섞는다(파란 면에 난색을 더하면 흰색·회색이 되어 '따뜻하게'로 읽히지 않는다)
-  warmTone: 0.74, warmMixIn: 1.6, warmMixOut: 0.8, depthAo: 0.62};
+  warmTone: 0.74, warmMixIn: 1.9, warmMixOut: 0.8, depthAo: 0.62};
 
 // ---------------------------------------------------------------- 재질
 const U = {   // 모든 재질이 같은 객체를 나눠 쓴다
