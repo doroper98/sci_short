@@ -1,0 +1,28 @@
+{
+ "media_id": "18110073686377346",
+ "permalink": "https://www.instagram.com/reel/DgicBaTBPMt/",
+ "posted_at": "2026-12-04T19:19:47+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "low-band-radar.mp4",
+ "video_bytes": 33215018,
+ "video_md5": "061f7a06eb245e48331664749d1cd550",
+ "caption_chars": 494,
+ "hashtags": [
+  "#저주파레이더",
+  "#레이더",
+  "#스텔스기",
+  "#물리",
+  "#과학"
+ ],
+ "container_id": "17989964681923112",
+ "shortcode": "DgicBaTBPMt",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 61,
+ "slug": "low-band-radar",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
