@@ -1,0 +1,28 @@
+{
+ "media_id": "18038568284911234",
+ "permalink": "https://www.instagram.com/reel/DglBtCOJ6Gk/",
+ "posted_at": "2026-12-05T19:27:03+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "data-center.mp4",
+ "video_bytes": 22020419,
+ "video_md5": "4e435fefdcb181eef1337b20635f48c7",
+ "caption_chars": 471,
+ "hashtags": [
+  "#데이터센터",
+  "#서버",
+  "#공학",
+  "#과학",
+  "#과학쇼츠"
+ ],
+ "container_id": "17990276558923112",
+ "shortcode": "DglBtCOJ6Gk",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 30,
+ "slug": "data-center",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
