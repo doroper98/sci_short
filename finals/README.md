@@ -87,9 +87,10 @@
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-22 |
 | 78 | 물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름 | 176.8초 | [78-water-molecule/](78-water-molecule/) | [upload.md](78-water-molecule/upload.md) | 2026-12-02 |
 | 79 | 뇌의 기억 용량은 얼마나 될까 — 시냅스의 수와 세기 | 171.7초 | [79-brain-synapse/](79-brain-synapse/) | [upload.md](79-brain-synapse/upload.md) | 2026-12-03 |
-| 80 | 10만 년 뒤에도 북두칠성은 국자 모양일까 — 별자리의 변화와 고유 운동 | 167.6초 | [80-constellation-drift/](80-constellation-drift/) | [upload.md](80-constellation-drift/upload.md) | uncommitted |
+| 80 | 10만 년 뒤에도 북두칠성은 국자 모양일까 — 별자리의 변화와 고유 운동 | 167.6초 | [80-constellation-drift/](80-constellation-drift/) | [upload.md](80-constellation-drift/upload.md) | 2026-12-03 |
+| 81 | 1만 2천 년 뒤엔 왜 북극성이 바뀔까 — 지구 자전축의 세차운동 | 158.9초 | [81-axial-precession/](81-axial-precession/) | [upload.md](81-axial-precession/upload.md) | uncommitted |
 
-합계 59편, 165.0분, 1343 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 60편, 167.6분, 1376 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
