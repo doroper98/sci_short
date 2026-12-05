@@ -1036,12 +1036,31 @@
       "height": 1920,
       "bytes": 25197833,
       "sha256": "236f8103e2baa14359c8b1966332b4a71e2c5efc997a8ca659f97ed93ba45951",
-      "video_date": "uncommitted",
+      "video_date": "2026-12-03",
       "episode_code": "episodes/constellation-drift",
       "upload_info": "finals/80-constellation-drift/upload.md",
       "thumbnail": "0초 프레임(밤하늘 창 속의 북두칠성 — 선으로 이은 일곱 별과 둘레의 별들, 아래의 시간 자 \"지금\". 흰 물음 두 줄 \"10만 년 뒤에도 / 국자 모양일까?\"와 그 아래 가장 큰 주황 주제어 \"별자리\". 답은 쓰지 않음)",
       "hdr": "finals/80-constellation-drift/hdr/constellation-drift.hdr.mp4",
       "hdr_bytes": 18484604
+    },
+    {
+      "number": 81,
+      "slug": "axial-precession",
+      "title": "1만 2천 년 뒤엔 왜 북극성이 바뀔까 — 지구 자전축의 세차운동",
+      "status": "final",
+      "folder": "finals/81-axial-precession",
+      "video": "finals/81-axial-precession/axial-precession.mp4",
+      "duration_sec": 158.9,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 32384102,
+      "sha256": "f66f7052e7d429c4fe2cb9357dd5017147969a08b49ff127e0f859e921fc851d",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/axial-precession",
+      "upload_info": "finals/81-axial-precession/upload.md",
+      "thumbnail": "0초 프레임(밤하늘 창 속의 북쪽 하늘 — 별들과 하늘의 북극 표식, 별 사이의 큰 원, 아래의 시간 자 \"지금\". 흰 물음 두 줄 \"1만 2천 년 뒤엔 / 왜 북극성이 바뀔까?\"와 그 아래 가장 큰 주황 주제어 \"세차운동\". 답은 쓰지 않음)",
+      "hdr": "finals/81-axial-precession/hdr/axial-precession.hdr.mp4",
+      "hdr_bytes": 23435254
     }
   ],
   "legacy": [
