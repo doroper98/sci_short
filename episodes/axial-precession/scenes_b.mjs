@@ -360,10 +360,10 @@ function earth(stage, t, p, ctx) {
     // s08: 적도 반지름 − 극 반지름
     if (w08 * aP > 0.01) {
       const diff = 21 * easeInOut((t - e.flat0) / (e.km - e.flat0));
-      const eq = 6357 + diff;
+      const pol = 6378 - diff;   // 그림과 같은 쪽: 점선 공(적도 반지름)에서 극 쪽이 눌린다(제작 세션 — 처음에는 적도 값이 6,357 → 6,378 로 자라 그림과 어긋났다)
       G.barMeter(stage, G.PANEL.Wd, '적도 반지름 − 극 반지름', [
-        {name: '적도 반지름', value: eq, max: 6400, col: PAL.warm, text: `${fmtInt(eq)} km`},
-        {name: '극 반지름', value: 6357, max: 6400, col: PAL.grey, text: '6,357 km'},
+        {name: '적도 반지름', value: 6378, max: 6400, col: PAL.warm, text: '6,378 km'},
+        {name: '극 반지름', value: pol, max: 6400, col: PAL.grey, text: `${fmtInt(pol)} km`},
       ], w08 * aP, {barX: 170, barW: 320, right: () => {
         uText(stage, `${Math.round(diff)} km`, 820, 1170, {role: 'display', size: 64, weight: 700, color: PAL.warmHi, align: 'center', ...so});
         uText(stage, '차이', 820, 1102, {size: 24, weight: 500, color: PAL.muted, align: 'center'});
