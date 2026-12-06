@@ -2,7 +2,7 @@
 
 `doroper98/osint_generator`의 최종 영상과 같은 표준 음성을 이 저장소의 과학 영상에 만듭니다.
 
-**Supertonic 3 · M3 · speed 0.95 · 16 steps · 문장별 시드**(osint 기준값. 이 저장소는 `config/voice-overrides.json` 으로 F1 · 0.85 · 반복 32 · 후보 3(끝이 가장 안정적인 것, `stability.py`) · 끝 하강 6반음 — 2026-12-02~) → **MMS 강제 정렬(torchaudio MMS_FA + uroman, 문장 점수 ≥ 0.62)**
+**Supertonic 3 · M3 · speed 0.95 · 16 steps · 문장별 시드**(osint 기준값. 이 저장소는 `config/voice-overrides.json` 으로 F1 · 1.15(2026-12-06~, 그 전 0.85) · 반복 32 · 후보 3(끝이 가장 안정적인 것, `stability.py`) · 끝 하강 6반음 — 2026-12-02~) → **MMS 강제 정렬(torchaudio MMS_FA + uroman, 문장 점수 ≥ 0.62)**
 → **final_fall**(발음 텍스트가 `니다`로 끝나면 마지막 3글자 구간을 0 → −4반음 선형 하강, WORLD/pyworld, 옥타브 오류 정리)
 → **trim(y, ref=원음)** → 타임라인·자막·`narration.wav`.
 

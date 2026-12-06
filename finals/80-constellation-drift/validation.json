@@ -1,10 +1,10 @@
 {
   "file": "constellation-drift.mp4",
-  "bytes": 25197833,
-  "sha256": "236f8103e2baa14359c8b1966332b4a71e2c5efc997a8ca659f97ed93ba45951",
-  "created": "2026-12-03T16:19:57+00:00",
+  "bytes": 21196063,
+  "sha256": "971befd8de095b13d646288be755ddf73f130513a9bf798e4f8262ca5a3bccfd",
+  "created": "2026-12-06T02:07:24+00:00",
   "title": "별자리는 수만 년 뒤 어떻게 변할까",
-  "timeline_duration": 167.603,
+  "timeline_duration": 132.142,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2574336,
-        "duration": "167.600000",
-        "bit_rate": "1024772",
+        "duration_ts": 2029568,
+        "duration": "132.133333",
+        "bit_rate": "1111250",
         "bits_per_raw_sample": "8",
-        "nb_frames": "5028",
+        "nb_frames": "3964",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 8044944,
-        "duration": "167.603000",
-        "bit_rate": "169131",
-        "nb_frames": "7853",
+        "duration_ts": 6342816,
+        "duration": "132.142000",
+        "bit_rate": "163192",
+        "nb_frames": "6193",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "167.603000",
-      "size": "25197833",
-      "bit_rate": "1202738",
+      "duration": "132.142000",
+      "size": "21196063",
+      "bit_rate": "1283229",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,28 +146,28 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-17.15",
+    "input_i": "-17.50",
     "input_tp": "-1.93",
-    "input_lra": "4.30",
-    "input_thresh": "-27.56",
-    "output_i": "-14.11",
+    "input_lra": "4.80",
+    "input_thresh": "-27.86",
+    "output_i": "-14.15",
     "output_tp": "-1.50",
-    "output_lra": "4.10",
-    "output_thresh": "-24.52",
+    "output_lra": "4.40",
+    "output_thresh": "-24.49",
     "normalization_type": "dynamic",
-    "target_offset": "0.11"
+    "target_offset": "0.15"
   },
   "encoded_audio": {
-    "input_i": "-14.04",
-    "input_tp": "-1.26",
-    "input_lra": "4.10"
+    "input_i": "-14.05",
+    "input_tp": "-1.43",
+    "input_lra": "4.40"
   },
   "targets": {
     "lufs": -14.0,
     "tp": -1.5,
     "lra": 11.0
   },
-  "voice": "supertonic-3 F1 ×0.85 + final_fall 6st",
+  "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
   "degraded": false,
   "allow_degraded_used": false,
   "alignment_sources": [
@@ -187,10 +187,10 @@
   "first_moment": {
     "changed_pct": {
       "0.5": 2.3,
-      "1.0": 30.0,
+      "1.0": 30.1,
       "1.5": 30.7,
       "2.0": 30.6,
-      "3.0": 30.7
+      "3.0": 30.6
     },
     "luma0_pct": 10.5,
     "first_sound_sec": 0.0,

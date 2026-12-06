@@ -1,12 +1,12 @@
 {
   "file": "brain-synapse.hdr.mp4",
-  "bytes": 36492314,
-  "sha256": "b33bd1f450a0ef5a0189af1346f7f71ffadaf721fc9f7011a70d79b15973618e",
-  "created": "2026-12-03T13:42:05+00:00",
+  "bytes": 30099485,
+  "sha256": "d98e0d4872d67d2f4d0e9c0de7de25d0cbe7d9022750090e37915be93cb513d9",
+  "created": "2026-12-06T02:21:28+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
-  "duration": 171.733,
+  "duration": 132.667,
   "settings": {
     "sdr_white_nits": 203,
     "peak_boost": 4,
@@ -19,11 +19,11 @@
     "max_cll": 812,
     "max_fall": 300
   },
-  "frames": 5152,
-  "lit_frames": 3827,
+  "frames": 3980,
+  "lit_frames": 2930,
   "sdr_white_code": 573,
-  "peak_code": 727,
-  "peak_nits_estimate": 1047,
-  "encode_seconds": 325.5,
+  "peak_code": 725,
+  "peak_nits_estimate": 1025,
+  "encode_seconds": 307.0,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

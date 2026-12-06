@@ -1,0 +1,29 @@
+{
+  "file": "axial-precession.hdr.mp4",
+  "bytes": 19395668,
+  "sha256": "2460df241aba46750d2166c0b86c41600b1812e4e8d861ac3eef3442c87680a5",
+  "created": "2026-12-06T02:20:49+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 126.1,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 3783,
+  "lit_frames": 3138,
+  "sdr_white_code": 573,
+  "peak_code": 744,
+  "peak_nits_estimate": 1251,
+  "encode_seconds": 289.0,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

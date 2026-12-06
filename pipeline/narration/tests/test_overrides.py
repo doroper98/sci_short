@@ -39,7 +39,7 @@ def test_total_step_and_candidates_overrides(tmp_path):
 def test_repo_overrides_file_is_valid():
     c = vc.load_voice_config()
     assert c.overrides_path and Path(c.overrides_path).name == "voice-overrides.json"
-    assert c.supertonic.speed == 0.85 and c.final_fall.semitones == 6.0
+    assert c.supertonic.speed == 1.15 and c.final_fall.semitones == 6.0   # 2026-12-06 사용자 "d 좋다"(F1 ×0.85 가 너무 느려 비교본 청취 뒤 1.15)
 
 
 def test_ease_in_curve_falls_more_at_the_end():
