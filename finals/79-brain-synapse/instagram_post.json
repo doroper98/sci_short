@@ -1,0 +1,28 @@
+{
+ "media_id": "17881993266566489",
+ "permalink": "https://www.instagram.com/reel/Dgl_XPuTW1P/",
+ "posted_at": "2026-12-06T04:25:50+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "brain-synapse.mp4",
+ "video_bytes": 36723643,
+ "video_md5": "60125d771719d01276cb6c9cdca1c9b2",
+ "caption_chars": 550,
+ "hashtags": [
+  "#시냅스",
+  "#뇌과학",
+  "#신경세포",
+  "#기억",
+  "#과학"
+ ],
+ "container_id": "17990368286923112",
+ "shortcode": "Dgl_XPuTW1P",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 79,
+ "slug": "brain-synapse",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
