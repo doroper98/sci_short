@@ -4,6 +4,7 @@
 #   전체(--all)는 수동 실행(all=true)에서 유튜브만 허용한다. 인스타는 전체 게시를 하지 않는다.
 # - 인스타: 2026-11-08 부터 push 에서는 게시하지 않는다(아침 youtube-daily · 17시 instagram-evening 일정 게시). 수동 실행에서 instagram 을 켜면 지정한 편을 게시(**즉시 공개**)된다.
 #   IG_ACCESS_TOKEN 비밀값이 없으면 인스타 단계는 건너뛴다. 수동 실행은 instagram 을 켠 때만 게시한다.
+#   수동 실행에서 instagram_only 를 켜면 유튜브 단계를 건너뛰고 지정한 편을 인스타에만 게시한다(2026-12-06 사용자 "시냅스를 인스타에 바로 올리자" — 유튜브에 예약 공개로 이미 올라간 편·아직 유튜브에 없는 대기열 편을 유튜브 쪽을 건드리지 않고 올리는 길). 유튜브 공개 전인 편도 올라간다(지정 게시는 max_lead_hours 를 보지 않는다).
 # - 결과: finals/<ep>/youtube_upload.json · instagram_post.json 을 main 에 커밋하고 '공개 전환 대기' 이슈를 만든다.
 # - 비밀값: Settings → Secrets and variables → Actions 에 YT_CLIENT_ID · YT_CLIENT_SECRET · YT_REFRESH_TOKEN · IG_ACCESS_TOKEN.
 name: youtube-upload
@@ -31,6 +32,10 @@ on:
         description: "인스타 릴스에도 게시 (즉시 공개 · episode 하나일 때만)"
         type: boolean
         default: false
+      instagram_only:
+        description: "유튜브 단계를 건너뛰고 인스타 릴스만 게시 (즉시 공개 · episode 하나일 때만)"
+        type: boolean
+        default: false
 
 concurrency:
   group: youtube-upload
@@ -50,6 +55,7 @@ jobs:
       ALL: ${{ inputs.all }}
       DRY_RUN: ${{ inputs.dry_run }}
       IG_DISPATCH: ${{ inputs.instagram }}
+      IG_ONLY: ${{ inputs.instagram_only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +72,7 @@ jobs:
         run: |
           : > targets.txt
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$IG_ONLY" = "true" ] && [ -z "$EPISODE" ]; then echo "::error::instagram_only 는 episode 하나와 함께 씁니다"; exit 1; fi
             if [ -n "$EPISODE" ]; then echo "$EPISODE" > targets.txt
             elif [ "$ALL" = "true" ]; then echo "--all" > targets.txt
             else echo "::error::episode 를 적거나 all=true 를 켜십시오"; exit 1; fi
@@ -75,7 +82,7 @@ jobs:
           echo "대상:"; cat targets.txt
           echo "count=$(grep -c . targets.txt || true)" >> "$GITHUB_OUTPUT"
       - name: 업로드 (항상 비공개)
-        if: ${{ steps.targets.outputs.count != '0' }}
+        if: ${{ steps.targets.outputs.count != '0' && inputs.instagram_only != true }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -94,7 +101,7 @@ jobs:
           mapfile -t ARGS < targets.txt
           if [ "${ARGS[0]}" = "--all" ]; then skip "인스타는 전체 게시를 하지 않습니다 — 건너뜀"; fi
           if [ "${{ github.event_name }}" = "push" ]; then skip "인스타는 일정 게시(아침 youtube-daily · 17시 instagram-evening)로만 올립니다 — push 에서는 건너뜀(2026-11-08 사용자 결정)"; fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$IG_DISPATCH" != "true" ]; then skip "수동 실행에서 instagram 을 켜지 않아 건너뜀"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$IG_DISPATCH" != "true" ] && [ "$IG_ONLY" != "true" ]; then skip "수동 실행에서 instagram · instagram_only 를 켜지 않아 건너뜀"; fi
           if [ -z "$IG_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then skip "IG_ACCESS_TOKEN 비밀값이 없어 건너뜀(인스타 연결 전)"; fi
           if [ "${{ github.event_name }}" = "push" ]; then ARGS+=(--auto); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
@@ -118,4 +125,6 @@ jobs:
         if: ${{ always() && steps.targets.outcome == 'success' && steps.targets.outputs.count != '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python .github/scripts/youtube_report.py report upload-report.json instagram-report.json
+        run: |
+          if [ "$IG_ONLY" = "true" ]; then python .github/scripts/youtube_report.py ig-report instagram-report.json
+          else python .github/scripts/youtube_report.py report upload-report.json instagram-report.json; fi

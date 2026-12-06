@@ -29,7 +29,7 @@
 | `config/youtube.json` | 채널 공통 설정. `privacy_status` 는 `private` 만 허용 |
 | `finals/<NN>-<slug>/upload.md` | 제목 / 설명 / 태그(기존 규약 그대로). 두 형식(태그 한 줄 · 태그 블록) 모두 읽음. **'인스타그램(릴스) 설명' 블록은 유튜브에 올라가지 않습니다** — 머리말이 `제목`·`설명`·`태그` 와 정확히 일치할 때만 읽습니다 |
 | `finals/<NN>-<slug>/youtube_upload.json` | 업로드 기록(도구가 씀). 영상 ID·URL·md5·채널·시각 |
-| `.github/workflows/youtube-upload.yml` | main 의 `finals/**` 변경 → 바뀐 편만 비공개 업로드 → 기록 커밋 → 이슈. 수동 실행은 한 편 또는 전체 |
+| `.github/workflows/youtube-upload.yml` | main 의 `finals/**` 변경 → 바뀐 편만 비공개 업로드 → 기록 커밋 → 이슈. 수동 실행은 한 편 또는 전체. 수동 실행의 `instagram_only` 는 유튜브 단계를 건너뛰고 한 편을 인스타에만 게시(2026-12-06) |
 | `.github/workflows/youtube-token-check.yml` | 매주 월요일 09:17 KST 토큰 점검 |
 | `.github/workflows/ci.yml` | 단위 시험 + 바뀐 편 dry-run |
 | `.github/scripts/changed_finals.py` | push 범위에서 바뀐 finals 폴더 계산(기록만 바뀐 폴더 제외) |
