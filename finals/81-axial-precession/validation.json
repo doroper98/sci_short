@@ -1,10 +1,10 @@
 {
   "file": "axial-precession.mp4",
-  "bytes": 32384102,
-  "sha256": "f66f7052e7d429c4fe2cb9357dd5017147969a08b49ff127e0f859e921fc851d",
-  "created": "2026-12-05T08:04:01+00:00",
+  "bytes": 26987339,
+  "sha256": "980c9091b60aaf9229de058f26e3b32db4f0cbd37c2a3f095580622b03708b5c",
+  "created": "2026-12-06T02:15:08+00:00",
   "title": "세차운동은 어떻게 북극성을 바꿀까",
-  "timeline_duration": 158.903,
+  "timeline_duration": 126.093,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2440704,
-        "duration": "158.900000",
-        "bit_rate": "1450928",
+        "duration_ts": 1936896,
+        "duration": "126.100000",
+        "bit_rate": "1537212",
         "bits_per_raw_sample": "8",
-        "nb_frames": "4767",
+        "nb_frames": "3783",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 7627344,
-        "duration": "158.903000",
-        "bit_rate": "170638",
-        "nb_frames": "7446",
+        "duration_ts": 6052464,
+        "duration": "126.093000",
+        "bit_rate": "166064",
+        "nb_frames": "5912",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "158.903000",
-      "size": "32384102",
-      "bit_rate": "1630383",
+      "duration": "126.100000",
+      "size": "26987339",
+      "bit_rate": "1712123",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,28 +146,28 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-19.00",
-    "input_tp": "-1.92",
-    "input_lra": "4.40",
-    "input_thresh": "-29.68",
-    "output_i": "-14.17",
+    "input_i": "-20.10",
+    "input_tp": "-1.93",
+    "input_lra": "5.40",
+    "input_thresh": "-30.78",
+    "output_i": "-14.41",
     "output_tp": "-1.50",
-    "output_lra": "4.20",
-    "output_thresh": "-24.85",
+    "output_lra": "4.80",
+    "output_thresh": "-25.09",
     "normalization_type": "dynamic",
-    "target_offset": "0.17"
+    "target_offset": "0.41"
   },
   "encoded_audio": {
-    "input_i": "-14.04",
-    "input_tp": "-1.45",
-    "input_lra": "4.20"
+    "input_i": "-14.03",
+    "input_tp": "-1.23",
+    "input_lra": "4.80"
   },
   "targets": {
     "lufs": -14.0,
     "tp": -1.5,
     "lra": 11.0
   },
-  "voice": "supertonic-3 F1 ×0.85 + final_fall 6st",
+  "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
   "degraded": false,
   "allow_degraded_used": false,
   "alignment_sources": [
