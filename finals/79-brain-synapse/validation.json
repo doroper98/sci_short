@@ -1,10 +1,10 @@
 {
   "file": "brain-synapse.mp4",
-  "bytes": 44797499,
-  "sha256": "59fec5b79912a9b2767ffe3b6071561588611c4cb60c65e5b6addcaec683b8e9",
-  "created": "2026-12-03T13:35:19+00:00",
+  "bytes": 36723643,
+  "sha256": "93233fee5b7f4954f9c0e4c14caa1c4cf1da97726f0cd2d80e8673a02199a857",
+  "created": "2026-12-06T02:15:42+00:00",
   "title": "뇌의 용량과 시냅스",
-  "timeline_duration": 171.723,
+  "timeline_duration": 132.661,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2637824,
-        "duration": "171.733333",
-        "bit_rate": "1908636",
+        "duration_ts": 2037760,
+        "duration": "132.666667",
+        "bit_rate": "2043270",
         "bits_per_raw_sample": "8",
-        "nb_frames": "5152",
+        "nb_frames": "3980",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 8242704,
-        "duration": "171.723000",
-        "bit_rate": "169380",
-        "nb_frames": "8047",
+        "duration_ts": 6367728,
+        "duration": "132.661000",
+        "bit_rate": "162405",
+        "nb_frames": "6218",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "171.733333",
-      "size": "44797499",
-      "bit_rate": "2086840",
+      "duration": "132.666667",
+      "size": "36723643",
+      "bit_rate": "2214491",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,28 +146,28 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-19.17",
-    "input_tp": "-1.93",
-    "input_lra": "4.40",
-    "input_thresh": "-29.67",
-    "output_i": "-14.09",
+    "input_i": "-17.20",
+    "input_tp": "-1.89",
+    "input_lra": "4.90",
+    "input_thresh": "-27.75",
+    "output_i": "-14.08",
     "output_tp": "-1.50",
-    "output_lra": "4.00",
-    "output_thresh": "-24.60",
+    "output_lra": "4.70",
+    "output_thresh": "-24.61",
     "normalization_type": "dynamic",
-    "target_offset": "0.09"
+    "target_offset": "0.08"
   },
   "encoded_audio": {
-    "input_i": "-14.05",
-    "input_tp": "-1.37",
-    "input_lra": "4.30"
+    "input_i": "-14.06",
+    "input_tp": "-1.36",
+    "input_lra": "4.70"
   },
   "targets": {
     "lufs": -14.0,
     "tp": -1.5,
     "lra": 11.0
   },
-  "voice": "supertonic-3 F1 ×0.85 + final_fall 6st",
+  "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
   "degraded": false,
   "allow_degraded_used": false,
   "alignment_sources": [
@@ -186,11 +186,11 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 31.7,
-      "1.0": 38.6,
-      "1.5": 40.1,
-      "2.0": 40.5,
-      "3.0": 39.8
+      "0.5": 34.2,
+      "1.0": 39.1,
+      "1.5": 40.4,
+      "2.0": 40.4,
+      "3.0": 37.0
     },
     "luma0_pct": 18.2,
     "first_sound_sec": 0.0,
