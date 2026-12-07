@@ -361,7 +361,7 @@ export function drawFront(stage, o = {}) {
 export function drawLabels(stage, o = {}) {
   const lab = (s, x, y, a, al) => { if (a > 0.01) uText(stage, s, x, y, {size: 30, weight: 700, color: PAL.ink, align: al, alpha: a, ...so}); };
   const c = stage.ctx;
-  withAlpha(c, clamp(o.bat ?? 0), () => lab(o.batText || '건전지', G.bat.x + 60, G.bat.y, 1, 'left'));
+  withAlpha(c, clamp(o.bat ?? 0), () => lab(o.batText || '건전지', G.bat.x + (o.batText === '콘센트' ? 78 : 60), G.bat.y, 1, 'left'));
   withAlpha(c, clamp(o.sw ?? 0), () => lab('스위치', 290, 618, 1, 'center'));
   withAlpha(c, clamp(o.bulb ?? 0), () => lab('전구', G.bulb.x - 92, G.bulb.y, 1, 'right'));
 }
@@ -454,6 +454,7 @@ export function drawCircuit(stage, st = {}) {
     drawElectrons(stage, {t, shift: st.shift ?? 0, jitter: st.jitter ?? 1, alpha: st.electrons ?? 1, tracer: st.tracer ?? 1});
     if (st.front || (st.arrows ?? 0) > 0.01) drawFront(stage, {cw: st.front?.cw ?? null, ccw: st.front?.ccw ?? null, heads: st.front?.heads, arrows: st.arrows ?? 0, dir: st.dir ?? 1, t});
     const sk = st.source === 'ac' ? 1 : clamp(st.sourceK ?? 0);
+    if (sk > 0.01) drawWire(stage, {mode: st.mode || 'wire', alpha: sk, gaps: [[2380, 2460], [697, 813], [1925, 2045]]});   // 콘센트는 건전지보다 작다 — 그 위아래의 빈 전선을 잇는다
     drawBattery(stage, {k: sk});
     drawSwitch(stage, st.sw ?? 0);
     if ((st.pool ?? 1) > 0.01) lightPool(stage, (st.bulb ?? 0) * (st.pool ?? 1));

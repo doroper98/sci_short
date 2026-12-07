@@ -22,7 +22,7 @@ import {drawBike, BIKE} from './bike.mjs';
 
 const CHIP = [540, 318], BIG_Y = 372, SMALL_Y = 414;   // PLAN 의 392·446 은 판(y 430~)과 겹쳐 조금 올렸다
 const RULER = {x0: 130, y: 1170, nm: 2};             // 글자 아래 끝 약 y 1228(자막 띠 1236 위)
-const ACCEL = 380;                                      // s08 의 오른쪽 가속(px/s²) — 판이 닫힐 때까지 평균 약 55 px/s(6.4초에 약 360 px, 자 끝 안쪽)
+const ACCEL = 325;                                      // s08 의 오른쪽 가속(px/s²) — 판이 닫히기 시작할 때 약 355 px(자의 2 nm 끝 = 375 px 안쪽). 380 이면 닫히기 전에 자 밖으로 나갔다(2026-12-07 정지화면 점검)
 
 // =====================================================================================================
 // 같은 시계
@@ -176,7 +176,7 @@ function sea(stage, t, p, ctx) {
     const wipe = t < e.wipe0 ? -100 : lerp(P.x - 60, P.x + P.w + 80, smooth((t - e.wipe0) / (e.wipe1 - e.wipe0)));
     M.drawAtoms(c, {wipe});
     // 처음 자리(점선) · 평균 위치 표식(판 안 세로 점선)
-    const mA = fadeIn(t, e.mean, 0.4), md = t >= e.rel0 ? M.meanDisp(e.simB, t) : 0;
+    const mA = fadeIn(t, e.mean, 0.4) * (1 - smooth((t - e.close0) / 0.3)), md = t >= e.rel0 ? M.meanDisp(e.simB, t) : 0;   // 판이 닫히기 시작하면 표식은 걷힌다
     const ghostA = fadeIn(t, e.field + 0.6, 0.5);
     // 지나온 길(s07 부터, 최근 2.5초 · s08 은 4초)
     const trA = fadeIn(t, e.s07.start, 0.4);
@@ -199,7 +199,7 @@ function sea(stage, t, p, ctx) {
   C.miniMap(stage, 100, 475, 150, {sw: swK, bulb, mark: 14, alpha: ca});
 
   // 판 밖: 자와 평균 위치 표식
-  const mA = ca * fadeIn(t, e.mean, 0.4), md = t >= e.rel0 ? M.meanDisp(e.simB, t) : 0;
+  const mA = ca * fadeIn(t, e.mean, 0.4) * (1 - smooth((t - e.close0) / 0.3)), md = t >= e.rel0 ? M.meanDisp(e.simB, t) : 0;
   M.drawRuler(stage, RULER.x0, RULER.y, RULER.nm, ca * fadeIn(t, e.s07.start - 0.2, 0.5));
   if (fadeIn(t, e.field + 0.6, 0.5) > 0.01) M.meanMarker(stage, M.CX, RULER.y, ca * fadeIn(t, e.field + 0.6, 0.5), {ghost: true});
   M.meanMarker(stage, M.CX + md, RULER.y, mA);
