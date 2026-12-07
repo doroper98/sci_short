@@ -1,8 +1,8 @@
 {
   "file": "electric-current.mp4",
-  "bytes": 46244756,
-  "sha256": "f7ce421b4d6251e9238e4e0d916f3a25107bd5da2b474a1288f05314444d3996",
-  "created": "2026-12-07T04:59:30+00:00",
+  "bytes": 47651939,
+  "sha256": "57f97af48e6a4bc8f91fd85a4da7e00d0448356e19d7adbf51463ced4e0628f1",
+  "created": "2026-12-07T06:10:27+00:00",
   "title": "전자는 느린데 불은 왜 바로 켜질까",
   "timeline_duration": 165.675,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2544640,
         "duration": "165.666667",
-        "bit_rate": "2056832",
+        "bit_rate": "2124854",
         "bits_per_raw_sample": "8",
         "nb_frames": "4970",
         "extradata_size": 50,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 7952400,
         "duration": "165.675000",
-        "bit_rate": "167893",
+        "bit_rate": "167797",
         "nb_frames": "7766",
         "extradata_size": 5,
         "disposition": {
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "165.675000",
-      "size": "46244756",
-      "bit_rate": "2233034",
+      "size": "47651939",
+      "bit_rate": "2300983",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -149,18 +149,18 @@
     "input_i": "-16.50",
     "input_tp": "-1.97",
     "input_lra": "5.40",
-    "input_thresh": "-27.10",
+    "input_thresh": "-27.11",
     "output_i": "-14.17",
     "output_tp": "-1.50",
-    "output_lra": "5.40",
-    "output_thresh": "-24.75",
+    "output_lra": "5.50",
+    "output_thresh": "-24.77",
     "normalization_type": "dynamic",
     "target_offset": "0.17"
   },
   "encoded_audio": {
     "input_i": "-14.04",
     "input_tp": "-1.45",
-    "input_lra": "5.30"
+    "input_lra": "5.40"
   },
   "targets": {
     "lufs": -14.0,

@@ -10,6 +10,8 @@
 //   갈라짐·붙음이 끊기지 않는다. 안쪽 변은 철심 다리의 가운데(x 370 · 570)를 지난다(코일이 전선을 감은 것으로 보이게).
 //   왼쪽 고리 x 130~370, 오른쪽 고리 x 570~810. 철심 바깥 x 345~595 · y 660~1070, 굵기 50. 두 코일 사이 x 408~532 가 빈 틈.
 import {PAL, CORE, so, uText, unlitRect, rgba, mix, clamp, lerp, smooth, line, circle, rect, withAlpha, lit} from './kit.mjs';
+import {LOOP} from './circuit.mjs';   // 큰 고리의 길(보완 1 — s22 의 에너지 흐름·전기장·자기장). circuit 은 trafo 를 읽지 않는다(순환 없음).
+import {strand} from './wave.mjs';
 
 const TAU = Math.PI * 2;
 
@@ -220,27 +222,93 @@ const ENERGY = (() => {
   return [top, flip(top)];
 })();
 export const energyRoutes = () => ENERGY;
+/**
+ * 에너지의 흐름(lit). 길마다 흐린 실 한 줄(흐름의 길) + 그 위를 흐르는 빛줄(꼬리는 가늘고 흐리고 머리는 굵고 밝다 — 화살촉 없이
+ * 흐르는 쪽이 읽힌다). 필치는 wave.mjs 의 실과 같다. o: {routes, a, k(세기 0..1), reveal(0..1, 출발점부터 번짐), per, len, v}
+ */
 export function drawEnergy(stage, t, o = {}) {
   const a = o.a ?? 1, k = o.k ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01) return;
-  const per = 48, len = 26, v = 70;
+  const per = o.per ?? 132, len = o.len ?? 64, v = o.v ?? 70, N = 9, END = 36;
   lit(stage, c => {
-    c.save(); c.globalAlpha *= a * (0.5 + 0.5 * k); c.lineCap = 'round'; c.lineJoin = 'round';
-    const g0 = c.globalAlpha;
-    for (const P of ENERGY) {
-      const off = ((t * v) % per + per) % per, lim = reveal * P.L;
-      for (let u = off - per; u < P.L; u += per) {
-        // 짧은 줄 하나 = 꼬리(흐림) → 머리(밝은 심). 화살촉 없이 흐르는 쪽이 읽히게 머리 쪽이 밝고 굵다.
-        const N = 6;
-        for (let i = 0; i < N; i++) {
-          const ua = u + len * i / N, ub = u + len * (i + 1) / N;
-          const u0 = Math.max(0, ua), u1 = Math.min(P.L, ub, lim); if (u1 <= u0 + 0.5) continue;
-          const q = (i + 1) / N, pts = [P.at(u0), P.at((u0 + u1) / 2), P.at(u1)];
-          c.globalAlpha = g0 * (0.15 + 0.85 * q * q);
-          line(c, pts, PAL.warm, 2.5 + 3.5 * q);
-          if (q > 0.6) line(c, pts, CORE(PAL.warm), 2.2);
-        }
+    c.save(); const g0 = c.globalAlpha * a * (0.5 + 0.5 * k);
+    for (const P of (o.routes || ENERGY)) {
+      const lim = reveal * P.L; if (lim < 2) continue;
+      const th = []; for (let u = 0; u < lim; u += 8) th.push(P.at(u)); th.push(P.at(lim));
+      strand(c, th, 1.6, 0.3, g0);
+      const off = ((t * v) % per + per) % per;
+      for (let u = off - per; u < P.L; u += per) for (let i = 0; i < N; i++) {
+        const u0 = Math.max(0, u + len * i / N), u1 = Math.min(P.L, u + len * (i + 1) / N, lim); if (u1 <= u0 + 0.5) continue;
+        const q = (i + 1) / N, e = smooth(u1 / END) * smooth((P.L - u0) / END);          // 길의 두 끝에서는 스르르
+        strand(c, [P.at(u0), P.at((u0 + u1) / 2), P.at(u1)], 1.3 + 3 * q, q * q * e, g0, i === N - 1 ? 'round' : 'butt');
       }
     }
+    c.restore();
+  });
+}
+
+// =====================================================================================================
+// 보완 1(PLAN 8-C-3): s22 의 큰 고리 위 — 에너지 흐름 넷, 전기장 선(윗전선 ↔ 아랫전선), 자기장 고리(전선을 감쌈). 모두 lit.
+// 방향: 전자가 시계 방향으로 밀릴 때 윗전선이 −, 아랫전선이 + 라 전기장은 아래 → 위. 두 전선 사이의 자기장은 화면 밖으로 나오는 쪽.
+//   E × B 는 콘센트 → 전구(오른쪽). 교류에서는 E·B 가 함께 뒤집혀 에너지의 방향은 그대로다.
+// =====================================================================================================
+/** 큰 고리의 에너지 길 넷: 위쪽 반(콘센트 위 끝 s 2047 → 스위치 → 전구 위 끝 s 697)·아래쪽 반(콘센트 아래 끝 s 1923 → 아랫변 → 전구 아래 끝 s 813)
+ *  × 전선 바깥·안쪽(±TF.out = ±43 px). LOOP.at 은 s 를 한 바퀴로 감아 준다(닫힌 길). */
+export const LOOP_ENERGY = (() => {
+  const out = [], U = 1110;
+  for (const off of [TF.out, -TF.out]) for (const top of [true, false]) {
+    const pts = [];
+    for (let u = 0; u <= U + 1e-6; u += 6) { const p = LOOP.at(top ? 2047 + u : 1923 - u); pts.push([p.x + p.nx * off, p.y + p.ny * off]); }
+    out.push(polyPath(pts));
+  }
+  return out;
+})();
+
+export const FV = {ex: [270, 370, 470, 570, 670], ey0: 612, ey1: 1118, rx: [420, 520, 620, 720], ring: {a: 13, b: 49, a2: 20, b2: 68}, wireY: [560, 1170]};
+/** 작은 꺾쇠(끝 (x, y) 이 (dx, dy) 쪽을 가리킨다). */
+function chevron(c, x, y, dx, dy, h, w, a, g0) { strand(c, [[x - dx * h - dy * h, y - dy * h + dx * h], [x, y], [x - dx * h + dy * h, y - dy * h - dx * h]], w, a, g0); }
+/** 전기장 선(lit): 윗전선과 아랫전선을 잇는 가는 실 다섯 + 선마다 작은 꺾쇠 하나. 전선 가까이는 밝고 가운데는 흐리다(장은 전선 가까이에서 세다).
+ *  E = 교류 박자(−1..1, + 면 위쪽을 가리킴). reveal: 콘센트 쪽부터 하나씩. */
+export function drawELines(stage, o = {}) {
+  const a = o.a ?? 1, E = o.E ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01 || reveal <= 0) return;
+  const lv = 0.3 + 0.7 * Math.abs(E), d = E >= 0 ? -1 : 1, ym = (FV.ey0 + FV.ey1) / 2, hh = (FV.ey1 - FV.ey0) / 2, M = 44;
+  lit(stage, c => {
+    c.save(); const g0 = c.globalAlpha;
+    FV.ex.forEach((x0, i) => {
+      const q = clamp(reveal * (FV.ex.length + 1) - i); if (q <= 0) return;
+      const X = y => x0 + (x0 - 470) * 0.07 * (1 - ((y - ym) / hh) ** 2);          // 바깥 선일수록 조금 휜다
+      const P = k => { const y = lerp(FV.ey0, FV.ey1, k / M); return [X(y), y]; };
+      for (let k = 0; k < M; k += 2) {
+        const u = Math.abs((k + 1) / M * 2 - 1);                                     // 0 = 가운데 … 1 = 전선
+        strand(c, [P(k), P(k + 1), P(k + 2)], 1.9, a * q * lv * (0.3 + 0.7 * u ** 1.5), g0, 'butt');
+      }
+      const yc = ym + (i % 2 ? 160 : -160);
+      chevron(c, X(yc), yc, 0, d, 8, 2.4, a * q * Math.abs(E), g0);
+    });
+    c.restore();
+  });
+}
+/** 자기장 고리(lit): 윗전선·아랫전선을 감싸는 가는 타원 고리 넷씩(안쪽 고리 + 더 흐린 바깥 고리). 전선 뒤로 도는 쪽(왼쪽 반 가운데 전선 폭 안)은
+ *  그리지 않고, 뒤쪽 반은 앞쪽보다 흐리다. B = 교류 박자(−1..1). 앞쪽(오른쪽 반) 가운데의 작은 꺾쇠: B ≥ 0 일 때 윗전선은 위, 아랫전선은 아래
+ *  (전자가 시계 방향으로 갈 때의 오른손 법칙). */
+export function drawRings(stage, o = {}) {
+  const a = o.a ?? 1, B = o.B ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01 || reveal <= 0) return;
+  const lv = 0.3 + 0.7 * Math.abs(B), R = FV.ring, N = 56;
+  lit(stage, c => {
+    c.save(); const g0 = c.globalAlpha;
+    FV.wireY.forEach((yw, wi) => FV.rx.forEach((xr, i) => {
+      const q = clamp(reveal * (FV.rx.length + 1) - i); if (q <= 0) return;
+      for (const [ra, rb, w, ka] of [[R.a2, R.b2, 1.5, 0.4], [R.a, R.b, 2.1, 1]]) for (const front of [false, true]) {
+        let run = []; const flush = () => { strand(c, run, w, a * q * lv * ka * (front ? 1 : 0.5), g0); run = []; };
+        for (let k = 0; k <= N; k++) {
+          const th = TAU * k / N, dx = ra * Math.cos(th), dy = rb * Math.sin(th);
+          if ((dx >= -1e-6) !== front || (!front && Math.abs(dy) < 31)) { flush(); continue; }
+          run.push([xr + dx, yw + dy]);
+        }
+        flush();
+      }
+      const d = (wi === 0 ? -1 : 1) * (B >= 0 ? 1 : -1);
+      chevron(c, xr + R.a, yw, 0, d, 6.5, 2.2, a * q * Math.abs(B), g0);
+    }));
     c.restore();
   });
 }
