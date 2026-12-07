@@ -18,8 +18,9 @@ import {PAL, rgba, clamp, lerp, smooth, line, circle, rect, withAlpha, electronD
 export const PANEL = {x: 70, y: 430, w: 870, h: 690, r: 28};
 export const CX = 505, CY = 775, DX = 96, DY = 80, ROWS = 8, PER = 864;
 export const ATOM_R = 26, E_R = 7, HIT = ATOM_R + E_R;
-export const WALL = 14;                                        // 위아래 전선 벽 띠(판 가장자리 안쪽)
-export const Y_MIN = PANEL.y + WALL + E_R + 1, Y_MAX = PANEL.y + PANEL.h - WALL - E_R - 1;
+// 위아래 전선 벽: 맨 바깥 원자 줄에 걸치게 둔다(벽과 원자 줄 사이에 틈이 있으면 전자가 그 틈을 따라 벽에 붙어 달린다).
+export const Y_MIN = CY - 3.5 * DY - 22, Y_MAX = CY + 3.5 * DY + 22;
+export const WALL = Y_MIN - E_R - 2 - PANEL.y;                  // 벽 띠의 두께(판 가장자리부터)
 export const V_MAX = 300;                                       // px/s
 export const DT = 1 / 60;
 
