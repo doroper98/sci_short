@@ -325,3 +325,174 @@ export function drawCircuit(stage, st);           // 한 번에: lightPool → w
 - A: 0~4초 dev 클립으로 첫 순간을 잰다(1.0초·2.0초 값 보고).
 - 하지 말 것: `kit.mjs`·`script.json`·`brief.md`·`PLAN.md` 수정(고쳐야 하면 고치지 말고 보고), 음성 재합성, `pipeline/`·다른 `episodes/` 수정, `finals/` 작성, 전체 완성 렌더(`run.sh render` 이후 단계), `git commit`·`push`, 다른 작업자의 파일 수정.
 - 끝나면 보고: 만든 파일, 이 문서와 다르게 한 것(값·자리)과 까닭, 방향 확인 결과, 직접 열어 본 정지화면에서 고친 것, 남은 문제.
+
+## 8. 보완 1 (2026-12-07) — 전자기장의 모습 · 전자의 밀림이 퍼지는 장면
+
+사용자(완성본을 본 뒤): "전자기장의 모습과, 전자가 파도처럼 조금씩 파도치며 나아가는 장면을 좀 더 보완하면 좋겠는데?"
+**음성·자막·타임라인은 그대로다.** 화면과 그에 딸린 소리 사건만 바꾼다. `script.json`·`kit.mjs`·`sound.json`(생성물)·남의 파일은 고치지 않는다.
+아래 수치는 제작 세션의 설계다. 보고 어색하면 ±20% 안에서 고치고 보고에 적는다. 그 밖의 설계 변경은 하지 말고 보고한다.
+
+### 8-0. 무엇을 왜
+
+| 지금 | 고친 뒤 |
+|---|---|
+| 힘의 앞머리 = 전선을 가로지르는 막대 하나 + 짧은 꼬리 | **물결 마루 넷**(앞이 밝고 뒤로 갈수록 흐린 활 모양 줄) — '파도처럼 퍼진다' |
+| 앞머리 뒤 = 110 px 마다 화살표뿐 | 화살표 + 전선 양 가장자리를 따라 이어지는 **가는 난색 줄 둘**(전기장이 전선을 따라 있다) |
+| 앞머리가 지나가도 전자는 그대로(73.4초에야 기어감) | 앞머리가 닿는 순간 그 자리의 전자가 **앞으로 16 px 밀리고 한 번 출렁인 뒤 자리 잡는다**(밀림의 물결이 앞머리와 함께 달린다). 밀리는 전자는 잠깐 밝은 한색 |
+| s11 앞부분은 화살표만 깜박임 | 스위치를 한 번 열었다 **다시 닫아**(s11 시작) "닿는 곳마다 전자가 밀려서"에 물결을 한 번 더 보인다. 그 뒤 빨리 감기로 기어가고, **나아간 거리 꺾쇠**가 자란다 |
+| s22: 변압기 무대 위의 에너지 점선뿐(전기장·자기장은 그려지지 않음) | s21 에 에너지 점선이 틈을 건너고, **s22 는 큰 고리로 돌아와** 전기장 선(윗전선↔아랫전선) · 자기장 고리(전선을 감쌈) · 에너지 흐름(콘센트 → 전구)을 함께 보인다 |
+
+정직: 1억 배 느린 화면에서 실제 전자의 이동은 1억분의 1.5초에 약 3.5×10⁻¹³ m 라 보이지 않는다. 밀림 16 px 과 출렁임은 **과장**이고 칩이 말한다(`약 1억 배 느리게 · 밀림은 과장`). 경주 장면(race)은 재는 장면이라 밀림을 그리지 않는다.
+
+### 8-A. 작업자 A — `plan.mjs` · `circuit.mjs` · `scenes_a.mjs`
+
+**A-1. `plan.mjs`**
+
+```js
+export const SURGE = 16;                                        // px — 앞머리가 닿을 때 전자가 밀리는 거리(과장)
+export const SURGE_TAU = 0.16, SURGE_PER = 0.42, HOT_TAU = 0.25; // 출렁임의 감쇠 시간·주기, 밝은 띠의 감쇠 시간(초)
+// 스위치를 닫은 뒤 앞머리가 처음 자리 s0 에 닿는 시각(초). 시계 쪽은 s 0→755, 반시계 쪽은 2380→755.
+const arriveAt = s0 => { const s = ((s0 % G.L) + G.L) % G.L; return s <= 755 ? s / V_SIGNAL : s <= 2380 ? (2380 - s) / V_SIGNAL : 0; };
+/** 스위치를 닫고 dt 초 뒤, 처음 자리 s0 의 전자가 밀린 거리(px, 시계 방향). 닿기 전 0 → 1.27배까지 갔다가 SURGE 에 자리 잡는다. */
+export function surge(s0, dt) { const tau = dt - arriveAt(s0); return tau > 0 ? SURGE * (1 - Math.exp(-tau / SURGE_TAU) * Math.cos(2 * Math.PI * tau / SURGE_PER)) : 0; }
+/** 방금 밀린 정도 0..1(앞머리가 닿은 순간 1, HOT_TAU 로 잦아듦). */
+export function surgeHot(s0, dt) { const tau = dt - arriveAt(s0); return tau > 0 ? Math.exp(-tau / HOT_TAU) : 0; }
+```
+- `CHIP` 에 `slowX: '약 1억 배 느리게 · 밀림은 과장'` 을 더한다(`slow` 는 race 가 그대로 쓴다).
+- push 사건(다른 것은 그대로): `open2 = s10.end + 0.45`, `close2 = s11.start + 0.1`, `bulbOn2 = close2 + T_CW`, `ccwArrive2 = close2 + T_CCW`,
+  `push = Math.max(close2 + T_CCW + 0.15, w('s11', '거의', 0.66))`(지금의 `w('s11','밀려서')` 를 바꾼다 — 실제 타임라인에서 open2 70.77 · close2 71.62 · bulbOn2 73.12 · ccwArrive2 74.74 · push 75.62).
+- `sounds()` 에 더한다: `tick('a_p_open2', p.open2, '스위치 열림 — 전구 꺼짐(다시 닫아 본다)', 360, -28)`, `tick('a_p_close2', p.close2, '스위치 다시 닫힘(1억 배 느리게)')`,
+  `chirp('a_p_front2', p.close2 + 0.02, T_CW, 200, 520, '힘의 앞머리가 다시 퍼짐 — 닿는 곳마다 전자가 밀림', -28)`, `swell('a_p_on2', p.bulbOn2, '앞머리가 전구에 닿아 다시 켜짐', -26)`.
+  `quiet` 에 `[p.close2 + 0.1, p.bulbOn2 + 0.4]` 를 더한다. `a_p_crawl` 은 새 `p.push` 를 그대로 쓴다.
+
+**A-2. `circuit.mjs`**
+
+1. `drawElectrons(stage, o)` — `o.hot`(숫자 또는 `s0 => 0..1`)을 받는다. h > 0.02 인 점은 반지름 `r·(1 + 0.3h)`, 색 `mix(PAL.cool, PAL.coolHi, 0.85h)`(무광 — `lit()` 밖 그대로). 추적 고리는 그대로.
+2. `drawFront(stage, o)` — 인자·뜻은 그대로 두고 그림만 바꾼다.
+   - **가장자리 줄**(새로, `o.edges ?? 1`): `covered(s)` 이고 빈 구간이 아닌 곳을 6 px 간격으로 이어, 중심선에서 `±(G.band/2 + 6)`(= ±33 px) 떨어진 두 줄을 `lit()` 안에 긋는다.
+     색 `rgba(PAL.warm, 0.5)` 굵기 2.4 + 심 `rgba(CORE(PAL.warm), 0.5)` 굵기 1. 알파는 화살표와 같은 `arA × edges`. 빈 구간에서 끊는다. cw/ccw 가 있으면 앞머리 자리에서 끝난다.
+   - **앞머리 = 물결 마루 넷**(지금의 막대와 꼬리 채움을 없앤다). 앞머리 자리 s, 꼬리 방향 back(±1), 나아가는 방향 fwd = −back 일 때 마루 k = 0..3:
+     자리 `s + back·22k`, 알파 `[1, 0.55, 0.3, 0.16][k] × ha`, 굵기 `[9, 6, 4.5, 3.2][k]`, 반 길이 `hw = [49, 45, 41, 37][k]`.
+     마루 하나는 17점 꺾은선: j = −8..8, `n = hw·j/8`, 점 = `at(자리) + n·(nx, ny) − fwd·12·(j/8)²·(tx, ty)`(가운데가 앞서고 끝이 12 px 처지는 활 모양).
+     색 `PAL.warm`, k = 0·1 에는 심 `CORE(PAL.warm)`(굵기의 0.4배)을 겹친다. 마루의 가운데가 빈 구간이면 그 마루는 그리지 않는다. 모두 `lit()` 안.
+3. `drawAdvance(stage, sA, sB, a = 1)`(새로 내보냄) — 무리가 나아간 거리의 꺾쇠(무광). 고리 안쪽(중심선에서 −47 px)에 sA → sB 를 따라 `PAL.coolHi` 3 px 줄,
+   양 끝에 중심선 쪽으로 −39…−55 px 의 눈금(시작 눈금은 `PAL.line`, 끝 눈금은 `PAL.coolHi`). `sB − sA < 1` 이면 시작 눈금만.
+
+**A-3. `scenes_a.mjs`**
+
+- **push**
+  - 스위치·전구: 지금의 open → close 뒤에 `open2`(열림, 전구 꺼짐, 빛 웅덩이 0.25초에 꺼짐) → `close2`(닫힘, `bulbOn2` 에 켜짐)를 잇는다.
+  - 앞머리: `closed = (t ≥ close && t < open2) || t ≥ close2`, 출발 시각 `tc = t ≥ close2 ? close2 : close`, `F = closed ? fronts(t, tc) : null`.
+    앞머리가 다 돈 뒤(`tc + T_CCW + 0.3` 뒤)는 고리 전체(`{arrows}`): 첫 번째는 1(고정), 두 번째는 지금의 pulse 식(위상은 ccwArrive2 부터, s12 뒤 ×0.7).
+    `open2`~`close2` 사이는 `{arrows: 1 − smooth((t − open2)/0.15)}`(힘이 사라짐).
+  - 전자: `crawl = V_HALFHOUR·max(0, min(t, stop) − push)`, `shift = s0 => surge(s0, t − close) + surge(s0, t − close2) + crawl`,
+    `hot = s0 => max(surgeHot(s0, t − close), surgeHot(s0, t − close2))` → `C.drawElectrons(stage, {t, shift, hot})`. `tracerXY` 에도 같은 `shift` 함수를 넘긴다.
+  - 칩: `[[sc.t0, CHIP.real], [E.s10, CHIP.slowX], [E.push, CHIP.ff30], [E.s12, CHIP.real]]`.
+  - 시계(`0.000 000 0NN초 / 스위치를 닫은 뒤`): `win(t, E.s10, E.push − 0.25, 0.3)`, `ns = closed ? min(15, floor((t − tc)·10 + 1e-6)) : 0`(열려 있으면 0).
+  - 계기: `v = F ? coverage(F.cw, F.ccw) : 0`, 글은 `t ≥ E.push` 부터 `'밀리는 전자 100% · 회로 전체'`, 그 전에는 `밀리기 시작한 전자 N%`. 보이는 구간은 그대로.
+  - 이름표 '전자를 미는 힘': `win(t, max(E.force, E.close + 0.6), E.open2 − 0.15, 0.3)`.
+  - 꺾쇠: `C.drawAdvance(stage, 14 + 2·SURGE, 14 + 2·SURGE + crawl, fadeIn(t, E.push, 0.3)·fadeOut(t, sc.t1 − 0.3, 0.3))`(전자를 그린 뒤, 앞머리 전에).
+- **race** — 밀림을 그리지 않는다(재는 장면). `oldShift = V_HALFHOUR·max(0, prev.stop − prev.push) + 2·SURGE` 로만 바꾼다(앞 장면의 끝 자리에서 되감기). 새 앞머리·가장자리 줄은 `drawFront` 가 바뀌어 저절로 적용된다.
+- **close** — `shift = s0 => surge(s0, t − E.close) + V_HALFHOUR·max(0, t − E.push)`, `hot = s0 => surgeHot(s0, t − E.close)`, 칩 `[[sc.t0, CHIP.slowX], [E.push, CHIP.ff30]]`,
+  꺾쇠 `C.drawAdvance(stage, 14 + SURGE, 14 + SURGE + V_HALFHOUR·max(0, t − E.push), fadeIn(t, E.push, 0.3))`.
+- hook·origin 은 건드리지 않는다(첫 순간 수치가 바뀌면 안 된다).
+
+**확인(A)**: `SCISHORT_ROOT=$PWD node episodes/electric-current/tools/dev_clip.mjs --stills 64.4,64.9,65.4,66.0,66.4,67.2,68.5,70.9,71.9,72.6,73.3,74.4,75.0,76.5,78.5,82,90,95.6,99.2,100.0,104,158.2,158.8,159.5,160.5,162,164.5` 의 묶음과 빛 지도 묶음을 직접 열어 본다.
+볼 것: 마루가 물결로 읽히는가(막대·네온사인처럼 보이면 과함), 밝은 한색 띠가 앞머리 바로 뒤에 있는가, 반시계 쪽에서도 전자가 시계 방향으로 밀리는가, 가장자리 줄이 이름표·계기와 겹치지 않는가, 빛 지도에 전자·꺾쇠·글자가 없는가.
+`--from 64 --to 77` 영상을 만들어 5프레임 간격으로 뽑아 밀림의 물결이 보이는지 본다. hook 의 0·0.5·1·2초 정지화면이 전과 같은지도 본다.
+
+### 8-C. 작업자 C — `trafo.mjs` · `scenes_c.mjs`
+
+**C-1. 시각(`sched`)** — 바뀌는 것만:
+
+```js
+f.wlOut = f.s21.end + 0.25;                                 // 무선 충전 판 물러남(전: s22.start − 0.2)
+f.en21 = f.field + 0.6;                                     // s21: 에너지 흐름선이 콘센트 → 틈 → 전구로 번짐(1.2초)
+f.merge0 = f.s21.end + 0.45; f.merge1 = f.merge0 + 0.6;     // 두 고리가 다시 하나로(전: 장면 끝) — s22 는 큰 고리에서
+f.cloak = w('s22', '전선', 0.55) - 0.1;                     // 전기장 선·자기장 고리가 콘센트 쪽부터 번짐(0.7초)
+f.eTag = w('s22', '전기장과', 0.65); f.bTag = w('s22', '자기장으로', 0.78);
+f.toBat = f.end - 0.9;                                      // 콘센트 → 건전지(0.5초) — 전에는 merge0 가 맡던 일
+// f.energy(s22.start + 0.2) · f.meter · f.calm(f.end − 1.4) · f.swOff 는 그대로
+```
+실제 타임라인에서 en21 145.23 · wlOut 148.91 · merge 149.11~149.71 · energy 150.06 · meter 151.46 · cloak 153.17 · eTag 154.11 · bTag 154.79 · calm 156.15 · toBat 156.65 · swOff 157.30.
+
+**C-2. `transformer()`**
+
+- `k`(갈라짐)는 같은 식에 새 merge0·merge1. `sk = 1 − smooth((t − f.toBat)/0.5)`.
+- **s21 (변압기 무대)**: `drawEnergy`(지금의 변압기 길)를 `fadeIn(t, f.en21, 0.3)·fadeOut(t, f.merge0 − 0.15, 0.25)·deco`, `reveal = smooth((t − f.en21)/1.2)`, `k = cos²` 로 그린다.
+  틈 점선과 '떨어져 / 있다' 는 `fadeOut(t, f.en21 − 0.1, 0.4)` 로 물러나고, 창 가운데 `label(stage, '에너지', TF.gap.x, 865, {color: PAL.warmHi, alpha: fadeIn(t, f.en21 + 0.5, 0.3)·fadeOut(t, f.merge0 − 0.2, 0.3)})`.
+  '철심'·철심의 '자기장' 이름표는 `fadeOut(t, f.merge0 − 0.2, 0.3)`. 두 고리의 힘 화살표는 지금 식에서 `f.energy` 를 `f.en21` 로(에너지선이 나오면 낮춘다).
+- **s22 (큰 고리, 콘센트 그대로)**: `G.big` 가지에서
+  - 힘 화살표 알파에 `(1 − smooth((t − f.energy)/0.6))` 를 곱한다(에너지선이 같은 자리를 지난다).
+  - `drawEnergy(stage, t, {routes: LOOP_ENERGY, a: fadeIn(t, f.energy, 0.3)·calm·(G.big ? 1 : 0), k: cos², reveal: smooth((t − f.energy)/1.2)})`.
+  - `drawELines(stage, {a: clA, E: cos, reveal: clR})`, `drawRings(stage, {a: clA, B: cos, reveal: clR})` — `clA = fadeIn(t, f.cloak, 0.2)·calm`, `clR = smooth((t − f.cloak)/0.7)`.
+    그리는 순서: 전선 → 전자 → 콘센트·스위치 → 빛 웅덩이·전구 → 전기장 선 → 자기장 고리 → 에너지 흐름 → 글자.
+  - 이름표: `label(stage, '전기장', 420, 880, {color: PAL.warmHi, alpha: fadeIn(t, f.eTag, 0.3)·fadeOut(t, f.calm, 0.3)})`, `label(stage, '자기장', 620, 652, {…f.bTag…})`.
+  - 두 줄 계기('에너지 — 콘센트 → 전구' / '전자 — 제자리')와 칩 `CHIP_TF` 는 `fadeOut(t, f.calm, 0.3)` 까지.
+  - `calm` 뒤: 떨림·선·고리·에너지가 잦아들고, `toBat` 에 콘센트 → 건전지, `swOff` 에 스위치 열림(지금과 같다).
+
+**C-3. `trafo.mjs` 에 더할 것**(`import {LOOP} from './circuit.mjs'` — circuit 은 trafo 를 읽지 않으니 순환 없음. `LOOP.at` 이 L 을 넘는 s 를 감아 주는지 확인하고, 아니면 감아서 넘긴다)
+
+```js
+// 큰 고리의 에너지 길 넷: 위쪽 반(콘센트 위 끝 s 2047 → 스위치 → 전구 위 끝 s 697)·아래쪽 반(콘센트 아래 끝 s 1923 → 아랫변 → 전구 아래 끝 s 813) × 전선 바깥·안쪽(±TF.out = ±43 px)
+export const LOOP_ENERGY = (() => {
+  const out = [], U = 1110;
+  for (const off of [TF.out, -TF.out]) for (const top of [true, false]) {
+    const pts = [];
+    for (let u = 0; u <= U + 1e-6; u += 6) { const p = LOOP.at(top ? 2047 + u : 1923 - u); pts.push([p.x + p.nx * off, p.y + p.ny * off]); }
+    out.push(polyPath(pts));
+  }
+  return out;
+})();
+// drawEnergy(stage, t, o): o.routes(기본 = 지금의 ENERGY)를 받게 한다. 그림은 그대로.
+
+export const FV = {ex: [270, 370, 470, 570, 670], ey0: 592, ey1: 1138, rx: [420, 520, 620, 720], ring: {a: 12, b: 47}, wireY: [560, 1170]};
+/** 전기장 선(lit): 윗전선과 아랫전선을 잇는 가는 선 다섯 + 선마다 꺾쇠 하나. E = 교류 박자(−1..1, + 면 위쪽을 가리킴). reveal: 콘센트 쪽부터 하나씩. */
+export function drawELines(stage, o = {}) {
+  const a = o.a ?? 1, E = o.E ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01 || reveal <= 0) return;
+  const lv = 0.25 + 0.55 * Math.abs(E), d = E >= 0 ? -1 : 1, ym = (FV.ey0 + FV.ey1) / 2, hh = (FV.ey1 - FV.ey0) / 2;
+  lit(stage, c => {
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; const g0 = c.globalAlpha;
+    FV.ex.forEach((x0, i) => {
+      const q = clamp(reveal * (FV.ex.length + 1) - i); if (q <= 0) return;
+      const X = y => x0 + (x0 - 470) * 0.06 * (1 - ((y - ym) / hh) ** 2);          // 바깥 선일수록 조금 휜다
+      const pts = []; for (let y = FV.ey0; y <= FV.ey1 + 0.01; y += 13) pts.push([X(y), y]);
+      c.globalAlpha = g0 * a * q * lv; line(c, pts, PAL.warm, 2.4); line(c, pts, CORE(PAL.warm), 1);
+      const yc = ym + (i % 2 ? 70 : -70), xc = X(yc), h = 10, ch = [[xc - h, yc - d * h], [xc, yc], [xc + h, yc - d * h]];   // 끝 (xc, yc) 이 d 쪽을 가리킨다
+      c.globalAlpha = g0 * a * q * Math.abs(E); line(c, ch, PAL.warm, 4.5); line(c, ch, CORE(PAL.warm), 1.8);
+    });
+    c.restore();
+  });
+}
+/** 자기장 고리(lit): 윗전선·아랫전선을 감싸는 타원 고리 넷씩. 전선 뒤로 도는 쪽(왼쪽 반 가운데 전선 폭 안)은 그리지 않는다.
+ *  B = 교류 박자(−1..1). 앞쪽(오른쪽 반) 가운데의 꺾쇠: B ≥ 0 일 때 윗전선은 위, 아랫전선은 아래(전자가 시계 방향으로 갈 때의 오른손 법칙). */
+export function drawRings(stage, o = {}) {
+  const a = o.a ?? 1, B = o.B ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01 || reveal <= 0) return;
+  const lv = 0.25 + 0.6 * Math.abs(B), {a: ra, b: rb} = FV.ring, N = 48;
+  lit(stage, c => {
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; const g0 = c.globalAlpha;
+    FV.wireY.forEach((yw, wi) => FV.rx.forEach((xr, i) => {
+      const q = clamp(reveal * (FV.rx.length + 1) - i); if (q <= 0) return;
+      c.globalAlpha = g0 * a * q * lv;
+      let run = []; const flush = () => { if (run.length > 1) { line(c, run, PAL.warm, 2.8); line(c, run, CORE(PAL.warm), 1.1); } run = []; };
+      for (let k = 0; k <= N; k++) {
+        const th = TAU * k / N, dx = ra * Math.cos(th), dy = rb * Math.sin(th);
+        if (dx < -0.5 && Math.abs(dy) < 29) { flush(); continue; }
+        run.push([xr + dx, yw + dy]);
+      }
+      flush();
+      const d = (wi === 0 ? -1 : 1) * (B >= 0 ? 1 : -1), h = 8, xc = xr + ra, ch = [[xc - h, yw - d * h], [xc, yw], [xc + h, yw - d * h]];
+      c.globalAlpha = g0 * a * q * Math.abs(B); line(c, ch, PAL.warm, 4); line(c, ch, CORE(PAL.warm), 1.6);
+    }));
+    c.restore();
+  });
+}
+```
+방향의 근거(README 에 옮겨 적는다): 전자가 시계 방향으로 밀릴 때 윗전선이 −, 아랫전선이 + 라 전기장은 아래 → 위. 두 전선 사이의 자기장은 화면 밖으로 나오는 쪽. E × B 는 콘센트 → 전구(오른쪽). 교류에서는 E·B 가 함께 뒤집혀 에너지의 방향은 그대로다.
+
+**C-4. 소리(`soundsC`)**: `c_merge` 는 새 `f.merge0`(뜻: '두 고리가 다시 하나로 — 큰 고리, 콘센트 그대로'), `c_energy` 뜻에 '(큰 고리)'.
+더한다: `tick('c_en21', f.en21, 247, '에너지 흐름선이 틈을 건너 전구로', -33)`, `ev('c_cloak', f.cloak, 'swell', {freqs: [196, 294], dur: 0.9, attack: 0.3, gain_db: -32}, '전기장 선과 자기장 고리가 드러남')`, `tick('c_tobat', f.toBat, 300, '콘센트가 건전지로 바뀜(close 로 넘김)', -32)`.
+
+**확인(C)**: dev_c 도구로 144.5, 145.3, 146.0, 147.2, 148.6, 149.2, 149.5, 149.9, 150.5, 151.5, 153.3, 153.6, 154.3, 155.0, 155.5, 156.3, 156.9, 157.4 초의 묶음과 빛 지도 묶음을 직접 열어 본다.
+볼 것: 고리(타원)가 '전선을 감싼 고리'로 읽히는가, 전기장 선이 창살처럼 답답하지 않은가(과하면 알파를 낮춘다), 이름표가 선과 겹치지 않는가, 에너지 줄이 고리 끝을 꿰어 지나가는가,
+149.1~149.9초의 붙음이 매끄러운가, 빛 지도에 전자·글자·콘센트가 없는가, y 1240 아래로 내려간 것이 없는가.
