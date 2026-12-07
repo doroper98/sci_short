@@ -1,8 +1,8 @@
 {
   "file": "electric-current.hdr.mp4",
-  "bytes": 28543510,
-  "sha256": "65614f076f884f6631901fbfc9d8d5554882b8f533c4c311faf85c6c306c3fdd",
-  "created": "2026-12-07T05:04:01+00:00",
+  "bytes": 28923752,
+  "sha256": "5e8099a5fb0ce83a0747cfefbeeb579216e5cf66ad8644e95740d46099b845d7",
+  "created": "2026-12-07T06:15:04+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -22,8 +22,8 @@
   "frames": 4970,
   "lit_frames": 3915,
   "sdr_white_code": 573,
-  "peak_code": 698,
-  "peak_nits_estimate": 773,
-  "encode_seconds": 218.0,
+  "peak_code": 696,
+  "peak_nits_estimate": 757,
+  "encode_seconds": 223.5,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

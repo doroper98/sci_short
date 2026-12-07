@@ -5,7 +5,7 @@
 import {PAL, CORE, so, tag, uText, unlitRect, chip, bigNumber, electronDot, tracerRing, atomBall, atomGlow,
   rgba, mix, clamp, lerp, smooth, line, circle, rect, withAlpha, lit, fadeIn, fadeOut, win, POSTER} from './kit.mjs';
 import * as C from './circuit.mjs';
-import {plan, fronts, coverage, V_HALFHOUR, V_12H, RACE_SHIFT, CHIP} from './plan.mjs';
+import {plan, fronts, coverage, V_HALFHOUR, V_12H, RACE_SHIFT, CHIP, SURGE, surge, surgeHot, T_CCW} from './plan.mjs';
 
 let PP = null, PP_TL = null;
 export const planOf = tl => { if (PP_TL !== tl) { PP = plan(tl); PP_TL = tl; } return PP; };
@@ -217,42 +217,48 @@ function filInside(stage, t, E, heat) {
 }
 function push(stage, t, p, ctx) {
   const P = planOf(ctx.tl), sc = P.scenes.push, E = sc.ev, c = stage.ctx;
-  let sw = 1, bulb = 1;
-  if (t >= E.open) { sw = swTo(t, E.open, 1, 0); bulb = 0; }
-  if (t >= E.close) { sw = swTo(t, E.close, 0, 1); bulb = easeOut((t - E.bulbOn) / 0.5); }
-  const F = t >= E.close ? fronts(t, E.close) : null;
-  const pulse = 0.78 + 0.22 * Math.sin(TAU * 0.8 * (t - E.s11));
-  const shift = V_HALFHOUR * Math.max(0, Math.min(t, E.stop) - E.push);
-  const pool = t < E.open ? 1 : t < E.close ? 1 - smooth((t - E.open) / 0.25) : bulb;
+  let sw = 1, bulb = 1, pool = 1;
+  if (t >= E.open) { sw = swTo(t, E.open, 1, 0); bulb = 0; pool = 1 - smooth((t - E.open) / 0.25); }
+  if (t >= E.close) { sw = swTo(t, E.close, 0, 1); bulb = easeOut((t - E.bulbOn) / 0.5); pool = bulb; }
+  if (t >= E.open2) { sw = swTo(t, E.open2, 1, 0); bulb = 0; pool = 1 - smooth((t - E.open2) / 0.25); }   // 한 번 열었다
+  if (t >= E.close2) { sw = swTo(t, E.close2, 0, 1); bulb = easeOut((t - E.bulbOn2) / 0.5); pool = bulb; }   // 다시 닫는다
+  const closed = (t >= E.close && t < E.open2) || t >= E.close2, tc = t >= E.close2 ? E.close2 : E.close;
+  const F = closed ? fronts(t, tc) : null;
+  const pulse = 0.78 + 0.22 * Math.sin(TAU * 0.8 * (t - E.ccwArrive2));
+  // 전자: 앞머리가 닿는 곳마다 밀림(두 번) + 빨리 감기로 기어감
+  const crawl = V_HALFHOUR * Math.max(0, Math.min(t, E.stop) - E.push);
+  const shift = s0 => surge(s0, t - E.close) + surge(s0, t - E.close2) + crawl;
+  const hot = s0 => Math.max(surgeHot(s0, t - E.close), surgeHot(s0, t - E.close2));
   C.drawWire(stage);
-  C.drawElectrons(stage, {t, shift});
+  C.drawElectrons(stage, {t, shift, hot});
+  C.drawAdvance(stage, 14 + 2 * SURGE, 14 + 2 * SURGE + crawl, fadeIn(t, E.push, 0.3) * fadeOut(t, sc.t1 - 0.3, 0.3));
   if (F) {
-    const whole = t >= E.s11;
-    C.drawFront(stage, whole ? {arrows: pulse * (t >= E.s12 ? 0.7 : 1)} : {cw: F.cw, ccw: F.ccw, arrows: 1,
-      heads: [1 - smooth((t - E.bulbOn) / 0.2), 1 - smooth((t - E.ccwArrive) / 0.2)]});
-  }
+    const whole = t >= tc + T_CCW + 0.3, second = tc === E.close2;
+    C.drawFront(stage, whole ? {arrows: second ? pulse * (t >= E.s12 ? 0.7 : 1) : 1} : {cw: F.cw, ccw: F.ccw, arrows: 1,
+      heads: [1 - smooth((t - (tc + 1.5)) / 0.2), 1 - smooth((t - (tc + T_CCW)) / 0.2)]});
+  } else if (t >= E.open2 && t < E.close2) C.drawFront(stage, {arrows: 1 - smooth((t - E.open2) / 0.15)});   // 힘이 사라짐
   C.drawBattery(stage); C.drawSwitch(stage, sw); C.lightPool(stage, pool);
   C.drawBulb(stage, bulb, {rays: bulb * Math.min(1, fadeOut(t, E.s12, 0.4) + fadeIn(t, E.light, 0.4))});   // s12: 빛살을 거뒀다가 '빛을' 에 다시(열 → 빛의 단계)
   // 읽을거리 줄
-  chipSwap(stage, t, [[sc.t0, CHIP.real], [E.s10, CHIP.slow], [E.s11, CHIP.ff30], [E.s12, CHIP.real]]);
+  chipSwap(stage, t, [[sc.t0, CHIP.real], [E.s10, CHIP.slowX], [E.push, CHIP.ff30], [E.s12, CHIP.real]]);
   bigNumber(stage, '전자의 흐름 · 한 시간에 약 8 cm', 540, 408, {size: 46, color: PAL.coolHi, alpha: fadeIn(t, sc.t0 + 0.1, 0.4) * fadeOut(t, E.s10 - 0.3, 0.3)});
-  const aClock = win(t, E.s10, E.s11 - 0.2, 0.3);
+  const aClock = win(t, E.s10, E.push - 0.25, 0.3);
   if (aClock > 0.01) {
-    const ns = Math.min(15, Math.floor(Math.max(0, t - E.close) * 10 + 1e-6));
+    const ns = closed ? Math.min(15, Math.floor((t - tc) * 10 + 1e-6)) : 0;   // 열려 있으면 0
     bigNumber(stage, `0.000 000 0${String(ns).padStart(2, '0')}초`, 540, 408, {size: 54, color: PAL.warmHi, alpha: aClock});
     uText(stage, '스위치를 닫은 뒤', 540, 462, {size: 28, weight: 500, color: PAL.muted, align: 'center', alpha: aClock, ...so});
   }
   // 안쪽 계기: 밀리기 시작한 전자
   const aG = win(t, E.close - 0.2, E.s12 - 0.1, 0.3);
   if (aG > 0.01) {
-    const v = t < E.s11 ? coverage(F ? F.cw : 0, F ? F.ccw : 0) : 1;
-    const txt = t < E.s11 ? `밀리기 시작한 전자 ${Math.round(v * 100)}%` : '밀리는 전자 100% · 회로 전체';
+    const v = F ? coverage(F.cw, F.ccw) : 0;
+    const txt = t < E.push ? `밀리기 시작한 전자 ${Math.round(v * 100)}%` : '밀리는 전자 100% · 회로 전체';
     uText(stage, txt, 230, 1000, {size: 30, weight: 700, color: PAL.coolHi, alpha: aG, ...so});
     meterBar(stage, 230, 1045, 500, v, PAL.cool, aG);
   }
   // 이름표 "전자를 미는 힘"(화살표 하나에)
-  const ap = C.at(275), ax = ap.x + ap.nx * 41, ay = ap.y + ap.ny * 41;
-  tag(stage, '전자를 미는 힘', ax, ay - 14, 560, 660, {alpha: win(t, Math.max(E.force, E.close + 0.6), E.s11 + 0.8, 0.3), color: PAL.warmHi, align: 'center'});
+  const ap = C.at(275), ax = ap.x + ap.nx * (C.ARROW_OFF - 14), ay = ap.y + ap.ny * (C.ARROW_OFF - 14);   // 화살표 바로 아래(전선 쪽)
+  tag(stage, '전자를 미는 힘', ax, ay, 560, 660, {alpha: win(t, Math.max(E.force, E.close + 0.6), E.open2 - 0.15, 0.3), color: PAL.warmHi, align: 'center'});
   // s12~s13: 필라멘트 확대
   const kM = smooth((t - E.magOpen) / 0.5) * (1 - smooth((t - E.magClose) / 0.4));
   if (kM > 0.01) {
@@ -288,7 +294,7 @@ function race(stage, t, p, ctx) {
   const bulb = t < E.close ? 1 - smooth((t - sc.t0 - 0.1) / 0.07) : easeOut((t - E.bulbOn) / 0.5);
   const pool = t < E.close ? 1 - smooth((t - sc.t0 - 0.1) / 0.25) : bulb;
   const F = t >= E.close ? fronts(t, E.close) : null;
-  const oldShift = V_HALFHOUR * Math.max(0, prev.stop - prev.push), kx = smooth((t - sc.t0) / 0.4);
+  const oldShift = V_HALFHOUR * Math.max(0, prev.stop - prev.push) + 2 * SURGE, kx = smooth((t - sc.t0) / 0.4);
   // 앞 장면(push)의 무리 자리(약 51 px)에서 출발점(0)으로 0.4초에 되감고, s15 에 1초에 12시간으로 간다
   const shift = t < E.go ? oldShift * (1 - kx) : Math.min(RACE_SHIFT, V_12H * (t - E.go));
   // 앞 장면(push)의 무리 자리에서 출발점으로: 0.4초 겹쳐 넘김
@@ -297,7 +303,7 @@ function race(stage, t, p, ctx) {
   if (t < sc.t0 + 0.5) C.drawFront(stage, {arrows: 0.7 * (1 - smooth((t - sc.t0) / 0.3))});
   if (F) {
     const whole = t >= E.ccwArrive + 0.3;
-    C.drawFront(stage, whole ? {arrows: 0.8 + 0.2 * Math.sin(TAU * 0.8 * t)} : {cw: F.cw, ccw: F.ccw, arrows: 1, heads: [1 - smooth((t - E.bulbOn) / 0.2), 1 - smooth((t - E.ccwArrive) / 0.2)]});
+    C.drawFront(stage, whole ? {arrows: 0.8 + 0.2 * Math.sin(TAU * 0.8 * t)} : {cw: F.cw, ccw: F.ccw, arrows: 1, swell: 0.65, heads: [1 - smooth((t - E.bulbOn) / 0.2), 1 - smooth((t - E.ccwArrive) / 0.2)]});   // 재는 장면: 너울은 낮게(바깥의 자와 떨어지게)
   }
   C.drawBattery(stage); C.drawSwitch(stage, sw); C.lightPool(stage, pool); C.drawBulb(stage, bulb);
   C.drawRuler3m(stage, fadeIn(t, sc.t0 + 0.2, 0.4));
@@ -336,15 +342,18 @@ function close(stage, t, p, ctx) {
   const P = planOf(ctx.tl), sc = P.scenes.close, E = sc.ev;
   const sw = t < E.close ? 0 : swTo(t, E.close, 0, 1), bulb = t < E.close ? 0 : easeOut((t - E.bulbOn) / 0.5);
   const F = t >= E.close ? fronts(t, E.close) : null;
-  const shift = V_HALFHOUR * Math.max(0, t - E.push);
+  const crawl = V_HALFHOUR * Math.max(0, t - E.push);
+  const shift = s0 => surge(s0, t - E.close) + crawl, hot = s0 => surgeHot(s0, t - E.close);
   C.drawWire(stage);
-  C.drawElectrons(stage, {t, shift});
+  C.drawElectrons(stage, {t, shift, hot});
+  C.drawAdvance(stage, 14 + SURGE, 14 + SURGE + crawl, fadeIn(t, E.push, 0.3));
   if (F) {
     const whole = t >= E.ccwArrive + 0.3;
     C.drawFront(stage, whole ? {arrows: 0.8 + 0.2 * Math.sin(TAU * 0.8 * t)} : {cw: F.cw, ccw: F.ccw, arrows: 1, heads: [1 - smooth((t - E.bulbOn) / 0.2), 1 - smooth((t - E.ccwArrive) / 0.2)]});
   }
   C.drawBattery(stage); C.drawSwitch(stage, sw); C.lightPool(stage, bulb); C.drawBulb(stage, bulb);
-  chipSwap(stage, t, [[sc.t0, CHIP.slow], [E.push, CHIP.ff30]], CHIP_IN, fadeIn(t, sc.t0 + 0.1, 0.3));
+  chipSwap(stage, t, [[sc.t0, CHIP.slowX], [E.push, CHIP.ff30]], [520, 642],   // 칩 글이 길어져 고리 안쪽 가운데로(오른쪽 위 모서리 전선과 겹침)
+    fadeIn(t, sc.t0 + 0.1, 0.3));
 }
 
 export const scenesA = {hook, origin, push, race, close};

@@ -21,7 +21,7 @@ import {
   rgba, clamp, lerp, smooth, easeInOut, line, circle, withAlpha, lit, electronDot, tracerRing,
 } from './kit.mjs';
 import * as C from './circuit.mjs';
-import {TF, rrPath, sRanges, drawCore, drawCoil, drawField, drawEnergy, drawWireless, drawSecondBand, BAND} from './trafo.mjs';
+import {TF, rrPath, sRanges, drawCore, drawCoil, drawField, drawEnergy, drawWireless, drawSecondBand, BAND, LOOP_ENERGY, drawELines, drawRings} from './trafo.mjs';
 
 const TAU = Math.PI * 2;
 const AMP = 9;                                  // 고리에서 오가는 변위(px) — PLAN 3절
@@ -63,11 +63,15 @@ export function sched(tl) {
   f.core = f.s21.start;                          // '철심' 이름표, 앞 두 이름표 물러남
   f.field = w('s21', '자기장을', 0.15);           // 자기장 선이 왼쪽 코일 → 철심 → 오른쪽 코일로(0.6초)
   f.wl = w('s21', '무선', 0.6);                  // 무선 충전 판
-  f.wlOut = f.s22.start - 0.2;                   // 판 물러남
+  f.wlOut = f.s21.end + 0.25;                    // 판 물러남(보완 1: 전에는 s22.start − 0.2)
+  f.en21 = f.field + 0.6;                        // s21: 에너지 흐름선이 콘센트 → 틈 → 전구로 번짐(1.2초)
   f.energy = f.s22.start + 0.2;                  // 에너지 흐름선이 콘센트에서 전구로 번짐(1.2초)
   f.meter = w('s22', '나르는', 0.3);              // 읽을거리 줄의 두 줄 계기
   f.calm = f.end - 1.4;                          // 떨림·자기장·에너지가 잦아듦(0.5초)
-  f.merge0 = f.end - 0.9; f.merge1 = f.end - 0.3;   // 두 고리가 다시 하나로, 콘센트 → 건전지
+  f.merge0 = f.s21.end + 0.45; f.merge1 = f.merge0 + 0.6;   // 두 고리가 다시 하나로(보완 1: s22 는 큰 고리, 콘센트 그대로)
+  f.cloak = w('s22', '전선', 0.55) - 0.1;        // 전기장 선·자기장 고리가 콘센트 쪽부터 번짐(0.7초)
+  f.eTag = w('s22', '전기장과', 0.65); f.bTag = w('s22', '자기장으로', 0.78);
+  f.toBat = f.end - 0.9;                         // 콘센트 → 건전지(0.5초) — 전에는 merge0 가 맡던 일
   f.swOff = f.end - 0.25;                        // 스위치 열림 → 같은 프레임에 전구 꺼짐
   const out = {a, f};
   CACHE.set(tl, out);
@@ -208,24 +212,26 @@ function transformer(stage, t, p, ctx) {
   const calm = 1 - smooth((t - f.calm) / 0.5);                         // 떨림·자기장·에너지가 잦아듦
   const {sin, cos} = osc(t, a.osc);                                   // ac 와 같은 박자(끊기지 않게)
   const shift = AMP * calm * sin, v = calm * cos;
-  const sk = 1 - smooth((t - f.merge0) / 0.5);                        // 콘센트 → 건전지
+  const sk = 1 - smooth((t - f.toBat) / 0.5);                         // 콘센트 → 건전지
   const swK = t < f.swOff ? 1 : 0;                                    // 스위치(끝에서 열림)
   const bulb = t < f.swOff ? lerp(1, 0.8 + 0.2 * cos * cos, calm) : 0;
   const G = splitGeom(k), deco = G.big ? 0 : G.q;                     // 철심·코일은 갈라짐 뒷부분에 나타난다
 
-  // 무대: 철심(전선 아래) → 전선·전자 → 힘 화살표 → 콘센트·스위치 → 빛 웅덩이·전구 → 코일 → 자기장 → 에너지 흐름
+  // 무대: 전선·전자 → 힘 화살표 → 콘센트·스위치 → 빛 웅덩이·전구 → 철심·코일 → 자기장(철심) → 에너지 흐름
+  //   s22(큰 고리): 전선·전자 → 콘센트·스위치 → 빛 웅덩이·전구 → 전기장 선 → 자기장 고리 → 에너지 흐름 → 글자
   if (G.big) {
     const gaps = [...srcGaps(sk), [BIG_TOP - G.g, BIG_TOP + G.g], [BIG_BOT - G.g, BIG_BOT + G.g]].filter(([s0, s1]) => s1 > s0 + 0.5);
     C.drawWire(stage, {gaps});
     C.drawElectrons(stage, {t, shift, hide: gaps, tracer: 1});
-    if (Math.abs(v) > 0.01) C.drawFront(stage, {arrows: Math.abs(v) * 0.9, dir: v >= 0 ? 1 : -1, cw: null, ccw: null, hide: gaps});
+    const ar = Math.abs(v) * 0.9 * (1 - smooth((t - f.energy) / 0.6));   // s22 의 에너지 흐름선이 같은 자리(전선 바깥)를 지나므로 물러남
+    if (ar > 0.01) C.drawFront(stage, {arrows: ar, dir: v >= 0 ? 1 : -1, cw: null, ccw: null, hide: gaps});
   } else {
     const final = G.q >= 0.999, PL = final ? PL1 : G.PL, PR = final ? PR1 : G.PR;
     const hL = hidesFor(PL, 'L', G.q, sk), hR = hidesFor(PR, 'R', G.q, sk);
     C.drawWire(stage, {path: PL, gaps: hL}); C.drawWire(stage, {path: PR, gaps: hR});
     C.drawElectrons(stage, {path: PL, t, shift, hide: hL, tracer: 1});
     C.drawElectrons(stage, {path: PR, t, shift, hide: hR, tracer: 0});
-    const ar = Math.abs(v) * 0.9 * (1 - smooth((t - f.energy) / 0.6) * 0.75);   // 에너지 흐름이 나오면 화살표는 낮춘다(헷갈리지 않게)
+    const ar = Math.abs(v) * 0.9 * (1 - smooth((t - f.en21) / 0.6) * 0.75);   // 에너지 흐름이 나오면 화살표는 낮춘다(헷갈리지 않게)
     if (ar > 0.01) {
       C.drawFront(stage, {path: PL, arrows: ar, dir: v >= 0 ? 1 : -1, cw: null, ccw: null, hide: hL});
       C.drawFront(stage, {path: PR, arrows: ar, dir: v >= 0 ? 1 : -1, cw: null, ccw: null, hide: hR});
@@ -241,12 +247,21 @@ function transformer(stage, t, p, ctx) {
   // 자기장(s21~): 철심 속을 도는 두 겹의 고리. 교류 박자로 세기·방향이 바뀐다.
   const fieldA = fadeIn(t, f.field, 0.15) * calm * deco;
   drawField(stage, {B: cos, disp: 12 * sin, reveal: smooth((t - f.field) / 0.6), a: fieldA});
-  // 에너지 흐름(s22~): 전선 밖을 따라 콘센트 → 전구
-  const enA = fadeIn(t, f.energy, 0.3) * calm;
-  drawEnergy(stage, t, {a: enA, k: cos * cos, reveal: smooth((t - f.energy) / 1.2)});
+  // s21: 에너지 흐름선이 변압기의 길(콘센트 → 틈 → 전구)을 따라 번진다 — 틈을 건너는 것은 에너지뿐
+  drawEnergy(stage, t, {a: fadeIn(t, f.en21, 0.3) * fadeOut(t, f.merge0 - 0.15, 0.25) * deco, k: cos * cos, reveal: smooth((t - f.en21) / 1.2)});
+  // s22(큰 고리): 전기장 선(윗전선 ↔ 아랫전선) · 자기장 고리(전선을 감쌈) · 에너지 흐름(전선 안팎, 콘센트 → 전구)
+  if (G.big) {
+    const clA = fadeIn(t, f.cloak, 0.2) * calm, clR = smooth((t - f.cloak) / 0.7);
+    drawELines(stage, {a: clA, E: cos, reveal: clR});
+    drawRings(stage, {a: clA, B: cos, reveal: clR});
+    drawEnergy(stage, t, {routes: LOOP_ENERGY, a: fadeIn(t, f.energy, 0.3) * calm, k: cos * cos, reveal: smooth((t - f.energy) / 1.2)});
+  }
+  label(stage, '에너지', TF.gap.x, 865, {color: PAL.warmHi, alpha: fadeIn(t, f.en21 + 0.5, 0.3) * fadeOut(t, f.merge0 - 0.2, 0.3)});
+  label(stage, '전기장', 420, 880, {color: PAL.warmHi, alpha: fadeIn(t, f.eTag, 0.3) * fadeOut(t, f.calm, 0.3)});
+  label(stage, '자기장', 620, 652, {color: PAL.warmHi, alpha: fadeIn(t, f.bTag, 0.3) * fadeOut(t, f.calm, 0.3)});
 
-  // 틈: 세로 점선(창 안, 가운데 글자 자리는 비움) + '떨어져 있다'
-  const gapA = fadeIn(t, f.gap, 0.35) * fadeOut(t, f.wl, 0.4);
+  // 틈: 세로 점선(창 안, 가운데 글자 자리는 비움) + '떨어져 있다' — 에너지 흐름선이 틈을 건너기 전에 물러남
+  const gapA = fadeIn(t, f.gap, 0.35) * fadeOut(t, f.en21 - 0.1, 0.4);
   if (gapA > 0.01) withAlpha(c, gapA, () => {
     line(c, [[TF.gap.x, TF.gap.y0], [TF.gap.x, 812]], rgba(PAL.line, 0.85), 2.5, {dash: [9, 8]});
     line(c, [[TF.gap.x, 918], [TF.gap.x, TF.gap.y1]], rgba(PAL.line, 0.85), 2.5, {dash: [9, 8]});
@@ -258,11 +273,11 @@ function transformer(stage, t, p, ctx) {
   if (inA > 0.01) { label(stage, '들어오는', 250, 690, {alpha: inA}); label(stage, '전선', 250, 728, {alpha: inA}); }
   if (outA > 0.01) { label(stage, '나가는', 690, 690, {alpha: outA}); label(stage, '전선', 690, 728, {alpha: outA}); }
   label(stage, '콘센트', 250, 865, {alpha: fadeIn(t, f.split1, 0.4) * fadeOut(t, f.inL - 0.2, 0.3)});
-  label(stage, '철심', TF.gap.x, 1106, {alpha: fadeIn(t, f.core, 0.35) * fadeOut(t, f.energy, 0.4)});
-  label(stage, '자기장', TF.gap.x, 632, {alpha: fadeIn(t, f.field + 0.3, 0.35) * fadeOut(t, f.calm, 0.4), color: PAL.warmHi});
+  label(stage, '철심', TF.gap.x, 1106, {alpha: fadeIn(t, f.core, 0.35) * fadeOut(t, f.merge0 - 0.2, 0.3)});
+  label(stage, '자기장', TF.gap.x, 632, {alpha: fadeIn(t, f.field + 0.3, 0.35) * fadeOut(t, f.merge0 - 0.2, 0.3), color: PAL.warmHi});
 
   // 읽을거리 줄: 칩, '틈을 건넌 전자 0개', 무선 충전 판, 두 줄 계기
-  chip(stage, CHIP_TF, 540, 318, {alpha: fadeIn(t, f.start + 0.2, 0.4) * fadeOut(t, f.merge0, 0.3)});
+  chip(stage, CHIP_TF, 540, 318, {alpha: fadeIn(t, f.start + 0.2, 0.4) * fadeOut(t, f.calm, 0.3)});
   const zA = fadeIn(t, f.gap, 0.3) * fadeOut(t, f.wl - 0.3, 0.3);
   if (zA > 0.01) withAlpha(c, zA, () => {
     const w1 = stage.measure('틈을 건넌 전자 ', {role: 'display', size: 44, weight: 700}), w2 = stage.measure('0개', {role: 'display', size: 64, weight: 700}), x0 = 540 - (w1 + w2) / 2;
@@ -274,7 +289,7 @@ function transformer(stage, t, p, ctx) {
     drawWireless(stage, {a: wlA, B: cos, disp: 12 * sin, k: smooth((t - f.wl - 0.25) / 0.4)});
     uText(stage, '무선 충전', 312, 384, {size: 30, weight: 700, color: PAL.ink, alpha: wlA});
   }
-  const mA = fadeIn(t, f.meter, 0.4) * fadeOut(t, f.merge0, 0.3);
+  const mA = fadeIn(t, f.meter, 0.4) * fadeOut(t, f.calm, 0.3);
   if (mA > 0.01) withAlpha(c, mA, () => {
     uText(stage, '에너지 — 콘센트 → 전구', 540, 392, {role: 'display', size: 42, weight: 700, color: PAL.warmHi, align: 'center', ...so});
     uText(stage, '전자 — 제자리', 540, 456, {role: 'display', size: 42, weight: 700, color: PAL.coolHi, align: 'center', ...so});
@@ -321,8 +336,11 @@ export function soundsC(tl) {
   ev('c_field', f.field, 'swell', {freqs: [196, 294], dur: 1.0, attack: 0.35, gain_db: -31}, '자기장이 왼쪽 코일 → 철심 → 오른쪽 코일로 건너감');
   tick('c_wl1', f.wl, 392, '무선 충전 판 — 충전판', -32);
   tick('c_wl2', f.wl + 0.25, 440, '무선 충전 판 — 휴대전화(두 코일 사이 자기장)', -32);
-  ev('c_energy', f.energy, 'swell', {freqs: [165, 247], dur: 1.4, attack: 0.5, gain_db: -33}, '에너지 흐름선이 콘센트에서 전구로 번짐');
-  ev('c_merge', f.merge0, 'whoosh', {dur: 0.6, f_start: 180, f_end: 420, q: 1.4, gain_db: -33}, '두 고리가 다시 하나로, 콘센트 → 건전지');
+  tick('c_en21', f.en21, 247, '에너지 흐름선이 틈을 건너 전구로', -33);
+  ev('c_merge', f.merge0, 'whoosh', {dur: 0.6, f_start: 180, f_end: 420, q: 1.4, gain_db: -33}, '두 고리가 다시 하나로 — 큰 고리, 콘센트 그대로');
+  ev('c_energy', f.energy, 'swell', {freqs: [165, 247], dur: 1.4, attack: 0.5, gain_db: -33}, '에너지 흐름선이 콘센트에서 전구로 번짐(큰 고리)');
+  ev('c_cloak', f.cloak, 'swell', {freqs: [196, 294], dur: 0.9, attack: 0.3, gain_db: -32}, '전기장 선과 자기장 고리가 드러남');
+  tick('c_tobat', f.toBat, 300, '콘센트가 건전지로 바뀜(close 로 넘김)', -32);
   tick('c_swoff', f.swOff, 360, '스위치 열림 → 전구 꺼짐(close 로 넘김)');
   return E;
 }

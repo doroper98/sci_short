@@ -6,6 +6,7 @@
 // 모든 함수는 t 만의 함수(누적 상태·Math.random 없음). 흩음·위상은 kit 의 rand(i) 같은 결정적 난수로.
 import {PAL, CORE, W, so, uText, unlitRect, electronDot, tracerRing, rgba, mix, clamp, lerp, smooth, line, circle, rect, withAlpha, lit} from './kit.mjs';
 import {ensureGain} from '../../pipeline/render/index.mjs';
+import {waveHead, fieldThreads} from './wave.mjs';
 
 const TAU = Math.PI * 2;
 const rnd = i => { const a = Math.sin(i * 127.1 + 311.7) * 43758.5453; return a - Math.floor(a); };
@@ -175,17 +176,19 @@ function elecPos(path, e, t, shift, jitter) {
   const j = JIT * jitter, u = j * (0.6 * Math.sin(t * e.w1 + e.ph1) + 0.4 * Math.sin(t * e.w2 + e.ph2)), v = j * (0.6 * Math.sin(t * e.w2 * 0.83 + e.ph3) + 0.4 * Math.sin(t * e.w1 * 1.21 + e.ph1));
   return {s, x: p.x + p.tx * u + p.nx * (e.lat + v), y: p.y + p.ty * u + p.ny * (e.lat + v)};
 }
-/** 전자 점. o: {path, t, shift: 숫자 | (s0 => px), jitter: 0..1, alpha, hide, tracer: 0..1, r, col} */
+/** 전자 점. o: {path, t, shift: 숫자 | (s0 => px), jitter: 0..1, alpha, hide, tracer: 0..1, r, col, hot: 숫자 | (s0 => 0..1)(방금 밀린 정도)} */
 export function drawElectrons(stage, o = {}) {
   const path = o.path || LOOP, a = o.alpha ?? 1; if (a <= 0.01) return;
-  const hide = o.hide || (path === LOOP ? GAPS : []), t = o.t ?? 0, shift = o.shift ?? 0, jit = o.jitter ?? 1, r = o.r ?? 5.5, c = stage.ctx;
+  const hide = o.hide || (path === LOOP ? GAPS : []), t = o.t ?? 0, shift = o.shift ?? 0, jit = o.jitter ?? 1, r = o.r ?? 5.5, c = stage.ctx, hot = o.hot ?? 0;
   let tr = null;
   for (const e of electronsOf(path)) {
     const q = elecPos(path, e, t, shift, jit);
     if (path.closed === false ? (q.s < 0 || q.s > path.L) : false) continue;
     if (e.tracer) tr = q;   // 추적 고리는 전구·전지 속(빈 구간)에 들어가도 그린다 — 점만 감춘다
     if (inGaps(q.s, path.L, hide)) continue;
-    electronDot(c, q.x, q.y, r, a, o.col);
+    const h = hot ? clamp(typeof hot === 'function' ? hot(e.s0) : hot) : 0;   // 방금 밀린 전자: 조금 크고 밝은 한색(무광)
+    if (h > 0.02) electronDot(c, q.x, q.y, r * (1 + 0.3 * h), a, mix(o.col || PAL.cool, PAL.coolHi, 0.85 * h));
+    else electronDot(c, q.x, q.y, r, a, o.col);
   }
   if (tr && (o.tracer ?? 1) > 0.01) tracerRing(c, tr.x, tr.y, 13, a * (o.tracer ?? 1));
 }
@@ -312,45 +315,57 @@ function forceArrow(c, p, dir, len = 30) {
 }
 /**
  * 앞머리와 힘 화살표. o: {path, cw, ccw, arrows: 0..1, dir: ±1, t, origin: [시계쪽 출발 s, 반시계쪽 출발 s],
- *   heads: [시계쪽 앞머리 알파, 반시계쪽 앞머리 알파](기본 [1, 1]), hide(화살표·앞머리를 그리지 않을 구간, 기본 = 고리의 빈 구간)}
+ *   heads: [시계쪽 앞머리 알파, 반시계쪽 앞머리 알파](기본 [1, 1]), hide(화살표·앞머리를 그리지 않을 구간, 기본 = 고리의 빈 구간),
+ *   edges: 0..1(가장자리의 실, 기본 1 — 알파는 arrows × edges), swell: 너울 높이의 배율(기본 1)}
  * cw·ccw = 출발점에서 간 거리(px, null 이면 그쪽 없음). 둘 다 null 이면 화살표는 길 전체에.
+ * 생김새(보완 1): 앞머리 = 활 모양 마루, 그 뒤 = 전선 가장자리의 실이 부풀었다 가라앉는 너울(wave.mjs).
+ * 힘 화살표는 실 바깥(중심선에서 ARROW_OFF)에 두고, 너울이 지나간 뒤(앞머리 뒤 ARROW_LAG px)부터 나타난다.
  */
+export const ARROW_OFF = G.band / 2 + 29;
+const ARROW_LAG = [190, 120];
 export function drawFront(stage, o = {}) {
   const path = o.path || LOOP, L = path.L, dir = o.dir ?? 1, hide = o.hide || (path === LOOP ? GAPS : []);
   const [o0, o1] = o.origin || (path === LOOP ? [0, S_SW_L] : [0, L]);
   const cw = o.cw == null ? null : Math.max(0, o.cw), ccw = o.ccw == null ? null : Math.max(0, o.ccw);
-  const all = cw == null && ccw == null;
-  const covered = s => {
-    if (all) return true;
+  const all = cw == null && ccw == null, heads = o.heads || [1, 1], h0 = clamp(heads[0] ?? 1), h1 = clamp(heads[1] ?? 1);
+  /** 그 자리에 힘이 닿았는가: {x: 살아 있는 앞머리보다 얼마나 뒤(px, 없으면 Infinity), h: 그 앞머리의 세기} 또는 null */
+  const field = s => {
+    if (all) return {x: Infinity, h: 0};
     const u = norm(s - o0, L), v = norm(o1 - s, L);
-    return (cw != null && u <= cw) || (ccw != null && v <= ccw);
+    const a = cw != null && u <= cw, b = ccw != null && v <= ccw;
+    if (!a && !b) return null;
+    const xa = a && h0 > 0.01 ? cw - u : Infinity, xb = b && h1 > 0.01 ? ccw - v : Infinity;
+    return a && (!b || xa <= xb) ? {x: xa, h: h0} : {x: xb, h: h1};
   };
-  const arA = clamp(o.arrows ?? 0), heads = o.heads || [1, 1], off = G.band / 2 + 14;
+  const arA = clamp(o.arrows ?? 0), edA = arA * clamp(o.edges ?? 1);
   lit(stage, c => {
+    fieldThreads(c, path, field, hide, edA, o.swell ?? 1);
     if (arA > 0.01) {
-      c.save(); c.globalAlpha *= arA;
+      const g0 = c.globalAlpha;
       for (let s = ARROW_GAP / 2; s < L; s += ARROW_GAP) {
-        if (!covered(s) || inGaps(s, L, hide) || inGaps(s - 20, L, hide) || inGaps(s + 20, L, hide)) continue;
+        if (inGaps(s, L, hide) || inGaps(s - 20, L, hide) || inGaps(s + 20, L, hide)) continue;
+        const f = field(s); if (!f) continue;
+        const k = Number.isFinite(f.x) ? 1 - f.h * (1 - smooth((f.x - ARROW_LAG[0]) / ARROW_LAG[1])) : 1;   // 너울이 지나간 뒤에
+        if (k <= 0.01) continue;
         const p = path.at(s);
-        forceArrow(c, {...p, x: p.x + p.nx * off, y: p.y + p.ny * off}, dir);
+        c.save(); c.globalAlpha = g0 * arA * k;
+        forceArrow(c, {...p, x: p.x + p.nx * ARROW_OFF, y: p.y + p.ny * ARROW_OFF}, dir);
+        c.restore();
       }
-      c.restore();
     }
-    const head = (s, back, ha) => {   // back = 꼬리 방향(−1: s 가 줄어드는 쪽)
-      if (ha <= 0.01 || inGaps(s, L, hide)) return;
-      c.save(); c.globalAlpha *= ha;
-      for (let i = 0; i < 10; i++) {
-        const sa = s + back * i * 6, sb = s + back * (i + 1) * 6; if (inGaps(sa, L, hide)) break;
-        const pa = path.at(sa), pb = path.at(sb);
-        line(c, [[pa.x, pa.y], [pb.x, pb.y]], rgba(PAL.warm, 0.55 * (1 - i / 10)), G.band - 14, {cap: 'butt'});
-      }
-      const p = path.at(s), hw = (G.band + 16) / 2;
-      line(c, [[p.x - p.nx * hw, p.y - p.ny * hw], [p.x + p.nx * hw, p.y + p.ny * hw]], PAL.warm, 12, {cap: 'round'});
-      line(c, [[p.x - p.nx * hw, p.y - p.ny * hw], [p.x + p.nx * hw, p.y + p.ny * hw]], CORE(PAL.warm), 8, {cap: 'round'});
-      c.restore();
-    };
-    if (cw != null && cw > 0) head(o0 + cw, -1, heads[0] ?? 1);
-    if (ccw != null && ccw > 0) head(o1 - ccw, 1, heads[1] ?? 1);
+    if (cw != null && cw > 0) waveHead(c, path, o0 + cw, -1, h0, hide);
+    if (ccw != null && ccw > 0) waveHead(c, path, o1 - ccw, 1, h1, hide);
+  });
+}
+
+/** 무리가 나아간 거리의 꺾쇠(무광): 고리 안쪽(중심선에서 −47 px)에 sA → sB 를 따라 한색 줄, 양 끝 눈금. */
+export function drawAdvance(stage, sA, sB, a = 1) {
+  if (a <= 0.01) return;
+  const c = stage.ctx, tick = (s, col) => { const p = LOOP.at(s); line(c, [[p.x - p.nx * 39, p.y - p.ny * 39], [p.x - p.nx * 55, p.y - p.ny * 55]], col, 3); };
+  withAlpha(c, a, () => {
+    if (sB - sA >= 1) strokePts(c, samplePts(LOOP, sA, sB, 3, -47), PAL.coolHi, 3, 'butt');
+    tick(sA, PAL.line);
+    if (sB - sA >= 1) tick(sB, PAL.coolHi);
   });
 }
 

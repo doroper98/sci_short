@@ -1072,14 +1072,14 @@
       "duration_sec": 165.7,
       "width": 1080,
       "height": 1920,
-      "bytes": 46244756,
-      "sha256": "f7ce421b4d6251e9238e4e0d916f3a25107bd5da2b474a1288f05314444d3996",
+      "bytes": 47651939,
+      "sha256": "57f97af48e6a4bc8f91fd85a4da7e00d0448356e19d7adbf51463ced4e0628f1",
       "video_date": "2026-12-07",
       "episode_code": "episodes/electric-current",
       "upload_info": "finals/88-electric-current/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 가운데의 회로 고리 — 건전지, 열린 스위치, 꺼진 전구, 전선 속을 꽉 채운 파란 전자 점. 흰 물음 두 줄 \"전자는 한 시간에 8 cm, / 불은 왜 바로 켜질까?\"와 그 아래 가장 큰 주황 주제어 \"전류\". 답은 쓰지 않음)",
       "hdr": "finals/88-electric-current/hdr/electric-current.hdr.mp4",
-      "hdr_bytes": 28543510
+      "hdr_bytes": 28923752
     }
   ],
   "legacy": [
