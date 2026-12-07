@@ -131,8 +131,8 @@ export function drawCoil(stage, cx, a = 1, grow = 1) {
       });
     }
     // 끌어낸 줄: 코일의 위·아래 끝이 전선으로 이어진다
-    line(c, [[cx, y0 - 22], [cx, y0 - 2]], COPPER, 9);
-    line(c, [[cx, y1 + 2], [cx, y1 + 22]], COPPER, 9);
+    const top = TF.core.y0 - 10, bot = TF.core.y1 + 10;
+    for (const [ya, yb] of [[top, y0 - 2], [y1 + 2, bot]]) { line(c, [[cx, ya], [cx, yb]], COPPER_LO, 12, {cap: 'butt'}); line(c, [[cx, ya], [cx, yb]], COPPER, 8, {cap: 'butt'}); }
   });
 }
 
@@ -171,7 +171,7 @@ export function drawField(stage, o = {}) {
           if (dist > reveal * half) continue;
           const p = P.at(s), q = P.at(s + step);
           if (underCoil(p.x, p.y)) continue;
-          for (const [col, lw] of [[PAL.warm, 4], [CORE(PAL.warm), 1.6]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); }
+          for (const [col, lw] of [[PAL.warm, 3.2], [CORE(PAL.warm), 1.3]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); }
         }
       }
     }
@@ -222,16 +222,23 @@ const ENERGY = (() => {
 export const energyRoutes = () => ENERGY;
 export function drawEnergy(stage, t, o = {}) {
   const a = o.a ?? 1, k = o.k ?? 1, reveal = o.reveal ?? 1; if (a <= 0.01) return;
-  const per = 46, len = 20, v = 70;
+  const per = 48, len = 26, v = 70;
   lit(stage, c => {
-    c.save(); c.globalAlpha *= a * (0.35 + 0.65 * k); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.save(); c.globalAlpha *= a * (0.5 + 0.5 * k); c.lineCap = 'round'; c.lineJoin = 'round';
+    const g0 = c.globalAlpha;
     for (const P of ENERGY) {
       const off = ((t * v) % per + per) % per, lim = reveal * P.L;
       for (let u = off - per; u < P.L; u += per) {
-        const u0 = Math.max(0, u), u1 = Math.min(P.L, u + len, lim); if (u1 <= u0 + 1) continue;
-        const pts = []; for (let s = u0; s <= u1; s += 4) pts.push(P.at(s)); pts.push(P.at(u1));
-        // 끝으로 갈수록 가늘게(흐르는 쪽이 앞) — 화살촉 없이 방향이 읽히게: 뒤 끝은 흐리다
-        for (const [col, lw] of [[PAL.warm, 5], [CORE(PAL.warm), 2]]) line(c, pts, col, lw);
+        // 짧은 줄 하나 = 꼬리(흐림) → 머리(밝은 심). 화살촉 없이 흐르는 쪽이 읽히게 머리 쪽이 밝고 굵다.
+        const N = 6;
+        for (let i = 0; i < N; i++) {
+          const ua = u + len * i / N, ub = u + len * (i + 1) / N;
+          const u0 = Math.max(0, ua), u1 = Math.min(P.L, ub, lim); if (u1 <= u0 + 0.5) continue;
+          const q = (i + 1) / N, pts = [P.at(u0), P.at((u0 + u1) / 2), P.at(u1)];
+          c.globalAlpha = g0 * (0.15 + 0.85 * q * q);
+          line(c, pts, PAL.warm, 2.5 + 3.5 * q);
+          if (q > 0.6) line(c, pts, CORE(PAL.warm), 2.2);
+        }
       }
     }
     c.restore();
@@ -280,7 +287,7 @@ export function drawWireless(stage, o = {}) {
 //   지나온 물결은 한색, 앞은 흐린 회색. 위에 "왔다 갔다 N번". 화면은 60배 느리게 — 바늘 8 px/s = 물결 하나/초 = 고리의 떨림 1 Hz.
 //   elapsed = 교류가 시작된 뒤의 화면 초(0 이하이면 바늘이 0초에 멈춤).
 // =====================================================================================================
-export const BAND = {x: 200, y: 752, w: 535, h: 156, wx0: 232, wx1: 712, wy: 846, amp: 18};
+export const BAND = {x: 200, y: 618, w: 535, h: 172, wx0: 232, wx1: 712, wy: 708, amp: 18};   // 고리 안쪽 위(콘센트 이름표 y 865 와 겹치지 않게)
 export function drawSecondBand(stage, elapsed, a = 1) {
   if (a <= 0.01) return;
   const c = stage.ctx, {x, y, w, h, wx0, wx1, wy, amp} = BAND, per = (wx1 - wx0) / 60;
@@ -295,10 +302,11 @@ export function drawSecondBand(stage, elapsed, a = 1) {
     const wave = (xa, xb) => { const pts = []; for (let xx = xa; xx <= xb + 0.01; xx += 1) pts.push([xx, wy - amp * Math.sin(TAU * (xx - wx0) / per)]); return pts; };
     line(c, wave(wx0, wx1), rgba(PAL.grey, 0.9), 2);
     if (nx > wx0 + 0.5) line(c, wave(wx0, nx), PAL.cool, 3);
-    line(c, [[wx0, wy + amp + 10], [wx1, wy + amp + 10]], rgba(PAL.line, 0.6), 2);
-    for (const xx of [wx0, wx1]) line(c, [[xx, wy + amp + 4], [xx, wy + amp + 16]], rgba(PAL.line, 0.8), 2);
-    uText(stage, '0초', wx0, y + h - 22, {size: 28, weight: 700, color: PAL.ink, align: 'center'});
-    uText(stage, '1초', wx1, y + h - 22, {size: 28, weight: 700, color: PAL.ink, align: 'center'});
+    const ya = wy + amp + 12;
+    line(c, [[wx0, ya], [wx1, ya]], rgba(PAL.line, 0.6), 2);
+    for (const xx of [wx0, wx1]) line(c, [[xx, ya - 6], [xx, ya + 6]], rgba(PAL.line, 0.8), 2);
+    uText(stage, '0초', wx0, ya + 28, {size: 28, weight: 700, color: PAL.ink, align: 'center'});
+    uText(stage, '1초', wx1, ya + 28, {size: 28, weight: 700, color: PAL.ink, align: 'center'});
     // 바늘
     line(c, [[nx, wy - amp - 12], [nx, wy + amp + 12]], PAL.coolHi, 3);
     circle(c, nx, wy - amp * Math.sin(TAU * (nx - wx0) / per), 6, PAL.coolHi);

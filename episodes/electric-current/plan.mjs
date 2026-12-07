@@ -9,13 +9,14 @@ const lerp = (a, b, q) => a + (b - a) * q;
 // ---- 시간 배율(PLAN 3절 표 — 모든 작업자가 같은 값)
 export const V_SIGNAL = 503;          // px/s — 신호 2.0e8 m/s 를 약 1억 배 느리게(2 m/s × 251.7 px/m)
 export const V_HALFHOUR = 10.6;       // px/s — 빨리 감기 1초에 30분(무리 8.42 cm/h × 0.5 h × 251.7 px/m)
-export const V_6H = 127;              // px/s — 빨리 감기 1초에 6시간
+export const V_6H = 127;              // px/s — 빨리 감기 1초에 6시간(지금은 쓰지 않음)
+export const V_12H = 253;             // px/s — 빨리 감기 1초에 12시간(race s15)
 export const T_CW = 755 / V_SIGNAL;   // 1.50 s — 스위치 → 전구(시계 쪽)
 export const T_CCW = (2380 - 813) / V_SIGNAL;   // 3.12 s — 반시계 쪽 앞머리가 전구 아래에
 export const RACE_SHIFT = 697;        // race 끝 = loop 시작의 무리 변위(PLAN 4절 경계 표)
 export const HOURS_PER_PX = 35.6 / 755;   // 무리가 3 m(755 px)를 가는 데 35.6시간
 export const CHIP = {
-  real: '실제 빠르기', slow: '약 1억 배 느리게', ff30: '빨리 감기 · 1초에 30분', ff6: '빨리 감기 · 1초에 6시간',
+  real: '실제 빠르기', slow: '약 1억 배 느리게', ff30: '빨리 감기 · 1초에 30분', ff6: '빨리 감기 · 1초에 6시간', ff12: '빨리 감기 · 1초에 12시간',
 };
 
 export function plan(tl) {
@@ -63,9 +64,9 @@ export function plan(tl) {
   {
     const s = sc('race'), s14 = S('s14'), s15 = S('s15');
     const close = w('s14', '미는', 0.4);
-    let go = w('s15', '전자 무리가', 0.15);
-    const need = RACE_SHIFT / V_6H;   // 5.49 s
-    if (go + need > s15.end) go = Math.max(s15.start + 0.2, s15.end - need);
+    let go = w('s15', '전자', 0.13);   // 낱말 '전자'(무리가) 시작
+    const need = RACE_SHIFT / V_12H;   // 2.75 s — '하루' 직전에 도착
+    if (go + need > s.end - 0.5) go = Math.max(s15.start + 0.2, s.end - 0.5 - need);
     P.scenes.race = {id: 'race', t0: s.start, t1: s.end,
       ev: {close, bulbOn: close + T_CW, ccwArrive: close + T_CCW, s15: s15.start, go, arrive: go + need}};
   }
@@ -130,8 +131,8 @@ export function sounds(P) {
   tick('a_r_close', r.close, '스위치 닫힘(1억 배 느리게)');
   chirp('a_r_front', r.close + 0.02, T_CW, 200, 520, '미는 힘이 3 m 를 감');
   swell('a_r_on', r.bulbOn, '미는 힘 도착 — 전구 켜짐(약 1억분의 1.5초)');
-  hum('a_r_crawl', r.go, r.arrive - r.go, '전자 무리가 3 m 를 기어감(빨리 감기 1초에 6시간)', 66, -33);
-  for (let k = 1; k * 6 < 33.5; k++) tick(`a_r_h${k * 6}`, r.go + k * 6 / 35.6 * 755 / V_6H, `시계가 ${k * 6}시간을 지남`, 280, -31);
+  hum('a_r_crawl', r.go, r.arrive - r.go, '전자 무리가 3 m 를 기어감(빨리 감기 1초에 12시간)', 66, -33);
+  for (const hh of [12, 24]) tick(`a_r_h${hh}`, r.go + hh / 12, `시계가 ${hh}시간을 지남`, 280, -31);
   tone('a_r_arrive', r.arrive, '전자 무리가 전구에 닿음(하루 반)', 196, -27);
 
   const c = P.scenes.close.ev;

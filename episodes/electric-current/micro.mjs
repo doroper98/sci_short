@@ -15,8 +15,8 @@
 //   그 결과 약 3/4 이 191 px/s(= 초속 1,000 km) 보다 빠르다(brief: 약 74%).
 import {PAL, rgba, clamp, lerp, smooth, line, circle, rect, withAlpha, electronDot, atomBall, tracerRing, uText, so} from './kit.mjs';
 
-export const PANEL = {x: 70, y: 430, w: 870, h: 690, r: 28};
-export const CX = 505, CY = 775, DX = 96, DY = 80, ROWS = 8, PER = 864;
+export const PANEL = {x: 70, y: 450, w: 870, h: 690, r: 28};   // PLAN 은 y 430 — 위 읽을거리 줄의 작은 글(y 414)과 닿아 20 px 내림
+export const CX = 505, CY = 795, DX = 96, DY = 80, ROWS = 8, PER = 864;
 export const ATOM_R = 26, E_R = 7, HIT = ATOM_R + E_R;
 // 위아래 전선 벽: 맨 바깥 원자 줄에 걸치게 둔다(벽과 원자 줄 사이에 틈이 있으면 전자가 그 틈을 따라 벽에 붙어 달린다).
 export const Y_MIN = CY - 3.5 * DY - 22, Y_MAX = CY + 3.5 * DY + 22;
@@ -213,11 +213,13 @@ export function meanMarker(stage, x, yRuler, a = 1, o = {}) {
     }
   });
 }
-/** 지나온 길(한색 가는 선, 오래된 쪽이 흐려짐) */
+/** 판의 왼쪽·오른쪽 끝 40 px 안에서 0 으로 줄어드는 알파(이어 붙이기의 경계에서 반쪽씩 두 번 보이지 않게) */
+export const edgeFade = x => clamp(Math.min(x - PANEL.x, PANEL.x + PANEL.w - x) / 40);
+/** 지나온 길(한색 가는 선, 오래된 쪽이 흐려짐, 판 끝에서 사라짐) */
 export function drawTrail(c, segs, a = 1) {
   if (a <= 0.01) return;
   for (const seg of segs) for (let k = 1; k < seg.length; k++) {
-    const q = seg[k][2]; if (q <= 0.02) continue;
+    const q = seg[k][2] * Math.min(edgeFade(seg[k][0]), edgeFade(seg[k - 1][0])); if (q <= 0.02) continue;
     line(c, [seg[k - 1], seg[k]], rgba(PAL.coolHi, a * 0.75 * q), 2.5);
   }
 }

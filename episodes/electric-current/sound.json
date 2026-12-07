@@ -1,61 +1,1096 @@
 {
-  "version": 1,
-  "notes": "설명용 합성음입니다(녹음 아님). 각 사건은 scenes.mjs의 ctx.events와 같은 시각을 씁니다. at 문법은 pipeline/README.md 참고.",
-  "events": [
-    {
-      "id": "bond",
-      "at": {
-        "sentence": "s03",
-        "word": "수소 결합"
-      },
-      "kind": "tick",
-      "params": {
-        "freq": 1760,
-        "gain_db": -20,
-        "decay": 0.12,
-        "repeat": 3,
-        "interval": 0.09
-      },
-      "means": "수소 결합이 이어지는 순간 — 화면의 결합선 번쩍임과 같은 시각"
-    },
-    {
-      "id": "float",
-      "at": [
-        "s05",
-        0.15
-      ],
-      "kind": "swell",
-      "params": {
-        "freqs": [
-          220,
-          330,
-          440
-        ],
-        "dur": 1.6,
-        "gain_db": -24
-      },
-      "means": "얼음이 떠오르는 결론 — 화면의 수면 고리와 같은 시각"
-    }
-  ],
-  "ambient": {
-    "enabled": false,
-    "kind": "pad",
-    "seed": 7,
-    "gain_db": -32,
-    "root_hz": 110,
-    "intervals": [
-      0,
-      7,
-      12,
-      16
-    ]
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계(hook·origin·push·race·close)와 scenes_b.mjs 의 soundsB(sea·loop), scenes_c.mjs 의 soundsC(ac·transformer)로 만든다 — 손으로 고치지 말 것. 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "a_h_close1",
+   "at": 0.05,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치가 닫힘(실제 빠르기)"
   },
-  "music": {
-    "id": "zabriskie_patriarch",
-    "enabled": false,
-    "under_db": 12,
-    "duck_db": 6,
-    "start_sec": 0,
-    "note": "기본 꺼짐(2026-10-31 사용자 결정). 켜려면 enabled true. assets/music/registry.json 의 id. NO_MUSIC=1 이면 생략"
+  {
+   "id": "a_h_on1",
+   "at": 0.1,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -24
+   },
+   "means": "전구가 바로 켜짐 — 첫 소리(0.3초 안)"
+  },
+  {
+   "id": "a_h_open",
+   "at": 3.497,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치가 열림 — 전구 꺼짐"
+  },
+  {
+   "id": "a_h_close2",
+   "at": 4.718,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치가 다시 닫힘"
+  },
+  {
+   "id": "a_h_on2",
+   "at": 4.785,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -26
+   },
+   "means": "전구가 바로 다시 켜짐"
+  },
+  {
+   "id": "a_h_open2",
+   "at": 7.738,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -28
+   },
+   "means": "스위치 열림 — 통념의 그림으로"
+  },
+  {
+   "id": "a_h_go",
+   "at": 10.907,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "통념: 스위치가 닫힘"
+  },
+  {
+   "id": "a_h_run1",
+   "at": 11.187,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_run2",
+   "at": 11.467,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_run3",
+   "at": 11.747,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_run4",
+   "at": 12.027,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_run5",
+   "at": 12.307,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_run6",
+   "at": 12.587,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "통념의 점이 달림(무채색 마른 소리)"
+  },
+  {
+   "id": "a_h_arrive",
+   "at": 12.828,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "통념: 맨 앞 점이 전구에 닿아 켜짐"
+  },
+  {
+   "id": "a_o_1897",
+   "at": 26.054,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "연표 표식이 1897에 닿음"
+  },
+  {
+   "id": "a_o_grain",
+   "at": 26.074,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "관 속의 흐르는 것이 알갱이(전자)로 바뀜"
+  },
+  {
+   "id": "a_o_open",
+   "at": 28.735,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "스위치 열림 — 전구 꺼짐"
+  },
+  {
+   "id": "b_open",
+   "at": 29.585,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 180,
+    "f_end": 620,
+    "gain_db": -31
+   },
+   "means": "확대 판이 열림"
+  },
+  {
+   "id": "b_bed",
+   "at": 34.017,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      0.35
+     ],
+     [
+      22.416,
+      0.35
+     ],
+     [
+      23.016,
+      0
+     ]
+    ],
+    "low": 140,
+    "high": 600,
+    "gain_db": -36
+   },
+   "means": "전자들의 제멋대로 운동(낮은 잡음 바탕)"
+  },
+  {
+   "id": "b_attach",
+   "at": 36.401,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.4,
+    "attack": 0.02,
+    "release": 0.3,
+    "gain_db": -33
+   },
+   "means": "전자들이 제 원자 곁에 붙음"
+  },
+  {
+   "id": "b_free1",
+   "at": 37.726,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "전자가 원자에서 떨어져 나옴"
+  },
+  {
+   "id": "b_free2",
+   "at": 37.976,
+   "kind": "tick",
+   "params": {
+    "freq": 530,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "전자가 원자에서 떨어져 나옴"
+  },
+  {
+   "id": "b_free3",
+   "at": 38.226,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "전자가 원자에서 떨어져 나옴"
+  },
+  {
+   "id": "b_free4",
+   "at": 38.476,
+   "kind": "tick",
+   "params": {
+    "freq": 470,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "전자가 원자에서 떨어져 나옴"
+  },
+  {
+   "id": "b_free5",
+   "at": 38.726,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "전자가 원자에서 떨어져 나옴"
+  },
+  {
+   "id": "b_switch",
+   "at": 50.309,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "미니맵의 스위치 닫힘"
+  },
+  {
+   "id": "b_drift",
+   "at": 50.659,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      120,
+      0
+     ],
+     [
+      0.6,
+      125,
+      0.4
+     ],
+     [
+      5.974,
+      190,
+      0.45
+     ],
+     [
+      6.374,
+      195,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -32
+   },
+   "means": "무리가 한쪽으로 밀려감(천천히 오르는 음)"
+  },
+  {
+   "id": "b_close",
+   "at": 57.033,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.8,
+    "f_start": 600,
+    "f_end": 200,
+    "gain_db": -33
+   },
+   "means": "판이 닫히고 고리가 돌아옴"
+  },
+  {
+   "id": "a_p_open",
+   "at": 61.779,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치 열림 — 전구 꺼짐"
+  },
+  {
+   "id": "a_p_close",
+   "at": 64.679,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치 닫힘(1억 배 느리게)"
+  },
+  {
+   "id": "a_p_front",
+   "at": 64.699,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      200,
+      0
+     ],
+     [
+      0.08,
+      200,
+      0.5
+     ],
+     [
+      1.501,
+      520,
+      0.5
+     ],
+     [
+      1.551,
+      520,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "전자를 미는 힘의 앞머리가 퍼짐 — 전구에 닿기까지"
+  },
+  {
+   "id": "a_p_on",
+   "at": 66.18,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -24
+   },
+   "means": "앞머리가 전구에 닿아 켜짐"
+  },
+  {
+   "id": "a_p_crawl",
+   "at": 73.415,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      70,
+      0
+     ],
+     [
+      0.3,
+      70,
+      0.6
+     ],
+     [
+      5.602,
+      70,
+      0.6
+     ],
+     [
+      5.902,
+      70,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -34
+   },
+   "means": "회로 전체의 전자가 함께 기어감(빨리 감기 1초에 30분)"
+  },
+  {
+   "id": "a_p_heat",
+   "at": 83.73,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "부딪혀 열을 냄"
+  },
+  {
+   "id": "a_p_light",
+   "at": 85.793,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -28
+   },
+   "means": "달궈진 필라멘트가 빛을 냄"
+  },
+  {
+   "id": "a_r_close",
+   "at": 98.837,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치 닫힘(1억 배 느리게)"
+  },
+  {
+   "id": "a_r_front",
+   "at": 98.857,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      200,
+      0
+     ],
+     [
+      0.08,
+      200,
+      0.5
+     ],
+     [
+      1.501,
+      520,
+      0.5
+     ],
+     [
+      1.551,
+      520,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "미는 힘이 3 m 를 감"
+  },
+  {
+   "id": "a_r_on",
+   "at": 100.338,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -24
+   },
+   "means": "미는 힘 도착 — 전구 켜짐(약 1억분의 1.5초)"
+  },
+  {
+   "id": "a_r_crawl",
+   "at": 102.834,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      66,
+      0
+     ],
+     [
+      0.3,
+      66,
+      0.6
+     ],
+     [
+      5.188,
+      66,
+      0.6
+     ],
+     [
+      5.488,
+      66,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -33
+   },
+   "means": "전자 무리가 3 m 를 기어감(빨리 감기 1초에 6시간)"
+  },
+  {
+   "id": "a_r_h6",
+   "at": 103.836,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "시계가 6시간을 지남"
+  },
+  {
+   "id": "a_r_h12",
+   "at": 104.838,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "시계가 12시간을 지남"
+  },
+  {
+   "id": "a_r_h18",
+   "at": 105.84,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "시계가 18시간을 지남"
+  },
+  {
+   "id": "a_r_h24",
+   "at": 106.842,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "시계가 24시간을 지남"
+  },
+  {
+   "id": "a_r_h30",
+   "at": 107.844,
+   "kind": "tick",
+   "params": {
+    "freq": 280,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "시계가 30시간을 지남"
+  },
+  {
+   "id": "a_r_arrive",
+   "at": 108.322,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -27
+   },
+   "means": "전자 무리가 전구에 닿음(하루 반)"
+  },
+  {
+   "id": "b_chain",
+   "at": 110.85,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.03,
+    "gain_db": -37,
+    "repeat": 11,
+    "interval": 0.423
+   },
+   "means": "체인이 돎(마디 둘마다)"
+  },
+  {
+   "id": "b_pedal",
+   "at": 110.85,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "페달을 밟음(페달·체인·뒷바퀴가 같은 프레임에)"
+  },
+  {
+   "id": "b_hum",
+   "at": 116.007,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 6.068,
+    "attack": 0.4,
+    "release": 0.5,
+    "sustain": 1,
+    "harmonics": [
+     1,
+     0.2
+    ],
+    "gain_db": -38
+   },
+   "means": "전구가 켜진 채 무리가 빨리 돎(낮은 지속음)"
+  },
+  {
+   "id": "b_lap",
+   "at": 122.075,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.7,
+    "attack": 0.01,
+    "release": 0.6,
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -28
+   },
+   "means": "추적 표식이 한 바퀴를 마침"
+  },
+  {
+   "id": "c_src",
+   "at": 124.16,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "건전지가 콘센트로 바뀜"
+  },
+  {
+   "id": "c_hum",
+   "at": 124.76,
+   "kind": "tone",
+   "params": {
+    "freq": 120,
+    "dur": 31.893,
+    "wave": "sine",
+    "attack": 0.5,
+    "decay": 0.01,
+    "sustain": 1,
+    "release": 0.5,
+    "harmonics": [
+     1,
+     0.3,
+     0.1
+    ],
+    "gain_db": -37
+   },
+   "means": "교류의 낮은 웅 소리(120 Hz — 변압기가 실제로 내는 소리의 높이, 설명용). 고리가 오가기 시작해서 변압기 끝에서 잦아들 때까지"
+  },
+  {
+   "id": "c_back1",
+   "at": 125.76,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -36
+   },
+   "means": "1초 띠의 '왔다 갔다 1번' — 한 번 오갈 때마다"
+  },
+  {
+   "id": "c_60",
+   "at": 126.366,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.5,
+    "wave": "sine",
+    "attack": 0.01,
+    "release": 0.45,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "큰 숫자 '1초에 60번'"
+  },
+  {
+   "id": "c_back2",
+   "at": 126.76,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -36
+   },
+   "means": "1초 띠의 '왔다 갔다 2번' — 한 번 오갈 때마다"
+  },
+  {
+   "id": "c_back3",
+   "at": 127.76,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -36
+   },
+   "means": "1초 띠의 '왔다 갔다 3번' — 한 번 오갈 때마다"
+  },
+  {
+   "id": "c_back4",
+   "at": 128.76,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -36
+   },
+   "means": "1초 띠의 '왔다 갔다 4번' — 한 번 오갈 때마다"
+  },
+  {
+   "id": "c_mag",
+   "at": 129.429,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 200,
+    "f_end": 500,
+    "q": 1.4,
+    "gain_db": -33
+   },
+   "means": "돋보기가 추적 전자에서 열림"
+  },
+  {
+   "id": "c_zero1",
+   "at": 132.75,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "'순 이동 0'"
+  },
+  {
+   "id": "c_lamp",
+   "at": 134.496,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.6,
+    "attack": 0.2,
+    "gain_db": -34
+   },
+   "means": "'전구 켜짐'"
+  },
+  {
+   "id": "c_split",
+   "at": 137.246,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 400,
+    "f_end": 180,
+    "q": 1.4,
+    "gain_db": -32
+   },
+   "means": "고리가 둘로 갈라지고 철심·코일이 나타남"
+  },
+  {
+   "id": "c_in",
+   "at": 139.858,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -34
+   },
+   "means": "이름표 '들어오는 전선'"
+  },
+  {
+   "id": "c_out",
+   "at": 140.861,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.06,
+    "gain_db": -34
+   },
+   "means": "이름표 '나가는 전선'"
+  },
+  {
+   "id": "c_zero",
+   "at": 142.084,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "'틈을 건넌 전자 0개'"
+  },
+  {
+   "id": "c_field",
+   "at": 144.631,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1,
+    "attack": 0.35,
+    "gain_db": -31
+   },
+   "means": "자기장이 왼쪽 코일 → 철심 → 오른쪽 코일로 건너감"
+  },
+  {
+   "id": "c_wl1",
+   "at": 146.819,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -32
+   },
+   "means": "무선 충전 판 — 충전판"
+  },
+  {
+   "id": "c_wl2",
+   "at": 147.069,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -32
+   },
+   "means": "무선 충전 판 — 휴대전화(두 코일 사이 자기장)"
+  },
+  {
+   "id": "c_energy",
+   "at": 150.057,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 1.4,
+    "attack": 0.5,
+    "gain_db": -33
+   },
+   "means": "에너지 흐름선이 콘센트에서 전구로 번짐"
+  },
+  {
+   "id": "c_merge",
+   "at": 156.653,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.4,
+    "gain_db": -33
+   },
+   "means": "두 고리가 다시 하나로, 콘센트 → 건전지"
+  },
+  {
+   "id": "c_swoff",
+   "at": 157.303,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "스위치 열림 → 전구 꺼짐(close 로 넘김)"
+  },
+  {
+   "id": "a_c_close",
+   "at": 158.353,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "스위치 닫힘"
+  },
+  {
+   "id": "a_c_front",
+   "at": 158.373,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      200,
+      0
+     ],
+     [
+      0.08,
+      200,
+      0.5
+     ],
+     [
+      1.501,
+      520,
+      0.5
+     ],
+     [
+      1.551,
+      520,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -27
+   },
+   "means": "미는 힘이 퍼짐"
+  },
+  {
+   "id": "a_c_on",
+   "at": 159.854,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -24
+   },
+   "means": "전구 켜짐"
+  },
+  {
+   "id": "a_c_crawl",
+   "at": 161.767,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      70,
+      0
+     ],
+     [
+      0.3,
+      70,
+      0.6
+     ],
+     [
+      3.308,
+      70,
+      0.6
+     ],
+     [
+      3.608,
+      70,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -34
+   },
+   "means": "전자가 함께 기어감(빨리 감기)"
   }
+ ]
 }

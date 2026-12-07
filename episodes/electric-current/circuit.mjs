@@ -183,9 +183,9 @@ export function drawElectrons(stage, o = {}) {
   for (const e of electronsOf(path)) {
     const q = elecPos(path, e, t, shift, jit);
     if (path.closed === false ? (q.s < 0 || q.s > path.L) : false) continue;
+    if (e.tracer) tr = q;   // 추적 고리는 전구·전지 속(빈 구간)에 들어가도 그린다 — 점만 감춘다
     if (inGaps(q.s, path.L, hide)) continue;
     electronDot(c, q.x, q.y, r, a, o.col);
-    if (e.tracer) tr = q;
   }
   if (tr && (o.tracer ?? 1) > 0.01) tracerRing(c, tr.x, tr.y, 13, a * (o.tracer ?? 1));
 }
@@ -223,7 +223,10 @@ export function drawBattery(stage, o = {}) {
     circle(c, x, y, R, mix(PAL.metal, PAL.plate, 0.35));
     circle(c, x - 6, y - 7, R * 0.86, mix(PAL.metalHi, PAL.plate, 0.45));
     c.beginPath(); c.arc(x, y, R, 0, TAU); c.strokeStyle = rgba('#000000', 0.4); c.lineWidth = 2; c.stroke();
-    for (const dx of [-18, 18]) { rect(c, x + dx - 6, y - 22, 12, 44, 6, '#141416'); }
+    for (const dx of [-20, 20]) {   // 둥근 구멍 둘(220 V 콘센트 꼴)
+      circle(c, x + dx, y, 9, '#141416');
+      c.beginPath(); c.arc(x + dx, y, 13, 0, TAU); c.strokeStyle = rgba('#000000', 0.35); c.lineWidth = 1.5; c.stroke();
+    }
   });
 }
 
@@ -257,7 +260,7 @@ function filamentPts(x, y) {
   pts.push([x + 26, y]);
   return pts;
 }
-/** 전구. level 0..1. o: {x, y, rays: 0..1, alpha} */
+/** 전구. level 0..1. o: {x, y, rays: 0..1(기본 = level, 0.05 미만이면 없음), alpha} */
 export function drawBulb(stage, level, o = {}) {
   const a = o.alpha ?? 1; if (a <= 0.01) return;
   const c = stage.ctx, x = o.x ?? G.bulb.x, y = o.y ?? G.bulb.y, R = G.bulb.R, lv = clamp(level), fy = y + (FIL.y - G.bulb.y);
@@ -266,20 +269,26 @@ export function drawBulb(stage, level, o = {}) {
     rect(c, x - 16, y - R - 9, 32, 16, 3, PAL.metalLo); rect(c, x - 16, y - R - 9, 20, 16, 3, PAL.metal);
     rect(c, x - 16, y + R - 7, 32, 16, 3, PAL.metalLo); rect(c, x - 16, y + R - 7, 20, 16, 3, PAL.metal);
     circle(c, x, y, R, 'rgba(20,20,24,0.85)');
-    if (lv > 0.005) circle(c, x, y, R - 1, rgba(PAL.warm, 0.22 * lv));
     // 받침선: 위 꼭지 → 필라멘트 왼끝, 아래 꼭지 → 오른끝
     line(c, [[x - 6, y - R + 4], [x - 26, fy]], rgba(PAL.metalHi, 0.8), 2);
     line(c, [[x + 6, y + R - 4], [x + 26, fy]], rgba(PAL.metalHi, 0.8), 2);
     line(c, fil, PAL.metalLo, 3);
-    c.beginPath(); c.arc(x, y, R, 0, TAU); c.strokeStyle = PAL.glass; c.lineWidth = 2.5; c.stroke();
-    c.beginPath(); c.arc(x, y, R - 9, -2.5, -1.7); c.strokeStyle = rgba(PAL.glass, 0.35); c.lineWidth = 3; c.lineCap = 'round'; c.stroke();
   });
+  // 켜진 전구: 유리 안쪽이 빛난다(lit — 방사형, 유리 밖으로 후광은 그리지 않는다) + 밝은 심의 필라멘트
   if (lv > 0.005) lit(stage, cc => {
-    cc.save(); cc.globalAlpha *= a * lv;
+    cc.save(); cc.globalAlpha *= a;
+    const g = cc.createRadialGradient(x, fy, 0, x, fy, R - 2);
+    g.addColorStop(0, `rgba(255,232,200,${0.80 * lv})`); g.addColorStop(0.6, `rgba(255,170,90,${0.55 * lv})`); g.addColorStop(1, `rgba(255,122,34,${0.30 * lv})`);
+    cc.beginPath(); cc.arc(x, y, R - 2, 0, TAU); cc.fillStyle = g; cc.fill();
+    cc.globalAlpha *= lv;
     line(cc, fil, PAL.warm, 5); line(cc, fil, CORE(PAL.warm), 2);
     cc.restore();
   });
-  const ry = clamp(o.rays ?? 0);
+  withAlpha(c, a, () => {
+    c.beginPath(); c.arc(x, y, R, 0, TAU); c.strokeStyle = mix(PAL.glass, PAL.warmHi, 0.5 * lv); c.lineWidth = 2.5; c.stroke();
+    c.beginPath(); c.arc(x, y, R - 9, -2.5, -1.7); c.strokeStyle = rgba(PAL.glass, 0.35); c.lineWidth = 3; c.lineCap = 'round'; c.stroke();
+  });
+  const ry = clamp(o.rays ?? (lv < 0.05 ? 0 : lv));   // 기본: 켜진 전구엔 빛살(rays: 0 을 주면 꺼짐)
   if (ry > 0.01) lit(stage, cc => {
     cc.save(); cc.globalAlpha *= a * ry;
     for (let i = 0; i < 10; i++) {
@@ -372,7 +381,7 @@ export function drawRuler3m(stage, a = 1) {
       }
       if (m > 0) {
         const lx = q[0] + p.nx * 34, ly = q[1] + p.ny * 30;
-        uText(stage, `${m} m`, m === 3 ? Math.min(lx, 872) : lx, ly, {size: 28, weight: 700, color: PAL.line, align: m === 3 ? 'left' : 'center', ...so});
+        uText(stage, `${m} m`, m === 3 ? 890 : lx, ly, {size: 28, weight: 700, color: PAL.line, align: m === 3 ? 'left' : 'center', ...so});
       }
     }
   });
