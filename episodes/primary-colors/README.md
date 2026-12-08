@@ -1,22 +1,22 @@
-# 에피소드 폴더 `primary-colors`
+# 63 빛의 삼원색과 색의 삼원색 — `primary-colors`
 
-`python pipeline/new_episode.py <slug> --title "…"`로 만든 폴더입니다. 직접 쓰는 파일은 셋입니다.
+완성본: [finals/63-primary-colors](../../finals/63-primary-colors/README.md). 기획·출처·대본 검수: [brief.md](brief.md).
 
 | 파일 | 내용 |
 |---|---|
-| `script.json` | 문장(표시 `text` / 발음 `tts`), 장면 id, 문장 뒤 쉼 `gap`. 스키마: `pipeline/narration/script_schema.py` |
-| `scenes.mjs` | `theme`, `scenes.{id}(stage, t, p, ctx)`, 선택 `overlays`, `titles`, `captionLayout`, `events` |
-| `sound.json` | 설명용 소리 사건(`events`)과 선택 배경음(`ambient`, 기본 꺼짐). 사건 시각은 화면과 공유 |
-
-`brief.md`는 기획·단순화·검증 메모, `render.mjs`와 `run.sh`는 보통 고치지 않습니다.
+| `script.json` | 대본 19문장(표시 `text` / 발음 `tts`), `lead_sec` 0.2 |
+| `model.mjs` | **한 자**: 380~720 nm 스펙트럼, 세 원뿔세포 감도(봉우리 564·534·420 nm, 모양은 모형), 빛의 삼원색 스펙트럼과 흰색 맞춤, 세 세포 반응 → M⁻¹ → 화면 색, 흰 등·종이·잉크 반사율(이상적인 잉크 / 실제 잉크), 조건 등색, 맥스웰 리본의 판 밝기 |
+| `kit.mjs` | 공통 부품: 머리글·포스터·맺음(88 전류의 2026-12-08 배치), 벤 그림(칸의 색을 화소마다 덮임으로 섞어 계산), 계기(스펙트럼 판·세 세포 막대·보이는 색), 빛 지도 도구 |
+| `plan.mjs` | 같은 시계: 장면과 소리가 함께 쓰는 시각표(낱말 시각은 tts 표기) + 소리 사건 |
+| `scenes.mjs` | 장면 일곱(hook · origin · eye · add · sub · pair · close) |
+| `make_sound.mjs` | `plan.mjs` 에서 `sound.json` 을 만든다(손으로 고치지 않는다) |
+| `tools/still.mjs` | 개발용 — 지정한 시각의 정지화면만 |
 
 ```bash
-episodes/primary-colors/run.sh                       # narrate → stills → render → sfx → mix → finish → hdr → validate
-episodes/primary-colors/run.sh stills                # 스틸만 다시 (outputs/primary-colors/stills/contact-sheet.jpg, 빛 지도 contact-sheet-hdr.jpg)
-SCISHORT_ROOT=$PWD node episodes/primary-colors/render.mjs --stills --safe   # 플랫폼 UI 영역 겹쳐 보기
+node episodes/primary-colors/make_sound.mjs                        # 대본·시각이 바뀌면 다시
+SKIP_NARRATE=1 episodes/primary-colors/run.sh stills render sfx mix finish hdr validate
+node episodes/primary-colors/tools/still.mjs /tmp/st 0 1 2          # 몇 장만
 ```
 
-HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `lit(stage, c => …)` 안에서 그립니다. `hdr` 단계가 `outputs/primary-colors/final/hdr/primary-colors.hdr.mp4` 를 만듭니다. 규칙은 [docs/HDR.md](../../docs/HDR.md).
-
-`scenes.mjs`의 장면 id는 `script.json`의 `scene` 값과 같아야 합니다. 예시는 "얼음은 왜 물에 뜰까"이며 내용은 바꿉니다.
-자세한 순서와 API는 [pipeline/README.md](../../pipeline/README.md).
+- 색의 역할: 무대 위의 빨강·초록·파랑·청록·자홍·노랑은 모두 `model.mjs` 의 계산값(설명 대상)이다. 바탕·글자·이름표·계기 틀·막대는 film 팔레트(무채색 + 난색 하나·한색 하나)로 둔다.
+- 빛나는 것(`lit()`): 빛 원반(빛 지도 0.35), 등의 렌즈와 빛줄기, 환등기 빛줄기와 겹쳐 비춘 색, 휴대전화 화면과 부화소, 눈으로 들어가는 빛 한 줄기, 반응한 원뿔세포 끝. 잉크·종이·리본·필터는 무광.
