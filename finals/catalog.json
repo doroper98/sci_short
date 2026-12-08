@@ -949,6 +949,25 @@
       "hdr_bytes": 18416375
     },
     {
+      "number": 63,
+      "slug": "primary-colors",
+      "title": "셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색",
+      "status": "final",
+      "folder": "finals/63-primary-colors",
+      "video": "finals/63-primary-colors/primary-colors.mp4",
+      "duration_sec": 142.0,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 15992995,
+      "sha256": "7e7255cc90306017cb662935c1777aecccfcd3d9862d29a6d8d10c5464bb7d28",
+      "video_date": "2026-12-08",
+      "episode_code": "episodes/primary-colors",
+      "upload_info": "finals/63-primary-colors/upload.md",
+      "thumbnail": "0초 프레임(왼쪽 어두운 벽에 세로로 늘어선 빨강·초록·파랑 빛 원반, 오른쪽 흰 종이에 청록·자홍·노랑 잉크 원반. 흰 물음 두 줄 \"셋을 섞으면 빛은 흰색, / 물감은 왜 검은색일까?\"와 그 아래 가장 큰 주황 주제어 \"삼원색\". 답은 쓰지 않음)",
+      "hdr": "finals/63-primary-colors/hdr/primary-colors.hdr.mp4",
+      "hdr_bytes": 10891088
+    },
+    {
       "number": 64,
       "slug": "weather-radar",
       "title": "기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다",

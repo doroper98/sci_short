@@ -83,6 +83,7 @@
 | 58 | 쓰나미는 어떻게 생기고, 어떻게 바다를 건널까 — 바닥까지 물 전체가 움직이는 파도라서, 깊은 바다에서는 낮고 빠르고 얕은 해안에서는 느려지고 높아진다 | 164.9초 | [58-tsunami/](58-tsunami/) | [upload.md](58-tsunami/upload.md) | 2026-11-27 |
 | 61 | 저주파 레이더 — 스텔스기를 찾는 긴 파장 | 168.8초 | [61-low-band-radar/](61-low-band-radar/) | [upload.md](61-low-band-radar/upload.md) | 2026-12-01 |
 | 62 | 심전도 — 심장 박동의 물결 | 174.8초 | [62-heartbeat-ecg/](62-heartbeat-ecg/) | [upload.md](62-heartbeat-ecg/upload.md) | 2026-11-27 |
+| 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
 | 64 | 기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다 | 164.8초 | [64-weather-radar/](64-weather-radar/) | [upload.md](64-weather-radar/upload.md) | 2026-11-27 |
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-27 |
 | 78 | 물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름 | 176.8초 | [78-water-molecule/](78-water-molecule/) | [upload.md](78-water-molecule/upload.md) | 2026-12-02 |
@@ -91,7 +92,7 @@
 | 81 | 1만 2천 년 뒤엔 왜 북극성이 바뀔까 — 지구 자전축의 세차운동 | 126.1초 | [81-axial-precession/](81-axial-precession/) | [upload.md](81-axial-precession/upload.md) | 2026-12-06 |
 | 88 | 전자는 한 시간에 8 cm, 불은 왜 바로 켜질까 — 전류 | 165.7초 | [88-electric-current/](88-electric-current/) | [upload.md](88-electric-current/upload.md) | uncommitted |
 
-합계 61편, 168.6분, 1401 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 62편, 171.0분, 1417 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
