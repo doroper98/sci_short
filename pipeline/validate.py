@@ -1,7 +1,7 @@
 """Automatic checks on a finished episode output directory (standard library + ffprobe only).
 
   python pipeline/validate.py outputs/<slug> [--mp4 F] [--srt F] [--timeline F] [--max-sec 180] [--hdr auto|require|skip]
-                               [--allow-static-open "<까닭>"]
+                               [--allow-static-open "<까닭>"] [--allow-top-text "<까닭>"]
 
 Expected layout (what run.sh produces):
   outputs/<slug>/narration/timeline.json      outputs/<slug>/stills/contact-sheet.jpg
@@ -20,6 +20,13 @@ by 1 s / 2 s and when the first sound starts. The result is written as "first_mo
 final/validation.json (which goes to finals/). Not passing is FAIL only for new-format episodes (timeline lead_sec ≤ 0.3);
 older episodes get a WARN row. --allow-static-open "<까닭>" (or env ALLOW_STATIC_OPEN, so run.sh needs no change) turns the
 FAIL into a WARN and records the reason as "first_moment_waiver" — for topics where a result-first opening is impossible.
+
+Top zone (2026-12-08 user, with Instagram screenshots of 80: "인스타에 조금전에 올린 별자리 영상을 보면 너무 위로 올라가있어"):
+the render loop writes <dir>/layout.json — every text drawn above safe.top (280 px: Instagram's back/+ buttons and account
+row, and the part the profile grid crops away; pipeline/render/stage.mjs SAFE_ZONES) and for how long. Text that stays there
+for TOP_TEXT_MIN_SEC or longer is a FAIL. No layout.json (rendered before this rule) is a WARN. --allow-top-text "<까닭>"
+(or env ALLOW_TOP_TEXT) turns the FAIL into a WARN and records the reason as "top_zone_waiver". The result is written as
+"top_zone" into validate.json and into final/validation.json.
 
 Prints a PASS/WARN/FAIL table and writes <dir>/validate.json. Exit 1 if any FAIL.
 These are functional checks. They do not replace watching the video and listening on a phone.
@@ -162,6 +169,35 @@ def first_moment_row(fm: dict | None, lead_sec, waiver: str | None, enforce_lead
     return (FM_CHECK, "WARN", f"{detail} — lead_sec {lead_sec}: 첫 순간 결정 전 편이라 FAIL 로 치지 않음")
 
 
+TOP_CHECK = "위쪽 화면(플랫폼 UI 자리)에 글자 없음"
+TOP_TEXT_MIN_SEC = 0.5   # 이보다 짧게 스치는 글자는 세지 않는다(제작 세션의 제안)
+
+
+def top_zone_row(layout: dict | None, waiver: str | None, min_sec: float = TOP_TEXT_MIN_SEC) -> tuple[tuple[str, str, str], dict | None]:
+    """layout.json(렌더가 쓴 '위쪽 영역의 글자' 보고) → (검사 행, validate.json 에 적을 요약). Pure function."""
+    if not layout or "top_zone_text" not in layout:
+        return (TOP_CHECK, "WARN", "layout.json 없음 — 2026-12-08 전에 렌더한 편(측정 없음). 다시 렌더하면 잰다"), None
+    limit = layout.get("safe_top")
+    bad = [h for h in layout["top_zone_text"] if float(h.get("seconds", 0)) >= min_sec]
+    summary = {"safe_top": limit, "min_sec": min_sec, "text": [{k: h.get(k) for k in ("text", "top", "size", "seconds", "first_t")} for h in bad]}
+    if not bad:
+        return (TOP_CHECK, "PASS", f"y < {limit} 에 {min_sec} s 넘게 머무는 글자 없음"), summary
+    worst = min(bad, key=lambda h: h.get("top", 0))
+    detail = f"y < {limit} 에 글자 {len(bad)}개 — 가장 위: y {worst.get('top')} \"{str(worst.get('text'))[:24]}\" {worst.get('seconds')} s"
+    if waiver:
+        return (TOP_CHECK, "WARN", f"{detail} — 예외: {waiver}"), summary
+    return (TOP_CHECK, "FAIL", f"{detail} — 글자를 y {limit} 아래로 내리거나, 불가능하면 --allow-top-text \"까닭\""), summary
+
+
+def record_extra(path: Path, **kv) -> None:
+    """finish.py 의 validation.json 에 값을 더한다. 파일이 없으면 아무것도 하지 않는다."""
+    if not path.exists():
+        return
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    rep.update(kv)
+    path.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def record_first_moment(path: Path, fm: dict | None, waiver: str | None) -> None:
     """finish.py 의 validation.json 에 first_moment(·예외 까닭)를 더한다. 파일이 없으면 아무것도 하지 않는다."""
     if not path.is_file():
@@ -183,9 +219,13 @@ def main() -> int:
                     help="HDR version check: auto = only if final/hdr/<slug>.hdr.mp4 exists · require = missing is FAIL · skip = one WARN row")
     ap.add_argument("--allow-static-open", metavar="까닭", default=os.environ.get("ALLOW_STATIC_OPEN") or None,
                     help="첫 순간 점검을 못 넘어도 FAIL 로 치지 않는다(까닭을 validate.json·validation.json 에 적음). 환경 변수 ALLOW_STATIC_OPEN 도 같다")
+    ap.add_argument("--allow-top-text", metavar="까닭", default=os.environ.get("ALLOW_TOP_TEXT") or None,
+                    help="위쪽 화면 영역(y < 280)에 글자가 있어도 FAIL 로 치지 않는다(까닭을 validate.json·validation.json 에 적음). 환경 변수 ALLOW_TOP_TEXT 도 같다")
     a = ap.parse_args()
     if a.allow_static_open is not None and not a.allow_static_open.strip():
         ap.error("--allow-static-open 에는 까닭을 적어야 합니다")
+    if a.allow_top_text is not None and not a.allow_top_text.strip():
+        ap.error("--allow-top-text 에는 까닭을 적어야 합니다")
     d = a.dir
     rows: list[tuple[str, str, str]] = []
     add = lambda name, ok, detail, warn=False: rows.append((name, "PASS" if ok else ("WARN" if warn else "FAIL"), detail))
@@ -279,6 +319,18 @@ def main() -> int:
                                      float(fcfg["enforce_lead_sec"]), fm_err))
         record_first_moment(mp4.with_name("validation.json"), fm, a.allow_static_open)
 
+    lp = d / "layout.json"
+    layout = None
+    if lp.exists():
+        try:
+            layout = json.loads(lp.read_text(encoding="utf-8"))
+        except ValueError:
+            layout = None
+    top_row, top_zone = top_zone_row(layout, a.allow_top_text)
+    rows.append(top_row)
+    if mp4:
+        record_extra(mp4.with_name("validation.json"), top_zone=top_zone, top_zone_waiver=a.allow_top_text)
+
     w = max(len(r[0]) for r in rows)
     print(f"validate {d}")
     for name, status, detail in rows:
@@ -289,6 +341,7 @@ def main() -> int:
     (d / "validate.json").write_text(json.dumps({"result": overall, "max_sec": a.max_sec, "mp4": str(mp4) if mp4 else None,
                                                  "checks": [{"check": n, "status": s, "detail": x} for n, s, x in rows],
                                                  "first_moment": fm, "first_moment_waiver": a.allow_static_open,
+                                                 "top_zone": top_zone, "top_zone_waiver": a.allow_top_text,
                                                  "not_checked": ["direct viewing", "listening", "phone playback", "science correctness",
                                                                  "pronunciation", "caption covering key phenomenon"]},
                                                 ensure_ascii=False, indent=2) + "\n")
