@@ -263,9 +263,14 @@ export const scenes = {
   },
 };
 
-/** Drawn after the scene, before captions. */
+/** Drawn after the scene, before captions.
+ *  Top zone (2026-12-08 user, with Instagram screenshots: "… 너무 위로 올라가있어"): no text above stage.safe.top (280) — Instagram
+ *  Reels puts its back/+ buttons and the account row there and the profile grid crops it away. So the header starts at
+ *  safe.top + 24, and the 0 s poster (question + topic word), kickers, tags, readouts and the closing lines all stay below
+ *  280 too. The scene picture may bleed into the zone; text may not. The render loop lists offenders (layout.json) and
+ *  validate.py fails them. Usable band for text and key content: 280 … 1240 (captions sit at 1260–1380). */
 export function overlays(stage, t, ctx) {
   const [kicker, title, subtitle] = titles[ctx.scene.id] || ['', '', ''];
-  if (title || kicker) header(stage, {kicker, title, subtitle, p: ctx.scene.p});
+  if (title || kicker) header(stage, {kicker, title, subtitle, p: ctx.scene.p, y: stage.safe.top + 24, size: 60});
   progressBar(stage, t, ctx.tl.duration);
 }

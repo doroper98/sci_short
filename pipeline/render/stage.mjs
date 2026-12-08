@@ -10,10 +10,18 @@ export const REPO_ROOT = path.resolve(HERE, '../..');
 export const FONT_DIR = process.env.SCISHORT_FONT_DIR || path.join(REPO_ROOT, 'assets/fonts');
 
 // Shorts/Reels/TikTok overlays, measured for a 1080x1920 frame. Values scale with frame height.
-// top: title zone (status bar + platform search icons above ~110 px; titles may live 110..~420)
+// top: platform UI (status bar, back/+ buttons, account row) and the part the profile grid crops away -> no text, no readout,
+//      no key object above safe.top. Until 2026-12-08 this was 200 with titles allowed from ~110.
+//      2026-12-08 user, with three Instagram screenshots of 80 constellation-drift: "인스타에 조금전에 올린 별자리 영상을 보면
+//      너무 위로 올라가있어". Measured on those screenshots (video px, 1080x1920): Reels view fills the screen from y = 0 and
+//      its back/+ buttons end at ~250; the feed view's account row covers ~70..156; the profile grid (3:4 centre crop) cuts
+//      everything above 240. The episode had its kicker at y 92, question at 150..290 and running header at 112..272.
+//      280 (= 250 + margin) is the production session's proposal.
 // bottom: platform UI (channel name, description, music ticker) -> no critical content
 // right: action buttons (like/comment/share) -> keep labels and key objects out
-export const SAFE_ZONES = Object.freeze({top: 200, bottom: 420, right: 140, left: 60});
+export const SAFE_ZONES = Object.freeze({top: 280, bottom: 420, right: 140, left: 60});
+// Text whose top edge is above safe.top and at least this opaque counts as "text in the top zone" (stage.topZone).
+export const TOP_TEXT_MIN_ALPHA = 0.2;
 // Caption lift (2026-11-17 user: "유튜브 상에서 이렇게 자막있는 부분이 좀 살짝 아래에 위치해 있거든? 조금 위로 올리면 좋겠네" —
 // a phone screenshot of 28 tides showed the caption line sitting on the channel-name row). The baseline of the LAST caption
 // line is this far above the platform-UI zone (safe.y1 = 1500): 120 -> y = 1380. It was 20 (y = 1480) until 2026-11-16.
@@ -102,6 +110,24 @@ export function createStage({width = 1080, height = 1920, fps = 30, fonts = {}, 
   };
   const measure = (s, o = {}) => { applyFont(o); return ctx.measureText(String(s)).width; };
 
+  // Top-zone tracker (2026-12-08): every text() call whose glyphs start above safe.top is noted, so the render loop can report
+  // text that would sit under the platform UI / be cropped from the profile grid. The scene picture itself may bleed into the
+  // zone; text may not. topZone.frame is set by the render loop (frame index), .mute silences the debug overlay's own labels.
+  const topZone = {limit: safe.top, minAlpha: TOP_TEXT_MIN_ALPHA, frame: 0, mute: false, hits: new Map(),
+    reset() { this.hits.clear(); this.frame = 0; },
+    /** [{text, top, size, alpha, frames, first_frame}] — worst (highest on screen) first. */
+    report() { return [...this.hits.values()].map(({_last, ...h}) => ({...h, top: Math.round(h.top), alpha: +h.alpha.toFixed(2)})).sort((a, b) => a.top - b.top); },
+  };
+  function noteTopText(s, x, y, size, baseline, alpha) {
+    if (topZone.mute || alpha < topZone.minAlpha || !s.trim()) return;
+    const up = baseline === 'middle' ? 0.45 : baseline === 'top' || baseline === 'hanging' ? 0 : baseline === 'bottom' || baseline === 'ideographic' ? 1 : 0.8;
+    const m = ctx.getTransform(), top = m.b * x + m.d * (y - size * up) + m.f;   // device-space y of the glyph top
+    if (!(top < topZone.limit - 0.5)) return;
+    const h = topZone.hits.get(s);
+    if (!h) topZone.hits.set(s, {text: s, top, size: Math.round(size), alpha, frames: 1, first_frame: topZone.frame, _last: topZone.frame});
+    else { h.top = Math.min(h.top, top); h.alpha = Math.max(h.alpha, alpha); if (h._last !== topZone.frame) { h.frames++; h._last = topZone.frame; } }
+  }
+
   /**
    * Draw a single line of text. o: {size, color, role:'body'|'display', weight, bold, align, baseline,
    *  alpha, maxWidth (shrinks font down to 0.8x, then squeezes), tracking, upper}
@@ -114,6 +140,7 @@ export function createStage({width = 1080, height = 1920, fps = 30, fonts = {}, 
     if (o.maxWidth) while (ctx.measureText(s).width > o.maxWidth && size > (o.size || 32) * 0.8) { size -= 1; applyFont({...o, size}); }
     ctx.save();
     ctx.globalAlpha *= o.alpha ?? 1;
+    noteTopText(s, x, y, size, o.baseline || 'middle', ctx.globalAlpha);
     ctx.fillStyle = o.color || stage.theme?.ink || '#EFE3D4';
     ctx.textAlign = o.align || 'left';
     ctx.textBaseline = o.baseline || 'middle';
@@ -182,13 +209,15 @@ export function createStage({width = 1080, height = 1920, fps = 30, fonts = {}, 
     ctx.fillStyle = `rgba(255,200,0,${alpha * 0.6})`;
     ctx.fillRect(0, safe.top, safe.left, height - safe.top - safe.bottom);
     ctx.restore();
-    text('TITLE ZONE (top)', 20, safe.top - 16, {size: 22, color: '#ffd0d8'});
+    const was = topZone.mute; topZone.mute = true;   // the overlay's own labels are not episode text
+    text('PLATFORM UI (top) — no text', 20, safe.top - 16, {size: 22, color: '#ffd0d8'});
     text('PLATFORM UI — no critical content', 20, height - safe.bottom + 36, {size: 22, color: '#ffd0d8'});
     ctx.save(); ctx.translate(width - safe.right / 2, height / 2); ctx.rotate(Math.PI / 2);
     text('ACTION BUTTONS', 0, 8, {size: 22, color: '#ffd0d8', align: 'center'}); ctx.restore();
+    topZone.mute = was;
   }
 
-  const stage = {canvas, ctx, W: width, H: height, FPS: fps, safe, fonts: info, theme, text, wrap, measure, applyFont, drawSafeZones, font: fontString};
+  const stage = {canvas, ctx, W: width, H: height, FPS: fps, safe, fonts: info, theme, text, wrap, measure, applyFont, drawSafeZones, font: fontString, topZone};
   stage.draw = bind(ctx);
   return stage;
 }
