@@ -30,7 +30,8 @@ export const win = (t, t0, t1, d = 0.4) => fadeIn(t, t0, d) * fadeOut(t, t1, d);
 export function unlitRect(stage, x, y, w, h, a = 1) {
   const g = ensureGain(stage), gc = g.ctx;
   if (a <= 0 || !g.dirty) return;
-  gc.save(); gc.setTransform(g.scale, 0, 0, g.scale, 0, 0); gc.globalAlpha = clamp(a); gc.fillStyle = '#000'; gc.fillRect(x, y, w, h); gc.restore();
+  const m = stage.ctx.getTransform();   // 장면은 FIT 변환 아래에서 그린다 — 빛 지도도 같은 자리를 꺼야 한다(lit() 과 같은 방식)
+  gc.save(); gc.setTransform(g.scale, 0, 0, g.scale, 0, 0); gc.transform(m.a, m.b, m.c, m.d, m.e, m.f); gc.globalAlpha = clamp(a); gc.fillStyle = '#000'; gc.fillRect(x, y, w, h); gc.restore();
 }
 /** stage.text + 그 자리의 빛 지도 끄기. */
 export function uText(stage, s, x, y, o = {}) {
@@ -82,10 +83,10 @@ export function captionBand(c) {
   g.addColorStop(0, 'rgba(8,8,10,0)'); g.addColorStop(0.1, 'rgba(8,8,10,0.5)'); g.addColorStop(0.4, 'rgba(8,8,10,0.42)'); g.addColorStop(0.65, 'rgba(8,8,10,0.2)'); g.addColorStop(1, 'rgba(8,8,10,0.2)');
   c.fillStyle = g; c.fillRect(0, 1236, W, 684);
 }
-export function topBand(c) {
-  const g = c.createLinearGradient(0, 0, 0, 300);
-  g.addColorStop(0, 'rgba(8,8,10,0.8)'); g.addColorStop(0.7, 'rgba(8,8,10,0.45)'); g.addColorStop(1, 'rgba(8,8,10,0)');
-  c.fillStyle = g; c.fillRect(0, 0, W, 300);
+export function topBand(c) {   // 머리글(y 282~390) 뒤의 옅은 띠 — 위쪽 280 px 은 비워 둔다(2026-12-08)
+  const y0 = TOP.band[0], y1 = TOP.band[1], g = c.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, 'rgba(8,8,10,0)'); g.addColorStop(0.22, 'rgba(8,8,10,0.42)'); g.addColorStop(0.8, 'rgba(8,8,10,0.42)'); g.addColorStop(1, 'rgba(8,8,10,0)');
+  c.fillStyle = g; c.fillRect(0, y0, W, y1 - y0);
 }
 /** 가운데가 진한 가로 띠(포스터·결론 글 뒤). */
 export function midBand(c, y0, y1, k = 0.6) {
@@ -95,13 +96,25 @@ export function midBand(c, y0, y1, k = 0.6) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// 머리글: 키커(y 146) + 제목(y 228). L = [[시각, 키커, 제목], …] 을 시각에 따라 바꿔 보인다.
+// 머리글: 키커(y 295) + 제목(y 362). L = [[시각, 키커, 제목], …] 을 시각에 따라 바꿔 보인다.
+// 2026-12-08 사용자(인스타에 올라간 80 별자리를 보고): "…너무 위로 올라가있어" — 인스타 릴스의 위 버튼 줄(y ≈ 250 까지)·피드의 계정 줄과 겹치고
+// 프로필 격자에서는 y 240 위가 잘린다. 그래서 글자는 모두 y 280 아래에서 시작한다(그 전: 키커 146, 제목 228). 무대는 FIT 로 줄여 머리글 아래에 둔다.
 // ---------------------------------------------------------------------------------------------------
+export const TOP = {kicker: 295, rule: 321, title: 362, band: [258, 412]};
+/** 장면 좌표 → 화면: x' = dx + s·x, y' = dy + s·y. 옛 무대(칩 윗변 294 … 아래 화살표 1226)를 머리글 아래 ~ 자막 위(411 … 1240)에 맞춘다. */
+export const FIT = {s: 0.89, dx: 59.4, dy: 149};
+export const fitY = y => FIT.dy + FIT.s * y, fitX = x => FIT.dx + FIT.s * x;
+export function fitScene(fn) {
+  return (stage, t, p, ctx) => {
+    const c = stage.ctx; c.save(); c.translate(FIT.dx, FIT.dy); c.scale(FIT.s, FIT.s);
+    try { return fn(stage, t, p, ctx); } finally { c.restore(); }
+  };
+}
 export function head(stage, kicker, title, aK = 1, aT = 1) {
   const c = stage.ctx;
-  if (Math.max(kicker ? aK : 0, title ? aT : 0) > 0.01) unlitRect(stage, 0, 112, W, 160, 1);
-  if (kicker && aK > 0) withAlpha(c, aK, () => { stage.text(kicker, 540, 146, {role: 'display', weight: 500, size: 29, color: PAL.warmHi, align: 'center', tracking: 1, maxWidth: 980, ...so}); line(c, [[505, 174], [575, 174]], PAL.warm, 3, {cap: 'butt'}); });
-  if (title && aT > 0) withAlpha(c, aT, () => stage.text(title, 540, 228, {role: 'display', weight: 700, size: 52, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
+  if (Math.max(kicker ? aK : 0, title ? aT : 0) > 0.01) unlitRect(stage, 0, TOP.band[0], W, TOP.band[1] - TOP.band[0], 1);
+  if (kicker && aK > 0) withAlpha(c, aK, () => { stage.text(kicker, 540, TOP.kicker, {role: 'display', weight: 500, size: 29, color: PAL.warmHi, align: 'center', tracking: 1, maxWidth: 980, ...so}); line(c, [[505, TOP.rule], [575, TOP.rule]], PAL.warm, 3, {cap: 'butt'}); });
+  if (title && aT > 0) withAlpha(c, aT, () => stage.text(title, 540, TOP.title, {role: 'display', weight: 700, size: 52, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
 }
 export function headList(stage, t, L, a = 1) {
   let k = 0; while (k + 1 < L.length && t >= L[k + 1][0]) k++;
@@ -113,19 +126,20 @@ export function headList(stage, t, L, a = 1) {
 // ---------------------------------------------------------------------------------------------------
 // 포스터(0초 = 썸네일): 흰 물음 두 줄 위, 주제어(전류)가 가장 크게. 답은 쓰지 않는다.
 // q = 0 포스터 → 1 머리글 자리로 줄어들며 사라짐(첫 문장이 끝날 무렵).
+// 2026-12-08: 물음의 첫 줄부터 y 280 아래(그 전 qy 172 · ay 400 · 64/190 px). 고리 윗변(FIT 뒤 y ≈ 623)까지가 자리라 글자를 조금 줄였다.
 // ---------------------------------------------------------------------------------------------------
-export const POSTER = {q: ['전자는 한 시간에 8 cm,', '불은 왜 바로 켜질까?'], head: '전자는 느린데 불은 왜 바로 켜질까?', a: '전류', qy: 172, ay: 400, QS: 64, AS: 190};
+export const POSTER = {q: ['전자는 한 시간에 8 cm,', '불은 왜 바로 켜질까?'], head: '전자는 느린데 불은 왜 바로 켜질까?', a: '전류', qy: 309, ay: 514, QS: 58, AS: 160};
 export function posterTitle(stage, q) {
-  const c = stage.ctx, yTop = POSTER.qy - 90, yBot = POSTER.ay + POSTER.AS * 0.45 + 30;
-  if (q < 1) unlitRect(stage, 0, 80, W, yBot - 80, 1);
+  const c = stage.ctx, yTop = POSTER.qy - 70, yBot = POSTER.ay + POSTER.AS * 0.45 + 24;
+  if (q < 1) unlitRect(stage, 0, yTop, W, yBot - yTop, 1);
   if (q < 1) withAlpha(c, 1 - q, () => midBand(c, yTop, yBot, 0.6));
-  // 두 줄은 줄 간격을 그대로 둔 채 사라지고(q 0.05~0.45), 한 줄로 이은 물음이 머리글 자리(y 228, 52 px)에 나타난다(q 0.40~0.70).
+  // 두 줄은 줄 간격을 그대로 둔 채 사라지고(q 0.05~0.45), 한 줄로 이은 물음이 머리글 자리(TOP.title, 52 px)에 나타난다(q 0.40~0.70).
   // 두 줄을 한 줄로 '접으면' 접히는 동안 글자가 겹쳐 보인다(62번에서 그랬다) — 겹치지 않게 서로 넘긴다. 뒤는 장면 모음의 머리글이 같은 글·같은 자리로 이어받는다.
   const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), aOne = smooth((q - 0.4) / 0.3);
-  if (aTwo > 0.01) withAlpha(c, aTwo, () => POSTER.q.forEach((s, i) => stage.text(s, 540, POSTER.qy + i * POSTER.QS * 1.3 - 24 * q, {role: 'display', weight: 700, size: POSTER.QS, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22})));
-  if (aOne > 0.01 && q < 1) withAlpha(c, aOne, () => stage.text(POSTER.head || POSTER.q.join(' '), 540, 228, {role: 'display', weight: 700, size: 52, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
-  const sa = lerp(POSTER.AS, 40, q);
-  withAlpha(c, 1 - smooth(q / 0.6), () => stage.text(POSTER.a, 540, lerp(POSTER.ay, 300, q), {role: 'display', weight: 700, size: sa, color: PAL.warm, align: 'center', shadow: sh, shadowBlur: 28, tracking: -0.02 * sa}));
+  if (aTwo > 0.01) withAlpha(c, aTwo, () => POSTER.q.forEach((s, i) => stage.text(s, 540, POSTER.qy + i * POSTER.QS * 1.3, {role: 'display', weight: 700, size: POSTER.QS, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22})));
+  if (aOne > 0.01 && q < 1) withAlpha(c, aOne, () => stage.text(POSTER.head || POSTER.q.join(' '), 540, TOP.title, {role: 'display', weight: 700, size: 52, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
+  const sa = lerp(POSTER.AS, 60, q);
+  withAlpha(c, 1 - smooth(q / 0.6), () => stage.text(POSTER.a, 540, lerp(POSTER.ay, TOP.title + 40, q), {role: 'display', weight: 700, size: sa, color: PAL.warm, align: 'center', shadow: sh, shadowBlur: 28, tracking: -0.02 * sa}));
 }
 /** 포스터가 머리글로 줄어드는 구간 [시작, 끝] — 첫 문장이 끝난 직후. */
 export const MORPH = tl => [tl.sentence('s01').end + 0.1, tl.sentence('s01').end + 0.9];
@@ -135,7 +149,7 @@ export const MORPH = tl => [tl.sentence('s01').end + 0.1, tl.sentence('s01').end
 // ---------------------------------------------------------------------------------------------------
 export const CLOSING = ['전자는 천천히 흐르고', '미는 힘은 빛에 가깝게 퍼진다'];
 export const END_LINE = '다음 원리도 이어서 — 과학쑛츠';
-export function closing(stage, a, aLine = a, y0 = 150) {
+export function closing(stage, a, aLine = a, y0 = 232) {
   if (a <= 0.01) return;
   const c = stage.ctx, h = 290;
   unlitRect(stage, 0, y0, W, h, 1);

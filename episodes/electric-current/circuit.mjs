@@ -404,7 +404,8 @@ export function drawRuler3m(stage, a = 1) {
 /** 원 하나의 빛 지도를 끈다. */
 export function unlitDisc(stage, x, y, r) {
   const g = ensureGain(stage); if (!g.dirty) return;
-  const gc = g.ctx; gc.save(); gc.setTransform(g.scale, 0, 0, g.scale, 0, 0); gc.beginPath(); gc.arc(x, y, r, 0, TAU); gc.fillStyle = '#000'; gc.fill(); gc.restore();
+  const gc = g.ctx, m = stage.ctx.getTransform();   // 장면의 FIT 변환을 따른다(kit.mjs unlitRect 와 같다)
+  gc.save(); gc.setTransform(g.scale, 0, 0, g.scale, 0, 0); gc.transform(m.a, m.b, m.c, m.d, m.e, m.f); gc.beginPath(); gc.arc(x, y, r, 0, TAU); gc.fillStyle = '#000'; gc.fill(); gc.restore();
 }
 /**
  * 돋보기 원. o: {cx, cy, R, from: [x, y], k: 0..1(열림), alpha}; inside(c, box) 가 원 안을 그린다(clip 됨).

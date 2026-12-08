@@ -5,11 +5,11 @@
 //   난색 = 힘·에너지·빛, 한색 = 전자와 그 계기, 무채색 = 통념(틀린 그림).
 // Film look (2026-11-22): 숯색 바탕 + 고정 종이 질감 + lit() 둘레의 은은한 번짐 — render.mjs 가 filmBackground·filmLook 을 부른다. 밝은 곳은 회로 고리 자리.
 // 단순화(화면 밖, brief.md): 모형 = 지름 2 mm 구리선·직류 1 A, 신호 2.0e8 m/s, 시간 배율은 화면의 칩이 늘 말한다(PLAN 3절).
-import {PAL, W, captionBand, topBand, unlitRect, headList, posterTitle, MORPH, closing, progressBar, so, fadeIn, fadeOut, smooth, easeInOut, withAlpha} from './kit.mjs';
+import {PAL, W, captionBand, topBand, unlitRect, uText, headList, posterTitle, MORPH, closing, progressBar, so, fadeIn, fadeOut, smooth, easeInOut, withAlpha, fitScene} from './kit.mjs';
 import {scenesA, titlesA} from './scenes_a.mjs';
 
 export const theme = 'film';
-export const look = {background: {cx: 0.44, cy: 0.45}};
+export const look = {background: {cx: 0.44, cy: 0.48}};   // 밝은 곳 = 회로 고리 자리(FIT 뒤 고리 가운데 y ≈ 919)
 export const events = [];
 export const captionLayout = {};
 
@@ -22,7 +22,10 @@ async function load(file, key, tkey) {
 }
 const B = await load('./scenes_b.mjs', 'scenesB', 'titlesB'), Cc = await load('./scenes_c.mjs', 'scenesC', 'titlesC');
 const blank = () => {};
-export const scenes = {...scenesA, sea: B.S.sea || blank, loop: B.S.loop || blank, ac: Cc.S.ac || blank, transformer: Cc.S.transformer || blank};
+// 장면은 모두 FIT 변환(0.89배, 머리글 아래 ~ 자막 위) 안에서 그린다 — 2026-12-08 사용자: "…너무 위로 올라가있어"(위쪽 280 px 에 글자 금지, kit.mjs TOP·FIT).
+// 장면 코드의 좌표는 옛 무대 그대로다(고리 y 533~1197 등). 머리글·포스터·맺음·자막 띠·진행 막대(overlays)는 변환 밖 = 화면 좌표.
+const rawScenes = {...scenesA, sea: B.S.sea || blank, loop: B.S.loop || blank, ac: Cc.S.ac || blank, transformer: Cc.S.transformer || blank};
+export const scenes = Object.fromEntries(Object.entries(rawScenes).map(([id, fn]) => [id, fitScene(fn)]));
 
 let TT = null, TT_TL = null;
 function titleList(id, tl) {
@@ -33,16 +36,16 @@ function titleList(id, tl) {
   return TT[id] || [];
 }
 
-function hookKicker(stage, t, ctx, MO) {   // 포스터가 떠 있는 동안 키커는 맨 위 작은 줄(0초 프레임에는 없음 — 썸네일)
+export const HOOK_NOTE_Y = 1266;   // 계산 조건 한 줄 — 고리 아래(FIT 뒤 아래 끝 ≈ 1240), 한 줄 자막(윗변 ≈ 1345) 위. 포스터 동안의 자막은 모두 한 줄이다
+function hookKicker(stage, t, ctx, MO) {   // 포스터가 떠 있는 동안 계산 조건은 고리 아래 작은 줄(0초 프레임에는 없음 — 썸네일). 2026-12-08 전에는 맨 위 y 96 이었다
   const s = titleList('hook', ctx.tl)[0]?.[1];
   if (!s) return;
   const a = fadeIn(t, 0.35, 0.4) * (1 - smooth((t - MO[0]) / 0.3));
   if (a <= 0.01) return;
-  unlitRect(stage, 0, 66, W, 44, 1);
-  withAlpha(stage.ctx, a, () => stage.text(s, 540, 96, {role: 'display', weight: 500, size: 28, color: PAL.warmHi, align: 'center', ...so}));
+  uText(stage, s, 540, HOOK_NOTE_Y, {role: 'display', weight: 500, size: 28, color: PAL.warmHi, align: 'center', alpha: a, ...so});
 }
 
-export const CLOSING_Y = 150;   // 맺음 글은 y 150~440 — 고리(y 533~)와 겹치지 않는다
+export const CLOSING_Y = 232;   // 맺음 글은 y 282~478(첫 줄의 위 끝이 280 아래) — 고리 위 화살표(FIT 뒤 y ≈ 574~)와 겹치지 않는다
 export function overlays(stage, t, ctx) {
   const id = ctx.scene.id, tl = ctx.tl, MO = MORPH(tl), last = tl.sentences[tl.sentences.length - 1];
   if (id === 'hook' && t < MO[1]) {

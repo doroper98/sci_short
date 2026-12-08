@@ -1,8 +1,8 @@
 {
   "file": "electric-current.mp4",
-  "bytes": 47651939,
-  "sha256": "57f97af48e6a4bc8f91fd85a4da7e00d0448356e19d7adbf51463ced4e0628f1",
-  "created": "2026-12-07T06:10:27+00:00",
+  "bytes": 43130809,
+  "sha256": "5145bb918bc1885232a8bb7577d9705e8c764ca55e67353c33ab0a8cfe58b78b",
+  "created": "2026-12-08T01:53:30+00:00",
   "title": "전자는 느린데 불은 왜 바로 켜질까",
   "timeline_duration": 165.675,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2544640,
         "duration": "165.666667",
-        "bit_rate": "2124854",
+        "bit_rate": "1906517",
         "bits_per_raw_sample": "8",
         "nb_frames": "4970",
         "extradata_size": 50,
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "165.675000",
-      "size": "47651939",
-      "bit_rate": "2300983",
+      "size": "43130809",
+      "bit_rate": "2082670",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -186,15 +186,21 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 19.2,
-      "1.0": 24.7,
-      "1.5": 24.4,
-      "2.0": 24.7,
-      "3.0": 24.7
+      "0.5": 16.3,
+      "1.0": 20.8,
+      "1.5": 20.6,
+      "2.0": 20.7,
+      "3.0": 20.8
     },
-    "luma0_pct": 14.2,
+    "luma0_pct": 13.4,
     "first_sound_sec": 0.05,
     "pass": true
   },
-  "first_moment_waiver": null
+  "first_moment_waiver": null,
+  "top_zone": {
+    "safe_top": 280,
+    "min_sec": 0.5,
+    "text": []
+  },
+  "top_zone_waiver": null
 }
