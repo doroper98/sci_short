@@ -1093,12 +1093,31 @@
       "height": 1920,
       "bytes": 43130809,
       "sha256": "5145bb918bc1885232a8bb7577d9705e8c764ca55e67353c33ab0a8cfe58b78b",
-      "video_date": "uncommitted",
+      "video_date": "2026-12-08",
       "episode_code": "episodes/electric-current",
       "upload_info": "finals/88-electric-current/upload.md",
       "thumbnail": "0초 프레임(숯색 바탕 가운데의 회로 고리 — 건전지, 열린 스위치, 꺼진 전구, 전선 속을 꽉 채운 파란 전자 점. 흰 물음 두 줄 \"전자는 한 시간에 8 cm, / 불은 왜 바로 켜질까?\"와 그 아래 가장 큰 주황 주제어 \"전류\". 답은 쓰지 않음)",
       "hdr": "finals/88-electric-current/hdr/electric-current.hdr.mp4",
       "hdr_bytes": 26856615
+    },
+    {
+      "number": 95,
+      "slug": "geminids",
+      "title": "별똥별은 왜 해마다 같은 날 쏟아질까 — 쌍둥이자리 유성우",
+      "status": "final",
+      "folder": "finals/95-geminids",
+      "video": "finals/95-geminids/geminids.mp4",
+      "duration_sec": 166.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 33676387,
+      "sha256": "b52495d39461804b3e43638d07019c03f5bfff04a61c7af122980bf9e890ee12",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/geminids",
+      "upload_info": "finals/95-geminids/upload.md",
+      "thumbnail": "0초 프레임(산등성이 위의 겨울 밤하늘 — 쌍둥이자리의 한 점에서 사방으로 그어진 별똥별 자취. 흰 물음 두 줄 \"별똥별은 왜 해마다 / 같은 날 쏟아질까?\"와 그 아래 가장 큰 주제어 \"쌍둥이자리 유성우\". 답은 쓰지 않음)",
+      "hdr": "finals/95-geminids/hdr/geminids.hdr.mp4",
+      "hdr_bytes": 24990264
     }
   ],
   "legacy": [
