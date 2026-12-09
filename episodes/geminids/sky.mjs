@@ -110,6 +110,15 @@ function unlitRidge(stage, cam) {
   if (ridgePath(gc, cam, ridgeDeg)) { gc.fillStyle = '#000'; gc.fill(); }
   gc.restore();
 }
+/** 원 하나의 빛 지도를 끈다(돋보기 판 — 뒤의 별·자취가 빛 지도에 남지 않게). */
+export function unlitCircle(stage, x, y, r, a = 1) {
+  const g = ensureGain(stage); if (!g.dirty || a <= 0.01) return;
+  const gc = g.ctx, m = stage.ctx.getTransform();
+  gc.save(); gc.setTransform(g.scale, 0, 0, g.scale, 0, 0); gc.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+  gc.globalAlpha = clamp(a); gc.globalCompositeOperation = 'source-over';
+  gc.beginPath(); gc.arc(x, y, r, 0, 6.2832); gc.fillStyle = '#000'; gc.fill();
+  gc.restore();
+}
 export function ridge(stage, cam, a = 1) {
   if (cam.horizonY - 80 > H || a <= 0.01) return;
   const c = stage.ctx;
