@@ -5,7 +5,7 @@
 import * as M from './model.mjs';
 import {PAL, CORE, so, tag, uText, unlitRect, chip, rgba, clamp, lerp, smooth, easeInOut, line, circle, rect, withAlpha, lit, fadeIn, fadeOut, win, MORPH} from './kit.mjs';
 import {SKY0, kstJ, skyCam, skyGlow, skyStars, skyTrails, visibleTrails, trailXY, horizonClip, brightOf, ridge, gemini, starXY, CASTOR, POLLUX,
-  flight, flightDraw, unlitCircle} from './sky.mjs';
+  flight, flightDraw, unlitCircle, GUIDED, softPlate} from './sky.mjs';
 import {plan, hookH, hookRate, CHIP, MOONSET_KST} from './plan.mjs';
 
 let PP = null, PP_TL = null;
@@ -220,12 +220,19 @@ function radiant(stage, t, p, ctx) {
   // 하늘의 별(q 0.8 부터) — 극대 때 하늘(23:00 KST)과 같은 투영
   const sky = skyCam(M.PEAK_JD), sa = smooth((q - 0.8) / 0.2) * a;
   if (sa > 0.01) lit(stage, k => skyStars(k, sky, {a: sa}));
-  // 달리는 머리: 0.25초마다 다음 길에서 하나, 실제 빠르기(0.77초)
-  const heads = [];
-  const j1 = Math.floor((t - R.headT0) / R.HEAD_GAP);
-  for (let j = Math.max(0, j1 - 4); j <= j1; j++) { const s = (t - (R.headT0 + j * R.HEAD_GAP)) / R.HEAD_DUR; if (s >= 0 && s <= 1) heads.push({k: (j * 17) % 40, s}); }
+  // 알갱이(무광 점)가 안내선을 따라 실제 빠르기로 내려와(3.1초) 100 km 에서 머리가 되어 빛난다(0.77초). 안내선 20개를 0.24초씩 돌아가며.
+  const heads = [], dust = [], G = GUIDED.length;
+  const jA = Math.floor((t - R.headT0) / R.HEAD_GAP) - 4, jB = Math.floor((t + R.DUST_DUR - R.headT0) / R.HEAD_GAP);
+  for (let j = jA; j <= jB; j++) {
+    const k = GUIDED[((j % G) + G) % G], th = R.headT0 + j * R.HEAD_GAP;
+    const sh = (t - th) / R.HEAD_DUR, sd = (t - (th - R.DUST_DUR)) / R.DUST_DUR;
+    if (j >= 0 && sh >= 0 && sh <= 1) heads.push({k, s: sh});
+    else if (sd >= 0 && sd < 1) dust.push({k, s: sd});
+  }
   const side = (1 - smooth(q / 0.35)) * a, back = q >= 1 ? clamp((t - E.qEnd) / 0.5) : 0;
-  const out = withA(c, a, () => flightDraw(stage, cam3, {side, trailA: 0.55, heads, back, backA: lerp(1, 0.4, smooth((t - E.gem) / 0.8))}));
+  const stackA = 0.55 * smooth((t - E.far) / 1.2);   // 한 시간치 겹침은 눈이 옮겨 가기 시작할 때부터(칩도 그때 바뀐다)
+  const backA = lerp(1, 0.33, smooth((t - E.gem) / 0.5)) * (1 - smooth((t - (E.name - 0.5)) / 0.5));   // 점선 0.45 → 0.15(별자리 선) → 0(이름)
+  const out = withA(c, a, () => flightDraw(stage, cam3, {side, guideA: 1 - 0.6 * smooth((q - 0.6) / 0.4), trailA: stackA, heads, dust, back, backA}));
   // 옆에서 본 것들의 글(무광): 보는 사람, 높이 선
   if (side > 0.01) {
     if (out.ground) uText(stage, '보는 사람', out.ground.x, out.ground.y + 44, {size: 26, weight: 500, color: PAL.muted, align: 'center', alpha: side, ...so});
@@ -235,7 +242,7 @@ function radiant(stage, t, p, ctx) {
   if (back > 0.01) ringM(c, cam3.cx, cam3.cy, 18, PAL.line, 3, 0.85 * smooth(back) * fadeOut(t, E.gem, 0.6));
   // 이름표: "나란히" → 길 하나에, "한 점에서" → 가운데에
   const pa = win(t, E.parallel, Math.min(E.far + 0.9, E.point), 0.35) * a;
-  if (pa > 0.01 && out.sample) tag(stage, '나란히 들어오는 알갱이들', out.sample.x, out.sample.y, 540, 600, {alpha: pa, align: 'center'});
+  if (pa > 0.01 && out.sheaf) tag(stage, '나란히 들어오는 알갱이들', out.sheaf.x, out.sheaf.y, 300, 520, {alpha: pa, align: 'center'});
   const ka = win(t, E.point, E.s17, 0.35);
   if (ka > 0.01) tag(stage, '한 점에서 퍼지는 듯 보인다', cam3.cx, cam3.cy - 22, 540, 610, {alpha: ka, align: 'center'});
   railInset(stage, win(t, E.rail, E.s16end, 0.4));
@@ -244,15 +251,17 @@ function radiant(stage, t, p, ctx) {
   if (gq > 0) {
     gemini(stage, sky, gq);
     const la = fadeIn(t, E.gem + 0.4, 0.4), ca = starXY(CASTOR, sky), po = starXY(POLLUX, sky);
+    softPlate(stage, 230, 715, 400, 790, 0.7 * la, 40, 22); softPlate(stage, 710, 965, 860, 1040, 0.7 * la, 40, 22);   // 이름표 뒤의 옅은 판(점선·자취가 글을 긋지 않게)
     tag(stage, '카스토르', ca.x - 8, ca.y - 4, 380, 760, {alpha: la, size: 28});
     tag(stage, '폴룩스', po.x + 8, po.y + 4, 720, 1010, {alpha: la, size: 28});
   }
   const na = fadeIn(t, E.name, 0.5);
   if (na > 0.01) {
+    softPlate(stage, 150, 1095, 930, 1240, 0.72 * na, 120, 34);
     uText(stage, '쌍둥이자리 유성우', 540, 1150, {role: 'display', size: 60, weight: 700, color: PAL.warm, align: 'center', alpha: na, ...so});
-    uText(stage, '영어 이름 Geminids = Gemini(쌍둥이자리) + -id(…의 자손)', 540, 1205, {size: 26, weight: 500, color: PAL.muted, align: 'center', alpha: na, ...so});
+    uText(stage, '영어 이름 Geminids = Gemini(쌍둥이자리) + -id(…의 자손)', 540, 1205, {size: 26, weight: 500, color: '#C9C5BD', align: 'center', alpha: na, ...so});
   }
-  chip(stage, CHIP.stack, ...CHIP_TL, {alpha: a});
+  chipSwap(stage, t, [[R.t0, CHIP.realGrain], [E.far + 0.3, CHIP.stack]], CHIP_TL, a);
 }
 function withA(c, a, fn) { c.save(); c.globalAlpha *= clamp(a); try { return fn(); } finally { c.restore(); } }
 
