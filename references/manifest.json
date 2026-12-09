@@ -713,6 +713,44 @@
       "analysis": "docs/REFERENCE_ANALYSIS.md#18-물-분자의-실제-모습-릴스--공-막대에서-전자-구름으로",
       "style_family": "glossy ball-and-stick model breaking into a dotted electron cloud (four lobes: two warm, two cool) with lens flare; zoom out to many molecules (molecular explainer reel, text only in the title)",
       "note": "사용자가 2026-12-02 에 올린 영상(화면의 계정 표기 gpt.mike — 17번과 같은 제작자). 사용자 말: \"이것도 매우 좋은 영상 같거든? 이것도 분석해서 우리 내일 올릴 영상(인스타도 내일)으로 먼저 껴넣어.\" 78번의 참고. 전환·점으로 된 구름·네 갈래의 색 나눔·확대만 참고하고 화면·문구·구성·상표·광택·렌즈 플레어는 베끼지 않는다."
+    },
+    {
+      "id": "ref-19",
+      "title_ko": "지구가 쌍둥이자리 유성우를 만나는 과정: 파에톤 궤도의 먼지 고리와 지구 궤도, 날짜 계기, 지구로 내려가 별똥별까지(주제와 구도의 참고)",
+      "recorded_date": "2026-12-09",
+      "path": "references/videos/19-geminids-reel.mp4",
+      "original_filename": "ClipDown.app_AQMjP__XmROVU7ah-SMr5XEJBe-qTEOEQfB8XJhW37S1HVqBUvU4YNeLMwFJMQNQHAnurpqmI51QK3UZgIezPHgEKjmGAii4CaSZjoI.mp4",
+      "upload_name": "e22c2330-ClipDown.app_AQMjP__XmROVU7ah-SMr5XEJBe-qTEOEQfB8XJhW37S1HVqBUvU4YNeLMwFJMQNQHAnurpqmI51QK3UZgIezPHgEKjmGAii4CaSZjoI",
+      "bytes": 2312668,
+      "sha256": "cc772352e83f7a024bf04bc72bc57eaf6265ec51f36e71a8c7ae1027ed0608f3",
+      "duration_seconds": 14.114875,
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "sample_rate": null,
+          "channels": null,
+          "duration": "14.000000"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "sample_rate": "44100",
+          "channels": 2,
+          "duration": "14.114875"
+        }
+      ],
+      "source": "user attachment (2026-12-09)",
+      "issues": [],
+      "analysis": "docs/REFERENCE_ANALYSIS.md#19-쌍둥이자리-유성우-릴스--궤도가-만나는-날과-먼지가-별똥별이-되는-과정",
+      "style_family": "dark-space orbital data visualization: Sun, inner-planet orbit lines, a tilted elongated ring of dust grains labelled with its parent body, a running date counter with a timeline bar, then a camera dive to a photoreal Earth with short orange meteor streaks (astronomy event reel, text only in two titles and the date instrument)",
+      "note": "사용자가 2026-12-09 에 올린 영상(화면 위쪽의 계정 표기 @ElsewhereLab). 사용자 말: \"이 영상 분석해서 주제에 넣어.\" 95번의 참고. 궤도 두 개가 만나는 구도·날짜 계기·'궤도 전체 → 지구'로 내려가는 확대만 참고하고 화면·문구·구성·상표·사진 같은 지구 질감은 베끼지 않는다."
     }
   ],
   "contact_sheets": [
@@ -733,7 +771,8 @@
     "references/contact-sheets/15-pixel-illustration-reel.jpg",
     "references/contact-sheets/16-physics-branches-reel.jpg",
     "references/contact-sheets/17-salt-dissolving-reel.jpg",
-    "references/contact-sheets/18-water-molecule-reel.jpg"
+    "references/contact-sheets/18-water-molecule-reel.jpg",
+    "references/contact-sheets/19-geminids-reel.jpg"
   ],
   "images": [
     {
