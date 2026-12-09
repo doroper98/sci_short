@@ -1,0 +1,1132 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 에너지 값이 높을수록 높은 소리(첫째 220, 둘째 330, 셋째 440 Hz). 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_hum",
+   "at": 0.05,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     220
+    ],
+    "dur": 2.2,
+    "attack": 0.05,
+    "gain_db": -25
+   },
+   "means": "켜진 방전관 속으로 들어감 — 첫 소리"
+  },
+  {
+   "id": "h_jump",
+   "at": 3.061,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "전자가 셋째 궤도에서 둘째로 건너뜀(보어의 그림)"
+  },
+  {
+   "id": "h_red",
+   "at": 3.061,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      440,
+      0
+     ],
+     [
+      0.15,
+      440,
+      0.5
+     ],
+     [
+      1.02,
+      330,
+      0.5
+     ],
+     [
+      1.2,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "붉은 빛 묶음이 떠남(셋째 → 둘째)"
+  },
+  {
+   "id": "h_ask",
+   "at": 4.076,
+   "kind": "tone",
+   "params": {
+    "freq": 185,
+    "dur": 0.6,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.51,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "궤도가 점선으로 흐려짐 — 물음"
+  },
+  {
+   "id": "b_ring1",
+   "at": 9.16,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "궤도 1 과 에너지 값 1 이 함께 강조"
+  },
+  {
+   "id": "b_ring2",
+   "at": 9.56,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "궤도 2 과 에너지 값 2 이 함께 강조"
+  },
+  {
+   "id": "b_ring3",
+   "at": 9.96,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "궤도 3 과 에너지 값 3 이 함께 강조"
+  },
+  {
+   "id": "b_hop1",
+   "at": 11.105,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "2 → 1 로 건너뜀"
+  },
+  {
+   "id": "b_out1",
+   "at": 11.105,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      0.765,
+      220,
+      0.5
+     ],
+     [
+      0.9,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "자외선 묶음이 떠남"
+  },
+  {
+   "id": "b_in",
+   "at": 14.182,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      220,
+      0
+     ],
+     [
+      0.15,
+      220,
+      0.5
+     ],
+     [
+      1.105,
+      330,
+      0.5
+     ],
+     [
+      1.3,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "자외선 묶음이 들어와 닿음"
+  },
+  {
+   "id": "b_up",
+   "at": 15.482,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "1 → 2 로 뛰어오름"
+  },
+  {
+   "id": "b_down",
+   "at": 17.507,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "2 → 1 로 내려옴"
+  },
+  {
+   "id": "b_out2",
+   "at": 17.507,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      0.765,
+      220,
+      0.5
+     ],
+     [
+      0.9,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "자외선 묶음이 떠남"
+  },
+  {
+   "id": "b_line1",
+   "at": 20.232,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "수소의 선 656.28 nm 가 켜짐"
+  },
+  {
+   "id": "b_line2",
+   "at": 20.452,
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "수소의 선 486.13 nm 가 켜짐"
+  },
+  {
+   "id": "b_line3",
+   "at": 20.672,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "수소의 선 434.05 nm 가 켜짐"
+  },
+  {
+   "id": "b_line4",
+   "at": 20.892,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "수소의 선 410.17 nm 가 켜짐"
+  },
+  {
+   "id": "b_calc1",
+   "at": 22.391,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "계산값이 656.28 nm 선 위에 내려앉음"
+  },
+  {
+   "id": "b_calc2",
+   "at": 22.591,
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "계산값이 486.13 nm 선 위에 내려앉음"
+  },
+  {
+   "id": "b_calc3",
+   "at": 22.791,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "계산값이 434.05 nm 선 위에 내려앉음"
+  },
+  {
+   "id": "b_calc4",
+   "at": 22.991,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "계산값이 410.17 nm 선 위에 내려앉음"
+  },
+  {
+   "id": "c_dissolve",
+   "at": 29.741,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 2.6000000000000014,
+    "attack": 0.3,
+    "gain_db": -27
+   },
+   "means": "전자 알갱이가 구름으로 퍼짐"
+  },
+  {
+   "id": "c_gone1",
+   "at": 33.426,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "궤도 1 이 사라짐"
+  },
+  {
+   "id": "c_gone2",
+   "at": 33.926,
+   "kind": "tick",
+   "params": {
+    "freq": 277,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "궤도 2 이 사라짐"
+  },
+  {
+   "id": "c_gone3",
+   "at": 34.426,
+   "kind": "tick",
+   "params": {
+    "freq": 233,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "궤도 3 이 사라짐"
+  },
+  {
+   "id": "c_keep1",
+   "at": 36.579,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.2975,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "에너지 값 1 은 그대로"
+  },
+  {
+   "id": "c_keep2",
+   "at": 37.129,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.2975,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "에너지 값 2 은 그대로"
+  },
+  {
+   "id": "c_keep3",
+   "at": 37.679,
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.2975,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "에너지 값 3 은 그대로"
+  },
+  {
+   "id": "s_fade1",
+   "at": 40.244,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      220,
+      0
+     ],
+     [
+      0.15,
+      220,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      330,
+      0.5
+     ],
+     [
+      0.85,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 1 → 2"
+  },
+  {
+   "id": "s_fade2",
+   "at": 42.904,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      440,
+      0.5
+     ],
+     [
+      0.85,
+      440,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 2 → 3"
+  },
+  {
+   "id": "s_fade3",
+   "at": 44.408,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      440,
+      0
+     ],
+     [
+      0.15,
+      440,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      220,
+      0.5
+     ],
+     [
+      0.85,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 3 → 1"
+  },
+  {
+   "id": "s_fade4",
+   "at": 47.214,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      220,
+      0
+     ],
+     [
+      0.15,
+      220,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      330,
+      0.5
+     ],
+     [
+      0.85,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 1 → 2"
+  },
+  {
+   "id": "s_fade5",
+   "at": 48.414,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      440,
+      0.5
+     ],
+     [
+      0.85,
+      440,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 2 → 3"
+  },
+  {
+   "id": "s_orbital",
+   "at": 49.658,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.6,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.51,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "이름: 오비탈"
+  },
+  {
+   "id": "s_fade6",
+   "at": 50.982,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      440,
+      0
+     ],
+     [
+      0.15,
+      440,
+      0.5
+     ],
+     [
+      0.7224999999999999,
+      220,
+      0.5
+     ],
+     [
+      0.85,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "모양 3 → 1"
+  },
+  {
+   "id": "a_gap",
+   "at": 53.332,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "첫째 → 둘째의 차이 10.2 eV"
+  },
+  {
+   "id": "a_light",
+   "at": 57.604,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      220,
+      0
+     ],
+     [
+      0.5,
+      220,
+      0.45
+     ],
+     [
+      5.108000000000001,
+      330,
+      0.5
+     ],
+     [
+      5.408000000000001,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "빛을 흡수하는 동안 — 첫째에서 둘째로 올라감"
+  },
+  {
+   "id": "a_done",
+   "at": 63.012,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.45,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3825,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "구름이 2p 모양이 됨(둘째 에너지)"
+  },
+  {
+   "id": "a_ghost",
+   "at": 65.765,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.06,
+    "gain_db": -34
+   },
+   "means": "옛 그림의 건너뜀(흐리게)"
+  },
+  {
+   "id": "a_gain",
+   "at": 67.61,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.4,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.34,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "큰 숫자 +10.2 eV"
+  },
+  {
+   "id": "a_excited",
+   "at": 71.69,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.6,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.51,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "들뜬 상태"
+  },
+  {
+   "id": "e_light",
+   "at": 76.924,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      2.604400000000006,
+      220,
+      0.5
+     ],
+     [
+      3.064000000000007,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "빛을 내놓으며 둘째에서 첫째로"
+  },
+  {
+   "id": "e_done",
+   "at": 79.988,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.45,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3825,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "원래 모양(1s)으로 돌아옴"
+  },
+  {
+   "id": "e_gap",
+   "at": 81.088,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.06,
+    "gain_db": -30
+   },
+   "means": "둘째 → 첫째의 차이 10.2 eV"
+  },
+  {
+   "id": "e_cmp1",
+   "at": 83.679,
+   "kind": "tone",
+   "params": {
+    "freq": 587,
+    "dur": 0.3,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.255,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "큰 차이 → 짧은 파장(자외선)"
+  },
+  {
+   "id": "e_cmp2",
+   "at": 84.179,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.45,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3825,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -29
+   },
+   "means": "작은 차이 → 긴 파장(붉은 빛)"
+  },
+  {
+   "id": "k_setup",
+   "at": 86.941,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      220,
+      0
+     ],
+     [
+      0.15,
+      220,
+      0.5
+     ],
+     [
+      0.68,
+      440,
+      0.5
+     ],
+     [
+      0.8,
+      440,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "셋째 에너지의 모양(3d)으로"
+  },
+  {
+   "id": "k_red",
+   "at": 88.87,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      440,
+      0
+     ],
+     [
+      0.15,
+      440,
+      0.5
+     ],
+     [
+      3.7323500000000043,
+      330,
+      0.5
+     ],
+     [
+      4.391000000000005,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -30
+   },
+   "means": "붉은 빛을 내놓으며 셋째에서 둘째로"
+  },
+  {
+   "id": "k_done",
+   "at": 93.261,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.45,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3825,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "2p 모양이 됨, 656 nm 선이 다 켜짐"
+  },
+  {
+   "id": "k_neon",
+   "at": 95.359,
+   "kind": "tone",
+   "params": {
+    "freq": 349,
+    "dur": 0.5,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.425,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "네온의 선들"
+  },
+  {
+   "id": "k_sodium",
+   "at": 96.942,
+   "kind": "tone",
+   "params": {
+    "freq": 415,
+    "dur": 0.5,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.425,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "나트륨의 선"
+  },
+  {
+   "id": "k_each1",
+   "at": 98.967,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "원소마다 다른 선 — 그 줄의 선이 다시 켜지기 시작"
+  },
+  {
+   "id": "k_each2",
+   "at": 99.867,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "원소마다 다른 선 — 그 줄의 선이 다시 켜지기 시작"
+  },
+  {
+   "id": "k_each3",
+   "at": 100.767,
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "원소마다 다른 선 — 그 줄의 선이 다시 켜지기 시작"
+  },
+  {
+   "id": "k_all",
+   "at": 101.487,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.5,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.425,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "세 줄의 선이 함께 굵어짐"
+  },
+  {
+   "id": "z_light",
+   "at": 103.551,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.15,
+      330,
+      0.5
+     ],
+     [
+      1.7,
+      220,
+      0.5
+     ],
+     [
+      2,
+      220,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "한 번 더 — 둘째에서 첫째로"
+  },
+  {
+   "id": "z_out",
+   "at": 106.138,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     220
+    ],
+    "dur": 2.3,
+    "attack": 0.6,
+    "gain_db": -26
+   },
+   "means": "원자에서 물러나 켜진 방전관으로"
+  },
+  {
+   "id": "z_end",
+   "at": 108.438,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     220,
+     330
+    ],
+    "dur": 1.3,
+    "attack": 0.05,
+    "gain_db": -26
+   },
+   "means": "방전관의 빛 — 맺음"
+  }
+ ]
+}
