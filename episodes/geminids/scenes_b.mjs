@@ -321,7 +321,7 @@ function path(stage, t, pp, ctx) {
   }
   // s09: 한 바퀴 날 수(큰 숫자)
   {
-    const nA = fadeIn(t, p.s09.start, 0.4) * fadeOut(t, p.s10.start, 0.4);
+    const nA = fadeIn(t, p.s09.start, 0.4) * fadeOut(t, p.s10.start, 0.35);   // 거리 계기가 나오기 전에 다 사라진다(같은 자리)
     const days = Math.min(524, Math.max(0, Math.floor(80 * (t - p.start))));
     if (nA > 0.01) {
       uText(stage, '한 바퀴', 1010, 1140, {size: 28, weight: 500, color: PAL.muted, align: 'right', alpha: nA, ...so});
@@ -329,7 +329,7 @@ function path(stage, t, pp, ctx) {
     }
   }
   // s10: 거리 계기
-  const mA = fadeIn(t, p.s10.start, 0.4) * fadeOut(t, p.s11.start, 0.4);
+  const mA = fadeIn(t, p.s10.start + 0.4, 0.4) * fadeOut(t, p.s11.start, 0.4);
   if (mA > 0.01) withAlpha(c, mA, () => {
     unlitRect(stage, DM.x0 - 30, 1090, DM.x1 - DM.x0 + 60, 145, 1);
     line(c, [[DM.x0, DM.y], [DM.x1, DM.y]], PAL.line, 3);
@@ -342,8 +342,8 @@ function path(stage, t, pp, ctx) {
     const r = M.distOf(M.phaethonPos(J)), x = xDist(r);
     needle(c, x, DM.y - 4, PAL.ink, 14);
     const lo = 1 - smooth((r - 0.16) / 0.12), hi = smooth((r - 2.2) / 0.15);
-    if (lo > 0.01) uText(stage, '0.14', x, DM.y - 30, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: lo, ...so});
-    if (hi > 0.01) uText(stage, '2.4', x, DM.y - 30, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: hi, ...so});
+    if (lo > 0.01) uText(stage, '0.14', x, DM.y - 46, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: lo, ...so});
+    if (hi > 0.01) uText(stage, '2.4', x, DM.y - 46, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: hi, ...so});
   });
   // s11: 지구가 도는 면 · 22° · 면을 지나는 두 곳
   if (t > p.s11.start - 0.1) {

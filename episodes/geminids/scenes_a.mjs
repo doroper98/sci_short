@@ -162,7 +162,8 @@ function name(stage, t, p, ctx) {
   if (ta > 0.01) {
     const pl = starXY(POLLUX, cam), mid = M.camXY(nameDir(0.55), cam);
     tag(stage, '별 — 약 34광년 밖', pl.x + 8, pl.y - 6, 700, 760, {alpha: ta, size: 30});
-    tag(stage, '별똥별 — 땅 위 약 100 km', mid.x - 6, mid.y, 470, 1140, {alpha: ta, size: 30});
+    const vis = pass ? (pass.u <= 1 ? 1 : 1 - smooth((pass.age - N_PASS) / 1.2)) : 0;   // 자취가 보이는 정도 — 이름표가 빈 하늘을 또렷이 가리키지 않게
+    tag(stage, '별똥별 — 땅 위 약 100 km', mid.x - 6, mid.y, 470, 1140, {alpha: ta * Math.max(0.25, vis), size: 30});
   }
   // 돋보기("모래알만 한"): 머리가 지나갈 때마다 알갱이가 줄어들며 빛난다
   const ma = win(t, E.sand, E.s4, 0.4);
@@ -185,6 +186,7 @@ function name(stage, t, p, ctx) {
   const ca = fadeIn(t, E.card, 0.5);
   if (ca > 0.01) {
     const HZ = [['流', '흐를 유'], ['星', '별 성'], ['雨', '비 우']];
+    softPlate(stage, 230, 1035, 850, 1236, 0.72 * ca, 110, 34);   // 카드 뒤의 옅은 판(자취가 글자를 긋지 않게, 빛 지도도 끔)
     HZ.forEach(([hz, rd], i) => {
       const x = 360 + 180 * i, on = smooth((t - E.hz[i]) / 0.3), col = on > 0.5 ? PAL.warmHi : PAL.ink;
       uText(stage, hz, x, 1128, {role: 'body', size: 80, weight: 700, color: col, align: 'center', alpha: ca, ...so});
@@ -236,13 +238,13 @@ function radiant(stage, t, p, ctx) {
   // 옆에서 본 것들의 글(무광): 보는 사람, 높이 선
   if (side > 0.01) {
     if (out.ground) uText(stage, '보는 사람', out.ground.x, out.ground.y + 44, {size: 26, weight: 500, color: PAL.muted, align: 'center', alpha: side, ...so});
-    for (const z of [80, 100]) { const pz = cam3.proj([0, 0, z]); uText(stage, `${z} km`, 66, pz.y - 10, {size: 26, weight: 500, color: PAL.muted, alpha: side, ...so}); }
+    for (const z of [80, 100]) { const pz = cam3.proj([0, 0, z]); uText(stage, `${z} km`, 66, pz.y - 22, {size: 26, weight: 500, color: PAL.muted, alpha: side, ...so}); }
   }
   // 가운데 고리(되짚은 선이 모이는 곳)
   if (back > 0.01) ringM(c, cam3.cx, cam3.cy, 18, PAL.line, 3, 0.85 * smooth(back) * fadeOut(t, E.gem, 0.6));
   // 이름표: "나란히" → 길 하나에, "한 점에서" → 가운데에
   const pa = win(t, E.parallel, Math.min(E.far + 0.9, E.point), 0.35) * a;
-  if (pa > 0.01 && out.sheaf) tag(stage, '나란히 들어오는 알갱이들', out.sheaf.x, out.sheaf.y, 300, 520, {alpha: pa, align: 'center'});
+  if (pa > 0.01 && out.sheaf) tag(stage, '나란히 들어오는 알갱이들', out.sheaf.x, out.sheaf.y, Math.max(400, out.sheaf.x - 50), Math.max(565, out.sheaf.y - 20), {alpha: pa, align: 'right'});
   const ka = win(t, E.point, E.s17, 0.35);
   if (ka > 0.01) tag(stage, '한 점에서 퍼지는 듯 보인다', cam3.cx, cam3.cy - 22, 540, 610, {alpha: ka, align: 'center'});
   railInset(stage, win(t, E.rail, E.s16end, 0.4));
@@ -275,7 +277,7 @@ function crescent(c, x, y, r, a) {   // 무광 초승달(밝은 부분 약 25% �
     c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.clip();
     circle(c, x, y, r, PAL.ink); circle(c, x - r * 0.4, y, r, '#2A2A30');   // 왼쪽으로 0.4r 비킨 그늘 원 → 밝은 부분 약 25%
     c.restore();
-    c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.strokeStyle = rgba(PAL.muted, 0.6); c.lineWidth = 1.5; c.stroke();
+    c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.strokeStyle = rgba(PAL.muted, 0.3); c.lineWidth = 1.2; c.stroke();
   });
 }
 function year(stage, t, p, ctx) {
@@ -363,9 +365,9 @@ function gauge(stage, t, E, lm, cq, a) {
     uText(stage, '아주 어두운 곳', GA.x0, 1214, {size: 26, weight: 500, color: PAL.muted, align: 'center', ...so});
     uText(stage, '도시', GA.x1, 1214, {size: 26, weight: 500, color: PAL.muted, align: 'center', ...so});
     const N = Math.round(M.visibleRate(150, lm)), done = cq >= 0.999;
-    uText(stage, '한 시간에 최대', 1010, 994, {size: 28, weight: 500, color: PAL.muted, align: 'right', ...so});
-    uText(stage, done ? `약 ${N}개` : `${N}개`, 1010, 1062, {role: 'display', size: 64, weight: 700, color: PAL.warmHi, align: 'right', ...so});
-    uText(stage, '복사점이 머리 위일 때의 계산값', 1010, 1104, {size: 26, weight: 500, color: PAL.muted, align: 'right', ...so});
+    uText(stage, done ? '한 시간에' : '한 시간에 최대', 1010, 1010, {size: 28, weight: 500, color: PAL.muted, align: 'right', ...so});   // 14 는 도시의 계산값이지 최대가 아니다
+    uText(stage, done ? `약 ${N}개` : `${N}개`, 1010, 1074, {role: 'display', size: 64, weight: 700, color: PAL.warmHi, align: 'right', ...so});
+    uText(stage, '복사점이 머리 위일 때의 계산값', 1010, 1124, {size: 26, weight: 500, color: PAL.muted, align: 'right', ...so});
   });
 }
 

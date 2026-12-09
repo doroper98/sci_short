@@ -254,7 +254,7 @@ export function flightDraw(stage, cam, o = {}) {
       c.strokeStyle = g; c.lineWidth = 1.5; c.setLineDash([7, 9]); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke(); c.setLineDash([]);
     }
     c.restore();
-    const pk = PATHS[GUIDED[3]], ps = cam.proj(plus(pk.S, 45));
+    const left = GUIDED.map(k => PATHS[k]).reduce((u, v) => (cam.proj(v.S).x < cam.proj(u.S).x ? v : u)), ps = cam.proj(plus(left.S, 30));   // 다발의 맨 왼쪽 선
     if (ps.w > 2) out.sheaf = ps;
   }
   // 빛나기 전의 알갱이(무광 밝은 회색 점 — 크기는 과장)
