@@ -1,0 +1,29 @@
+{
+  "file": "quantum-jump.hdr.mp4",
+  "bytes": 10795186,
+  "sha256": "df1ac4eff7b1394262aaee1e592e5c67905da41e426022f9dc679f6516360bad",
+  "created": "2026-12-09T14:58:33+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 109.972,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 3299,
+  "lit_frames": 1976,
+  "sdr_white_code": 573,
+  "peak_code": 737,
+  "peak_nits_estimate": 1163,
+  "encode_seconds": 139.6,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
