@@ -1,0 +1,1643 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님 — 별똥별은 땅에서 소리가 들리지 않는다). make_sound.mjs 가 plan.mjs 의 같은 시계(hook·name·radiant·year)와 scenes_b.mjs 의 soundsB(history·essence·path·cross·close), scenes_c.mjs 의 soundsC(entry·parent·sparse)로 만든다 — 손으로 고치지 말 것. 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "a_h_night",
+   "at": 0.05,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.9,
+    "attack": 0.08,
+    "gain_db": -26
+   },
+   "means": "밤이 깊어지기 시작함(땅이 내려가고 자취가 쌓임) — 첫 소리"
+  },
+  {
+   "id": "a_h_bright1",
+   "at": 1.81,
+   "kind": "tick",
+   "params": {
+    "freq": 640,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "밝은 별똥별(-2.4등급)이 하늘에 나타남"
+  },
+  {
+   "id": "a_h_bright2",
+   "at": 2.216,
+   "kind": "tick",
+   "params": {
+    "freq": 640,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "밝은 별똥별(-0.3등급)이 하늘에 나타남"
+  },
+  {
+   "id": "a_h_bright3",
+   "at": 2.348,
+   "kind": "tick",
+   "params": {
+    "freq": 640,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "밝은 별똥별(-0.3등급)이 하늘에 나타남"
+  },
+  {
+   "id": "a_h_point",
+   "at": 9.085,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -28
+   },
+   "means": "자취마다 되짚은 점선이 한 점(복사점)으로 모임"
+  },
+  {
+   "id": "a_h_bright4",
+   "at": 11.618,
+   "kind": "tick",
+   "params": {
+    "freq": 640,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "밝은 별똥별(0.4등급)이 하늘에 나타남"
+  },
+  {
+   "id": "a_n_pass1",
+   "at": 13.368,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      520,
+      0
+     ],
+     [
+      0.08,
+      520,
+      0.5
+     ],
+     [
+      0.8,
+      300,
+      0.5
+     ],
+     [
+      0.85,
+      300,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "별똥별 하나가 실제 빠르기로 그어짐(0.8초)"
+  },
+  {
+   "id": "a_n_pass2",
+   "at": 15.768,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      520,
+      0
+     ],
+     [
+      0.08,
+      520,
+      0.5
+     ],
+     [
+      0.8,
+      300,
+      0.5
+     ],
+     [
+      0.85,
+      300,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "별똥별 하나가 실제 빠르기로 그어짐(0.8초)"
+  },
+  {
+   "id": "a_n_pass3",
+   "at": 18.168,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      520,
+      0
+     ],
+     [
+      0.08,
+      520,
+      0.5
+     ],
+     [
+      0.8,
+      300,
+      0.5
+     ],
+     [
+      0.85,
+      300,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "별똥별 하나가 실제 빠르기로 그어짐(0.8초)"
+  },
+  {
+   "id": "a_n_rain",
+   "at": 19.989,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -30
+   },
+   "means": "하늘이 다시 흐르고 겹친 자취가 돌아옴 — 비처럼"
+  },
+  {
+   "id": "a_n_hz1",
+   "at": 22.052,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "어원 카드의 流 칸이 밝아짐"
+  },
+  {
+   "id": "a_n_hz2",
+   "at": 22.453,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "어원 카드의 星 칸이 밝아짐"
+  },
+  {
+   "id": "a_n_hz3",
+   "at": 22.733,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "어원 카드의 雨 칸이 밝아짐"
+  },
+  {
+   "id": "b_h_go",
+   "at": 29.95,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "연표의 표식이 1862년에서 출발"
+  },
+  {
+   "id": "b_h_1983",
+   "at": 32.15,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "표식이 1983년에 닿음"
+  },
+  {
+   "id": "b_h_1983t",
+   "at": 32.17,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -29
+   },
+   "means": "121년 만에 — 1983년"
+  },
+  {
+   "id": "b_h_blink1",
+   "at": 33.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink2",
+   "at": 33.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink3",
+   "at": 34.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink4",
+   "at": 34.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink5",
+   "at": 35.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink6",
+   "at": 35.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink7",
+   "at": 36.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink8",
+   "at": 36.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink9",
+   "at": 37.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink10",
+   "at": 37.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink11",
+   "at": 38.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink12",
+   "at": 38.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink13",
+   "at": 39.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink14",
+   "at": 39.665,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_blink15",
+   "at": 40.165,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -34
+   },
+   "means": "위성 사진 A ↔ B 가 바뀜(움직인 점이 자리를 옮김)"
+  },
+  {
+   "id": "b_h_same",
+   "at": 45.673,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -27
+   },
+   "means": "파에톤의 길이 먼지의 길과 같음 — 길이 한 번 밝아짐"
+  },
+  {
+   "id": "b_e_enter",
+   "at": 48.8,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -29
+   },
+   "means": "지구가 먼지의 띠에 들어섬(불빛이 켜지기 시작)"
+  },
+  {
+   "id": "b_e_peak",
+   "at": 50.123,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -27
+   },
+   "means": "지구가 스치는 자리 — 불빛이 가장 셈"
+  },
+  {
+   "id": "b_p_lap",
+   "at": 52.941,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      70,
+      0
+     ],
+     [
+      0.3,
+      70,
+      0.6
+     ],
+     [
+      6.05,
+      70,
+      0.6
+     ],
+     [
+      6.35,
+      70,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -35
+   },
+   "means": "먼지와 파에톤이 한 바퀴 돎(빨리 감기 1초에 80일)"
+  },
+  {
+   "id": "b_p_524",
+   "at": 59.291,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "한 바퀴 524일 — 숫자가 멈춤"
+  },
+  {
+   "id": "b_p_merc",
+   "at": 60.35,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "수성의 길과 가장 가까운 점의 고리"
+  },
+  {
+   "id": "b_p_mars",
+   "at": 62.578,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "화성의 길과 먼 끝의 고리"
+  },
+  {
+   "id": "b_p_tilt",
+   "at": 66.36,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      160,
+      0
+     ],
+     [
+      0.08,
+      160,
+      0.5
+     ],
+     [
+      1.6,
+      110,
+      0.5
+     ],
+     [
+      1.65,
+      110,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "눈이 옆으로 눕는 동안(낮게 내려가는 음)"
+  },
+  {
+   "id": "b_p_node1",
+   "at": 70.591,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "면을 지나는 두 곳의 고리 하나"
+  },
+  {
+   "id": "b_p_node2",
+   "at": 70.771,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "면을 지나는 두 곳의 고리 둘"
+  },
+  {
+   "id": "b_c_pass1",
+   "at": 77.26,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -27
+   },
+   "means": "지구가 스치는 자리에 옴(2026년 12월 14일)"
+  },
+  {
+   "id": "b_c_pass2",
+   "at": 80.007,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -28
+   },
+   "means": "한 바퀴 뒤 다시 스치는 자리(2027년 12월 14일)"
+  },
+  {
+   "id": "b_c_rate1",
+   "at": 84.874,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.05,
+    "gain_db": -33
+   },
+   "means": "지구가 띠를 지나며 만나는 알갱이(곡선 값에 비례)"
+  },
+  {
+   "id": "b_c_peak",
+   "at": 85.301,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -26
+   },
+   "means": "띠의 한가운데(극대) — 한 시간에 150개"
+  },
+  {
+   "id": "b_c_rate3",
+   "at": 85.774,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.05,
+    "gain_db": -33
+   },
+   "means": "지구가 띠를 지나며 만나는 알갱이(곡선 값에 비례)"
+  },
+  {
+   "id": "c_speed",
+   "at": 90.333,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "빠르기 막대가 자라기 시작(소총 총알 · 알갱이)"
+  },
+  {
+   "id": "c_pass1",
+   "at": 90.423,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      560,
+      0
+     ],
+     [
+      0.06,
+      560,
+      0.5
+     ],
+     [
+      0.8,
+      180,
+      0.4
+     ],
+     [
+      0.86,
+      180,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -29
+   },
+   "means": "알갱이가 실제 빠르기로 104 km 아래로 들어서며 자취가 빛남(1번째 통과)"
+  },
+  {
+   "id": "c_35x",
+   "at": 92.755,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.4,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.35000000000000003,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "큰 숫자 '약 35배'"
+  },
+  {
+   "id": "c_pass2",
+   "at": 93.023,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      560,
+      0
+     ],
+     [
+      0.06,
+      560,
+      0.5
+     ],
+     [
+      0.8,
+      180,
+      0.4
+     ],
+     [
+      0.86,
+      180,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -29
+   },
+   "means": "알갱이가 실제 빠르기로 104 km 아래로 들어서며 자취가 빛남(2번째 통과)"
+  },
+  {
+   "id": "c_100",
+   "at": 96.319,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "100 km 선과 큰 숫자 '100 km'가 나타남"
+  },
+  {
+   "id": "c_glow",
+   "at": 97.869,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 4.348,
+    "attack": 2.609,
+    "gain_db": -28
+   },
+   "means": "느린 통과: 100 km 에서 빛이 세지기 시작해 약 88 km 에서 가장 밝고 80 km 에서 다 증발"
+  },
+  {
+   "id": "c_gone",
+   "at": 102.217,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "'약 80 km — 다 증발'"
+  },
+  {
+   "id": "a_r_head1",
+   "at": 104.159,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head2",
+   "at": 104.399,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head3",
+   "at": 104.639,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head4",
+   "at": 104.879,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head5",
+   "at": 105.119,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head6",
+   "at": 105.359,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head7",
+   "at": 105.599,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head8",
+   "at": 105.839,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head9",
+   "at": 106.079,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_eye",
+   "at": 106.339,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      180,
+      0
+     ],
+     [
+      0.08,
+      180,
+      0.5
+     ],
+     [
+      2.6,
+      330,
+      0.5
+     ],
+     [
+      2.65,
+      330,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -29
+   },
+   "means": "눈이 옆에서 땅 위로 옮겨 감 — 나란한 길이 한 점으로 모임"
+  },
+  {
+   "id": "a_r_point",
+   "at": 108.939,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -27
+   },
+   "means": "모든 길의 연장선이 한 점에 모임"
+  },
+  {
+   "id": "a_r_head24",
+   "at": 109.679,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head25",
+   "at": 109.919,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head26",
+   "at": 110.159,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head27",
+   "at": 110.399,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head28",
+   "at": 110.639,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head29",
+   "at": 110.879,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head30",
+   "at": 111.119,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_gem",
+   "at": 111.21,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "쌍둥이자리 선이 그어지기 시작"
+  },
+  {
+   "id": "a_r_head31",
+   "at": 111.359,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head32",
+   "at": 111.599,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head33",
+   "at": 111.839,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head34",
+   "at": 112.079,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head35",
+   "at": 112.319,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head36",
+   "at": 112.559,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head37",
+   "at": 112.799,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head38",
+   "at": 113.039,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head39",
+   "at": 113.279,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head40",
+   "at": 113.519,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head41",
+   "at": 113.759,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head42",
+   "at": 113.999,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head43",
+   "at": 114.239,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head44",
+   "at": 114.479,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head45",
+   "at": 114.719,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head46",
+   "at": 114.959,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head47",
+   "at": 115.199,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head48",
+   "at": 115.439,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head49",
+   "at": 115.679,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_r_head50",
+   "at": 115.919,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "별똥별의 머리가 실제 빠르기로 달리기 시작"
+  },
+  {
+   "id": "a_y_peak",
+   "at": 119.136,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -29
+   },
+   "means": "절정 눈금(23시)이 나타남"
+  },
+  {
+   "id": "a_y_moon",
+   "at": 119.573,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -29
+   },
+   "means": "바늘이 달넘이를 지남 — 초승달이 짐"
+  },
+  {
+   "id": "a_y_build",
+   "at": 122.19,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.8,
+    "attack": 0.08,
+    "gain_db": -31
+   },
+   "means": "한 시간치 150개가 겹쳐 그려지기 시작"
+  },
+  {
+   "id": "a_y_city",
+   "at": 126.511,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      330,
+      0
+     ],
+     [
+      0.08,
+      330,
+      0.5
+     ],
+     [
+      1.6,
+      150,
+      0.5
+     ],
+     [
+      1.65,
+      150,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -28
+   },
+   "means": "손잡이가 어두운 곳 → 도시로 — 보이는 수가 150 → 14"
+  },
+  {
+   "id": "a_y_end",
+   "at": 128.111,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -28
+   },
+   "means": "손잡이가 도시에 닿음 — 약 14개"
+  },
+  {
+   "id": "c_comet",
+   "at": 131.831,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      82,
+      0
+     ],
+     [
+      0.3,
+      82,
+      0.6
+     ],
+     [
+      4.686,
+      82,
+      0.6
+     ],
+     [
+      4.986,
+      82,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -35
+   },
+   "means": "혜성의 해 쪽 면에서 먼지가 떨어져 흘러감"
+  },
+  {
+   "id": "c_rock",
+   "at": 134.415,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "이름표 '파에톤 — 돌덩이 소행성'"
+  },
+  {
+   "id": "c_orbit",
+   "at": 136.817,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      65,
+      0
+     ],
+     [
+      0.3,
+      65,
+      0.6
+     ],
+     [
+      4.567,
+      65,
+      0.6
+     ],
+     [
+      4.867,
+      65,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.5,
+     0.2
+    ],
+    "gain_db": -35
+   },
+   "means": "궤도 무대 — 먼지와 파에톤이 1초에 80일로 돎"
+  },
+  {
+   "id": "c_col",
+   "at": 142.284,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -28
+   },
+   "means": "가설의 모형: 먼지가 파에톤 자리에 뭉침(충돌) + 고리가 퍼짐"
+  },
+  {
+   "id": "c_spread",
+   "at": 142.384,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      180,
+      0
+     ],
+     [
+      0.06,
+      180,
+      0.5
+     ],
+     [
+      2.4,
+      420,
+      0.4
+     ],
+     [
+      2.46,
+      420,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -32
+   },
+   "means": "뭉친 먼지가 길을 따라 앞뒤로 퍼져 띠가 됨"
+  },
+  {
+   "id": "c_probe",
+   "at": 147.728,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.6,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.5499999999999999,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -30
+   },
+   "means": "돋보기 안에서 탐사선이 파에톤 옆을 지나감"
+  },
+  {
+   "id": "c_thin",
+   "at": 153.627,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      440,
+      0
+     ],
+     [
+      0.06,
+      440,
+      0.5
+     ],
+     [
+      0.8,
+      160,
+      0.4
+     ],
+     [
+      0.86,
+      160,
+      0
+     ]
+    ],
+    "harmonics": [
+     1,
+     0.3
+    ],
+    "gain_db": -31
+   },
+   "means": "빽빽한 먼지 점이 사라지고 세 알갱이만 남음('실제로')"
+  },
+  {
+   "id": "c_meteor1",
+   "at": 155.323,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "남은 알갱이 1번이 100 km 선 아래에서 별똥별이 됨"
+  },
+  {
+   "id": "c_meteor2",
+   "at": 156.123,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "남은 알갱이 2번이 100 km 선 아래에서 별똥별이 됨"
+  },
+  {
+   "id": "c_meteor3",
+   "at": 156.923,
+   "kind": "tick",
+   "params": {
+    "freq": 400,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "남은 알갱이 3번이 100 km 선 아래에서 별똥별이 됨"
+  },
+  {
+   "id": "b_z_pass1",
+   "at": 160.02,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -30
+   },
+   "means": "지구가 먼지의 길을 가로지름 — 불빛이 켜짐"
+  },
+  {
+   "id": "b_z_pass2",
+   "at": 163.064,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 0.5,
+    "attack": 0.08,
+    "gain_db": -26
+   },
+   "means": "지구가 먼지의 길을 가로지름 — 불빛이 켜짐"
+  },
+  {
+   "id": "b_z_end",
+   "at": 163.114,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.35,
+    "wave": "sine",
+    "attack": 0.01,
+    "decay": 0.3,
+    "harmonics": [
+     1,
+     0.25
+    ],
+    "gain_db": -27
+   },
+   "means": "맺음 — \"가로지를\" 때 지구가 스치는 자리에서 켜지는 작은 불빛"
+  }
+ ]
+}

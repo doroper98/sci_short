@@ -1269,13 +1269,61 @@ def morning_numbers(path: Path | None = None) -> set[int]:
     return {int(o["number"]) for o in load_daily(path).get("order", [])}
 
 
-def morning_dirs(daily: dict[str, Any], finals: Path) -> list[Path]:
-    """대기열 순서대로, 만들어졌고(finals/<NN>-*) 아직 유튜브 기록이 없는 편."""
+PIN_KEY = "publish_date_kst"
+PIN_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def pinned_date(entry: dict[str, Any]) -> dt.date | None:
+    """대기열 항목의 공개일 지정(publish_date_kst: 'YYYY-MM-DD', KST 날짜). 없으면 None, 형식이 틀리면 ValueError(추측하지 않는다).
+
+    2026-12-09 사용자(95 쌍둥이자리 유성우, 극대 12월 14일 밤): "영상을 먼저 만들고, 13일 아침에 올리는걸로 하자".
+    그 전에는 '만들어 둔 편을 대기열 순서대로 다음 공개 자리에'뿐이라, 미리 만든 편의 공개일을 정할 방법이 없었다.
+    항목에 이 값을 두는 방식과 아래 morning_dirs 의 규칙은 제작 세션의 제안이다."""
+    v = entry.get(PIN_KEY)
+    if v is None:
+        return None
+    try:
+        if not isinstance(v, str) or not PIN_RE.fullmatch(v):
+            raise ValueError(v)
+        return dt.date.fromisoformat(v)
+    except ValueError:
+        raise ValueError(f"config/daily.json order {entry.get('number')} 의 {PIN_KEY} 는 'YYYY-MM-DD'(KST 날짜) 여야 합니다: "
+                         f"{v!r}") from None
+
+
+def morning_dirs(daily: dict[str, Any], finals: Path, day: dt.date | None = None) -> list[Path]:
+    """대기열 순서대로, 만들어졌고(finals/<NN>-*) 아직 유튜브 기록이 없는 편.
+
+    day = 이번 업로드가 공개될 KST 날짜. 주면 공개일 지정(pinned_date)을 따른다:
+    - 지정일이 day 보다 뒤인 편은 뺀다(그날까지 기다린다 — 뒤 순서의 편이 먼저 나간다).
+    - 지정일이 day 와 같거나 지난 편은 맨 앞에 둔다(지정일이 이른 것부터, 같으면 대기열 순). 지정일에 아직 만들어지지
+      않았으면 만들어진 뒤 첫 자리에 나간다.
+    day 가 None 이면 지정을 보지 않고 대기열 순서만 돌려준다(목록용)."""
+    dirs = episode_dirs(finals)
+    pinned: list[tuple[dt.date, int, Path]] = []
+    rest: list[Path] = []
+    for i, o in enumerate(daily.get("order", [])):
+        pin = pinned_date(o)
+        if day is not None and pin is not None and pin > day:
+            continue
+        for d in dirs:
+            if parse_dir_name(d)[0] == int(o["number"]) and read_record(d) is None:
+                if day is not None and pin is not None:
+                    pinned.append((pin, i, d))
+                else:
+                    rest.append(d)
+    return [d for _, _, d in sorted(pinned, key=lambda x: (x[0], x[1]))] + rest
+
+
+def pins_waiting(daily: dict[str, Any], finals: Path, day: dt.date) -> list[tuple[Path, dt.date]]:
+    """만들어 두었고 아직 올리지 않았지만 공개일 지정이 day 보다 뒤라 이번 자리에서 뺀 편(알림 글용)."""
+    dirs = episode_dirs(finals)
     out = []
     for o in daily.get("order", []):
-        for d in episode_dirs(finals):
-            if parse_dir_name(d)[0] == int(o["number"]) and read_record(d) is None:
-                out.append(d)
+        pin = pinned_date(o)
+        if pin is None or pin <= day:
+            continue
+        out += [(d, pin) for d in dirs if parse_dir_name(d)[0] == int(o["number"]) and read_record(d) is None]
     return out
 
 
@@ -1374,7 +1422,12 @@ def _upload_slot(cfg: Config, daily: dict[str, Any], rc: dict[str, Any], republi
             return {"ok": True, "counts": empty, "results": [], "note": WAITING_NOTE + ", ".join(waiting)}
         send = tx
         rkw["send"] = tx
-    ready = [d for d in morning_dirs(daily, finals) if d.resolve() not in exclude]
+    pub = _parse_time(publish_at) if publish_at else None
+    day = pub.astimezone(KST).date() if pub is not None else today   # 이 업로드가 공개될 KST 날짜(예약이 없으면 오늘)
+    ready = [d for d in morning_dirs(daily, finals, day) if d.resolve() not in exclude]
+    held = pins_waiting(daily, finals, day)
+    pin_note = (" · 공개일 지정으로 기다리는 편 " + ", ".join(f"{_rel(d)}({p.isoformat()})" for d, p in held)) if held else ""
+    pin_by_num = {int(o["number"]): pinned_date(o) for o in daily.get("order", [])}
     turn = ""
     pre: list[dict[str, Any]] = []
     if ready and evening:
@@ -1400,16 +1453,18 @@ def _upload_slot(cfg: Config, daily: dict[str, Any], rc: dict[str, Any], republi
             turn = (f"번갈아 올리기: {last_txt}가 다시 올리기라 오늘은 새 편 차례" if last == "republish" else
                     "번갈아 올리기: 업로드 기록이 없어 새 편부터")
     if ready:
+        pin0 = pin_by_num.get(parse_dir_name(ready[0])[0])
         res = process_episode(ready[0], cfg, dry_run=dry_run, send=send, env=env, sleep=sleep, publish_at=publish_at,
                               slot_key=slot_key)
         results = pre + [res]
         counts = {s: sum(1 for r in results if r["status"] == s) for s in empty}
         return {"ok": counts["error"] == 0, "counts": counts, "results": results, "kind": "new",
                 "note": (f"{turn} — " if turn else "") + f"새 편 {_rel(ready[0])}"
-                + (f" · 대기 {len(ready) - 1}편 더" if len(ready) > 1 else "")}
+                + (f"(공개일 지정 {pin0.isoformat()})" if pin0 else "")
+                + (f" · 대기 {len(ready) - 1}편 더" if len(ready) > 1 else "") + pin_note}
     out = republish_next(cfg, republish_path, finals, **rkw)
     out["kind"] = "republish"
-    out["note"] = "올릴 새 편이 없어 다시 올리기 대기열에서 — " + out.get("note", "한 편")
+    out["note"] = "올릴 새 편이 없어 다시 올리기 대기열에서 — " + out.get("note", "한 편") + pin_note
     return out
 
 
@@ -1505,10 +1560,14 @@ def daily_next(cfg: Config, daily_path: Path, republish_path: Path, finals: Path
     아침·저녁 모두 비공개로 돌리지 못한 옛 판을 다시 시도한다(privatize_pending). 점검·재시도가 실패해도 업로드를 막지 않는다.
     예약 공개(2026-11-13 사용자 "아침에도 예약공개로 하자"): config/daily.json scheduled_publish 가 켜져 있으면 손으로 고른
     자리도 scheduled_publish_at(daily, slot, now) 를 걸어 올리고, 기록에 slot_key(공개 시각의 KST 날짜 + 자리)를 남겨
-    뒤의 자동 실행이 같은 목표를 다시 올리지 않게 한다. 꺼져 있거나 없으면 예전처럼 예약 없이 비공개로만."""
+    뒤의 자동 실행이 같은 목표를 다시 올리지 않게 한다. 꺼져 있거나 없으면 예전처럼 예약 없이 비공개로만.
+    공개일 지정(2026-12-09 사용자 "영상을 먼저 만들고, 13일 아침에 올리는걸로 하자"): 대기열 항목의 publish_date_kst 가
+    그 업로드의 공개일(KST)보다 뒤면 그 편은 건너뛰고, 그날이 되면(또는 지났으면) 대기열 순서보다 먼저 올린다(morning_dirs)."""
     if slot not in ("auto", "morning", "evening"):
         raise ValueError(f"slot 은 auto·morning·evening 중 하나입니다: {slot!r}")
     daily = load_daily(daily_path)
+    for o in daily.get("order", []):
+        pinned_date(o)                          # 공개일 지정의 형식이 틀리면 ValueError — 아무것도 하기 전에 멈춘다
     now = _aware(now or _utcnow())
     if slot == "auto":
         if schedule_settings(daily) is not None:   # 형식 오류면 ValueError — 아무것도 하기 전에 멈춘다
