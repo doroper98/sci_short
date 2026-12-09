@@ -2391,6 +2391,123 @@ class AutoSlotTest(unittest.TestCase):
                           dry_run=True, slot="noon")
 
 
+SCHED_0700 = {"enabled": True, "morning_kst": "07:00", "min_lead_min": 15, "late_grace_hours": 4}
+
+
+@mock.patch.object(yu, "probe_video", lambda p: dict(PROBE_OK))
+class PinnedDateTest(unittest.TestCase):
+    """공개일 지정(config/daily.json order 항목의 publish_date_kst). 2026-12-09 사용자(95 쌍둥이자리 유성우):
+    "영상을 먼저 만들고, 13일 아침에 올리는걸로 하자" — 미리 만든 편을 그날까지 기다렸다가 그날 자리에 먼저 올린다."""
+
+    def _setup(self, root: Path, order: list[dict], made: list[int]) -> tuple[dict[int, Path], Path]:
+        eps = {n: _episode(root, name=f"{n}-e{n}", slug=f"e{n}") for n in made}
+        daily = root / "daily.json"
+        daily.write_text(json.dumps({"hold_if_private_within_days": 0, "evening": {"enabled": False},
+                                     "scheduled_publish": SCHED_0700, "order": order}, ensure_ascii=False), encoding="utf-8")
+        return eps, daily
+
+    def _run(self, daily: Path, root: Path, now: dt.datetime, api: FakeApi, *, dry_run: bool = False) -> dict:
+        with mock.patch.object(yu, "_utcnow", lambda: now):
+            return yu.daily_next(_cfg(channel_id="UC1"), daily, root / "none.json", root, today=now.astimezone(yu.KST).date(),
+                                 dry_run=dry_run, send=api, env=ENV, sleep=lambda s: None, slot="auto", now=now)
+
+    def test_pinned_date_parse(self) -> None:
+        self.assertIsNone(yu.pinned_date({"number": 95}))
+        self.assertEqual(yu.pinned_date({"number": 95, "publish_date_kst": "2026-12-13"}), dt.date(2026, 12, 13))
+        for bad in ("2026-12-9", "12-13", "2026-13-01", "13일", 20261213, "", True):
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                yu.pinned_date({"number": 95, "publish_date_kst": bad})
+
+    def test_morning_dirs_follows_pin_only_when_day_given(self) -> None:
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            order = [{"number": 63}, {"number": 83}, {"number": 95, "publish_date_kst": "2026-12-13"}, {"number": 59},
+                     {"number": 60, "publish_date_kst": "2026-12-12"}]
+            eps, daily = self._setup(root, order, [63, 95, 59, 60])              # 83 은 아직 만들지 않음
+            dj = json.loads(daily.read_text(encoding="utf-8"))
+            self.assertEqual(yu.morning_dirs(dj, root), [eps[63], eps[95], eps[59], eps[60]])           # 날짜 없이: 순서만
+            self.assertEqual(yu.morning_dirs(dj, root, dt.date(2026, 12, 11)), [eps[63], eps[59]])      # 지정일 전: 뺀다
+            self.assertEqual(yu.morning_dirs(dj, root, dt.date(2026, 12, 12)), [eps[60], eps[63], eps[59]])
+            self.assertEqual(yu.morning_dirs(dj, root, dt.date(2026, 12, 13)), [eps[60], eps[95], eps[63], eps[59]])  # 이른 지정일부터
+            self.assertEqual(yu.morning_dirs(dj, root, dt.date(2026, 12, 20)), [eps[60], eps[95], eps[63], eps[59]])  # 지난 지정일도 먼저
+            self.assertEqual(yu.pins_waiting(dj, root, dt.date(2026, 12, 11)),
+                             [(eps[95], dt.date(2026, 12, 13)), (eps[60], dt.date(2026, 12, 12))])
+            self.assertEqual(yu.pins_waiting(dj, root, dt.date(2026, 12, 13)), [])
+
+    def test_auto_run_waits_then_uploads_on_pinned_day(self) -> None:
+        api = InsertLogApi()
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            order = [{"number": 83}, {"number": 95, "publish_date_kst": "2026-12-13"}, {"number": 59}]
+            eps, daily = self._setup(root, order, [95, 59])                      # 대기열 앞의 83 은 아직 없음
+            out = self._run(daily, root, _kst(2026, 12, 11, 12, 0), api)          # 12-12 07:00 목표
+            self.assertEqual([(s["key"], s["status"]) for s in out["slots"]], [("2026-12-12-morning", "uploaded")])
+            self.assertEqual([r["dir"] for r in out["results"]], [yu._rel(eps[59])])   # 95 는 기다리고 뒤의 59 가 나간다
+            self.assertIn(f"공개일 지정으로 기다리는 편 {yu._rel(eps[95])}(2026-12-13)", out["note"])
+            self.assertIsNone(yu.read_record(eps[95]))
+            out = self._run(daily, root, _kst(2026, 12, 12, 12, 0), api)          # 12-13 07:00 목표
+            self.assertEqual([(s["key"], s["status"]) for s in out["slots"]], [("2026-12-13-morning", "uploaded")])
+            self.assertEqual([r["dir"] for r in out["results"]], [yu._rel(eps[95])])
+            self.assertIn("(공개일 지정 2026-12-13)", out["note"])
+            rec = yu.read_record(eps[95])
+            self.assertEqual((rec.slot_key, rec.publish_at), ("2026-12-13-morning", "2026-12-12T22:00:00Z"))   # 12-13 07:00 KST
+            self.assertEqual([b["status"]["publishAt"] for b in api.inserts], ["2026-12-11T22:00:00Z", "2026-12-12T22:00:00Z"])
+            for b in api.inserts:
+                self.assertEqual(b["status"]["privacyStatus"], "private")
+
+    def test_pinned_goes_before_queue_order_on_its_day(self) -> None:
+        api = InsertLogApi()
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            order = [{"number": 83}, {"number": 59}, {"number": 95, "publish_date_kst": "2026-12-13"}]
+            eps, daily = self._setup(root, order, [83, 59, 95])
+            out = self._run(daily, root, _kst(2026, 12, 12, 20, 0), api)          # 12-13 07:00 목표 — 앞 순서 83·59 가 있어도 95
+            self.assertEqual([r["dir"] for r in out["results"]], [yu._rel(eps[95])])
+            self.assertEqual(yu.read_record(eps[95]).slot_key, "2026-12-13-morning")
+            out = self._run(daily, root, _kst(2026, 12, 13, 12, 0), api)          # 다음 날 목표는 다시 대기열 순서
+            self.assertEqual([r["dir"] for r in out["results"]], [yu._rel(eps[83])])
+
+    def test_late_run_on_pinned_day_still_uploads_pinned_first(self) -> None:
+        api = InsertLogApi()
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            order = [{"number": 83}, {"number": 95, "publish_date_kst": "2026-12-13"}]
+            eps, daily = self._setup(root, order, [83, 95])
+            out = self._run(daily, root, _kst(2026, 12, 13, 9, 0), api)           # 12-13 목표를 놓친 실행(유예 4시간 안)
+            self.assertEqual([(r["dir"], r["slot_key"]) for r in out["results"]],
+                             [(yu._rel(eps[95]), "2026-12-13-morning"), (yu._rel(eps[83]), "2026-12-14-morning")])
+            self.assertEqual([b["status"]["publishAt"] for b in api.inserts],
+                             ["2026-12-13T00:15:00Z", "2026-12-13T22:00:00Z"])  # 09:15 KST(늦음) · 다음 날 07:00
+
+    def test_dry_run_shows_the_pinned_choice_and_uploads_nothing(self) -> None:
+        api = InsertLogApi()
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            eps, daily = self._setup(root, [{"number": 59}, {"number": 95, "publish_date_kst": "2026-12-13"}], [59, 95])
+            out = self._run(daily, root, _kst(2026, 12, 12, 12, 0), api, dry_run=True)
+            self.assertEqual([(r["dir"], r["status"]) for r in out["results"]], [(yu._rel(eps[95]), "dry-run")])
+            self.assertEqual(api.uploads, 0)
+
+    def test_bad_pin_stops_before_anything(self) -> None:
+        api = InsertLogApi()
+        with tempfile.TemporaryDirectory(dir=yu.REPO) as d:
+            root = Path(d)
+            eps, daily = self._setup(root, [{"number": 59}, {"number": 95, "publish_date_kst": "12월 13일"}], [59, 95])
+            with self.assertRaises(ValueError):
+                self._run(daily, root, _kst(2026, 12, 11, 12, 0), api)
+            self.assertEqual(api.calls, [])
+            self.assertIsNone(yu.read_record(eps[59]))
+
+    def test_repo_pin_for_geminids(self) -> None:
+        """저장소 설정: 95 쌍둥이자리 유성우는 2026-12-13 공개로 지정돼 있고 사용자 말이 함께 적혀 있다."""
+        order = yu.load_daily()["order"]
+        for o in order:
+            yu.pinned_date(o)                                                    # 형식이 틀린 지정이 없다
+        e95 = [o for o in order if o["number"] == 95][0]
+        self.assertEqual(yu.pinned_date(e95), dt.date(2026, 12, 13))
+        self.assertIn("영상을 먼저 만들고, 13일 아침에 올리는걸로 하자", e95["_why"])
+
+
 @mock.patch.object(yu, "probe_video", lambda p: dict(PROBE_OK))
 class SweepScheduledTest(unittest.TestCase):
     """예약 공개한 판은 48시간 점검을 예약 시각(publish_at)부터 잰다 — publishedAt 모호함 우회(watching)를 쓰지 않는다."""
