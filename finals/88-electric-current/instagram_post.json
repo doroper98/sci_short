@@ -1,0 +1,28 @@
+{
+ "media_id": "18031251956863563",
+ "permalink": "https://www.instagram.com/reel/Dgvid3KBOJP/",
+ "posted_at": "2026-12-09T21:25:44+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "electric-current.mp4",
+ "video_bytes": 43130809,
+ "video_md5": "1dcd3be5a9ca44b934115b152f127ee3",
+ "caption_chars": 509,
+ "hashtags": [
+  "#전류",
+  "#전자",
+  "#전기",
+  "#물리",
+  "#과학"
+ ],
+ "container_id": "17991270269923112",
+ "shortcode": "Dgvid3KBOJP",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 88,
+ "slug": "electric-current",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
