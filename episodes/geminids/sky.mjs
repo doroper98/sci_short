@@ -156,22 +156,28 @@ export function gemini(stage, cam, q, a = 1) {
 const HR = 48 * M.D2R;
 export const RHAT = [Math.cos(HR), 0, Math.sin(HR)];
 export const PATH_KM = 20 / Math.sin(HR);   // 100 km → 80 km 까지의 길(26.9 km)
+// 길의 시작점: PLAN 은 중심 (70, 0)·반지름 170 km 였으나, 그 원은 땅 위의 눈에서 하늘의 대부분(복사점에서 50° 넘게)을 덮어
+// q = 1 에서 화면 안에 남는 길이 40개 가운데 9개뿐이었다. 중심 (110, 0)·반지름 90 km 로 줄이면 36개가 화면 안에 남는다(나란함·고도는 그대로).
+export const DISK = {x: 110, r: 90};
 export const PATHS = Array.from({length: 40}, (_, k) => {
-  const rr = 170 * Math.sqrt(M.rnd(k, 41)), th = 2 * Math.PI * M.rnd(k, 42);
-  const S = [70 + rr * Math.cos(th), rr * Math.sin(th), 100];
+  const rr = DISK.r * Math.sqrt(M.rnd(k, 41)), th = 2 * Math.PI * M.rnd(k, 42);
+  const S = [DISK.x + rr * Math.cos(th), rr * Math.sin(th), 100];
   return {k, S, E: S.map((v, i) => v - PATH_KM * RHAT[i]), br: 0.55 + 0.45 * M.rnd(k, 43)};
 });
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const nrm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
 const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const L0 = [0, 1, 0], L1 = RHAT, C0 = [30, -3000, 60], C1 = [0, 0, 0];
+const FOCUS = [DISK.x, 0, 90], L0 = [0, 1, 0], L1 = RHAT, C0 = [90, -3000, 55], C1 = [0, 0, 0], F0 = 12000;   // 옆 눈: 약 4 px/km(PLAN 의 (30, −3000, 60)·6400 은 2 px/km 라 무대가 비었다 — 제작 세션 검토 2026-12-09)
 /** 바늘구멍 눈(q 0..1, 부르는 쪽이 easeInOut 한 값). proj(P) → {x, y, w}(w = 보는 방향 깊이, km). */
 export function flight(q) {
   q = clamp(q);
-  const C = C0.map((v, i) => lerp(v, C1[i], q)), L = nrm(L0.map((v, i) => lerp(v, L1[i], q)));
+  // PLAN 의 L = normalize(lerp(L0, L1, q)) 는 눈이 아직 멀리 있을 때 먼저 돌아가 길들이 화면 밖으로 나갔다(q 0.2~0.6, 정지화면으로 확인).
+  // 그래서 사이에서는 길 무리의 가운데 FOCUS 를 겨누고(눈은 먼저 다가가고: C 는 1 − (1 − q)²), 양 끝(q = 0 → L0·C0, q = 1 → r̂·O)은 PLAN 그대로 둔다.
+  const e = 1 - (1 - q) * (1 - q), C = C0.map((v, i) => lerp(v, C1[i], e)), toF = nrm(sub(FOCUS, C)), b0 = smooth(q / 0.15), b1 = smooth((q - 0.85) / 0.15);
+  const L = nrm(L0.map((v, i) => lerp(lerp(v, toF[i], b0), L1[i], b1)));
   const z = [0, 0, 1], Up = nrm(z.map((v, i) => v - dot(z, L) * L[i])), R = crs(L, Up);
-  const f = Math.exp(lerp(Math.log(6400), Math.log(1000), q)), cx = 540, cy = 860;
+  const f = Math.exp(lerp(Math.log(F0), Math.log(1000), q)), cx = 540, cy = 860;
   const proj = P => { const d = sub(P, C), w = dot(d, L); return {x: cx + f * dot(d, R) / w, y: cy - f * dot(d, Up) / w, w}; };
   return {q, C, L, Up, R, f, cx, cy, proj};
 }
@@ -190,13 +196,35 @@ const pointOn = (p, s) => p.S.map((v, i) => lerp(v, p.E[i], s));
  *   side      옆에서 본 것들(땅·보는 사람·높이 선)의 알파 0..1(무광)
  *   trailA    겹친 자취의 알파(lit, 기본 0.55)
  *   heads     [{k, s}] 달리는 머리 — 길 k 위의 진행 s 0..1(실제 빠르기)
- *   back      시작점 → 가운데 점선이 그어진 정도 0..1(무광) + 가운데 고리
+ *   back      시작점 → 가운데 점선이 그어진 정도 0..1(무광), backA 그 점선의 알파 배율(기본 1)
  * 돌려주는 값: {ground: 땅 위 보는 사람의 화면 자리, sample: 이름표용 길 하나의 가운데 자리}
  */
+export const GUIDE_KM = 320;                                  // 들어오는 길의 안내선: S − … S + 320 r̂(무광 점선)
+export const GUIDED = PATHS.filter((_, i) => i % 2 === 0).map(p => p.k);   // 안내선을 그리는 길(둘에 하나, 20개)
+export const DUST_KM = 110;                                   // 옆 눈에서 보이는 알갱이의 길(S 위 110 km → S, 실제 빠르기 3.1 s)
+/** q = 1 에서 화면 안에 시작점이 있는 길 가운데 복사점 둘레에 고르게 퍼진 14개(되짚은 점선용). */
+export const BACK_PATHS = (() => {
+  const cam = flight(1), cand = [];
+  for (const p of PATHS) { const a = cam.proj(p.S); if (a.w > 2 && a.x > 80 && a.x < 1000 && a.y > 460 && a.y < 1220 && Math.hypot(a.x - 540, a.y - 860) > 60) cand.push({k: p.k, ang: Math.atan2(a.y - 860, a.x - 540)}); }
+  cand.sort((u, v) => u.ang - v.ang);
+  const n = Math.min(14, cand.length);
+  return new Set(Array.from({length: n}, (_, i) => cand[Math.floor(i * cand.length / n)].k));
+})();
+const plus = (P, km) => P.map((v, i) => v + km * RHAT[i]);
+/**
+ * radiant 의 3D 그림. o:
+ *   side      옆에서 본 것들(땅·보는 사람·높이 선·알갱이 점)의 알파 0..1(무광)
+ *   guideA    들어오는 길 안내선의 알파 배율(무광, 기본 1)
+ *   trailA    겹친 자취(한 시간치)의 알파(lit, 기본 0 — 겹쳐 그린 것을 보일 때만)
+ *   heads     [{k, s}] 달리는 머리 — 길 k 위의 진행 s 0..1(실제 빠르기)
+ *   dust      [{k, s}] 빛나기 전의 알갱이(무광 점) — S + DUST_KM r̂ 에서 S 까지의 진행 s 0..1
+ *   back      시작점 → 가운데 점선이 그어진 정도 0..1(무광, BACK_PATHS 14개), backA 그 점선의 알파 배율(기본 1)
+ * 돌려주는 값: {ground, sheaf(안내선 다발 위 한 점)}
+ */
 export function flightDraw(stage, cam, o = {}) {
-  const c = stage.ctx, side = o.side ?? 0, trailA = o.trailA ?? 0.55, back = o.back ?? 0;
+  const c = stage.ctx, side = o.side ?? 0, trailA = o.trailA ?? 0, back = o.back ?? 0, guideA = o.guideA ?? 1;
   const out = {};
-  // 옆에서 본 것들(무광): 땅(z = 0, x −260~300 의 띠), 보는 사람, 높이 선 80·100 km
+  // 옆에서 본 것들(무광): 땅(z = 0 의 띠), 보는 사람, 높이 선 80·100 km
   if (side > 0.01) withAlpha(c, side, () => {
     const g0 = projSeg(cam, [-260, 0, 0], [300, 0, 0]), g1 = projSeg(cam, [-260, 0, -14], [300, 0, -14]);
     if (g0 && g1) {
@@ -215,13 +243,29 @@ export function flightDraw(stage, cam, o = {}) {
       if (s) line(c, [[s[0].x, s[0].y], [s[1].x, s[1].y]], rgba(PAL.line, 0.45), 2, {dash: [8, 10]});
     }
   });
+  // 들어오는 길의 안내선(무광 점선, 먼 쪽으로 갈수록 흐려짐). 머리글 띠를 긋지 않게 y 430 아래만.
+  if (guideA > 0.01) {
+    c.save(); c.beginPath(); c.rect(0, 430, W, 1240 - 430); c.clip();
+    for (const k of GUIDED) {
+      const p = PATHS[k], sg = projSeg(cam, plus(p.S, GUIDE_KM), p.S, 2); if (!sg) continue;
+      const [A, B] = sg; if (!isFinite(A.x + A.y + B.x + B.y)) continue;
+      const g = c.createLinearGradient(A.x, A.y, B.x, B.y);
+      g.addColorStop(0, rgba(PAL.line, 0)); g.addColorStop(1, rgba(PAL.line, 0.28 * guideA));
+      c.strokeStyle = g; c.lineWidth = 1.5; c.setLineDash([7, 9]); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke(); c.setLineDash([]);
+    }
+    c.restore();
+    const pk = PATHS[GUIDED[3]], ps = cam.proj(plus(pk.S, 45));
+    if (ps.w > 2) out.sheaf = ps;
+  }
+  // 빛나기 전의 알갱이(무광 밝은 회색 점 — 크기는 과장)
+  if (side > 0.01 && o.dust) withAlpha(c, side, () => {
+    for (const d of o.dust) { const p = PATHS[d.k], P = cam.proj(plus(p.S, DUST_KM * (1 - clamp(d.s)))); if (P.w > 2 && P.y > 430) circle(c, P.x, P.y, 3.5, PAL.dust); }
+  });
   // 겹친 자취(lit) + 달리는 머리(lit)
   const segs = PATHS.map(p => projSeg(cam, p.S, p.E));
-  const mid = segs[7] || segs.find(Boolean);
-  if (mid) out.sample = {x: (mid[0].x + mid[1].x) / 2, y: (mid[0].y + mid[1].y) / 2};
-  const lw = lerp(4, 6, cam.q);
+  const lw = lerp(5, 6, cam.q);
   lit(stage, c2 => {
-    PATHS.forEach((p, i) => { const s = segs[i]; if (s) meteorTrail(c2, s[0].x, s[0].y, s[1].x, s[1].y, lw, trailA * p.br); });
+    if (trailA > 0.01) PATHS.forEach((p, i) => { const s = segs[i]; if (s) meteorTrail(c2, s[0].x, s[0].y, s[1].x, s[1].y, lw, trailA * p.br); });
     for (const h of o.heads || []) {
       const p = PATHS[h.k % PATHS.length], s1 = clamp(h.s), s0 = clamp(h.s - 0.35);
       const sg = projSeg(cam, pointOn(p, s0), pointOn(p, s1)); if (!sg) continue;
@@ -229,13 +273,27 @@ export function flightDraw(stage, cam, o = {}) {
       c2.save(); c2.beginPath(); c2.arc(sg[1].x, sg[1].y, lw * 0.6, 0, 6.2832); c2.fillStyle = CORE(PAL.warm); c2.fill(); c2.restore();
     }
   });
-  // 되짚은 선(무광 점선): 각 자취의 시작점에서 가운데로 + 가운데 고리
-  if (back > 0.01) withAlpha(c, 0.5 * smooth(back / 0.2), () => {
-    segs.forEach(s => {
-      if (!s) return;
+  // 되짚은 선(무광 점선): 고른 14개 자취의 시작점에서 가운데로
+  const ba = (o.backA ?? 1) * 0.45 * smooth(back / 0.2);
+  if (back > 0.01 && ba > 0.01) withAlpha(c, ba, () => {
+    segs.forEach((s, i) => {
+      if (!s || !BACK_PATHS.has(i)) return;
       const x1 = lerp(s[0].x, cam.cx, back), y1 = lerp(s[0].y, cam.cy, back);
-      line(c, [[s[0].x, s[0].y], [x1, y1]], PAL.line, 2, {dash: [6, 8]});
+      line(c, [[s[0].x, s[0].y], [x1, y1]], PAL.line, 1.5, {dash: [6, 8]});
     });
   });
   return out;
+}
+
+/** 가장자리가 0 으로 사라지는 어두운 판(글 뒤 — 사각형 경계가 보이지 않게). 가로·세로 smoothstep 의 곱. 빛 지도도 끈다. */
+export function softPlate(stage, x0, y0, x1, y1, a = 0.72, ex = 110, ey = 40) {   // ex·ey = 가장자리에서 0 → a 로 짙어지는 폭(px)
+  if (a <= 0.01) return;
+  const c = stage.ctx, w = x1 - x0, h = y1 - y0, step = 2;
+  const fy = y => smooth(Math.min(y - y0, y1 - y) / ey);
+  const g = c.createLinearGradient(x0, 0, x1, 0);
+  for (let i = 0; i <= 16; i++) { const x = x0 + w * i / 16; g.addColorStop(i / 16, `rgba(12,12,14,${smooth(Math.min(x - x0, x1 - x) / ex).toFixed(4)})`); }
+  c.save(); c.fillStyle = g;
+  for (let y = y0; y < y1; y += step) { const k = a * fy(y + step / 2); if (k <= 0.003) continue; c.globalAlpha = k; c.fillRect(x0, y, w, step); }
+  c.restore();
+  unlitRect(stage, x0, y0, w, h, 1);
 }

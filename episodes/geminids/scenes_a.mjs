@@ -201,11 +201,15 @@ function railInset(stage, a) {   // 비유: 한 점으로 모이는 곧은 기�
   unlitRect(stage, 62, 1030, 236, 200, a);
   withAlpha(c, a, () => {
     rect(c, 64, 1032, 232, 196, 14, 'rgba(12,12,15,0.72)');
+    const top = 0.8, ty = lerp(by, vy, top);                        // 기찻길은 소실점의 80% 까지 — 그 너머는 한 점으로 모인다
+    line(c, [[64, vy], [296, vy]], rgba(PAL.muted, 0.35), 1.5);   // 지평선
     for (let i = 0; i < 8; i++) {   // 침목: 멀수록 좁고 촘촘하다(원근)
-      const z = 1 / (1 + i * 0.55), y = vy + (by - vy) * z, hw = (br - bl) / 2 * z * 1.18;
+      const z = 1 / (1 + i * 0.5), y = vy + (by - vy) * z; if (y < ty) continue;
+      const hw = (br - bl) / 2 * z * 1.15;
       line(c, [[vx - hw, y], [vx + hw, y]], rgba(PAL.muted, 0.9), Math.max(1.5, 5 * z), {cap: 'butt'});
     }
-    line(c, [[bl, by], [vx - 2, vy]], PAL.line, 3); line(c, [[br, by], [vx + 2, vy]], PAL.line, 3);
+    line(c, [[bl, by], [lerp(bl, vx, top), ty]], PAL.line, 3); line(c, [[br, by], [lerp(br, vx, top), ty]], PAL.line, 3);
+    line(c, [[lerp(bl, vx, top), ty], [vx, vy]], rgba(PAL.line, 0.5), 1.5, {dash: [3, 4]}); line(c, [[lerp(br, vx, top), ty], [vx, vy]], rgba(PAL.line, 0.5), 1.5, {dash: [3, 4]});
     uText(stage, '비유: 곧은 기찻길', 180, 1214, {size: 26, weight: 500, color: PAL.muted, align: 'center', ...so});
   });
 }
@@ -220,12 +224,12 @@ function radiant(stage, t, p, ctx) {
   const heads = [];
   const j1 = Math.floor((t - R.headT0) / R.HEAD_GAP);
   for (let j = Math.max(0, j1 - 4); j <= j1; j++) { const s = (t - (R.headT0 + j * R.HEAD_GAP)) / R.HEAD_DUR; if (s >= 0 && s <= 1) heads.push({k: (j * 17) % 40, s}); }
-  const side = (1 - smooth(q / 0.5)) * a, back = q >= 1 ? clamp((t - E.qEnd) / 0.5) : 0;
-  const out = withA(c, a, () => flightDraw(stage, cam3, {side, trailA: 0.55, heads, back}));
+  const side = (1 - smooth(q / 0.35)) * a, back = q >= 1 ? clamp((t - E.qEnd) / 0.5) : 0;
+  const out = withA(c, a, () => flightDraw(stage, cam3, {side, trailA: 0.55, heads, back, backA: lerp(1, 0.4, smooth((t - E.gem) / 0.8))}));
   // 옆에서 본 것들의 글(무광): 보는 사람, 높이 선
   if (side > 0.01) {
     if (out.ground) uText(stage, '보는 사람', out.ground.x, out.ground.y + 44, {size: 26, weight: 500, color: PAL.muted, align: 'center', alpha: side, ...so});
-    for (const z of [80, 100]) { const pz = cam3.proj([0, 0, z]); uText(stage, `${z} km`, 66, pz.y + 9 + (z === 80 ? 8 : -4), {size: 26, weight: 500, color: PAL.muted, alpha: side, ...so}); }
+    for (const z of [80, 100]) { const pz = cam3.proj([0, 0, z]); uText(stage, `${z} km`, 66, pz.y - 10, {size: 26, weight: 500, color: PAL.muted, alpha: side, ...so}); }
   }
   // 가운데 고리(되짚은 선이 모이는 곳)
   if (back > 0.01) ringM(c, cam3.cx, cam3.cy, 18, PAL.line, 3, 0.85 * smooth(back) * fadeOut(t, E.gem, 0.6));
@@ -260,7 +264,7 @@ const GA = {x0: 200, x1: 880, y: 1165};                    // 하늘 밝기 손�
 function crescent(c, x, y, r, a) {   // 무광 초승달(밝은 부분 약 25% — 오른쪽이 밝다)
   withAlpha(c, a, () => {
     c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.clip();
-    circle(c, x, y, r, '#2A2A30'); circle(c, x + r * 0.42, y, r * 0.99, PAL.ink); circle(c, x - r * 0.0, y, r * 0.94, '#2A2A30');
+    circle(c, x, y, r, PAL.ink); circle(c, x - r * 0.4, y, r, '#2A2A30');   // 왼쪽으로 0.4r 비킨 그늘 원 → 밝은 부분 약 25%
     c.restore();
     c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.strokeStyle = rgba(PAL.muted, 0.6); c.lineWidth = 1.5; c.stroke();
   });
@@ -330,7 +334,7 @@ function nightBar(stage, t, E, kst, a) {
     });
     // 초승달: 바늘이 달넘이를 지나면 아래로 내려가며 사라진다
     const mq = smooth((t - E.moonset) / 0.8);
-    crescent(c, (NB.x0 + xm) / 2, 1134 + 22 * mq, 12, 1 - mq);
+    crescent(c, (NB.x0 + xm) / 2, 1134 + 22 * mq, 13, 1 - mq);
     const ml = fadeIn(t, E.moonset, 0.4);
     if (ml > 0.01) uText(stage, '달이 짐 — 밤 10시쯤', xm - 6, 1104, {size: 26, weight: 700, color: PAL.coolHi, align: 'right', alpha: ml, ...so});
     // 절정 눈금(23시)

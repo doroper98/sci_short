@@ -2,7 +2,7 @@
 // plan(tl) 은 순수 함수다(같은 타임라인 → 같은 계획). scenes_a.mjs 와 make_sound.mjs 가 이것만 읽는다 — 화면과 소리가 같은 값.
 // 시각은 숫자로 박지 않고 문장·낱말 시각(tts 표기)에서 계산한다. 낱말을 못 찾으면 문장 안의 비율로 대신하고 경고를 한 번 남긴다.
 import * as M from './model.mjs';
-import {ALL_TRAILS, keptAt, kstJ, PATH_KM} from './sky.mjs';
+import {ALL_TRAILS, keptAt, kstJ, PATH_KM, DUST_KM} from './sky.mjs';
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, q) => a + (b - a) * q;
@@ -67,7 +67,7 @@ export function plan(tl) {
     P.scenes.radiant = {id: 'radiant', t0: s.start, t1: s.end,
       ev: {parallel: w('s16', '나란히', 0.1), far, qEnd, rail: w('s16', '기찻길처럼', 0.45), point: Math.max(w('s16', '한 점에서', 0.6), qEnd),
         s16end: s16.end, s17: s17.start, gem: w('s17', '쌍둥이자리에', 0.1), name: w('s17', '이름이', 0.6)},
-      headT0: s.start + 0.35, HEAD_GAP: 0.25, HEAD_DUR: PATH_KM / M.ENTRY.speed}   // 26.9 km ÷ 35 km/s = 0.77 s(실제 빠르기);
+      headT0: s.start + 0.35, HEAD_GAP: 0.24, HEAD_DUR: PATH_KM / M.ENTRY.speed, DUST_DUR: DUST_KM / M.ENTRY.speed};   // 머리 26.9 km ÷ 35 km/s = 0.77 s, 그 앞의 알갱이 110 km ÷ 35 km/s = 3.1 s(실제 빠르기). 안내선 20개를 0.24 s 씩 돌아가며(한 길에 4.8 s 마다)
   }
   // ---- year (s18~s19): 12월 14일 19:00 → 23:00(1초에 1시간), 달이 짐, 절정 → 한 시간치 150개 → 도시의 하늘
   {

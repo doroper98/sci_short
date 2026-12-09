@@ -56,7 +56,7 @@ export function sched(tl) {
   const p = {start: sc('path').start, end: sc('path').end, s09: S('s09'), s10: S('s10'), s11: S('s11')};
   p.J0 = 2461285.6164 - M.PHAETHON.period / 2;                                         // 파에톤이 먼 끝에 있는 날
   p.J = t => p.J0 + 80 * (t - p.start);                                                // 1초 = 80일
-  p.lapDone = p.start + M.PHAETHON.period / 80;                                        // 한 바퀴(524일)를 다 돈 때 — 숫자가 멈춤
+  p.lapDone = p.start + 524 / 80;                                                      // 한 바퀴(523.7일 → 524일)를 다 돈 때 — 숫자가 멈춤(6.55초)
   p.band = w('s09', '띠처럼', 0.3);
   p.merc = w('s10', '수성보다', 0.3); p.mars = w('s10', '화성', 0.3);
   p.tilt0 = p.s11.start + 0.2; p.tilt1 = p.tilt0 + 1.6;
@@ -79,7 +79,7 @@ export function sched(tl) {
   z.tx = w('s24', '가로지를', 0.6);
   z.J = t => M.PEAK_JD + 120 * (t - z.tx);                                              // 1초 = 120일
   z.passes = [];
-  for (let k = -3; k <= 1; k++) { const tt = z.tx + k * YEAR_D / 120; if (tt > z.start - 0.2 && tt < z.end + 0.2) z.passes.push(tt); }
+  for (let k = -3; k <= 1; k++) { const tt = z.tx + k * YEAR_D / 120; if (tt > z.start - 0.2 && tt < z.end - 0.4) z.passes.push(tt); }
   const R = {h, e, p, c, z};
   CACHE.set(tl, R);
   return R;
@@ -106,7 +106,7 @@ function btag(stage, s, ax, ay, lx, ly, a, o = {}) {
   if (a <= 0.01) return;
   const c = stage.ctx, size = o.size || 30, al = o.align || (lx >= ax ? 'left' : 'right'), col = o.color || PAL.ink, ss = Math.max(26, size - 5);
   const wd = Math.max(stage.measure(s, {size, weight: 700}), o.sub ? stage.measure(o.sub, {size: ss, weight: 500}) : 0) + 24;
-  const x0 = al === 'left' ? lx - 12 : al === 'right' ? lx - wd + 12 : lx - wd / 2, y0 = ly - size * 0.95, hh = o.sub ? size * 1.15 + ss * 1.45 : size * 1.4;
+  const x0 = al === 'left' ? lx - 12 : al === 'right' ? lx - wd + 12 : lx - wd / 2, y0 = ly - size * 0.75, hh = o.sub ? size * 1.9 + ss * 0.75 : size * 1.5;   // 글자 y 는 가운데(stage.text 의 baseline 'middle')
   const cx = x0 + wd / 2, cy = y0 + hh / 2;
   // 지시선: 대상 → 판 가장자리
   let ex = cx, ey = cy; {
@@ -121,6 +121,14 @@ function btag(stage, s, ax, ay, lx, ly, a, o = {}) {
     uText(stage, s, tx, ly, {size, weight: 700, color: col, align: al, ...so});
     if (o.sub) uText(stage, o.sub, tx, ly + size * 1.15, {size: ss, weight: 500, color: PAL.muted, align: al, ...so});
   });
+}
+/** 바탕 판 위의 글자(먼지 점 위에서도 읽히게). y = 글자 가운데. */
+function plateText(stage, s, x, y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= 0.01) return;
+  const size = o.size || 30, al = o.align || 'center', wd = stage.measure(s, {size, weight: o.weight || 700}) + 24;
+  const x0 = al === 'left' ? x - 12 : al === 'right' ? x - wd + 12 : x - wd / 2;
+  withAlpha(stage.ctx, a, () => rect(stage.ctx, x0, y - size * 0.72, wd, size * 1.44, 10, 'rgba(14,14,17,0.8)'));
+  uText(stage, s, x, y, {size, weight: o.weight || 700, color: o.color || PAL.ink, align: al, alpha: a, ...so});
 }
 /** 무광 세모 바늘(아래를 가리킴). (x, y) = 끝. */
 function needle(c, x, y, col = PAL.ink, s = 14) {
@@ -210,7 +218,7 @@ function history(stage, t, pp, ctx) {
       if (bq > 0.01) {
         const x0 = xYear(1862);
         line(c, [[x0, 1122], [x0, 1112], [x, 1112], [x, 1122]], rgba(PAL.line, 0.85), 2);
-        uText(stage, `${Math.round(yr - 1862)}년`, (x0 + x) / 2, 1094, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: smooth(bq / 0.2), ...so});
+        uText(stage, `${Math.round(yr - 1862)}년`, (x0 + x) / 2, 1090, {size: 30, weight: 700, color: PAL.ink, align: 'center', alpha: smooth(bq / 0.2), ...so});
       }
       line(c, [[x, TL.y - 22], [x, TL.y + 18]], PAL.ink, 3);
       needle(c, x, TL.y - 20, PAL.ink, 14);
@@ -298,18 +306,18 @@ function path(stage, t, pp, ctx) {
   const R = orbitScene(stage, cam, J, {dust: q0, earth: {a: q0, r: 11}, phaOrbit: 0.6, phaethon: {a: q0, r: 9}, mercury: mercA, mars: marsA,
     plane: tq, dustR: 1 + 0.5 * bump(t, p.band, 0.5)});
   const P = x => cam.proj(x);
+  ringM(c, R.phaethon.x, R.phaethon.y, 15, 2.5, PAL.line, 0.7 * q0 * fadeIn(t, p.start, 0.4));   // 파에톤을 먼지 속에서 찾게(무광 고리)
   // s10: 가장 가까운 점·먼 끝의 고리 + 행성 이름표
   const sA = fadeOut(t, p.s11.start, 0.4);
   {
     const pe = P(M.PERIHELION), ap = P(M.APHELION);
     ringM(c, pe.x, pe.y, 12, 3, PAL.line, mercA * sA);
     ringM(c, ap.x, ap.y, 16, 3, PAL.line, marsA * sA);
-    const mer = P(M.planetPos('mercury', M.PEAK_JD + 70)), mar = P(M.planetPos('mars', M.PEAK_JD + 120));
-    // 이름표는 길 위의 한 점에 붙인다(행성 자체는 그리지 않는다)
-    const mp = cam.proj(pointOnOrbit('mercury', 30)), rp = cam.proj(pointOnOrbit('mars', 330));
-    btag(stage, '수성의 길', mp.x, mp.y, 900, 560, mercA * sA, {align: 'right', size: 28});
-    btag(stage, '화성의 길', rp.x, rp.y, 940, 1040, marsA * sA, {align: 'right', size: 28});
-    void mer; void mar;
+    // 이름표는 길 위에서 글자 자리에 가장 가까운 점에 붙인다(행성 자체는 그리지 않는다)
+    const ML = [880, 560], RL = [1010, 1080];
+    const mp = nearestOn(cam, PL_PTS.mercury, ML[0] - 60, ML[1]), rp = nearestOn(cam, PL_PTS.mars, RL[0] - 60, RL[1]);
+    btag(stage, '수성의 길', mp.x, mp.y, ML[0], ML[1], mercA * sA, {align: 'left', size: 28});
+    btag(stage, '화성의 길', rp.x, rp.y, RL[0], RL[1], marsA * sA, {align: 'right', size: 28});
   }
   // s09: 한 바퀴 날 수(큰 숫자)
   {
@@ -328,9 +336,9 @@ function path(stage, t, pp, ctx) {
     for (const r of [0, 0.5, 1, 1.5, 2, 2.5]) line(c, [[xDist(r), DM.y], [xDist(r), DM.y + 8]], PAL.line, 2);
     for (const [r, s, col] of [[0.387, '수성 0.39', PAL.muted], [1, '지구 1', PAL.coolHi], [1.524, '화성 1.52', PAL.muted]]) {
       line(c, [[xDist(r), DM.y - 10], [xDist(r), DM.y + 14]], col, 3);
-      uText(stage, s, xDist(r), DM.y + 40, {size: 26, weight: 700, color: col, align: 'center', ...so});
+      uText(stage, s, xDist(r), DM.y + 34, {size: 26, weight: 700, color: col, align: 'center', ...so});
     }
-    uText(stage, '태양에서의 거리 (지구 = 1)', DM.x1, DM.y + 76, {size: 26, weight: 500, color: PAL.muted, align: 'right', ...so});
+    uText(stage, '태양에서의 거리 (지구 = 1)', DM.x1, DM.y + 66, {size: 26, weight: 500, color: PAL.muted, align: 'right', ...so});
     const r = M.distOf(M.phaethonPos(J)), x = xDist(r);
     needle(c, x, DM.y - 4, PAL.ink, 14);
     const lo = 1 - smooth((r - 0.16) / 0.12), hi = smooth((r - 2.2) / 0.15);
@@ -340,8 +348,8 @@ function path(stage, t, pp, ctx) {
   // s11: 지구가 도는 면 · 22° · 면을 지나는 두 곳
   if (t > p.s11.start - 0.1) {
     const pl = fadeIn(t, p.tilt1 - 0.3, 0.4);
-    const edge = cam.proj([1.75 * Math.cos(250 * M.D2R), 1.75 * Math.sin(250 * M.D2R), 0]);
-    btag(stage, '지구가 도는 면', edge.x, edge.y, Math.min(1010, edge.x + 20), Math.min(1180, edge.y + 70), pl, {align: 'right', size: 28, color: PAL.coolHi});
+    const PLX = [110, 1046], edge = nearestOn(cam, PLANE_PTS, PLX[0] + 160, PLX[1] - 40);   // 원판 가장자리에서 글자에 가까운 점
+    btag(stage, '지구가 도는 면', edge.x, edge.y, PLX[0], PLX[1], pl, {align: 'left', size: 28, color: PAL.coolHi});
     // 기울기 호
     const aq = smooth((t - p.deg) / 0.6), aA = fadeIn(t, p.deg, 0.3);
     if (aA > 0.01) withAlpha(c, aA, () => {
@@ -366,13 +374,13 @@ function path(stage, t, pp, ctx) {
   }
   chip(stage, '빨리 감기 · 1초에 80일', CHIP_TOP[0], CHIP_TOP[1]);
 }
-const ORB_CACHE = {};
-function pointOnOrbit(name, lonDeg) {
-  const key = name + lonDeg; if (ORB_CACHE[key]) return ORB_CACHE[key];
-  const el = M.planetElements(name, M.PEAK_JD);
-  let best = null, bd = 1e9;
-  for (let k = 0; k < 720; k++) { const p = M.posAtM(el, k / 2), d = Math.abs(((M.lonOf(p) - lonDeg + 540) % 360) - 180); if (d < bd) { bd = d; best = p; } }
-  return (ORB_CACHE[key] = best);
+const PLANE_PTS = Array.from({length: 181}, (_, k) => { const a = k / 180 * Math.PI * 2; return [1.75 * Math.cos(a), 1.75 * Math.sin(a), 0]; });
+const PL_PTS = {mercury: M.planetOrbit('mercury', 240), mars: M.planetOrbit('mars', 360)};
+/** 길(3D 점 열) 위에서 화면 점 (x, y) 에 가장 가까운 점의 화면 좌표 */
+function nearestOn(cam, pts, x, y) {
+  let best = null, bd = 1e12;
+  for (const p of pts) { const q = cam.proj(p), d = (q.x - x) ** 2 + (q.y - y) ** 2; if (d < bd) { bd = d; best = q; } }
+  return best;
 }
 
 // =====================================================================================================
@@ -417,7 +425,7 @@ function zoomStage(stage, t, c, a) {
     // 지구 + 불빛(복사점 쪽 면 = 먼지가 지구에 대해 오는 쪽)
     const vx = FLOW[0] * 90 - 45 * c.dRate, vy = FLOW[1] * 90;
     earthBall(g, ex, ZY, 24, 1, FLOW[0] * 0.9, FLOW[1] * 0.9);
-    earthSparks(stage, ex, ZY, 24, -vx, -vy, a * clamp(M.zhrCurve(d) / 150 * 1.3), Math.floor(t * 12));
+    earthSparks(stage, ex, ZY, 24, -vx, -vy, a * clamp(M.zhrCurve(d) / 150 * 1.3), Math.floor(t * 12), {n: 7, len: 26, width: 3.2});
     // 한 시간의 수 곡선
     unlitRect(stage, 0, 1030, 1080, 205, 1);
     line(g, [[0, 1185], [1000, 1185]], rgba(PAL.line, 0.35), 2);
@@ -431,20 +439,20 @@ function zoomStage(stage, t, c, a) {
       line(g, [[xOfD(dd), 1185], [xOfD(dd), 1195]], rgba(PAL.line, 0.6), 2);
       uText(stage, s, xOfD(dd), 1222, {size: 26, weight: 500, color: PAL.muted, align: 'center', ...so});
     }
-    uText(stage, `한 시간에 ${Math.round(M.zhrCurve(d))}개`, clamp(ex, 130, 950), ny - 22, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
+    plateText(stage, `한 시간에 ${Math.round(M.zhrCurve(d))}개`, clamp(ex, 130, 950), ny - 30, {size: 30});
     // 꺾쇠: 보름 남짓 · 한가운데 — 반나절
     const hA = fadeIn(t, c.half, 0.4);
     if (hA > 0.01) withAlpha(g, hA, () => {
       const x0 = xOfD(-10), x1 = xOfD(6);
       line(g, [[x0, 532], [x0, 520], [x1, 520], [x1, 532]], PAL.line, 3);
-      uText(stage, '보름 남짓', (x0 + x1) / 2, 506, {size: 30, weight: 700, color: PAL.ink, align: 'center', ...so});
+      plateText(stage, '보름 남짓', x1 + 16, 524, {size: 30, align: 'left'});   // 꺾쇠 오른쪽 끝(시간 칩·꺾쇠 선과 겹치지 않게)
     });
     const cA = fadeIn(t, c.core, 0.4);
     if (cA > 0.01) withAlpha(g, cA, () => {
       const x0 = xOfD(-CORE_HALF), x1 = xOfD(CORE_HALF);
       line(g, [[x0, 592], [x0, 580], [x1, 580], [x1, 592]], PAL.line, 3);
       line(g, [[540, 592], [540, ZY - 30]], rgba(PAL.line, 0.4), 2, {dash: [6, 8]});
-      uText(stage, '한가운데 — 반나절', x1 + 14, 590, {size: 30, weight: 700, color: PAL.ink, align: 'left', ...so});
+      plateText(stage, '한가운데 — 반나절', x1 + 16, 584, {size: 30, align: 'left'});
     });
   });
 }
@@ -462,7 +470,7 @@ function cross(stage, t, pp, ctx) {
     if (q0 < 1) bodiesOnly(stage, cam, p.J(t), 1 - q0, {plane: 1 - bq});
     const pulse = Math.max(passPulse(t, c.T1), passPulse(t, c.T2));
     const sp = Math.max(clamp(M.zhrAt(J) / 150), pulse);
-    const R = orbitScene(stage, cam, J, {dust: q0 * orbA, earth: {a: q0, r: 11}, phaOrbit: 0.5, phaethon: {a: q0, r: 9}, plane: 1 - bq, sparks: sp, clipOut});
+    const R = orbitScene(stage, cam, J, {dust: q0 * orbA, earth: {a: q0, r: 11}, phaOrbit: 0.5, phaethon: {a: q0, r: 9}, plane: 1 - bq, sparks: sp, sparkScale: 1.4, clipOut});
     // 스치는 자리의 고리(한 번 커진다)
     if (zq <= 0) ringM(g, R.cross.x, R.cross.y, 22 + 10 * pulse, 3, PAL.line, fadeIn(t, c.back1 - 0.2, 0.3));
     // 큰 날짜 글자(스치는 자리에 올 때만 0.9초)
@@ -503,7 +511,7 @@ function close(stage, t, pp, ctx) {
   const A = fadeIn(t, z.start, 0.35);
   const pulse = Math.max(0, ...z.passes.map(T => passPulse(t, T)));
   const R = orbitScene(stage, CAM.close, J, {sun: A, earthOrbit: A, dust: A, earth: {a: A, r: 11}, phaOrbit: 0.5 * A, phaethon: {a: A, r: 9},
-    sparks: A * Math.max(clamp(M.zhrAt(J) / 150), pulse)});
+    sparks: A * Math.max(clamp(M.zhrAt(J) / 150), pulse), sparkScale: 1.6});
   ringM(g, R.cross.x, R.cross.y, 20 + 10 * pulse, 3, PAL.line, A * (0.5 + 0.5 * pulse));
   if (pulse > 0.02) uText(stage, '12월 14일', R.cross.x, R.cross.y + 58, {size: 30, weight: 700, color: PAL.coolHi, align: 'center', alpha: A * clamp(pulse * 1.6), ...so});
   chip(stage, `빨리 감기 · 1초에 약 ${monthsWord(120)}`, 780, 1196, {alpha: A});
@@ -566,7 +574,7 @@ export function soundsB(tl) {
   }
   tone('b_c_peak', c.tPeak, '띠의 한가운데(극대) — 한 시간에 150개', 330, -26);
   // close
-  z.passes.forEach((T, k) => { swell(`b_z_pass${k + 1}`, T, '지구가 먼지의 길을 가로지름 — 불빛이 켜짐', k === z.passes.length - 1 ? -26 : -29); });
-  if (z.passes.length) tone('b_z_end', z.passes[z.passes.length - 1] + 0.05, '맺음 — 가로지를 때 켜지는 작은 불빛', 247, -27);
+  z.passes.forEach((T, k) => { swell(`b_z_pass${k + 1}`, T, '지구가 먼지의 길을 가로지름 — 불빛이 켜짐', Math.abs(T - z.tx) < 0.01 ? -26 : -30); });
+  tone('b_z_end', z.tx + 0.05, '맺음 — "가로지를" 때 지구가 스치는 자리에서 켜지는 작은 불빛', 247, -27);
   return E.sort((a, b) => a.at - b.at);
 }

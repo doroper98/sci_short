@@ -13,7 +13,10 @@ import {PAL, sunDisc, earthBall, rockBody, dustDot, rgba, clamp, lit, line, with
 
 export const CAM = {
   top: M.orbitCam({az: 82, el: 58, scale: 250, cx: 620, cy: 700}),    // 위에서 비스듬히. 태양 (620,700), 스치는 자리 (622,906), 파에톤의 먼 끝 (306,1044)
-  tilt: M.orbitCam({az: 172, el: 24, scale: 280, cx: 690, cy: 900}),  // 눕혀서 옆에서. 태양 (690,900), 먼 끝 (138,614), 면을 지나는 두 곳 (733,899)·(440,906)
+  // 눕혀서 옆에서. PLAN 의 az 172 · el 24 에서는 22° 기울기 호(황경 355° 쪽, 면에 수직인 평면)가 눈의 방향과 거의 나란해 세로 선 하나로 접혀 보였다
+  // (화면에서 잰 호의 각 3.6°). az 130 · el 22 에서는 호가 화면에서 약 22°로 보이고 면을 지나는 두 곳도 떨어져 보인다(2026-12-09 작업자 B 가 바꿈).
+  // 태양 (780,880), 먼 끝 (135,776), 면을 지나는 두 곳 (811,868)·(603,947).
+  tilt: M.orbitCam({az: 130, el: 22, scale: 280, cx: 780, cy: 880}),
   close: M.orbitCam({az: 82, el: 58, scale: 235, cx: 600, cy: 820}),  // 맺음(위 540 px 은 결론 글 자리)
 };
 
@@ -46,6 +49,7 @@ const optR = (o, d) => (o && typeof o === 'object' && o.r != null ? o.r : d);
  * 더한 것(B):
  *   phaW = 2           파에톤의 길 굵기("같았습니다"의 한 번 밝아짐)
  *   dustR = 1          먼지 점 반지름 배율("띠처럼"의 한 번 커짐)
+ *   sparkScale = 1     불빛 줄의 길이 배율(맺음에서 조금 크게)
  *   zoom = null        {ox, oy, k, x, y}: 화면 점 (ox, oy) 를 (x, y) 로 옮기며 k 배 확대(돋보기 안 — 선 굵기·점 크기는 그대로)
  *   clipOut = null     {x, y, r}: 이 원 안에는 그리지 않는다(확대 무대로 넘어갈 때)
  *   earthAt = null     지구의 자리를 이 날짜에서 잡는다(없으면 J)
@@ -54,7 +58,7 @@ const optR = (o, d) => (o && typeof o === 'object' && o.r != null ? o.r : d);
 export function orbitScene(stage, cam, J, opts = {}) {
   const c = stage.ctx;
   const o = {sun: 1, earthOrbit: 1, earth: 1, mercury: 0, mars: 0, phaOrbit: 0, phaethon: 0, dust: 1, dustFn: null, plane: 0, drawPha: 1, sparks: 0,
-    phaW: 2, dustR: 1, zoom: null, clipOut: null, earthAt: null, ...opts};
+    phaW: 2, dustR: 1, sparkScale: 1, zoom: null, clipOut: null, earthAt: null, ...opts};
   const Z = o.zoom;
   const P = p => { const q = cam.proj(p); return Z ? {x: Z.x + (q.x - Z.ox) * Z.k, y: Z.y + (q.y - Z.oy) * Z.k, depth: q.depth} : q; };
   const deep = o.plane > 0.001, dimA = z => (deep && z < 0 ? 1 - 0.55 * clamp(o.plane) : 1);   // 면 아래(z < 0)는 ×0.45 까지 흐리게
@@ -124,7 +128,8 @@ export function orbitScene(stage, cam, J, opts = {}) {
   // 5) 지구 위의 불빛(빛나는 것): 복사점 쪽 면(지구의 앞쪽)에 짧은 난색 점 3~5개, 결정적(J 로 깜빡임)
   if (o.sparks > 0.01 && eA > 0.01) {
     const q0 = P([0, 0, 0]), q1 = P(RADIANT_DIR);
-    earthSparks(stage, earthP.x, earthP.y, eR, q1.x - q0.x, q1.y - q0.y, o.sparks, Math.floor(J * 24));
+    const k = o.sparkScale, big = Math.max(1, eR / 11);
+    earthSparks(stage, earthP.x, earthP.y, eR, q1.x - q0.x, q1.y - q0.y, o.sparks, Math.floor(J * 24), {n: Math.round(5 * Math.sqrt(k)), len: 7 * big * k, width: Math.max(1.6, 1.5 * big) * Math.sqrt(k)});
   }
   c.restore();
   return out;
@@ -134,21 +139,21 @@ export function orbitScene(stage, cam, J, opts = {}) {
  * 지구 위의 불빛(빛나는 것, lit): 지구 (x, y, r) 의 (dx, dy) 쪽 면(복사점 쪽 = 먼지가 오는 쪽)에 짧은 난색 줄 3~5개.
  * 줄은 바깥에서 지구 쪽으로 그어지고(먼지가 공기에 뛰어드는 방향), slot 이 바뀔 때마다 자리가 바뀐다(결정적). s = 세기 0..1.
  */
-export function earthSparks(stage, x, y, r, dx, dy, s, slot) {
+export function earthSparks(stage, x, y, r, dx, dy, s, slot, o = {}) {
   s = clamp(s); if (s <= 0.01) return;
   const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
-  const n = 3 + Math.round(2 * s), big = Math.max(1, r / 11);
+  const n = 3 + Math.round(((o.n ?? 5) - 3) * s), big = Math.max(1, r / 11), L0 = o.len ?? 7 * big, W0 = o.width ?? Math.max(1.6, 1.5 * big);
   lit(stage, k => {
     for (let i = 0; i < n; i++) {
       const u = M.rnd(slot * 7 + i, 41), v = M.rnd(slot * 7 + i, 42);
       const ang = (u - 0.5) * 1.9, ca = Math.cos(ang), sa = Math.sin(ang);
       const nx = dx * ca - dy * sa, ny = dx * sa + dy * ca;
-      const r0 = r + 1.5, len = (3 + 4 * v) * big * (0.6 + 0.4 * s);
+      const r0 = r + 1.5, len = L0 * (0.43 + 0.57 * v) * (0.6 + 0.4 * s);
       const x0 = x + nx * (r0 + len), y0 = y + ny * (r0 + len), x1 = x + nx * r0, y1 = y + ny * r0;
       k.save(); k.globalAlpha *= s * (0.55 + 0.45 * v); k.lineCap = 'round';
-      k.strokeStyle = PAL.warm; k.lineWidth = Math.max(1.6, 1.5 * big);
+      k.strokeStyle = PAL.warm; k.lineWidth = W0;
       k.beginPath(); k.moveTo(x0, y0); k.lineTo(x1, y1); k.stroke();
-      k.strokeStyle = '#FFE2C4'; k.lineWidth = Math.max(1, 0.7 * big); k.beginPath(); k.moveTo((x0 + x1) / 2, (y0 + y1) / 2); k.lineTo(x1, y1); k.stroke();
+      k.strokeStyle = '#FFE2C4'; k.lineWidth = Math.max(1, 0.45 * W0); k.beginPath(); k.moveTo((x0 + x1) / 2, (y0 + y1) / 2); k.lineTo(x1, y1); k.stroke();
       k.restore();
     }
   });
