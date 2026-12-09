@@ -1,0 +1,28 @@
+{
+ "media_id": "17921456499496892",
+ "permalink": "https://www.instagram.com/reel/DguBVooheez/",
+ "posted_at": "2026-12-09T07:17:30+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "superfluid-helium.mp4",
+ "video_bytes": 24730389,
+ "video_md5": "f6dc3f6cb8eead1427a0cd496e3be69f",
+ "caption_chars": 449,
+ "hashtags": [
+  "#초유체",
+  "#헬륨",
+  "#양자역학",
+  "#과학",
+  "#과학릴스"
+ ],
+ "container_id": "17991102611923112",
+ "shortcode": "DguBVooheez",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 17,
+ "slug": "superfluid-helium",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
