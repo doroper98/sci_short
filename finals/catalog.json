@@ -1082,6 +1082,25 @@
       "hdr_bytes": 19395668
     },
     {
+      "number": 83,
+      "slug": "nuclear-bomb",
+      "title": "0.7그램이 어떻게 화약 1만 5천 톤이 될까 — 핵폭탄",
+      "status": "final",
+      "folder": "finals/83-nuclear-bomb",
+      "video": "finals/83-nuclear-bomb/nuclear-bomb.mp4",
+      "duration_sec": 162.7,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 17914025,
+      "sha256": "bbffb89b2f8c5c7aa05e0c3850a4c824d0fdc6de7b00c70a378f2cf46d7ecbbb",
+      "video_date": "2026-12-10",
+      "episode_code": "episodes/nuclear-bomb",
+      "upload_info": "finals/83-nuclear-bomb/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"0.7그램이 어떻게 / 화약 1만 5천 톤이 될까?\", 그 아래 가장 큰 주황 주제어 \"핵폭탄\". 아래에는 질량 줄(0.70 g · 1원 동전)과 칸 하나가 TNT 1톤인 빈 에너지 격자. 답은 쓰지 않음)",
+      "hdr": "finals/83-nuclear-bomb/hdr/nuclear-bomb.hdr.mp4",
+      "hdr_bytes": 12688079
+    },
+    {
       "number": 88,
       "slug": "electric-current",
       "title": "전자는 한 시간에 8 cm, 불은 왜 바로 켜질까 — 전류",

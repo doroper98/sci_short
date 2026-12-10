@@ -1,0 +1,477 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_fill",
+   "at": 0.1,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.7,
+    "glide_to": 330,
+    "gain_db": -22
+   },
+   "means": "0.7 g 이 줄며 격자 1만 5천 칸이 찬다(오르는 음 = 찬 칸 수)"
+  },
+  {
+   "id": "h_full",
+   "at": 1.8,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -22
+   },
+   "means": "격자가 다 참(1만 5천 톤)"
+  },
+  {
+   "id": "h_back",
+   "at": 2.4,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.2000000000000002,
+    "glide_to": 110,
+    "gain_db": -26
+   },
+   "means": "되감기 — 처음 상태로"
+  },
+  {
+   "id": "o_fire",
+   "at": 10.829,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "중성자가 날아감"
+  },
+  {
+   "id": "o_split",
+   "at": 12.573,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.5,
+    "glide_to": 147,
+    "gain_db": -21
+   },
+   "means": "우라늄 원자핵이 둘로 갈라짐"
+  },
+  {
+   "id": "o_scale",
+   "at": 23.961,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "glide_to": 294,
+    "gain_db": -24
+   },
+   "means": "저울이 기움(조각이 가벼움)"
+  },
+  {
+   "id": "o_energy",
+   "at": 25.122,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 1,
+    "gain_db": -24
+   },
+   "means": "질량 차만큼 에너지"
+  },
+  {
+   "id": "e_tight",
+   "at": 32.701,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.6,
+    "glide_to": 131,
+    "gain_db": -24
+   },
+   "means": "더 단단히 묶임"
+  },
+  {
+   "id": "e_c2",
+   "at": 38.942,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1,
+    "gain_db": -24
+   },
+   "means": "줄어든 질량 × c² → 에너지 막대"
+  },
+  {
+   "id": "e_heavy",
+   "at": 43.194,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "무거운 핵 → 철 쪽(쪼개짐)"
+  },
+  {
+   "id": "e_light",
+   "at": 45.077,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "가벼운 핵 → 철 쪽(합쳐짐)"
+  },
+  {
+   "id": "e_tnt",
+   "at": 51.732,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "화약 막대"
+  },
+  {
+   "id": "e_dec1",
+   "at": 54.421,
+   "kind": "tick",
+   "params": {
+    "freq": 260,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 1"
+  },
+  {
+   "id": "e_dec2",
+   "at": 54.591,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 2"
+  },
+  {
+   "id": "e_dec3",
+   "at": 54.761,
+   "kind": "tick",
+   "params": {
+    "freq": 340,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 3"
+  },
+  {
+   "id": "e_dec4",
+   "at": 54.931,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 4"
+  },
+  {
+   "id": "e_dec5",
+   "at": 55.101,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 5"
+  },
+  {
+   "id": "e_dec6",
+   "at": 55.271,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 6"
+  },
+  {
+   "id": "e_dec7",
+   "at": 55.441,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "우라늄 막대가 한 자릿수(10배)씩 자람 — 7"
+  },
+  {
+   "id": "c_hit",
+   "at": 64.055,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "중성자가 원자핵에 닿음"
+  },
+  {
+   "id": "c_split",
+   "at": 64.776,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.4,
+    "glide_to": 165,
+    "gain_db": -22
+   },
+   "means": "쪼개짐"
+  },
+  {
+   "id": "c_gen1",
+   "at": 72.825,
+   "kind": "tick",
+   "params": {
+    "freq": 220.0025614686371,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "연쇄반응 1단계 — 쪼개짐 2개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_gen2",
+   "at": 73.286,
+   "kind": "tick",
+   "params": {
+    "freq": 246.94452577939515,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "연쇄반응 2단계 — 쪼개짐 4개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_gen3",
+   "at": 73.546,
+   "kind": "tick",
+   "params": {
+    "freq": 277.18585822512665,
+    "decay": 0.06,
+    "gain_db": -23,
+    "repeat": 2,
+    "interval": 0.05
+   },
+   "means": "연쇄반응 3단계 — 쪼개짐 8개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_gen4",
+   "at": 74.674,
+   "kind": "tick",
+   "params": {
+    "freq": 311.1306061857671,
+    "decay": 0.06,
+    "gain_db": -23,
+    "repeat": 3,
+    "interval": 0.05
+   },
+   "means": "연쇄반응 4단계 — 쪼개짐 16개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_gen5",
+   "at": 75.802,
+   "kind": "tick",
+   "params": {
+    "freq": 349.23229751101303,
+    "decay": 0.06,
+    "gain_db": -23,
+    "repeat": 4,
+    "interval": 0.05
+   },
+   "means": "연쇄반응 5단계 — 쪼개짐 32개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_gen6",
+   "at": 76.93,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -23,
+    "repeat": 4,
+    "interval": 0.05
+   },
+   "means": "연쇄반응 6단계 — 쪼개짐 64개(단계마다 한 음씩 높아짐)"
+  },
+  {
+   "id": "c_fast",
+   "at": 79.885,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 3.0819999999999936,
+    "glide_to": 523,
+    "gain_db": -26
+   },
+   "means": "단계 6 → 80 을 빠르게(높이 = 단계)"
+  },
+  {
+   "id": "k_small",
+   "at": 86.305,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2,
+    "glide_to": 131,
+    "gain_db": -26
+   },
+   "means": "작은 공 — 단계마다 쪼개짐이 줄어듦(내려가는 음)"
+  },
+  {
+   "id": "k_big",
+   "at": 93.566,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2,
+    "glide_to": 330,
+    "gain_db": -26
+   },
+   "means": "큰 공 — 단계마다 쪼개짐이 늘어남(오르는 음)"
+  },
+  {
+   "id": "h14_fill",
+   "at": 100.175,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.6,
+    "glide_to": 330,
+    "gain_db": -26
+   },
+   "means": "격자가 다시 1만 5천 칸"
+  },
+  {
+   "id": "f_join",
+   "at": 120.219,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     392
+    ],
+    "dur": 1,
+    "gain_db": -23
+   },
+   "means": "원자핵이 합쳐져 헬륨 + 에너지"
+  },
+  {
+   "id": "f_bounce",
+   "at": 127.599,
+   "kind": "tick",
+   "params": {
+    "freq": 180,
+    "decay": 0.1,
+    "gain_db": -23
+   },
+   "means": "밀어내 튕겨 나감"
+  },
+  {
+   "id": "f_hot",
+   "at": 129.227,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     392
+    ],
+    "dur": 0.9,
+    "gain_db": -24
+   },
+   "means": "1억 도 — 세게 부딪혀 합쳐짐"
+  },
+  {
+   "id": "f_trigger",
+   "at": 134.231,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.8,
+    "glide_to": 196,
+    "gain_db": -24
+   },
+   "means": "핵분열 → 열·압력"
+  },
+  {
+   "id": "f_fuse",
+   "at": 135.554,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1,
+    "gain_db": -24
+   },
+   "means": "→ 핵융합"
+  },
+  {
+   "id": "y_700",
+   "at": 140.703,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1,
+    "glide_to": 247,
+    "gain_db": -26
+   },
+   "means": "칸이 700 개로"
+  },
+  {
+   "id": "y_3333",
+   "at": 142.587,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.2,
+    "glide_to": 330,
+    "gain_db": -26
+   },
+   "means": "칸이 3,333 개로"
+  },
+  {
+   "id": "y_1963",
+   "at": 148.475,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.14,
+    "gain_db": -24
+   },
+   "means": "1963 조약 — 연표가 멈춤"
+  }
+ ]
+}
