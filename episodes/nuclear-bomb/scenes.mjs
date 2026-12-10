@@ -391,7 +391,7 @@ function fusion(stage, t, sp, ctx) {
   const a16 = a0 * (1 - step(t, p.f17 - 0.2, 0.5)), a17 = K.win(t, p.f17 - 0.2, p.f18 - 0.3, 0.5), a18 = step(t, p.f18 - 0.3, 0.5);
   // s16
   if (a16 > 0.01) {
-    const tj = p.f16Join + 0.5;
+    const tj = p.f16JoinAt;
     fuseAt(stage, t, 540, 780, tj, a16, {t0: p.f16Light - 0.3});
     K.tagBox(stage, '중수소', 540 - 200, 930, {alpha: a16 * (1 - step(t, tj, 0.3))});
     K.tagBox(stage, '삼중수소', 540 + 200, 930, {alpha: a16 * (1 - step(t, tj, 0.3))});
@@ -416,7 +416,7 @@ function fusion(stage, t, sp, ctx) {
       for (const [e, s] of [[6, '100만 도'], [7, '1천만 도'], [8, '1억 도'], [9, '10억 도']]) { line(c, [[X(10 ** e), 1123], [X(10 ** e), 1137]], PAL.muted, 2); stage.text(s, X(10 ** e), 1162, {size: 24, weight: 500, color: PAL.muted, align: 'center'}); }
       rect(c, x0, 1122, X(T) - x0, 16, 4, PAL.warm);
     });
-    const tb0 = p.f17Push - 0.2, tb1 = p.f17Hot - 0.3, tj = p.f17Hot + 0.8;
+    const tb0 = p.fb0, tb1 = p.fb1, tj = p.f17JoinAt;
     if (t < tb1) fuseAt(stage, t, 540, 830, tb1, a17, {bounce: true, t0: tb0, gap: 230});
     else fuseAt(stage, t, 540, 830, tj, a17, {t0: tb1, gap: 230});
     K.note(stage, '서로 밀어냄', 540, 960, {alpha: a17 * K.win(t, p.f17Push, tb1 + 0.2), color: PAL.coolHi, size: 26});
@@ -439,7 +439,7 @@ function fusion(stage, t, sp, ctx) {
     K.flash(stage, L[0] + 150, L[1] + 130, 100, (t - p.f18First - 0.2) / 0.7, a18);
     const e = ease(t, p.f18Heat, 0.7);
     if (e > 0) K.energyArrow(stage, [L[0] + L[2] + 10, 750], [lerp(L[0] + L[2] + 10, R[0] - 10, e), 750], 10, a18);
-    fuseAt(stage, t, R[0] + 150, R[1] + 130, p.f18Fuse + 0.3, a18, {t0: p.f18Heat + 0.3, gap: 90});
+    fuseAt(stage, t, R[0] + 150, R[1] + 130, p.f18JoinAt, a18, {t0: p.f18Heat + 0.3, gap: 90});
     K.note(stage, '도식 · 장치의 모양이 아님', 540, 1000, {alpha: a18});
   }
   K.headList(stage, t, [[ctx.scene.start, '수소폭탄 · 도식', '가벼운 원자핵을 합친다'], [p.f17 - 0.2, '핵융합', '약 네 배, 대신 1억 도'], [p.f18 - 0.2, '수소폭탄 · 도식', '핵분열이 핵융합을 일으킨다']]);

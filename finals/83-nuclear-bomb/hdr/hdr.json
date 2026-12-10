@@ -1,8 +1,8 @@
 {
   "file": "nuclear-bomb.hdr.mp4",
-  "bytes": 12685178,
-  "sha256": "772a39678d74ee7936b10033124d9eca990899555637262d32e67ac8c481bf99",
-  "created": "2026-12-10T11:54:43+00:00",
+  "bytes": 12688079,
+  "sha256": "f419404ca669409683a03d58a54927b612a3d3c9dfcfb225561bd81c4228b82c",
+  "created": "2026-12-10T12:15:42+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -24,6 +24,6 @@
   "sdr_white_code": 573,
   "peak_code": 711,
   "peak_nits_estimate": 886,
-  "encode_seconds": 237.7,
+  "encode_seconds": 229.5,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

@@ -1,8 +1,8 @@
 {
   "file": "nuclear-bomb.mp4",
-  "bytes": 17911124,
-  "sha256": "b69f2cec25f5ac6e891fc80d30c4c226aba6980e98eb90695663871151373ee6",
-  "created": "2026-12-10T11:49:44+00:00",
+  "bytes": 17914025,
+  "sha256": "bbffb89b2f8c5c7aa05e0c3850a4c824d0fdc6de7b00c70a378f2cf46d7ecbbb",
+  "created": "2026-12-10T12:10:48+00:00",
   "title": "핵폭탄은 어떻게 0.7그램의 질량을 에너지로 바꿀까",
   "timeline_duration": 162.682,
   "max_sec": 180.0,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 7808736,
         "duration": "162.682000",
-        "bit_rate": "166684",
+        "bit_rate": "166826",
         "nb_frames": "7626",
         "extradata_size": 5,
         "disposition": {
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "162.682000",
-      "size": "17911124",
-      "bit_rate": "880791",
+      "size": "17914025",
+      "bit_rate": "880934",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -149,18 +149,18 @@
     "input_i": "-17.74",
     "input_tp": "-1.99",
     "input_lra": "4.80",
-    "input_thresh": "-28.00",
+    "input_thresh": "-28.01",
     "output_i": "-14.27",
     "output_tp": "-1.50",
     "output_lra": "4.90",
-    "output_thresh": "-24.52",
+    "output_thresh": "-24.53",
     "normalization_type": "dynamic",
     "target_offset": "0.27"
   },
   "encoded_audio": {
     "input_i": "-14.04",
-    "input_tp": "-1.30",
-    "input_lra": "4.90"
+    "input_tp": "-1.31",
+    "input_lra": "5.00"
   },
   "targets": {
     "lufs": -14.0,

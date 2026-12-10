@@ -48,6 +48,11 @@ export function plan(tl) {
   p.fast0 = p.c11Fast; p.fast1 = Math.min(p.c11End - 0.2, p.c11Micro + 1.6);
   // 임계: 두 공의 단계(작은 공은 s12, 큰 공은 s13)
   p.kGen = 0.95;
+  // 핵융합: 화면과 소리가 같은 시각을 쓴다 — 합쳐지는 순간, 튕겨 나가는 순간(가장 가까워진 때 = 다가오는 구간의 0.6 지점, scenes.mjs fuseAt)
+  p.f16JoinAt = p.f16Join + 0.5;
+  p.fb0 = p.f17Push - 0.2; p.fb1 = p.f17Hot - 0.3; p.fBounceAt = p.fb0 + 0.6 * (p.fb1 - p.fb0);
+  p.f17JoinAt = p.f17Hot + 0.8;
+  p.f18JoinAt = p.f18Fuse + 0.3;
   CACHE = {tl, p};
   return p;
 }
@@ -71,16 +76,16 @@ export function sounds(p) {
   for (let k = 1; k <= 7; k++) add('e_dec' + k, p.e8U + 0.2 + k * 0.17, 'tick', {freq: 220 + k * 40, decay: 0.05, gain_db: -26}, `우라늄 막대가 한 자릿수(10배)씩 자람 — ${k}`);
   add('c_hit', p.c9Hit, 'tick', {freq: 520, decay: 0.05, gain_db: -24}, '중성자가 원자핵에 닿음');
   add('c_split', p.c9Split, 'tone', {freq: 196, dur: 0.4, glide_to: 165, gain_db: -22}, '쪼개짐');
-  p.genAt.forEach((t, k) => { if (k > 0) add('c_gen' + k, t + 0.35, 'tick', {freq: 196 * 2 ** (k / 6), decay: 0.06, gain_db: -23, ...(k >= 3 ? {repeat: Math.min(4, k - 1), interval: 0.05} : {})}, `연쇄반응 ${k}단계 — 쪼개짐 ${2 ** k}개(단계마다 한 음씩 높아짐)`); });
+  p.genAt.forEach((t, k) => { if (k > 0) add('c_gen' + k, t, 'tick', {freq: 196 * 2 ** (k / 6), decay: 0.06, gain_db: -23, ...(k >= 3 ? {repeat: Math.min(4, k - 1), interval: 0.05} : {})}, `연쇄반응 ${k}단계 — 쪼개짐 ${2 ** k}개(단계마다 한 음씩 높아짐)`); });
   add('c_fast', p.fast0, 'tone', {freq: 262, dur: p.fast1 - p.fast0, glide_to: 523, gain_db: -26}, '단계 6 → 80 을 빠르게(높이 = 단계)');
   add('k_small', p.k12Small + 0.4, 'tone', {freq: 220, dur: 2.0, glide_to: 131, gain_db: -26}, '작은 공 — 단계마다 쪼개짐이 줄어듦(내려가는 음)');
   add('k_big', p.k13Big, 'tone', {freq: 220, dur: 2.0, glide_to: 330, gain_db: -26}, '큰 공 — 단계마다 쪼개짐이 늘어남(오르는 음)');
   add('h14_fill', p.h14Tnt, 'tone', {freq: 110, dur: 1.6, glide_to: 330, gain_db: -26}, '격자가 다시 1만 5천 칸');
-  add('f_bounce', p.f17Push + 0.6, 'tick', {freq: 180, decay: 0.1, gain_db: -23}, '밀어내 튕겨 나감');
-  add('f_join', p.f16Join + 0.5, 'swell', {freqs: [262, 392], dur: 1.0, gain_db: -23}, '원자핵이 합쳐져 헬륨 + 에너지');
-  add('f_hot', p.f17Hot + 0.8, 'swell', {freqs: [262, 392], dur: 0.9, gain_db: -24}, '1억 도 — 세게 부딪혀 합쳐짐');
+  add('f_bounce', p.fBounceAt, 'tick', {freq: 180, decay: 0.1, gain_db: -23}, '밀어내 튕겨 나감');
+  add('f_join', p.f16JoinAt, 'swell', {freqs: [262, 392], dur: 1.0, gain_db: -23}, '원자핵이 합쳐져 헬륨 + 에너지');
+  add('f_hot', p.f17JoinAt, 'swell', {freqs: [262, 392], dur: 0.9, gain_db: -24}, '1억 도 — 세게 부딪혀 합쳐짐');
   add('f_trigger', p.f18Heat, 'tone', {freq: 147, dur: 0.8, glide_to: 196, gain_db: -24}, '핵분열 → 열·압력');
-  add('f_fuse', p.f18Fuse, 'swell', {freqs: [196, 294], dur: 1.0, gain_db: -24}, '→ 핵융합');
+  add('f_fuse', p.f18JoinAt, 'swell', {freqs: [196, 294], dur: 1.0, gain_db: -24}, '→ 핵융합');
   add('y_700', p.y19x700, 'tone', {freq: 110, dur: 1.0, glide_to: 247, gain_db: -26}, '칸이 700 개로');
   add('y_3333', p.y19x3000, 'tone', {freq: 110, dur: 1.2, glide_to: 330, gain_db: -26}, '칸이 3,333 개로');
   add('y_1963', p.y20Year + 0.3, 'tick', {freq: 294, decay: 0.14, gain_db: -24}, '1963 조약 — 연표가 멈춤');
