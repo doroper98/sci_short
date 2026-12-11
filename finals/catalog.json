@@ -1156,6 +1156,25 @@
       "thumbnail": "0초 프레임(켜진 수소 방전관의 분홍빛. 그 위에 흰 물음 두 줄 \"궤도가 없다면, / 도약도 없는 걸까?\"와 가장 큰 주제어 \"양자 도약\". 답은 쓰지 않음)",
       "hdr": "finals/97-quantum-jump/hdr/quantum-jump.hdr.mp4",
       "hdr_bytes": 10795186
+    },
+    {
+      "number": 98,
+      "slug": "space-photo-color",
+      "title": "별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색",
+      "status": "final",
+      "folder": "finals/98-space-photo-color",
+      "video": "finals/98-space-photo-color/space-photo-color.mp4",
+      "duration_sec": 160.4,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 24098230,
+      "sha256": "6d2fb2acaaec769be1541d37af7fdee6863bc7538b57cdfd9e95279adaf8d4a9",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/space-photo-color",
+      "upload_info": "finals/98-space-photo-color/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"별 3억 개가 찍힌 우주 사진, / 눈으로 봐도 같은 색일까?\", 그 아래 가장 큰 주황 주제어 \"우주 사진의 색\". 아래에는 계산으로 다시 그린 은하 중심 합성 사진과 \"계산으로 다시 그린 그림(모형) · 별 수는 줄임\". 답은 쓰지 않음)",
+      "hdr": "finals/98-space-photo-color/hdr/space-photo-color.hdr.mp4",
+      "hdr_bytes": 16665505
     }
   ],
   "legacy": [

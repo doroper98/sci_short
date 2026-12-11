@@ -1,61 +1,739 @@
 {
-  "version": 1,
-  "notes": "설명용 합성음입니다(녹음 아님). 각 사건은 scenes.mjs의 ctx.events와 같은 시각을 씁니다. at 문법은 pipeline/README.md 참고.",
-  "events": [
-    {
-      "id": "bond",
-      "at": {
-        "sentence": "s03",
-        "word": "수소 결합"
-      },
-      "kind": "tick",
-      "params": {
-        "freq": 1760,
-        "gain_db": -20,
-        "decay": 0.12,
-        "repeat": 3,
-        "interval": 0.09
-      },
-      "means": "수소 결합이 이어지는 순간 — 화면의 결합선 번쩍임과 같은 시각"
-    },
-    {
-      "id": "float",
-      "at": [
-        "s05",
-        0.15
-      ],
-      "kind": "swell",
-      "params": {
-        "freqs": [
-          220,
-          330,
-          440
-        ],
-        "dur": 1.6,
-        "gain_db": -24
-      },
-      "means": "얼음이 떠오르는 결론 — 화면의 수면 고리와 같은 시각"
-    }
-  ],
-  "ambient": {
-    "enabled": false,
-    "kind": "pad",
-    "seed": 7,
-    "gain_db": -32,
-    "root_hz": 110,
-    "intervals": [
-      0,
-      7,
-      12,
-      16
-    ]
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "hook_split",
+   "at": 0.2,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "gain_db": -24,
+    "f_start": 260,
+    "f_end": 520
+   },
+   "means": "합성 판이 흑백 판 다섯으로 갈라짐"
   },
-  "music": {
-    "id": "zabriskie_patriarch",
-    "enabled": false,
-    "under_db": 12,
-    "duck_db": 6,
-    "start_sec": 0,
-    "note": "기본 꺼짐(2026-10-31 사용자 결정). 켜려면 enabled true. assets/music/registry.json 의 id. NO_MUSIC=1 이면 생략"
+  {
+   "id": "hook_tint_1",
+   "at": 1.1,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "F062 판에 색이 입혀짐"
+  },
+  {
+   "id": "hook_tint_2",
+   "at": 1.3,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "F106 판에 색이 입혀짐"
+  },
+  {
+   "id": "hook_tint_3",
+   "at": 1.5,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "F158 판에 색이 입혀짐"
+  },
+  {
+   "id": "hook_tint_4",
+   "at": 1.7,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "F184 판에 색이 입혀짐"
+  },
+  {
+   "id": "hook_tint_5",
+   "at": 1.9,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -23
+   },
+   "means": "F213 판에 색이 입혀짐"
+  },
+  {
+   "id": "hook_merge",
+   "at": 3.1,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     330,
+     392
+    ],
+    "dur": 1.2,
+    "gain_db": -22
+   },
+   "means": "색 입힌 판 다섯이 겹쳐 합성 판"
+  },
+  {
+   "id": "tile_row_1",
+   "at": 7.063,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.05,
+    "gain_db": -25,
+    "repeat": 7,
+    "interval": 0.159
+   },
+   "means": "모자이크 칸이 하나씩 찍힘(한 줄 일곱 칸)"
+  },
+  {
+   "id": "tile_row_2",
+   "at": 8.179,
+   "kind": "tick",
+   "params": {
+    "freq": 450,
+    "decay": 0.05,
+    "gain_db": -25,
+    "repeat": 7,
+    "interval": 0.159
+   },
+   "means": "모자이크 칸이 하나씩 찍힘(한 줄 일곱 칸)"
+  },
+  {
+   "id": "tile_row_3",
+   "at": 9.295,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.05,
+    "gain_db": -25,
+    "repeat": 7,
+    "interval": 0.159
+   },
+   "means": "모자이크 칸이 하나씩 찍힘(한 줄 일곱 칸)"
+  },
+  {
+   "id": "tile_row_4",
+   "at": 10.411,
+   "kind": "tick",
+   "params": {
+    "freq": 510,
+    "decay": 0.05,
+    "gain_db": -25,
+    "repeat": 7,
+    "interval": 0.159
+   },
+   "means": "모자이크 칸이 하나씩 찍힘(한 줄 일곱 칸)"
+  },
+  {
+   "id": "scan",
+   "at": 17.023,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8179999999999978,
+    "gain_db": -27,
+    "f_start": 200,
+    "f_end": 400
+   },
+   "means": "별을 세는 줄이 지나감"
+  },
+  {
+   "id": "photon_a_1",
+   "at": 20.945,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_2",
+   "at": 20.975,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_3",
+   "at": 21.096,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_4",
+   "at": 21.197,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_5",
+   "at": 21.267,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_6",
+   "at": 21.31,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_7",
+   "at": 21.766,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_8",
+   "at": 21.872,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_9",
+   "at": 22.033,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "photon_a_10",
+   "at": 22.125,
+   "kind": "tick",
+   "params": {
+    "freq": 600,
+    "decay": 0.03,
+    "gain_db": -27
+   },
+   "means": "별 픽셀에 빛 알갱이가 떨어져 수가 하나 오름"
+  },
+  {
+   "id": "to_gray",
+   "at": 31.267,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "gain_db": -25
+   },
+   "means": "수가 회색 밝기가 됨"
+  },
+  {
+   "id": "ess_fan",
+   "at": 36.475,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "gain_db": -26,
+    "f_start": 240,
+    "f_end": 480
+   },
+   "means": "흑백 판 다섯이 펼쳐짐"
+  },
+  {
+   "id": "ess_tint_1",
+   "at": 38.278,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "F062 판에 색"
+  },
+  {
+   "id": "ess_tint_2",
+   "at": 38.528,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "F106 판에 색"
+  },
+  {
+   "id": "ess_tint_3",
+   "at": 38.778,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "F158 판에 색"
+  },
+  {
+   "id": "ess_tint_4",
+   "at": 39.028,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "F184 판에 색"
+  },
+  {
+   "id": "ess_tint_5",
+   "at": 39.278,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "F213 판에 색"
+  },
+  {
+   "id": "ess_merge",
+   "at": 40.641,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     330,
+     392
+    ],
+    "dur": 1.1,
+    "gain_db": -23
+   },
+   "means": "겹쳐 합성 판"
+  },
+  {
+   "id": "filter_F062",
+   "at": 42.918,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.07,
+    "gain_db": -22
+   },
+   "means": "필터 F062 를 끼움 — 흑백 판 한 장"
+  },
+  {
+   "id": "filter_F106",
+   "at": 50.275,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.07,
+    "gain_db": -22
+   },
+   "means": "필터 F106 를 끼움 — 흑백 판 한 장"
+  },
+  {
+   "id": "filter_F158",
+   "at": 51.679,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.07,
+    "gain_db": -22
+   },
+   "means": "필터 F158 를 끼움 — 흑백 판 한 장"
+  },
+  {
+   "id": "filter_F184",
+   "at": 53.082,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.07,
+    "gain_db": -22
+   },
+   "means": "필터 F184 를 끼움 — 흑백 판 한 장"
+  },
+  {
+   "id": "filter_F213",
+   "at": 54.486,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "gain_db": -22
+   },
+   "means": "필터 F213 를 끼움 — 흑백 판 한 장"
+  },
+  {
+   "id": "band_F062",
+   "at": 64.404,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F062 띠가 놓임"
+  },
+  {
+   "id": "band_F087",
+   "at": 64.694,
+   "kind": "tick",
+   "params": {
+    "freq": 385,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F087 띠가 놓임"
+  },
+  {
+   "id": "band_F106",
+   "at": 64.983,
+   "kind": "tick",
+   "params": {
+    "freq": 410,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F106 띠가 놓임"
+  },
+  {
+   "id": "band_F129",
+   "at": 65.273,
+   "kind": "tick",
+   "params": {
+    "freq": 435,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F129 띠가 놓임"
+  },
+  {
+   "id": "band_F158",
+   "at": 65.563,
+   "kind": "tick",
+   "params": {
+    "freq": 460,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F158 띠가 놓임"
+  },
+  {
+   "id": "band_F184",
+   "at": 65.853,
+   "kind": "tick",
+   "params": {
+    "freq": 485,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F184 띠가 놓임"
+  },
+  {
+   "id": "band_F213",
+   "at": 66.142,
+   "kind": "tick",
+   "params": {
+    "freq": 510,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F213 띠가 놓임"
+  },
+  {
+   "id": "band_F146",
+   "at": 66.432,
+   "kind": "tick",
+   "params": {
+    "freq": 535,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "로먼 필터 F146 띠가 놓임"
+  },
+  {
+   "id": "tint_B",
+   "at": 81.001,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.45,
+    "gain_db": -23
+   },
+   "means": "짧은 파장 두 장에 파랑"
+  },
+  {
+   "id": "tint_G",
+   "at": 82.462,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.45,
+    "gain_db": -23
+   },
+   "means": "가운데 한 장에 초록"
+  },
+  {
+   "id": "tint_R",
+   "at": 83.463,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.45,
+    "gain_db": -23
+   },
+   "means": "긴 파장 두 장에 빨강"
+  },
+  {
+   "id": "as_merge",
+   "at": 87.546,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     330,
+     392
+    ],
+    "dur": 1.2,
+    "gain_db": -23
+   },
+   "means": "겹쳐 대표색 사진"
+  },
+  {
+   "id": "dust_on",
+   "at": 94.136,
+   "kind": "noise",
+   "params": {
+    "dur": 1,
+    "gain_db": -30,
+    "low": 120,
+    "high": 600
+   },
+   "means": "먼지가 별 앞에 깔림"
+  },
+  {
+   "id": "dust_thick",
+   "at": 107.138,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.8,
+    "glide_to": 110,
+    "gain_db": -24
+   },
+   "means": "가장 두꺼운 먼지 — 빨강 판에서도 어두움"
+  },
+  {
+   "id": "eye_block",
+   "at": 113.004,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.9,
+    "glide_to": 98,
+    "gain_db": -22
+   },
+   "means": "보이는 빛은 1조 가운데 하나만 닿음"
+  },
+  {
+   "id": "ir_pass",
+   "at": 118.997,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "가장 긴 적외선은 열 가운데 하나 닿음"
+  },
+  {
+   "id": "wipe",
+   "at": 124.364,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6,
+    "gain_db": -27,
+    "f_start": 300,
+    "f_end": 150
+   },
+   "means": "로먼 그림 → 맨눈 그림"
+  },
+  {
+   "id": "measure",
+   "at": 135.856,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.07,
+    "gain_db": -24,
+    "repeat": 2,
+    "interval": 0.14
+   },
+   "means": "다섯 값 → 색 하나"
+  },
+  {
+   "id": "ph_R",
+   "at": 139.469,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.35,
+    "gain_db": -25
+   },
+   "means": "휴대전화 빨강 필터"
+  },
+  {
+   "id": "ph_G",
+   "at": 140.411,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.35,
+    "gain_db": -25
+   },
+   "means": "휴대전화 초록 필터"
+  },
+  {
+   "id": "ph_B",
+   "at": 140.772,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.35,
+    "gain_db": -25
+   },
+   "means": "휴대전화 파랑 필터"
+  },
+  {
+   "id": "cones",
+   "at": 146.123,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "gain_db": -25,
+    "repeat": 3,
+    "interval": 0.16
+   },
+   "means": "눈의 세 세포 곡선"
+  },
+  {
+   "id": "cl_tint_1",
+   "at": 157.265,
+   "kind": "tick",
+   "params": {
+    "freq": 560,
+    "decay": 0.06,
+    "gain_db": -25
+   },
+   "means": "F062 판에 색"
+  },
+  {
+   "id": "cl_tint_2",
+   "at": 157.515,
+   "kind": "tick",
+   "params": {
+    "freq": 500,
+    "decay": 0.06,
+    "gain_db": -25
+   },
+   "means": "F106 판에 색"
+  },
+  {
+   "id": "cl_tint_3",
+   "at": 157.765,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -25
+   },
+   "means": "F158 판에 색"
+  },
+  {
+   "id": "cl_tint_4",
+   "at": 158.015,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.06,
+    "gain_db": -25
+   },
+   "means": "F184 판에 색"
+  },
+  {
+   "id": "cl_tint_5",
+   "at": 158.265,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -25
+   },
+   "means": "F213 판에 색"
+  },
+  {
+   "id": "cl_merge",
+   "at": 159.628,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     392
+    ],
+    "dur": 1.2,
+    "gain_db": -23
+   },
+   "means": "겹쳐 합성 판"
   }
+ ]
 }

@@ -94,6 +94,7 @@
 | 88 | 전자는 한 시간에 8 cm, 불은 왜 바로 켜질까 — 전류 | 165.7초 | [88-electric-current/](88-electric-current/) | [upload.md](88-electric-current/upload.md) | 2026-12-08 |
 | 95 | 별똥별은 왜 해마다 같은 날 쏟아질까 — 쌍둥이자리 유성우 | 166.3초 | [95-geminids/](95-geminids/) | [upload.md](95-geminids/upload.md) | 2026-12-09 |
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
+| 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 
 합계 65편, 178.3분, 1485 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
