@@ -5,7 +5,7 @@ import * as Mdl from './model.mjs';
 
 export const HOOK_FF = 2.4;                   // 첫 2초: 빨리 감기로 HOOK 시뮬레이션 0 → HOOK_F 틀
 export const HOOK_F = 100;
-export const SLOW_SPS = 10;                   // 느린 장면: 화면 1초에 10 걸음(한 걸음 2 ps) → 실제보다 약 500억 배 느리게
+export const SLOW_SPS = 10;                   // 느린 장면: 화면 1초에 10 걸음(한 걸음 0.2 ps) → 실제보다 약 5000억 배 느리게
 export const ESS_SPS = 90;                    // essence: 화면 1초에 90 걸음(빨리 감기)
 
 let CACHE = null;

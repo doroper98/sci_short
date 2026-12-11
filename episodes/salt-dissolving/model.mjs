@@ -21,9 +21,9 @@ export const SOL = [[0, 35.65], [20, 35.89], [25, 35.96], [100, 38.99]];   // g 
 export const SAT_RATIO = (100 / MW.H2O) / (35.96 / MW.NaCl);             // 물 분자 ÷ 이온쌍 = 9.02
 export const gPer100 = (pairs, waters) => waters > 0 ? pairs * MW.NaCl / (waters * MW.H2O) * 100 : 0;
 export const V_WATER = 29.9;                                              // Å³
-export const D_COEF = {Na: 1.334, Cl: 2.032, W: 2.299};                   // 10⁻⁹ m²/s = 10 Å²/ns
-export const DT_PS = 2.0;                                                 // 한 걸음 = 2.0 ps(모형)
-export const SIGMA = Object.fromEntries(Object.entries(D_COEF).map(([k, D]) => [k, Math.sqrt(2 * D * 10 * DT_PS / 1000)]));   // Å(축마다)
+export const D_COEF = {Na: 1.334, Cl: 2.032, W: 2.299};                   // 10⁻⁹ m²/s = 100 Å²/ns
+export const DT_PS = 0.2;                                                 // 한 걸음 = 0.2 ps(모형)
+export const SIGMA = Object.fromEntries(Object.entries(D_COEF).map(([k, D]) => [k, Math.sqrt(2 * D * 100 * DT_PS / 1000)]));   // Å(축마다)
 /** 화면 1초에 s 걸음을 보일 때, 실제보다 몇 배 느린가 */
 export const slowFactor = stepsPerSec => 1 / (stepsPerSec * DT_PS * 1e-12);
 

@@ -186,11 +186,14 @@ function thermoAxis(stage, a, marks) {
   K.unlitRect(stage, T_AX.x0 - 40, T_AX.y - 30, T_AX.x1 - T_AX.x0 + 110, 70, a);
   withAlpha(c, a, () => {
     line(c, [[T_AX.x0, T_AX.y], [T_AX.x1, T_AX.y]], PAL.ink, 2);
-    for (const T of [0, 200, 400, 600, 800]) { line(c, [[tx(T), T_AX.y - 6], [tx(T), T_AX.y + 6]], PAL.ink, 2); stage.text(String(T), tx(T), T_AX.y + 24, {size: 24, weight: 500, color: PAL.muted, align: 'center'}); }
+    // 0 의 숫자는 '얼음 0' 표지가 맡는다(아래 줄의 '물 20' 표지와 붙지 않게)
+    for (const T of [0, 200, 400, 600, 800]) { line(c, [[tx(T), T_AX.y - 6], [tx(T), T_AX.y + 6]], PAL.ink, 2); if (T > 0) stage.text(String(T), tx(T), T_AX.y + 24, {size: 24, weight: 500, color: PAL.muted, align: 'center'}); }
     stage.text('°C', T_AX.x1 + 40, T_AX.y + 24, {size: 24, weight: 500, color: PAL.muted, align: 'center'});
     for (const m of marks) if (m.a > 0.01) withAlpha(c, m.a, () => {
-      K.poly(c, [[tx(m.T), T_AX.y - 8], [tx(m.T) - 9, T_AX.y - 24], [tx(m.T) + 9, T_AX.y - 24]], m.col);
-      K.uText(stage, m.label, tx(m.T) + (m.dx || 0), T_AX.y - 40, {size: 24, weight: 700, color: m.col, align: m.align || 'center', ...K.so});
+      // below: 축 아래 줄(눈금 숫자 줄)에 위로 향한 표지 — 바로 옆 표지와 위아래로 엇갈려 붙지 않게
+      const sg = m.below ? -1 : 1;
+      K.poly(c, [[tx(m.T), T_AX.y - 8 * sg], [tx(m.T) - 9, T_AX.y - 24 * sg], [tx(m.T) + 9, T_AX.y - 24 * sg]], m.col);
+      K.uText(stage, m.label, tx(m.T) + (m.dx || 0), m.below ? T_AX.y + 24 : T_AX.y - 40, {size: 24, weight: 700, color: m.col, align: m.align || 'center', ...K.so});
     });
   });
 }
@@ -215,13 +218,17 @@ function glass(stage, t, p, ctx) {
   saltPile(stage, GL.R, GL.bot - 14, GLASS_PX_PER_M, 0.55 * m, a0);
   K.note(stage, '빨리 감기', GL.R, GL.top - 26, {alpha: a0 * win(t, pl.melt[0], pl.melt[1])});
   // 이름
-  K.bigNumber(stage, '융해', GL.L, 1112, {size: 64, color: PAL.warmHi, alpha: a0 * fadeIn(t, pl.yung, 0.3), sub: cru < 0.5 ? '고체 → 액체(열)' : '801 °C 에서'});
-  K.bigNumber(stage, '용해', GL.R, 1112, {size: 64, color: PAL.coolHi, alpha: a0 * fadeIn(t, pl.yong, 0.3), sub: '물속에 고르게 섞여 듦'});
+  // 아래 설명 줄은 온도 자가 나타나기 전에 옅게 사라진다(같은 줄에 온도 표지가 오므로 — 겹침 방지)
+  const subA = 1 - fadeIn(t, pl.cru, 0.3);
+  K.bigNumber(stage, '융해', GL.L, 1112, {size: 64, color: PAL.warmHi, alpha: a0 * fadeIn(t, pl.yung, 0.3)});
+  K.bigNumber(stage, '용해', GL.R, 1112, {size: 64, color: PAL.coolHi, alpha: a0 * fadeIn(t, pl.yong, 0.3)});
+  K.note(stage, '고체 → 액체(열)', GL.L, 1158, {size: 26, alpha: a0 * fadeIn(t, pl.yung, 0.3) * subA});
+  K.note(stage, '물속에 고르게 섞여 듦', GL.R, 1158, {size: 26, alpha: a0 * fadeIn(t, pl.yong, 0.3) * subA});
   // 온도 자(s03)
   const Tc = lerp(20, 801, prog(t, pl.heat[0], pl.heat[1]));
   thermoAxis(stage, a0 * fadeIn(t, pl.cru + 0.3, 0.4), [
     {T: 0, label: '얼음 0', col: PAL.coolHi, a: 1, align: 'right', dx: 4},
-    {T: 20, label: '물 20', col: PAL.ink, a: fadeIn(t, pl.room, 0.3), align: 'left', dx: 14},
+    {T: 20, label: '물 20', col: PAL.ink, a: fadeIn(t, pl.room, 0.3), align: 'left', dx: 16, below: true},
     {T: Tc, label: Tc > 790 ? '801 · 소금' : `${Math.round(Tc)}`, col: PAL.warmHi, a: fadeIn(t, pl.heat[0], 0.3), align: 'right', dx: 12},
   ]);
 }
@@ -409,8 +416,10 @@ function water(stage, t, p, ctx) {
   const wMain = waters.find(x => x.w === W1), sO = cam.P(wMain.p), at = Mo.waterAtoms(wMain.p, ...wMain.dir), sH1 = cam.P(at[1]), sH2 = cam.P(at[2]);
   const big = (1 - zout) * smooth((zin - 0.7) / 0.3);
   K.tagBox(stage, 'δ− 산소 쪽', sO[0], sO[1] - 150, {alpha: big * neg, color: '#4F86C6'});
-  K.tagBox(stage, 'δ+', sH1[0] - 70, sH1[1] + 95, {alpha: big * pos, color: '#F2A060'});
-  K.tagBox(stage, 'δ+', sH2[0] + 70, sH2[1] + 95, {alpha: big * pos, color: '#F2A060'});
+  // 두 δ+ 는 각 수소가 있는 쪽 바깥으로 — 분자가 돌아 수소의 좌우가 바뀌어도 서로 붙지 않게
+  const sd = Math.sign(sH1[0] - sH2[0]) || -1;
+  K.tagBox(stage, 'δ+', sH1[0] + sd * 80, sH1[1] + 95, {alpha: big * pos, color: '#F2A060'});
+  K.tagBox(stage, 'δ+', sH2[0] - sd * 80, sH2[1] + 95, {alpha: big * pos, color: '#F2A060'});
   K.tagBox(stage, '수소 쪽', 540, sH1[1] + 170, {alpha: big * pos, color: '#F2A060'});
   // 닿는 쪽(먼 화면)
   if (zout > 0.5) {
