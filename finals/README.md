@@ -86,6 +86,7 @@
 | 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
 | 64 | 기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다 | 164.8초 | [64-weather-radar/](64-weather-radar/) | [upload.md](64-weather-radar/upload.md) | 2026-11-27 |
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-27 |
+| 76 | 소금은 어떻게 녹고, 물 100 g에 왜 36 g까지만 녹을까 — 용해 | 160.3초 | [76-salt-dissolving/](76-salt-dissolving/) | [upload.md](76-salt-dissolving/upload.md) | uncommitted |
 | 78 | 물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름 | 176.8초 | [78-water-molecule/](78-water-molecule/) | [upload.md](78-water-molecule/upload.md) | 2026-12-02 |
 | 79 | 뇌의 기억 용량은 얼마나 될까 — 시냅스의 수와 세기 | 132.7초 | [79-brain-synapse/](79-brain-synapse/) | [upload.md](79-brain-synapse/upload.md) | 2026-12-06 |
 | 80 | 10만 년 뒤에도 북두칠성은 국자 모양일까 — 별자리의 변화와 고유 운동 | 132.1초 | [80-constellation-drift/](80-constellation-drift/) | [upload.md](80-constellation-drift/upload.md) | 2026-12-06 |
@@ -96,7 +97,7 @@
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 
-합계 65편, 178.3분, 1485 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 67편, 183.6분, 1555 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
