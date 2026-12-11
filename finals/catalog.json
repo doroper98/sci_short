@@ -1006,6 +1006,25 @@
       "hdr_bytes": 30191279
     },
     {
+      "number": 76,
+      "slug": "salt-dissolving",
+      "title": "소금은 어떻게 녹고, 물 100 g에 왜 36 g까지만 녹을까 — 용해",
+      "status": "final",
+      "folder": "finals/76-salt-dissolving",
+      "video": "finals/76-salt-dissolving/salt-dissolving.mp4",
+      "duration_sec": 160.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 45709131,
+      "sha256": "564194cbe16627af915c1a51f3984189219ec4bc4d635773182470f94ce05ed5",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/salt-dissolving",
+      "upload_info": "finals/76-salt-dissolving/upload.md",
+      "thumbnail": "0초 프레임(물 분자에 둘러싸인 작은 소금 결정 — 무광의 한색 Cl⁻·난색 Na⁺ 공. 흰 물음 두 줄 \"소금은 어떻게 녹고, 물 100 g에 / 왜 36 g까지만 녹을까?\"와 그 아래 가장 큰 주황 주제어 \"용해\". 답은 쓰지 않음)",
+      "hdr": "finals/76-salt-dissolving/hdr/salt-dissolving.hdr.mp4",
+      "hdr_bytes": 44211407
+    },
+    {
       "number": 78,
       "slug": "water-molecule",
       "title": "물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름",

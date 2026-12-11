@@ -1,61 +1,2806 @@
 {
-  "version": 1,
-  "notes": "설명용 합성음입니다(녹음 아님). 각 사건은 scenes.mjs의 ctx.events와 같은 시각을 씁니다. at 문법은 pipeline/README.md 참고.",
-  "events": [
-    {
-      "id": "bond",
-      "at": {
-        "sentence": "s03",
-        "word": "수소 결합"
-      },
-      "kind": "tick",
-      "params": {
-        "freq": 1760,
-        "gain_db": -20,
-        "decay": 0.12,
-        "repeat": 3,
-        "interval": 0.09
-      },
-      "means": "수소 결합이 이어지는 순간 — 화면의 결합선 번쩍임과 같은 시각"
-    },
-    {
-      "id": "float",
-      "at": [
-        "s05",
-        0.15
-      ],
-      "kind": "swell",
-      "params": {
-        "freqs": [
-          220,
-          330,
-          440
-        ],
-        "dur": 1.6,
-        "gain_db": -24
-      },
-      "means": "얼음이 떠오르는 결론 — 화면의 수면 고리와 같은 시각"
-    }
-  ],
-  "ambient": {
-    "enabled": false,
-    "kind": "pad",
-    "seed": 7,
-    "gain_db": -32,
-    "root_hz": 110,
-    "intervals": [
-      0,
-      7,
-      12,
-      16
-    ]
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "hook_off_1",
+   "at": 0.005,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
   },
-  "music": {
-    "id": "zabriskie_patriarch",
-    "enabled": false,
-    "under_db": 12,
-    "duck_db": 6,
-    "start_sec": 0,
-    "note": "기본 꺼짐(2026-10-31 사용자 결정). 켜려면 enabled true. assets/music/registry.json 의 id. NO_MUSIC=1 이면 생략"
+  {
+   "id": "hook_off_2",
+   "at": 0.125,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_3",
+   "at": 0.25,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_4",
+   "at": 0.374,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_5",
+   "at": 0.494,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_6",
+   "at": 0.624,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_7",
+   "at": 0.744,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_8",
+   "at": 0.864,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_9",
+   "at": 1.003,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_10",
+   "at": 1.123,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_11",
+   "at": 1.243,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_12",
+   "at": 1.368,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_13",
+   "at": 1.488,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_14",
+   "at": 1.637,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_15",
+   "at": 1.766,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_16",
+   "at": 1.901,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_17",
+   "at": 2.035,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_18",
+   "at": 2.16,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "hook_off_19",
+   "at": 2.318,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "첫 2초: 이온이 결정에서 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "rewind",
+   "at": 2.55,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.8000000000000003,
+    "gain_db": -25,
+    "f_start": 480,
+    "f_end": 160
+   },
+   "means": "되감기 — 처음 결정으로"
+  },
+  {
+   "id": "yung",
+   "at": 7.869,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "왼쪽 이름 융해"
+  },
+  {
+   "id": "yong",
+   "at": 10.776,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "오른쪽 이름 용해"
+  },
+  {
+   "id": "heat_up",
+   "at": 13.731,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.5409999999999986,
+    "glide_to": 220,
+    "gain_db": -27
+   },
+   "means": "도가니 온도가 801 °C 로 오름"
+  },
+  {
+   "id": "melt801",
+   "at": 15.272,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     165
+    ],
+    "dur": 1,
+    "gain_db": -23
+   },
+   "means": "801 °C — 소금이 녹아 액체가 됨"
+  },
+  {
+   "id": "room",
+   "at": 16.596,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -24
+   },
+   "means": "물속의 소금은 실온"
+  },
+  {
+   "id": "zoom_in",
+   "at": 25.509,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.1819999999999986,
+    "gain_db": -24,
+    "f_start": 520,
+    "f_end": 140
+   },
+   "means": "알갱이 모서리로 끊기지 않는 확대"
+  },
+  {
+   "id": "ions_seen",
+   "at": 27.691,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "이온이 보이는 배율"
+  },
+  {
+   "id": "na_on",
+   "at": 32.97,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.35,
+    "gain_db": -24
+   },
+   "means": "Na⁺ (플러스 전하)"
+  },
+  {
+   "id": "cl_on",
+   "at": 35.255,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.35,
+    "gain_db": -24
+   },
+   "means": "Cl⁻ (마이너스 전하)"
+  },
+  {
+   "id": "link_1",
+   "at": 42.146,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 1"
+  },
+  {
+   "id": "link_2",
+   "at": 42.266,
+   "kind": "tick",
+   "params": {
+    "freq": 350,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 2"
+  },
+  {
+   "id": "link_3",
+   "at": 42.386,
+   "kind": "tick",
+   "params": {
+    "freq": 370,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 3"
+  },
+  {
+   "id": "link_4",
+   "at": 42.506,
+   "kind": "tick",
+   "params": {
+    "freq": 390,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 4"
+  },
+  {
+   "id": "link_5",
+   "at": 42.626,
+   "kind": "tick",
+   "params": {
+    "freq": 410,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 5"
+  },
+  {
+   "id": "link_6",
+   "at": 42.746,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "안쪽 이온의 이웃 끈 6"
+  },
+  {
+   "id": "delta_neg",
+   "at": 47.005,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "산소 쪽 δ−"
+  },
+  {
+   "id": "delta_pos",
+   "at": 49.05,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "수소 쪽 δ+"
+  },
+  {
+   "id": "dock_na",
+   "at": 52.867,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "산소 쪽이 Na⁺ 에 닿음"
+  },
+  {
+   "id": "dock_cl",
+   "at": 54.693,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.06,
+    "gain_db": -24
+   },
+   "means": "수소 쪽이 Cl⁻ 에 닿음"
+  },
+  {
+   "id": "es_off_1",
+   "at": 57.118,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_2",
+   "at": 57.185,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_3",
+   "at": 57.196,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_4",
+   "at": 57.207,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_5",
+   "at": 57.24,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_6",
+   "at": 57.252,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_7",
+   "at": 57.274,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "es_off_8",
+   "at": 57.318,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.05,
+    "gain_db": -25
+   },
+   "means": "이온이 떨어져 나감(빨리 감기)"
+  },
+  {
+   "id": "badges",
+   "at": 66.05,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -25,
+    "repeat": 3,
+    "interval": 0.12
+   },
+   "means": "이웃 수 딱지"
+  },
+  {
+   "id": "corner",
+   "at": 67.673,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.4,
+    "gain_db": -23
+   },
+   "means": "꼭짓점 이온(이웃 3)"
+  },
+  {
+   "id": "cut_1",
+   "at": 73.076,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.08,
+    "gain_db": -22
+   },
+   "means": "이웃 끈이 끊김 — 남은 이웃 2"
+  },
+  {
+   "id": "cut_2",
+   "at": 74.25,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.08,
+    "gain_db": -22
+   },
+   "means": "이웃 끈이 끊김 — 남은 이웃 1"
+  },
+  {
+   "id": "cut_3",
+   "at": 75.012,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -22
+   },
+   "means": "이웃 끈이 끊김 — 남은 이웃 0"
+  },
+  {
+   "id": "leave",
+   "at": 75.162,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "glide_to": 165,
+    "gain_db": -23
+   },
+   "means": "이온이 떨어져 나옴"
+  },
+  {
+   "id": "shell_cl_4",
+   "at": 77.972,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "물 분자가 껍질에 더해짐(Cl⁻)"
+  },
+  {
+   "id": "shell_cl_5",
+   "at": 78.577,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "물 분자가 껍질에 더해짐(Cl⁻)"
+  },
+  {
+   "id": "shell_cl_6",
+   "at": 79.182,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "물 분자가 껍질에 더해짐(Cl⁻)"
+  },
+  {
+   "id": "ring",
+   "at": 81.287,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -24
+   },
+   "means": "수화 껍질"
+  },
+  {
+   "id": "shell_na",
+   "at": 81.788,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -25,
+    "repeat": 2,
+    "interval": 0.15
+   },
+   "means": "Na⁺ 도 껍질에 싸임"
+  },
+  {
+   "id": "drift",
+   "at": 86.703,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "gain_db": -28,
+    "f_start": 300,
+    "f_end": 200
+   },
+   "means": "껍질에 싸인 이온이 퍼져 나감"
+  },
+  {
+   "id": "bar_out",
+   "at": 90.964,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.5,
+    "gain_db": -24
+   },
+   "means": "떼어 낼 때 드는 에너지 막대"
+  },
+  {
+   "id": "bar_in",
+   "at": 92.671,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.5,
+    "gain_db": -24
+   },
+   "means": "감쌀 때 나오는 에너지 막대(거의 같음)"
+  },
+  {
+   "id": "diff",
+   "at": 94.496,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "gain_db": -23
+   },
+   "means": "차이 약 4 kJ/mol"
+  },
+  {
+   "id": "cool",
+   "at": 96.983,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.7,
+    "glide_to": 196,
+    "gain_db": -24
+   },
+   "means": "물이 조금 차가워짐"
+  },
+  {
+   "id": "ways",
+   "at": 102.964,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -27,
+    "repeat": 8,
+    "interval": 0.09
+   },
+   "means": "흩어진 배치를 세어 감"
+  },
+  {
+   "id": "bal_off_1",
+   "at": 106.818,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_2",
+   "at": 106.837,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_3",
+   "at": 107.122,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_4",
+   "at": 107.145,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_5",
+   "at": 107.445,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_6",
+   "at": 107.454,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_7",
+   "at": 107.748,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_8",
+   "at": 107.758,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_9",
+   "at": 108.057,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_10",
+   "at": 108.061,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_11",
+   "at": 108.361,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_12",
+   "at": 108.37,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_13",
+   "at": 108.664,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_14",
+   "at": 108.678,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_15",
+   "at": 108.968,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_16",
+   "at": 108.987,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_17",
+   "at": 109.272,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_18",
+   "at": 109.295,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_19",
+   "at": 109.58,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_20",
+   "at": 109.599,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_21",
+   "at": 109.884,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_22",
+   "at": 109.903,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_23",
+   "at": 110.193,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_24",
+   "at": 110.216,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_25",
+   "at": 110.496,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_26",
+   "at": 110.52,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_27",
+   "at": 110.814,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_28",
+   "at": 110.824,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_29",
+   "at": 111.127,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_30",
+   "at": 111.132,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_31",
+   "at": 111.436,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_32",
+   "at": 111.44,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_33",
+   "at": 111.74,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_34",
+   "at": 111.744,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "reattach",
+   "at": 111.931,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.4,
+    "gain_db": -23
+   },
+   "means": "추적한 이온이 다시 붙음"
+  },
+  {
+   "id": "bal_on_35",
+   "at": 112.043,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_36",
+   "at": 112.062,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_37",
+   "at": 112.347,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_38",
+   "at": 112.366,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_39",
+   "at": 112.651,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_40",
+   "at": 112.67,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_41",
+   "at": 112.955,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_42",
+   "at": 112.978,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_43",
+   "at": 113.263,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_44",
+   "at": 113.286,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_45",
+   "at": 113.567,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_46",
+   "at": 113.595,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_47",
+   "at": 113.871,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_48",
+   "at": 113.908,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_49",
+   "at": 114.174,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_50",
+   "at": 114.212,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_51",
+   "at": 114.478,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_52",
+   "at": 114.516,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_53",
+   "at": 114.782,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_54",
+   "at": 114.819,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_55",
+   "at": 115.086,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_56",
+   "at": 115.123,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_57",
+   "at": 115.394,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_58",
+   "at": 115.427,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_59",
+   "at": 115.707,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_60",
+   "at": 115.731,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_61",
+   "at": 116.011,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_62",
+   "at": 116.034,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_63",
+   "at": 116.315,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_64",
+   "at": 116.338,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_65",
+   "at": 116.619,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_66",
+   "at": 116.642,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_67",
+   "at": 116.922,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_68",
+   "at": 116.95,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_69",
+   "at": 117.226,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_70",
+   "at": 117.259,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_71",
+   "at": 117.53,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_72",
+   "at": 117.567,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_73",
+   "at": 117.838,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_74",
+   "at": 117.871,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_75",
+   "at": 118.142,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_76",
+   "at": 118.189,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_77",
+   "at": 118.451,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_78",
+   "at": 118.493,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_79",
+   "at": 118.754,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_80",
+   "at": 118.797,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_81",
+   "at": 119.058,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_82",
+   "at": 119.1,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_83",
+   "at": 119.362,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_84",
+   "at": 119.404,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_85",
+   "at": 119.67,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_86",
+   "at": 119.708,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "sat",
+   "at": 119.792,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     147,
+     220
+    ],
+    "dur": 1.2,
+    "gain_db": -24
+   },
+   "means": "두 빠르기가 같아짐 — 포화"
+  },
+  {
+   "id": "bal_off_87",
+   "at": 120.129,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_88",
+   "at": 120.297,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_89",
+   "at": 120.466,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_90",
+   "at": 120.634,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_91",
+   "at": 120.802,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_92",
+   "at": 120.971,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_93",
+   "at": 121.139,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_94",
+   "at": 121.476,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_95",
+   "at": 121.476,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_96",
+   "at": 121.813,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_97",
+   "at": 121.813,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_98",
+   "at": 122.149,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_99",
+   "at": 122.149,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_100",
+   "at": 122.486,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_101",
+   "at": 122.486,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_102",
+   "at": 122.823,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_103",
+   "at": 122.991,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_104",
+   "at": 123.328,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_105",
+   "at": 123.328,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_106",
+   "at": 123.665,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_107",
+   "at": 123.833,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_108",
+   "at": 124.17,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_109",
+   "at": 124.339,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_110",
+   "at": 124.522,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_111",
+   "at": 124.64,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_112",
+   "at": 124.824,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_113",
+   "at": 124.942,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_114",
+   "at": 125.126,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_115",
+   "at": 125.244,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_116",
+   "at": 125.438,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_117",
+   "at": 125.546,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_118",
+   "at": 125.74,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_119",
+   "at": 125.848,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_120",
+   "at": 126.042,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_121",
+   "at": 126.15,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_122",
+   "at": 126.344,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_123",
+   "at": 126.451,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_124",
+   "at": 126.646,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_125",
+   "at": 126.753,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_126",
+   "at": 126.953,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_127",
+   "at": 127.055,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_128",
+   "at": 127.255,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_129",
+   "at": 127.357,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_130",
+   "at": 127.562,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_131",
+   "at": 127.664,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_132",
+   "at": 127.864,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_133",
+   "at": 127.966,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_134",
+   "at": 128.166,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_135",
+   "at": 128.268,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_136",
+   "at": 128.473,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_137",
+   "at": 128.57,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_138",
+   "at": 128.774,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_139",
+   "at": 128.877,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_140",
+   "at": 129.097,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_141",
+   "at": 129.194,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_142",
+   "at": 129.399,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_143",
+   "at": 129.496,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_144",
+   "at": 129.706,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_145",
+   "at": 129.798,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_146",
+   "at": 130.018,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_147",
+   "at": 130.1,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_148",
+   "at": 130.32,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_149",
+   "at": 130.402,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_150",
+   "at": 130.622,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_151",
+   "at": 130.704,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_152",
+   "at": 130.924,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_153",
+   "at": 131.016,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_154",
+   "at": 131.225,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_155",
+   "at": 131.318,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_156",
+   "at": 131.527,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_157",
+   "at": 131.619,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_158",
+   "at": 131.839,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_159",
+   "at": 131.932,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_on_160",
+   "at": 132.141,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 다시 붙음(빨리 감기, 표본)"
+  },
+  {
+   "id": "bal_off_161",
+   "at": 132.233,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "이온이 떨어짐(빨리 감기, 표본)"
+  },
+  {
+   "id": "stir",
+   "at": 133.118,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "gain_db": -26,
+    "f_start": 220,
+    "f_end": 420
+   },
+   "means": "물을 저음 — 확산층이 얇아짐"
+  },
+  {
+   "id": "heat_plate",
+   "at": 139.589,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     147
+    ],
+    "dur": 1.2,
+    "gain_db": -25
+   },
+   "means": "데우는 판이 달궈짐"
+  },
+  {
+   "id": "sol39",
+   "at": 144.203,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "100 °C 에 39.0 g"
+  },
+  {
+   "id": "cl_off_1",
+   "at": 147.204,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_2",
+   "at": 147.204,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_3",
+   "at": 147.816,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_4",
+   "at": 147.831,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_5",
+   "at": 148.429,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_6",
+   "at": 148.443,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_7",
+   "at": 149.041,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_8",
+   "at": 149.056,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_9",
+   "at": 149.654,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_10",
+   "at": 149.668,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_11",
+   "at": 150.281,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_12",
+   "at": 150.295,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_13",
+   "at": 150.908,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_14",
+   "at": 150.923,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_15",
+   "at": 151.535,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_16",
+   "at": 151.535,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_17",
+   "at": 152.148,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_18",
+   "at": 152.177,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_19",
+   "at": 152.76,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_20",
+   "at": 152.804,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_off_21",
+   "at": 153.373,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
+  },
+  {
+   "id": "cl_on_22",
+   "at": 153.416,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.04,
+    "gain_db": -29
+   },
+   "means": "포화에서도 떨어짐·붙음이 이어짐(표본)"
   }
+ ]
 }
