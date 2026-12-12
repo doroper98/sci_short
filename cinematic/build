@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+g++ -std=c++17 -O3 -ffast-math -march=native -funroll-loops -fopenmp -Wno-narrowing src/film.cpp -o movie.new
+mv movie.new movie

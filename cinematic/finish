@@ -1,0 +1,5 @@
+set -eo pipefail
+p="$1"
+python score.py "$p"
+python type.py "$p"
+ffmpeg -v error -y -i "$p/visual.mp4" -i "$p/mix.wav" -vf "scale=1080:1920:flags=lanczos,ass=$p/type.ass" -af 'loudnorm=I=-15:LRA=9:TP=-1.6' -ar 48000 -c:a aac -b:a 160k -c:v libx264 -preset veryfast -crf 17 -threads 3 -pix_fmt yuv420p -movflags +faststart -metadata:s:a:0 language=kor "$p-film.mp4"
