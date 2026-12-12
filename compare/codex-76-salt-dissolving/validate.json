@@ -1,0 +1,174 @@
+{
+  "result": "PASS",
+  "max_sec": 180.0,
+  "mp4": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/final/codex-salt-dissolving.mp4",
+  "checks": [
+    {
+      "check": "mp4 exists",
+      "status": "PASS",
+      "detail": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/final/codex-salt-dissolving.mp4"
+    },
+    {
+      "check": "timeline found",
+      "status": "PASS",
+      "detail": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/narration/timeline.json"
+    },
+    {
+      "check": "duration ≤ max",
+      "status": "PASS",
+      "detail": "140.37s (max 180s)"
+    },
+    {
+      "check": "1080×1920",
+      "status": "PASS",
+      "detail": "1080×1920"
+    },
+    {
+      "check": "30 fps",
+      "status": "PASS",
+      "detail": "r=30/1 avg=30/1"
+    },
+    {
+      "check": "yuv420p",
+      "status": "PASS",
+      "detail": "yuv420p"
+    },
+    {
+      "check": "H.264",
+      "status": "PASS",
+      "detail": "h264"
+    },
+    {
+      "check": "Korean audio track",
+      "status": "PASS",
+      "detail": "1 audio stream(s); language=['kor']"
+    },
+    {
+      "check": "A/V durations match",
+      "status": "PASS",
+      "detail": "video 140.367s audio 140.355s"
+    },
+    {
+      "check": "mp4 matches timeline",
+      "status": "PASS",
+      "detail": "mp4 140.367s timeline 140.355s"
+    },
+    {
+      "check": "SRT parses",
+      "status": "PASS",
+      "detail": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/final/codex-salt-dissolving.srt (63 cues)"
+    },
+    {
+      "check": "cues ordered, non-overlapping",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "check": "cues inside duration",
+      "status": "PASS",
+      "detail": "last cue ends 139.36s"
+    },
+    {
+      "check": "captions ≤2 lines, ≤22 chars/line",
+      "status": "PASS",
+      "detail": "estimate at 44px/840px"
+    },
+    {
+      "check": "SRT = timeline.captions",
+      "status": "PASS",
+      "detail": "63 cues match (±50 ms)"
+    },
+    {
+      "check": "cues overlap spoken sentences",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "check": "review stills + contact sheet",
+      "status": "PASS",
+      "detail": "25 stills, contact sheet present"
+    },
+    {
+      "check": "첫 문장에 '오늘은' 없음",
+      "status": "PASS",
+      "detail": "'소금은 물속에서 어떻게 용해되고, 왜 물 100그램에 36그램까지만 녹을'"
+    },
+    {
+      "check": "timeline not degraded",
+      "status": "PASS",
+      "detail": "degraded=False voice='supertonic-3 F1 ×1.15 + final_fall 6st'"
+    },
+    {
+      "check": "finish validation.json",
+      "status": "PASS",
+      "detail": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/final/validation.json"
+    },
+    {
+      "check": "HDR 판 exists",
+      "status": "PASS",
+      "detail": "/workspace/scratch/6008255ec5d9/76/outputs/codex-salt-dissolving/final/hdr/codex-salt-dissolving.hdr.mp4"
+    },
+    {
+      "check": "HDR HEVC yuv420p10le",
+      "status": "PASS",
+      "detail": "hevc yuv420p10le"
+    },
+    {
+      "check": "HDR bt2020 / smpte2084 / bt2020nc",
+      "status": "PASS",
+      "detail": "primaries=bt2020 transfer=smpte2084 space=bt2020nc"
+    },
+    {
+      "check": "HDR 1080×1920 30 fps",
+      "status": "PASS",
+      "detail": "1080×1920 r=30/1 avg=30/1"
+    },
+    {
+      "check": "HDR duration = SDR ±0.1s",
+      "status": "PASS",
+      "detail": "hdr 140.367s sdr 140.367s"
+    },
+    {
+      "check": "HDR audio stream (aac)",
+      "status": "PASS",
+      "detail": "['aac']"
+    },
+    {
+      "check": "첫 순간 (1초·2초 화면 변화, 첫 소리)",
+      "status": "PASS",
+      "detail": "1.0s 33.3% · 2.0s 34.0% · 첫 소리 0.00s (문턱 10% · 20% · 0.3s)"
+    },
+    {
+      "check": "위쪽 화면(플랫폼 UI 자리)에 글자 없음",
+      "status": "PASS",
+      "detail": "y < 280 에 0.5 s 넘게 머무는 글자 없음"
+    }
+  ],
+  "first_moment": {
+    "changed_pct": {
+      "0.5": 20.9,
+      "1.0": 33.3,
+      "1.5": 33.5,
+      "2.0": 34.0,
+      "3.0": 34.9
+    },
+    "luma0_pct": 27.7,
+    "first_sound_sec": 0.0,
+    "pass": true
+  },
+  "first_moment_waiver": null,
+  "top_zone": {
+    "safe_top": 280,
+    "min_sec": 0.5,
+    "text": []
+  },
+  "top_zone_waiver": null,
+  "not_checked": [
+    "direct viewing",
+    "listening",
+    "phone playback",
+    "science correctness",
+    "pronunciation",
+    "caption covering key phenomenon"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "file": "codex-salt-dissolving.hdr.mp4",
+  "bytes": 18127564,
+  "sha256": "82af02cf4b3c2c5e853079b5e371aa227f3f91a53f7fa3454ae9ee774dedfe31",
+  "created": "2026-12-12T12:42:17+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 140.367,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4211,
+  "lit_frames": 1768,
+  "sdr_white_code": 573,
+  "peak_code": 694,
+  "peak_nits_estimate": 741,
+  "encode_seconds": 148.0,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
