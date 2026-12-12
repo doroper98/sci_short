@@ -1,0 +1,29 @@
+{
+  "file": "codex-nuclear-bomb.hdr.mp4",
+  "bytes": 16748186,
+  "sha256": "2bb97e62d1d116d96ec34552b32adf2b0abcb76c11d99a9932ac9e667fa85e02",
+  "created": "2026-12-12T12:40:28+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 138.978,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4169,
+  "lit_frames": 1926,
+  "sdr_white_code": 573,
+  "peak_code": 722,
+  "peak_nits_estimate": 994,
+  "encode_seconds": 164.6,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
