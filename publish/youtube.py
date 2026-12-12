@@ -497,6 +497,21 @@ def _aware(now: dt.datetime) -> dt.datetime:
     return now if now.tzinfo else now.replace(tzinfo=dt.timezone.utc)
 
 
+SOON_SLOT = "extra"   # 2026-12-12 --publish-soon 의 자리 이름. morning·evening 이 아니라 그날의 예약 목표를 맡지 않는다.
+
+
+def publish_soon_at(daily: dict[str, Any], now: dt.datetime) -> tuple[str, str]:
+    """--publish-soon(2026-12-12 사용자: 오늘 올린 83 핵폭탄의 조회수가 낮아 "다음걸 바로 올리자" → "지금 올려야될거같아").
+    손으로 고른 한 편을 지금부터 min_lead_min(기본 15)분 뒤 예약 공개로 올린다. 돌려주는 값: (publish_at, slot_key).
+    slot_key 는 '<KST 날짜>-extra' — 자리 있는 기록이라 target_done 의 6시간 안전장치에 걸리지 않고(다음 아침 목표를 막지 않음),
+    morning·evening 이 아니라 그날의 예약 목표도 맡지 않는다. 이 방식은 제작 세션의 제안이다."""
+    st = schedule_settings(daily)
+    lead = st["lead"] if st else 15
+    now = _aware(now)
+    publish_at = _publish_time(now, now, lead)
+    return publish_at, slot_key(_parse_time(publish_at), SOON_SLOT)
+
+
 def slot_key(target: dt.datetime, slot: str) -> str:
     """자리 키 '<목표의 KST 날짜>-<slot>', 예 '2026-11-14-morning'. 기록(slot_key)에 남겨 같은 목표를 두 번 올리지 않는다."""
     return f"{target.astimezone(KST).date().isoformat()}-{slot}"
@@ -2244,6 +2259,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="--daily-next 와 함께: auto(예약 실행 — 맡을 예약 목표를 미리 올림, 예약 공개가 꺼져 있으면 KST 시각으로 아침·저녁 창) · "
                          "morning(새 편, 없으면 다시 올리기) · evening(다시 올리기 한 편, 없으면 쉼)")
     ap.add_argument("--daily-config", type=Path, default=DEFAULT_DAILY)
+    ap.add_argument("--publish-soon", action="store_true",
+                    help="폴더 하나와 함께: 비공개로 올리면서 지금부터 min_lead_min 분 뒤 예약 공개(status.publishAt)를 건다 "
+                         "(2026-12-12, 대기열 밖 즉시 공개용 · 자리 키 '<KST 날짜>-extra')")
     ap.add_argument("--today", help="기준일 YYYY-MM-DD(시험용)")
     ap.add_argument("--env-file", type=Path, help="KEY=VALUE 파일(.env)에서 비밀값을 읽는다")
     ap.add_argument("--report", type=Path, help="결과 JSON 을 이 파일에도 쓴다(GitHub Actions 용)")
@@ -2304,6 +2322,12 @@ def main(argv: list[str] | None = None) -> int:
             if not dirs:
                 _log(f"{_rel(a.finals)}: 에피소드 폴더가 없습니다 — 할 일 없음")
             caption = True if a.caption else (False if a.no_caption else None)
+            soon_at = soon_key = None
+            if a.publish_soon:
+                if a.all or a.auto or a.republish or len(dirs) != 1:
+                    raise UploadError("--publish-soon 은 폴더 하나와만 씁니다(--all·--auto·--republish 와 함께 쓰지 않음)")
+                soon_at, soon_key = publish_soon_at(load_daily(a.daily_config), _utcnow())
+                _log(f"{_rel(dirs[0])}: 예약 공개 {kst_label(soon_at)} 로 올립니다(자리 키 {soon_key})")
             rc = load_republish(a.republish_config) if a.republish else {}
             gate = republish_gate(rc) if rc else None   # 꼴이 틀리면 올리기 전에 멈춘다(UploadError)
             min_views = a.republish_min_views if a.republish_min_views is not None else int(rc.get("min_views", 100))
@@ -2321,10 +2345,13 @@ def main(argv: list[str] | None = None) -> int:
                                        not_shorts=a.not_shorts, allow_reupload=a.allow_reupload, env=env, auto=a.auto,
                                        republish=a.republish, republish_min_views=min_views,
                                        republish_previous_id=prev_id(d) if a.republish else None,
-                                       privatize_protected=frozenset(str(x) for x in rc.get("never_privatize", [])))
+                                       privatize_protected=frozenset(str(x) for x in rc.get("never_privatize", [])),
+                                       publish_at=soon_at, slot_key=soon_key)
                        for d in dirs]
             counts = {s: sum(1 for r in results if r["status"] == s) for s in ("uploaded", "skipped", "dry-run", "error")}
             out = {"ok": counts["error"] == 0, "counts": counts, "results": results}
+            if soon_at and any(r.get("status") in ("uploaded", "dry-run") for r in results):
+                out["publish_at"] = soon_at
             if not dirs:
                 out["warnings"] = ["finals 에 에피소드 폴더가 없습니다"]
             if a.republish and gate and gate["remade_only"]:

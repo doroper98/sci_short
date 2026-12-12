@@ -331,6 +331,15 @@ python -m publish.youtube finals/13-gamma-ray-burst --env-file .env   # 비공�
 - **지우기.** 지정을 풀려면 그 키를 지웁니다. 공개된 뒤에는 지워도 되고 두어도 됩니다(기록이 있는 편은 대기열에서 빠집니다).
 - 구현: `publish/youtube.py` `pinned_date`·`morning_dirs(daily, finals, day)`·`pins_waiting`, 시험 `tests/test_publish_youtube.py` `PinnedDateTest`.
 
+### 바로 공개 (2026-12-12)
+
+2026-12-12 사용자: 오늘 아침 공개한 83 핵폭탄의 조회수가 낮아 "다음걸 바로 올리자" → "지금 올려야될거같아"(13일 공개로 묶여 있던 95 쌍둥이자리 유성우를 그날 오후에 공개). 대기열 밖에서 한 편을 바로 공개하는 길이 없어 더했다.
+
+- `youtube-upload` 수동 실행에서 episode 하나와 `publish_soon` 을 켜면, 그 편을 **비공개로 올리면서 지금부터 `min_lead_min`(15)분 뒤 예약 공개**(`status.publishAt`)를 건다. 공개는 지금까지처럼 유튜브가 한다 — 코드는 여전히 public·unlisted 를 보내지 않는다.
+- 기록의 `slot_key` 는 `'<KST 날짜>-extra'` 다. 자리 있는 기록이라 6시간 안전장치(`target_done`)에 걸리지 않아 다음 아침 목표를 막지 않고, morning·evening 이 아니라 그날 목표도 맡지 않는다. 기록이 생긴 편은 대기열(`morning_dirs`)에서 빠지므로 다음 아침에는 대기열의 다음 편이 나간다.
+- 인스타도 같은 실행에서 `instagram` 을 켜면 바로 게시된다(지정 게시는 즉시 공개).
+- 명령행: `python -m publish.youtube finals/<NN>-<slug> --publish-soon`. 자리 이름 extra 와 15분은 제작 세션의 제안이다.
+
 ## 다시 올리기 (2026-11-08)
 
 > 2026-11-16 ~: 한 주 시험 동안 쉽니다(`start` "2026-11-27"). 다시 열면 **고친 판만, 주 2편 이하**입니다(`remade_only`·`remade`·`max_per_week` — 위 '고친 판만 다시 올리기 · 주간 상한'). 아래 "하루 1편씩"·"저녁 목표가 하루 한 편"은 그 전의 규칙입니다.
