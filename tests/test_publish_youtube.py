@@ -2018,6 +2018,27 @@ class ScheduledPublishAtTest(unittest.TestCase):
         self.assertIn("제작 세션의 제안", yu.load_daily()["_scheduled_publish"])
 
 
+class PublishSoonTest(unittest.TestCase):
+    """2026-12-12 사용자: "다음걸 바로 올리자" → "지금 올려야될거같아" — --publish-soon(자리 키 extra·15분은 제작 세션의 제안)."""
+
+    def test_now_plus_lead_and_extra_key(self) -> None:
+        at, key = yu.publish_soon_at({"scheduled_publish": SCHED}, _kst(2026, 12, 12, 15, 10, 30))
+        self.assertEqual(at, "2026-12-12T06:26:00Z")        # 15:26 KST
+        self.assertEqual(key, "2026-12-12-extra")
+        self.assertEqual(yu.check_publish_at(at, _kst(2026, 12, 12, 15, 12)), [])
+
+    def test_extra_key_does_not_take_morning_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "95-geminids"
+            d.mkdir()
+            rec = json.loads((Path(yu.REPO) / "finals/83-nuclear-bomb" / yu.RECORD_NAME).read_text(encoding="utf-8"))
+            rec.update(uploaded_at="2026-12-12T06:11:00+00:00", publish_at="2026-12-12T06:26:00Z", slot_key="2026-12-12-extra")
+            (d / yu.RECORD_NAME).write_text(json.dumps(rec), encoding="utf-8")
+            later = _kst(2026, 12, 12, 19, 0)
+            self.assertFalse(yu.target_done(Path(tmp), "2026-12-13-morning", later))
+            self.assertTrue(yu.target_done(Path(tmp), "2026-12-12-extra", later))
+
+
 @mock.patch.object(yu, "probe_video", lambda p: dict(PROBE_OK))
 @mock.patch.object(yu, "RECENT_HOURS", 0)
 class ScheduledPublishFlowTest(unittest.TestCase):
