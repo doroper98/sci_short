@@ -911,6 +911,25 @@
       "thumbnail": "0초 프레임(해질녘 바다의 단면 — 수면 위의 작은 배와 바닥까지 이어진 깊은 물, 픽셀 일러스트. 흰 물음 두 줄 \"어떻게 생기고, / 어떻게 바다를 건널까?\"와 그 아래 가장 큰 호박색 주제어 \"쓰나미\". 답은 쓰지 않음)"
     },
     {
+      "number": 59,
+      "slug": "3d-printer",
+      "title": "3D 프린터는 2cm 물건 하나를 어떻게 층 100장으로 쌓아 만들까 — 3D 프린터",
+      "status": "final",
+      "folder": "finals/59-3d-printer",
+      "video": "finals/59-3d-printer/3d-printer.mp4",
+      "duration_sec": 162.4,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 17294364,
+      "sha256": "b1e2234377d54f05c8000d00a742ba50fadaf5a5737cbadbc60ab752ae126fae",
+      "video_date": "2026-12-13",
+      "episode_code": "episodes/3d-printer",
+      "upload_info": "finals/59-3d-printer/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"2cm 물건 하나를 / 어떻게 층 100장으로 쌓을까?\", 그 아래 가장 큰 주황 주제어 \"3D 프린터\". 뒤로 프린터의 기둥·가로대·노즐과 빈 바닥판, 오른쪽 위 층 계기 0 / 100. 답은 쓰지 않음)",
+      "hdr": "finals/59-3d-printer/hdr/3d-printer.hdr.mp4",
+      "hdr_bytes": 12148700
+    },
+    {
       "number": 61,
       "slug": "low-band-radar",
       "title": "저주파 레이더 — 스텔스기를 찾는 긴 파장",

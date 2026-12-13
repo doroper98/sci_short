@@ -81,6 +81,7 @@
 | 55 | 신의 지팡이 — 우주에서 떨어뜨린 막대는 얼마나 깊이 뚫을까 | 163.6초 | [55-rods-from-god/](55-rods-from-god/) | [upload.md](55-rods-from-god/upload.md) | 2026-11-27 |
 | 57 | 지진파 — 단층은 한 번 미끄러졌는데, 흔들림은 왜 두 번 올까 | 168.0초 | [57-seismic-waves/](57-seismic-waves/) | [upload.md](57-seismic-waves/upload.md) | 2026-11-27 |
 | 58 | 쓰나미는 어떻게 생기고, 어떻게 바다를 건널까 — 바닥까지 물 전체가 움직이는 파도라서, 깊은 바다에서는 낮고 빠르고 얕은 해안에서는 느려지고 높아진다 | 164.9초 | [58-tsunami/](58-tsunami/) | [upload.md](58-tsunami/upload.md) | 2026-11-27 |
+| 59 | 3D 프린터는 2cm 물건 하나를 어떻게 층 100장으로 쌓아 만들까 — 3D 프린터 | 162.4초 | [59-3d-printer/](59-3d-printer/) | [upload.md](59-3d-printer/upload.md) | 2026-12-13 |
 | 61 | 저주파 레이더 — 스텔스기를 찾는 긴 파장 | 168.8초 | [61-low-band-radar/](61-low-band-radar/) | [upload.md](61-low-band-radar/upload.md) | 2026-12-01 |
 | 62 | 심전도 — 심장 박동의 물결 | 174.8초 | [62-heartbeat-ecg/](62-heartbeat-ecg/) | [upload.md](62-heartbeat-ecg/upload.md) | 2026-11-27 |
 | 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
