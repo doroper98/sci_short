@@ -8,7 +8,7 @@
 // 시간 배율: 망치·불꽃·가스 점화는 실제로 1초보다 훨씬 짧다 — 화면은 느리게 보이고 hook·spark 에 '실제보다 느리게'를 적는다.
 import * as K from './kit.mjs';
 import {plan, clickState, IGNITE_SEC} from './plan.mjs';
-import {clamp, lerp, smooth, easeInOut, easeOut, line, circle, rect, withAlpha, lit, rgba, mix, ring, arrow, poly} from '../../pipeline/render/index.mjs';
+import {clamp, lerp, smooth, easeInOut, line, circle, rect, withAlpha, lit, rgba, mix, ring, arrow, poly} from '../../pipeline/render/index.mjs';
 const {PAL} = K;
 
 export const theme = 'film';
@@ -66,10 +66,10 @@ function igniter(stage, o) {
     rect(c, bx + 10 * s, y - Hh / 2 + 10 * s, L - 20 * s, Hh - 20 * s, 10 * s, '#121215', rgba(PAL.border, 0.9), 1.5);
     const rodX = ix0 + push, springL = (150 - press * 70) * s;
     rect(c, rodX, iy - 22 * s, 30 * s, 44 * s, 5 * s, '#3b3b42');
-    const sp0 = rodX + 30 * s, sp1 = sp0 + springL, n = 9, pts = [];
+    // 망치는 걸쇠에 걸린 자리(줄어든 용수철 끝)에서 결정까지 — 모양(1 - cos)은 plan.mjs clickState. 용수철 끝은 망치를 따라 늘어난다
+    const sp0 = rodX + 30 * s, hamX0 = sp0 + springL + 4 * s, hamX = lerp(hamX0, crX - 60 * s, hm), sp1 = hamX - 4 * s, n = 9, pts = [];
     for (let i = 0; i <= n * 2; i++) pts.push([lerp(sp0, sp1, i / (n * 2)), iy + (i === 0 || i === n * 2 ? 0 : (i % 2 ? -1 : 1) * 30 * s)]);
     line(c, pts, o.hi === 'spring' ? PAL.warmHi : PAL.metalHi, 4 * s);
-    const hamX0 = sp1 + 4 * s, hamX = lerp(hamX0, crX - 60 * s, easeOut(hm));
     rect(c, hamX, iy - 34 * s, 56 * s, 68 * s, 8 * s, o.hi === 'hammer' ? '#6b5a48' : '#55534f', PAL.metalHi, 2);
     const ld = (o.latch ?? 0) * 22 * s, lx = bx + 268 * s;
     poly(c, [[lx, iy + 46 * s + ld], [lx + 26 * s, iy + 46 * s + ld], [lx + 13 * s, iy + 20 * s + ld]], o.hi === 'latch' ? PAL.warm : '#77746e');
@@ -370,9 +370,9 @@ function hammer(stage, t, p, ctx) {
   // s13 동안: 천천히 누르면(엄지) 결정에 힘이 조금씩만 — 계기 거의 그대로
   const slowP = t < pl.m14 ? 0.35 * (0.5 - 0.5 * Math.cos(Math.max(0, t - pl.m13Slow) * 1.6)) * smooth((t - pl.m13Slow) / 0.3) : 0;
   igniter(stage, {x: 40, y: 800, s: 1.12, press: t < pl.m14 ? slowP : cs.press, latch: cs.latch, hammer: cs.hammer, cut: 1,
-    hi: t < pl.m14 ? null : t < hit - 0.3 ? 'spring' : t < hit + 0.3 ? 'hammer' : 'crystal', charge: t > hit ? Math.exp(-(t - hit) * 0.6) : 0});
-  // 용수철에 모인 에너지(막대) — 누르는 동안 차고, 망치가 치는 순간 비워진다
-  const e = t < pl.m14 ? 0 : cs.press * (t < hit ? 1 : 1 - smooth((t - hit) / 0.08));
+    hi: t < pl.m14 ? null : t < cs.free ? 'spring' : t < hit + 0.3 ? 'hammer' : 'crystal', charge: t > hit ? Math.exp(-(t - hit) * 0.6) : 0});
+  // 용수철에 모인 에너지(막대) — 누르는 동안 차고, 망치가 날아가는 동안 망치로 넘어가 치는 순간 비워진다
+  const e = t < pl.m14 || t >= hit ? 0 : cs.press * (1 - cs.hammer);
   K.uText(stage, '용수철 에너지', 150, 700, {size: 26, weight: 700, color: PAL.muted, alpha: smooth((t - pl.m13Spring) / 0.4)});
   withAlpha(c, smooth((t - pl.m13Spring) / 0.4), () => {
     rect(c, 330, 680, 300, 24, 6, rgba('#0E0E10', 0.9), PAL.border, 2);
@@ -394,7 +394,7 @@ function hammer(stage, t, p, ctx) {
   }
   const v = t < pl.m14 ? vFromPress(slowP) * 0.08 : t > hit ? 13 * Math.exp(-(t - hit) * 0.6) : 0;
   meter(stage, v, 1);
-  K.note(stage, '실제 충격은 1초보다 훨씬 짧다 — 느리게', 540, NOTE_Y, {alpha: smooth((t - hit1 - 0.2) / 0.4)});
+  K.note(stage, '실제 망치 이동과 충격은 1초보다 훨씬 짧다 — 느리게', 540, NOTE_Y, {alpha: smooth((t - (hit1 - pl.hammer.travel) + 0.1) / 0.4)});
 }
 
 // spark — 전선 → 틈 → 전자 가속 → 공기 분자 이온화(사태) → 빛나는 통로 → 가스 점화

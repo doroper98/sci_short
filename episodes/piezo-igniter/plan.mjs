@@ -1,13 +1,15 @@
 // 99 압전 점화기 — 같은 시계. 장면(scenes.mjs)과 소리(make_sound.mjs)가 이 시각표 하나를 쓴다("one clock, one ruler").
 // 낱말 시각은 tts 표기로 찾는다(압쩐 · 결쩡 · 걸쐬 · 규칙쩌그로 · 천팔백팔십년 · 일 밀리미터 · 삼천 — 대본의 tts).
 // 딸깍 한 번(click)의 모양: hit 에서 망치가 결정을 친다 → 같은 프레임에 전압이 치솟고(계기), 틈에 전기 불꽃(SPARK_SEC 동안),
-// 가스가 있으면 IGNITE_SEC 뒤 가스에 불이 붙는다. 누름은 hit 앞 press 초 동안, 버튼은 hit 뒤 RET0..RET0+RET 에 돌아온다.
+// 가스가 있으면 IGNITE_SEC 뒤 가스에 불이 붙는다. 누름은 hit 앞 press 초 동안(망치가 떠나기 전에 끝까지), 버튼은 hit 뒤 RET0..RET0+RET 에 돌아온다.
+// 망치 이동: hit - travel 에 걸쇠가 풀리고, 늘어나는 용수철이 망치를 밀어 hit 에 결정에 닿는다(1 - cos — 용수철이 밀어 빨라지며 칠 때 가장 빠름).
+// 실제 이동은 눈에 안 보일 만큼 짧다. 바깥만 보이는 장면은 TRAVEL_SEC(3프레임), 속을 연 hammer 장면은 말에 맞춰 느리게(화면 쪽지 '느리게').
 let CACHE = null;
-export const SPARK_SEC = 0.4, IGNITE_SEC = 0.06, RET0 = 0.5, RET = 0.4;
+export const SPARK_SEC = 0.4, IGNITE_SEC = 0.06, RET0 = 0.5, RET = 0.4, TRAVEL_SEC = 0.1, LATCH_SEC = 0.12;
 export function plan(tl) {
   if (CACHE && CACHE.tl === tl) return CACHE.p;
   const w = (s, word, off = 0) => tl.wordStart(s, word) + off, S = id => tl.sentence(id);
-  const click = (hit, press = 0.5) => ({hit, p0: hit - press});
+  const click = (hit, press = 0.5, travel = TRAVEL_SEC) => ({hit, p0: hit - press, travel});
   const p = {
     // hook — 결과 먼저: 0초에 망치가 이미 결정을 친 순간(틈에 전기 불꽃 = 썸네일), 0.06초 가스에 불, 불꽃이 버너를 따라 번져
     //   1.1초에 버너 전체, 2.4초까지 크게 타다가 3.2초에 고른 불꽃, 3.6초 가스를 잠가 4.2초에 꺼짐 → 처음 상태(누르기 전)
@@ -31,7 +33,7 @@ export function plan(tl) {
     y12: S('s12').start, y12Pzt: w('s12', '피지티라는'), y12Same: w('s12', '같은'), y12More: w('s12', '훨씬'),
     // hammer
     m13: S('s13').start, m13Slow: w('s13', '천천히'), m13Spring: w('s13', '용수철에'), m13Once: w('s13', '한꺼번에'),
-    m14: S('s14').start, m14Press: w('s14', '누르는'), m14Latch: w('s14', '걸쐬가'), m14Click: w('s14', '딸깍'),
+    m14: S('s14').start, m14Press: w('s14', '누르는'), m14Latch: w('s14', '걸쐬가'), m14Free: w('s14', '풀려'), m14Click: w('s14', '딸깍'),
     m15: S('s15').start, m15Short: w('s15', '짧은'), m15Volt: w('s15', '만'),
     // spark
     k16: S('s16').start, k16Wire: w('s16', '전선을'), k16Gap: w('s16', '좁은'),
@@ -46,10 +48,11 @@ export function plan(tl) {
   };
   // origin: '누르면'부터 누르기 시작해 '딸깍'에서 망치가 친다
   p.origin = click(p.o2Click, Math.max(0.3, p.o2Click - p.o2Press));
-  // hammer: s14 '누르는'부터 '딸깍'까지 버튼을 끝까지 누르고(용수철이 줄어듦), '걸쐬가'에서 걸쇠가 풀리기 시작
-  p.hammer = click(p.m14Click, Math.max(0.6, p.m14Click - p.m14Press));
+  // hammer: s14 '누르는'부터 '풀려' 앞까지 버튼을 끝까지 누르고(용수철이 줄어듦), '풀려'에서 걸쇠가 풀려 망치가 날아가 '딸깍'에 결정을 친다
+  //   (이동 약 1.3초 — 실제로는 눈에 안 보일 만큼 짧다, 화면 쪽지 '느리게')
+  p.hammer = click(p.m14Click, Math.max(0.6, p.m14Click - p.m14Press), Math.max(0.4, p.m14Click - p.m14Free));
   // s15: '아주 짧은 순간'부터 다시 눌러 '만'(만 볼트)에서 두 번째 딸깍 — 계기가 '만 V'를 넘는 순간을 말과 맞춘다
-  p.hammer2 = click(p.m15Volt, Math.max(0.8, p.m15Volt - p.m15 - 0.3));
+  p.hammer2 = click(p.m15Volt, Math.max(0.8, p.m15Volt - p.m15 - 0.3), 0.8);   // 두 번째도 같은 느린 배율로 보이게 이동 0.8초
   // spark: 전자 사태가 '빨라지며'부터 '순식간에' 끝(+0.8)까지 여섯 세대, 통로가 열리는 순간 = s19 '전류가'
   p.avalanche = [p.k18Fast, p.k18Path + 0.8];
   p.channel = p.k19Current;
@@ -66,11 +69,14 @@ export function plan(tl) {
 
 /** 딸깍 한 번의 상태(같은 수식이 화면과 소리를 만든다). v = 결정 두 면의 전압(kV, 그림용 어림 — 출처 4 의 13~16 kV 대). */
 export function clickState(t, c) {
-  const press = Math.min(1, Math.max(0, (t - c.p0) / Math.max(1e-6, c.hit - c.p0)));
+  const travel = c.travel ?? TRAVEL_SEC, free = c.hit - travel;          // free = 걸쇠가 풀려 망치가 떠나는 시각
+  const press = Math.min(1, Math.max(0, (t - c.p0) / Math.max(1e-6, free - c.p0)));
   const after = t - c.hit, back = Math.min(1, Math.max(0, (after - RET0) / RET));
-  const hammer = after < 0 ? 0 : Math.min(1, (after + 0.06) / 0.06);
+  const u = Math.min(1, Math.max(0, (t - free) / travel));
+  const hammer = 1 - Math.cos(u * Math.PI / 2);                            // 용수철이 밀어 빨라짐 — hit 에 1(결정에 닿음)
+  const latch = Math.min(1, Math.max(0, (t - free) / LATCH_SEC));
   return {
-    press: press * (1 - back), latch: after >= -0.06 ? 1 - back : 0, hammer: hammer * (1 - back), after,
+    press: press * (1 - back), latch: latch * (1 - back), hammer: hammer * (1 - back), after, free,
     v: after < 0 ? 0 : 13 * Math.exp(-after * 3.2),
     spark: after >= 0 && after < SPARK_SEC ? 1 - after / SPARK_SEC : 0,
   };
