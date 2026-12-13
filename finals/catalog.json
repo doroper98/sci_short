@@ -920,14 +920,14 @@
       "duration_sec": 162.4,
       "width": 1080,
       "height": 1920,
-      "bytes": 17294364,
-      "sha256": "b1e2234377d54f05c8000d00a742ba50fadaf5a5737cbadbc60ab752ae126fae",
+      "bytes": 17291158,
+      "sha256": "68ac94960e8420e6d9aada326d289c6077154ccbbae64efb9d9342a20f2afacc",
       "video_date": "2026-12-13",
       "episode_code": "episodes/3d-printer",
       "upload_info": "finals/59-3d-printer/upload.md",
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"2cm 물건 하나를 / 어떻게 층 100장으로 쌓을까?\", 그 아래 가장 큰 주황 주제어 \"3D 프린터\". 뒤로 프린터의 기둥·가로대·노즐과 빈 바닥판, 오른쪽 위 층 계기 0 / 100. 답은 쓰지 않음)",
       "hdr": "finals/59-3d-printer/hdr/3d-printer.hdr.mp4",
-      "hdr_bytes": 12148700
+      "hdr_bytes": 12148085
     },
     {
       "number": 61,

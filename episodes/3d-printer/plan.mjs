@@ -47,8 +47,11 @@ export function plan(tl) {
     z24: S('s24').start, end: tl.duration,
   };
   // 층 진행(층 수, 실수) — 장면마다 구간 [시각, 층] 의 꺾은선. 화면·계기·소리가 모두 이것을 쓴다.
+  // hook 빨리 감기: 화면 0 ~ 1.8 s = 모형의 실제 0 ~ 약 20분(같은 배율). 층 경계마다 점 하나 — 층마다 다른 시간(model.printTime)을 그대로 따른다.
+  const c02 = TIME.h02.cumulative, tot02 = TIME.h02.seconds;
+  const ff = [[FF.t0, 0], ...c02.map((c, k) => [FF.t0 + (FF.t1 - FF.t0) * c / tot02, k + 1])];
   p.track = {
-    hook: [[FF.t0, 0], [FF.t1, 100], [FF.hold, 100], [FF.back, 0], [p.first[0], 0], [p.first[1], 1]],
+    hook: ff.concat([[FF.hold, 100], [FF.back, 0], [p.first[0], 0], [p.first[1], 1]]),
     layer17: [[p.l17, 14.2], [p.l17Up, 15], [p.l17Hundred, 17], [p.l17End + 0.9, 100]],
     // s18: 52 → 58층(깃 바로 아래) · s19 '나중에'에서 받침이 시작되는 24층으로 되감아, 받침과 함께 64층까지 다시 쌓음
     support: [[p.u18, 52], [p.u18Air + 0.4, 58], [p.u19Later - 0.35, 58], [p.u19Later, 24], [p.u19End, 64], [p.u19End + 2, 64]],
@@ -58,7 +61,7 @@ export function plan(tl) {
   // 층 틱 — 층이 하나 끝날 때마다(소리와 화면의 계기가 같은 시각). 빨리 감기는 10층마다 한 번.
   // s17 은 17층까지 한 층마다, 그 뒤 빨리 감기는 5층마다. 받침 되감기 뒤 다시 쌓기는 4층마다.
   const L17 = p.track.layer17, SU = p.track.support;
-  p.layerTicks = ticks(p.track.hook.slice(0, 2), 10).concat(ticks(L17.slice(0, 3), 1, 14), ticks(L17.slice(2), 5, 17),
+  p.layerTicks = ticks(ff, 10).concat(ticks(L17.slice(0, 3), 1, 14), ticks(L17.slice(2), 5, 17),
     ticks(SU.slice(0, 2), 1, 52), ticks(SU.slice(3, 5), 4, 24));
   CACHE = {tl, p};
   return p;

@@ -1,8 +1,8 @@
 {
   "file": "3d-printer.hdr.mp4",
-  "bytes": 12148700,
-  "sha256": "273952dc1ad04a55077856735d1e061a710ba5df007081af169b5123418d0f5e",
-  "created": "2026-12-13T13:23:14+00:00",
+  "bytes": 12148085,
+  "sha256": "a1152e3cb84d0c0a09a541888cb9a7b08aa743716971c37f74dee844e3a03373",
+  "created": "2026-12-13T13:45:13+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -24,6 +24,6 @@
   "sdr_white_code": 573,
   "peak_code": 714,
   "peak_nits_estimate": 914,
-  "encode_seconds": 226.3,
+  "encode_seconds": 219.9,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

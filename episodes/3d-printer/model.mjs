@@ -110,6 +110,18 @@ export function printTime(h = LAYER, scale = 1) {
   return {seconds: t, minutes: t / 60, layers: L.length, pathMm: len, cumulative: per, filamentMm: extruded / filamentArea()};
 }
 
+/** 지난 실제 시간(초)에서 쌓인 층 수(실수) — printTime() 의 층별 누적 시간표를 이진 탐색해 거꾸로 찾는다.
+ *  정수 부분 = 다 쌓은 층 수, 소수 부분 = 지금 층의 진행 비율. 화면의 물건·계기·시계가 같은 모형 시간을 쓰게 한다. */
+export function layersAt(pt, sec) {
+  const c = pt.cumulative, n = c.length;
+  if (sec <= 0) return 0;
+  if (sec >= c[n - 1]) return n;
+  let lo = 0, hi = n - 1;                       // c[lo..hi] 에서 sec < c[k] 인 첫 k
+  while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] > sec) hi = m; else lo = m + 1; }
+  const t0 = lo ? c[lo - 1] : 0;
+  return lo + (sec - t0) / (c[lo] - t0);
+}
+
 // ---- 부피 보존 -------------------------------------------------------------------------------------
 export const filamentArea = () => Math.PI * (FIL_D / 2) ** 2;                                   // 2.405 mm²
 export const lineArea = (h = LAYER, w = LINE_W) => (w - h) * h + Math.PI * (h / 2) ** 2;         // 0.0814 mm²

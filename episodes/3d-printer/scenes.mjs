@@ -678,13 +678,17 @@ function compare(stage, t, p, ctx) {
     const s = 5.8, bed = 1180, t0 = pl.c21 + 0.3, secPerMin = 1 / 40;
     const run = Math.max(0, t - t0) / secPerMin;           // 지난 '실제 분'
     const small = TIME.h02, big = TIME.palm;
-    const nS = small.layers * clamp(run / small.minutes), nB = big.layers * clamp(run / big.minutes);
+    // 층 수는 모형의 층별 누적 시간표에서 거꾸로 찾는다(층마다 걸리는 시간이 다르다 — 시계와 물건이 같은 모형 시간)
+    const nS = M.layersAt(small, run * 60), nB = M.layersAt(big, run * 60);
     rect(c, 120, bed, 860, 14, 3, '#3B3D42');
     pawn(stage, {cx: 260, bed, s, h: M.LAYER, n: nS});
     pawnSolid(stage, 650, bed, s * 5, {dash: true, alpha: 0.45});
     // 큰 물건: 같은 층 두께(0.2 mm)로 500장 — 그림은 5배 축척의 판으로
     const Lb = layersOf(M.LAYER, 5), nb = Math.floor(nB);
-    for (let j = 0; j < nb && j < Lb.length; j++) { const l = Lb[j]; c.fillStyle = slabFill(c, 650, l.r, s); c.fillRect(650 - l.r * s, bed - l.z1 * s, 2 * l.r * s, l.z1 * s - l.z0 * s + 0.6); }
+    for (let j = 0; j <= nb && j < Lb.length; j++) {
+      const l = Lb[j], fr = j < nb ? 1 : nB - nb; if (fr <= 0) continue;          // 마지막은 지금 긋는 층(진행 비율만큼)
+      c.fillStyle = slabFill(c, 650, l.r, s); c.fillRect(650 - l.r * s, bed - l.z1 * s, 2 * l.r * s * fr, l.z1 * s - l.z0 * s + 0.6);
+    }
     K.uText(stage, '높이 2 cm', 260, 974, {size: 28, weight: 700, color: PAL.ink, align: 'center', ...K.so});
     K.uText(stage, fmtMin(small.minutes), 260, 1018, {size: 30, weight: 700, color: PAL.warmHi, align: 'center', alpha: run >= small.minutes ? 1 : 0.3, ...K.so});
     K.uText(stage, '높이 10 cm(손바닥만 한 크기)', 650, 506, {size: 28, weight: 700, color: PAL.ink, align: 'center', ...K.so});
