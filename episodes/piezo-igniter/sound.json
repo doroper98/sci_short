@@ -1,7 +1,489 @@
 {
  "version": 1,
- "notes": "미리 보기 단계 — 소리 사건은 제작 때 장면 시각에 맞춰 채운다(딸깍 = 망치 충격 프레임, 불꽃, 가스 점화).",
- "ambient": {"enabled": false},
- "music": {"enabled": false},
- "events": []
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_click",
+   "at": 0,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -16
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "h_spark",
+   "at": 0.004,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -20
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "h_gas",
+   "at": 0.06,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4000000000000001,
+    "f_start": 120,
+    "f_end": 520,
+    "q": 1.5,
+    "gain_db": -22
+   },
+   "means": "가스에 불이 붙음"
+  },
+  {
+   "id": "h_off",
+   "at": 3.6,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6000000000000001,
+    "glide_to": 110,
+    "gain_db": -30
+   },
+   "means": "가스를 잠가 불이 꺼짐 — 처음 상태로"
+  },
+  {
+   "id": "o_click",
+   "at": 10.769,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -16
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "o_spark",
+   "at": 10.773,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -20
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "o_gas",
+   "at": 10.829,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 120,
+    "f_end": 520,
+    "q": 1.5,
+    "gain_db": -25
+   },
+   "means": "가스에 불이 붙음"
+  },
+  {
+   "id": "o_open",
+   "at": 13.57,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.5,
+    "glide_to": 196,
+    "gain_db": -28
+   },
+   "means": "몸통 속을 연다"
+  },
+  {
+   "id": "o_crystal",
+   "at": 16.299,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "결정에 표시"
+  },
+  {
+   "id": "i_press",
+   "at": 23.269,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.5,
+    "glide_to": 110,
+    "gain_db": -28
+   },
+   "means": "수정을 누름 → 면에 전하"
+  },
+  {
+   "id": "e_press",
+   "at": 35.585,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.8,
+    "glide_to": 98,
+    "gain_db": -26
+   },
+   "means": "누르는 힘"
+  },
+  {
+   "id": "e_volt",
+   "at": 38.093,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.5,
+    "glide_to": 294,
+    "gain_db": -26
+   },
+   "means": "전압이 생김(계기 막대)"
+  },
+  {
+   "id": "c_press",
+   "at": 55.171,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "glide_to": 98,
+    "gain_db": -26
+   },
+   "means": "격자가 눌려 찌그러짐"
+  },
+  {
+   "id": "c_shift",
+   "at": 56.695,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -25
+   },
+   "means": "두 중심이 어긋남"
+  },
+  {
+   "id": "c_volt",
+   "at": 65.115,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.5,
+    "glide_to": 294,
+    "gain_db": -26
+   },
+   "means": "두 면 사이 전압(계기)"
+  },
+  {
+   "id": "y_salt",
+   "at": 70.83,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.8,
+    "glide_to": 98,
+    "gain_db": -27
+   },
+   "means": "소금 격자를 누름 — 계기는 0"
+  },
+  {
+   "id": "y_zero",
+   "at": 72.572,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "전압 없음(낮은 한 음)"
+  },
+  {
+   "id": "y_quartz",
+   "at": 79.117,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "수정 — 전하 조금"
+  },
+  {
+   "id": "y_pzt",
+   "at": 79.458,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.05,
+    "gain_db": -26,
+    "repeat": 6,
+    "interval": 0.06
+   },
+   "means": "피지티 — 같은 힘에 전하 훨씬 많이(빠른 여러 음)"
+  },
+  {
+   "id": "m_slow",
+   "at": 82.922,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1,
+    "glide_to": 123,
+    "gain_db": -28
+   },
+   "means": "천천히 누름 — 낮고 긴 힘"
+  },
+  {
+   "id": "m_spring",
+   "at": 89.756,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 4.864999999999995,
+    "glide_to": 196,
+    "gain_db": -28
+   },
+   "means": "용수철이 눌림(에너지가 모임)"
+  },
+  {
+   "id": "m_click",
+   "at": 94.621,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -14
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "m_spring2",
+   "at": 98.009,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 3.4270000000000067,
+    "glide_to": 196,
+    "gain_db": -30
+   },
+   "means": "다시 누름 — 용수철이 눌림"
+  },
+  {
+   "id": "m_click2",
+   "at": 101.436,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -15
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "m_volt",
+   "at": 101.456,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -26
+   },
+   "means": "아주 짧은 순간 전압이 만 볼트를 넘음(계기)"
+  },
+  {
+   "id": "k_avalanche",
+   "at": 120.432,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 4.266999999999996,
+    "glide_to": 587,
+    "gain_db": -28
+   },
+   "means": "전자 사태 — 전자 수가 세대마다 두 배(오르는 음)"
+  },
+  {
+   "id": "k_channel",
+   "at": 127.542,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -16
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "k_hum",
+   "at": 127.622,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      0.6
+     ],
+     [
+      0.9,
+      0.35
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "low": 150,
+    "high": 650,
+    "gain_db": -24
+   },
+   "means": "통로로 전류가 흐르며 공기가 빛남"
+  },
+  {
+   "id": "k_gas",
+   "at": 132.384,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 120,
+    "f_end": 520,
+    "q": 1.5,
+    "gain_db": -24
+   },
+   "means": "가스에 불이 붙음"
+  },
+  {
+   "id": "a_click0",
+   "at": 137.997,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -18
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "a_spark0",
+   "at": 138.001,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -23
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "a_click1",
+   "at": 139.197,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -18
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "a_spark1",
+   "at": 139.201,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -23
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "a_vib",
+   "at": 142.969,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 4.675999999999959,
+    "gain_db": -32,
+    "attack": 0.2,
+    "decay": 0.3,
+    "sustain": 0.6,
+    "release": 0.3
+   },
+   "means": "전압을 걸면 결정이 떨림(설명용 음 — 실제 진동은 들리지 않는 빠르기)"
+  },
+  {
+   "id": "z_click",
+   "at": 149.345,
+   "kind": "tick",
+   "params": {
+    "freq": 620,
+    "decay": 0.03,
+    "click": 0.8,
+    "gain_db": -18
+   },
+   "means": "딸깍 — 망치가 결정을 친다(같은 프레임에 전압이 치솟음)"
+  },
+  {
+   "id": "z_spark",
+   "at": 149.349,
+   "kind": "noise",
+   "params": {
+    "dur": 0.09,
+    "low": 250,
+    "high": 700,
+    "attack": 0.001,
+    "release": 0.06,
+    "gain_db": -22
+   },
+   "means": "틈의 전기 불꽃 — 공기가 순간 데워짐"
+  },
+  {
+   "id": "z_gas",
+   "at": 149.405,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 120,
+    "f_end": 520,
+    "q": 1.5,
+    "gain_db": -25
+   },
+   "means": "가스에 불이 붙음"
+  }
+ ]
 }

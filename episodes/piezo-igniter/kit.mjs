@@ -131,7 +131,3 @@ export function closing(stage, a, aLine = a, y0 = 262) {
     stage.text(END_LINE, 540, y0 + 212, {size: 32, weight: 500, color: PAL.muted, align: 'center', alpha: aLine});
   });
 }
-
-// ---------------------------------------------------------------------------------------------------
-// 사진 판: model 이 계산한 캔버스(PW × PH)를 화면 사각형 r = {x, y, w, h} 에 그린다.
-// 별빛 마스크는 빛 지도에만(lit 의 뜻: 별빛 · 밝은 가운데). 판 틀은 무광.

@@ -96,8 +96,9 @@
 | 95 | 별똥별은 왜 해마다 같은 날 쏟아질까 — 쌍둥이자리 유성우 | 166.3초 | [95-geminids/](95-geminids/) | [upload.md](95-geminids/upload.md) | 2026-12-09 |
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
+| 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 
-합계 67편, 183.6분, 1555 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 68편, 186.2분, 1570 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

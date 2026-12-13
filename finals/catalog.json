@@ -1194,6 +1194,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"별 3억 개가 찍힌 우주 사진, / 눈으로 봐도 같은 색일까?\", 그 아래 가장 큰 주황 주제어 \"우주 사진의 색\". 아래에는 계산으로 다시 그린 은하 중심 합성 사진과 \"계산으로 다시 그린 그림(모형) · 별 수는 줄임\". 답은 쓰지 않음)",
       "hdr": "finals/98-space-photo-color/hdr/space-photo-color.hdr.mp4",
       "hdr_bytes": 16665505
+    },
+    {
+      "number": 99,
+      "slug": "piezo-igniter",
+      "title": "오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기",
+      "status": "final",
+      "folder": "finals/99-piezo-igniter",
+      "video": "finals/99-piezo-igniter/piezo-igniter.mp4",
+      "duration_sec": 155.1,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 15349794,
+      "sha256": "07301deb81f665cdc6ac5d00c8bcbe2057af2ac8c18bb6a34ee4955f8f5f7cee",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/piezo-igniter",
+      "upload_info": "finals/99-piezo-igniter/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"오락실에서 쓰던 따다기, / 어떻게 불꽃을 튀길까?\", 그 아래 가장 큰 주황 주제어 \"압전 점화기\". 아래에는 검은 누름 버튼 몸통과 금속 원통 끝, 빨간 전선 한 가닥의 점화기와 전선 끝 아래 틈에서 튀는 청백 전기 불꽃, 그 아래 가스버너. 답은 쓰지 않음)",
+      "hdr": "finals/99-piezo-igniter/hdr/piezo-igniter.hdr.mp4",
+      "hdr_bytes": 11013813
     }
   ],
   "legacy": [
