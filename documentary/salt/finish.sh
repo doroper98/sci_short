@@ -1,0 +1,4 @@
+set -eo pipefail
+if [[ ! -s art/sound.m4a ]]; then ffmpeg -hide_banner -loglevel error -y -i mix.wav -af loudnorm=I=-16:LRA=9:TP=-1.8 -ar 48000 -c:a aac -b:a 160k art/sound.m4a; fi
+ffmpeg -v error -y -f lavfi -i "color=c=black:s=1280x720:r=24,format=yuva420p,geq=lum=16:cb=128:cr=128:a='130*clip((Y/H-0.73)*5,0,1)+149*clip((0.27-Y/H)*5,0,1)'" -frames:v 1 -threads 1 -pix_fmt rgba art/matte.png
+ffmpeg -v error -y -threads 3 -i art/film.mp4 -i art/sound.m4a -i art/matte.png -filter_complex_threads 3 -filter_complex "[0:v]eq=saturation=0.83[v];[v][2:v]overlay,scale=1920:1080:flags=lanczos,ass=type.ass,format=yuv420p[final]" -map '[final]' -map 1:a -c:a copy -c:v libx264 -threads 6 -preset veryfast -crf 17 -maxrate 7800k -bufsize 10500k -profile:v high -level:v 4.1 -g 72 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -metadata title='소금은 언제 녹는가' -movflags +faststart Salt.mp4 -progress art/progress
