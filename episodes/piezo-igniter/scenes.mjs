@@ -1,276 +1,391 @@
-// Episode scenes — worked example: "얼음은 왜 물에 뜰까?"
-// Look grammar (user decision 2026-11-10, docs/ANIMATION_QUALITY.md "움직임이 설명하고, 빛은 조금만"): every moving thing is a link
-// of one causal chain; world, instrument, number and sound share one clock; change one condition and keep an afterimage;
-// only energy/signals glow, objects are matte filled bodies; one warm + one cool colour; one stage with the instrument on
-// the same ruler; honest time scale; three pieces of text. Reference implementation: samples/look-proposal-radar/scenes.mjs.
-// HDR (user decision 2026-11-15 "다음 편부터 hdr 적용해", docs/HDR.md): draw everything that EMITS light — energy, signals, flashes,
-// beams, glowing gas — inside lit(stage, c => { … }) using the passed context c. It is drawn on screen as usual and also stamped on
-// the light map; pipeline/hdr.py makes those bright pixels up to 4× brighter than SDR white in the HDR version. Never put captions,
-// labels, readouts or the background inside lit(). The function runs twice, so no Math.random() or counters inside.
-// Check stills/contact-sheet-hdr.jpg: only what should glow may be bright there.
-// Look layer (2026-11-22, docs/ANIMATION_QUALITY.md 2026-11-22 절): with theme 'film' the template's render.mjs paints the charcoal
-// background (filmBackground) and, after the captions, filmLook() = soft bloom around lit() → light vignette → mono grain.
-//  - Inside lit() draw only the crisp core of what glows (a line, a dot, a thin ring). The bloom is the look layer's job; a big
-//    halo drawn by hand gets bloomed again and stacks up too bright.
-//  - To draw your own background, start it with the film one: export function background(stage, t, ctx) { ctx.kit.filmBackground(stage); … }
-//    (render.mjs passes the toolkit as ctx.kit). Colours: take them from stage.theme (plate, border, deep, accent…), not fixed teal/navy hex.
-// Replace the content, keep the shape: export {theme, scenes, overlays?, titles?, captionLayout?, events?}.
-// Each scene: (stage, t, p, ctx) where p = 0..1 progress inside the scene,
-// ctx = {tl (Timeline), events (resolved, shared with sound.json), theme, scene (sceneAt result), local (s since scene start)}.
-// Model notes (record simplifications here, not only in the brief):
-//  - Densities: ice Ih 0.917 g/cm³, liquid water ≈1.000 g/cm³ near 0 °C → ≈8% of a floating cube above the surface.
-//  - Lattice: a single puckered hexagonal layer; real ice Ih is 3D. One H per O–O link (ice rule); H that bond to the
-//    next (undrawn) layer point out of plane. Sizes and the 0.35 O–H/O···O ratio are schematic.
-//  - Molecule counts in the comparison box follow the density ratio (22/24 ≈ 0.92); illustrative, not a simulation.
-import {
-  header, progressBar, sourceLine, endCard, drawLabel, leader, scaleBar,
-  project, lambert, DrawQueue, rgba, mix, clamp, lerp, smooth, easeOut, rand, poly, line, circle, ring, sphere, glow,
-  withAlpha, clipRect, rect, TAU, lit,
-} from '../../pipeline/render/index.mjs';
+// 99 압전 점화기 — 장면. 시각은 모두 문장 시각(ctx.tl)에서 온다(같은 시계).
+// 영상미 문법(2026-11-10): 움직이는 것은 사슬의 고리 — 버튼이 눌리고 용수철이 줄고, 걸쇠가 풀려 망치가 결정을 치면
+// 결정 속 두 전하 중심이 어긋나고(계기의 전압이 같은 프레임에 치솟음), 틈의 공기가 무너져 불꽃이 튄다.
+// 빛나는 것(lit)은 전기 불꽃(전류가 데운 공기의 빛)과 가스 불꽃(연소)뿐. 몸통·결정·망치·이온은 무광 덩어리.
+// 색: 난색 = 양전하·가스 불꽃·지금 보는 것, 한색 = 음전하·전자·전기 불꽃.
+// 모형 메모: 점화기 구조는 대표 구조 하나(축 방향 누름 버튼). 크기·틈 거리는 그림용. 전압 계기의 '만 V 넘음'은
+// brief.md 출처 4(한 부품 자료 13~16 kV)에 기댄 어림이며 값을 숫자로 찍지 않는다. 이온 격자는 수정 같은 결정의 그림이다.
+// 2026-12-13 미리 보기 판(스레드 세션): 음성 없이 어림 타임라인으로 스틸만 그렸다. 제작 때 실제 타임라인으로 시각을 다시 본다.
+import * as K from './kit.mjs';
+import {clamp, lerp, smooth, easeInOut, easeOut, line, circle, rect, withAlpha, lit, rgba, ring, arrow, poly} from '../../pipeline/render/index.mjs';
+const {PAL} = K;
 
-export const theme = 'film';   // 'film' (default for new episodes: charcoal + look layer) | 'noturno' | 'slate' | 'graphite' | 'navy' | {base:'film', accent:'#…'}
-// export const look = false;   // film 테마에서 질감 층(그레인·번짐·비네트)만 끈다
-// export const look = {background: {cy: 0.30}};  // 밝은 곳을 무대 자리로(편별 덮어쓰기 — 세기는 config/look.json)
-
-// Visual-only events (sound events live in sound.json; both are merged into ctx.events).
+export const theme = 'film';
+export const look = {background: {cx: 0.5, cy: 0.42}};
 export const events = [];
 
-// Caption position per scene (baseline of the last caption line). Default = stage.safe.captionBase = 1380 for 1920 height
-// (raised from 1480 on 2026-11-17 so captions clear YouTube's channel-name row). A 2-line caption starts at ~1260: keep key
-// content above ~1240, or move the caption for that scene.
-export const captionLayout = {
-  // default: {plate: true},          // square backing plate for every scene (default is shadowed text, no plate)
-  // phenomenon: {y: 1380, plate: true},
-};
+const prog = (t, a, b) => easeInOut(clamp((t - a) / Math.max(1e-6, b - a)));
+const S = (ctx, id, off = 0) => ctx.tl.at(id, off);
+const rnd = i => { const a = Math.sin(i * 127.1 + 31.7) * 43758.5453; return a - Math.floor(a); };
+const fadeA = (t, t0) => smooth((t - t0) / 0.4);
+const NOTE_Y = 470;
+function topNote(stage, s, a = 1) { if (a > 0.01) K.note(stage, s, 540, NOTE_Y, {alpha: a}); }
 
-export const titles = {
-  hook: ['물리 · 상태 변화', '얼음은 왜\n물에 뜰까?', ''],
-  origin: ['분자 하나', '물 분자의 모양', '산소 하나, 수소 둘'],
-  mechanism: ['얼 때 일어나는 일', '수소 결합이\n만드는 틀', ''],
-  phenomenon: ['같은 부피 비교', '틈이 많으면\n더 가볍다', ''],
-  close: ['', '', ''],
-};
-
-// ---------- shared model ----------
-const RHO_ICE = 0.917, RHO_WATER = 1.0;
-const ABOVE = 1 - RHO_ICE / RHO_WATER; // fraction of a floating cube above the surface (≈0.083)
-const ICE = '#CFEFFF', WATER = '#2D6E8E', O_COL = '#E86A4A', H_COL = '#F3EEE6';
-
-// rotate a direction like project() does (angle about y, then tilt) → view-space normal
-function viewNormal([x, y, z], angle, tilt) {
-  const xx = x * Math.cos(angle) + z * Math.sin(angle), zz = -x * Math.sin(angle) + z * Math.cos(angle);
-  return [xx, y * Math.cos(tilt) - zz * Math.sin(tilt), y * Math.sin(tilt) + zz * Math.cos(tilt)];
+// ---------------------------------------------------------------------------------------------------
+// 전압 계기(오른쪽 세로 막대, 0 ~ 15 kV, 눈금만 — 값은 찍지 않고 '만 V' 줄만 표시)
+// ---------------------------------------------------------------------------------------------------
+const MET = {x: 990, y0: 1150, y1: 600, w: 34};
+function meter(stage, v, a = 1, label = '전압') {          // v = kV
+  if (a <= 0.01) return;
+  const c = stage.ctx, vy = kv => lerp(MET.y0, MET.y1, clamp(kv / 15));
+  withAlpha(c, a, () => {
+    rect(c, MET.x - MET.w / 2, MET.y1, MET.w, MET.y0 - MET.y1, 8, rgba('#0E0E10', 0.9), PAL.border, 2);
+    const top = vy(v);
+    if (v > 0.05) rect(c, MET.x - MET.w / 2 + 5, top, MET.w - 10, Math.max(0, MET.y0 - top - 5), 4, v > 9.5 ? PAL.coolHi : PAL.cool);
+    for (let k = 0; k <= 15; k += 5) { const y = vy(k); line(c, [[MET.x - MET.w / 2 - 12, y], [MET.x - MET.w / 2, y]], PAL.grey, 2); }
+    const y10 = vy(10);
+    line(c, [[MET.x - MET.w / 2 - 22, y10], [MET.x + MET.w / 2 + 4, y10]], PAL.warm, 3, {cap: 'butt'});
+    K.uText(stage, '만 V', MET.x - MET.w / 2 - 28, y10 + 9, {size: 24, weight: 700, color: PAL.warmHi, align: 'right', ...K.so});
+    K.uText(stage, '0', MET.x - MET.w / 2 - 20, MET.y0 + 8, {size: 22, color: PAL.muted, align: 'right'});
+    K.uText(stage, label, MET.x - 10, MET.y0 + 44, {size: 24, weight: 700, color: PAL.muted, align: 'center'});
+  });
 }
 
-/** A translucent ice cube floating in a water tank, all in one projected 3D space.
- *  The tank camera is fixed (stable view for comparison); only the cube spins about its vertical axis. */
-function tank(stage, t, {cx = 500, cy = 930, scale = 112, angle = 0.22, tilt = 0.24, spin = 0.5 + t * 0.12, bob = 0.03, pulse = 0} = {}) {
-  const {ctx} = stage, cam = {angle, tilt, scale, cx, cy, distance: 14};
-  const P = v => project(v, cam);
-  const rotY = ([x, y, z]) => [x * Math.cos(spin) + z * Math.sin(spin), y, -x * Math.sin(spin) + z * Math.cos(spin)];
-  const ys = 1 - 2 * ABOVE + Math.sin(t * 1.3) * bob; // water surface height in cube units (cube spans y -1..1)
-  const X = 2.9, Z = 1.7, B = -2.5;
-  const quad = (pts, fill, stroke) => poly(ctx, pts.map(P), fill, stroke, 1.5);
-  // back wall, floor and water body behind the cube
-  quad([[-X, B, -Z], [X, B, -Z], [X, 1.2, -Z], [-X, 1.2, -Z]], rgba(stage.theme.plate, 0.6), rgba(stage.theme.border, 0.9));
-  quad([[-X, B, -Z], [-X, B, Z], [X, B, Z], [X, B, -Z]], rgba(stage.theme.deep, 0.9));
-  quad([[-X, ys, -Z], [X, ys, -Z], [X, B, -Z], [-X, B, -Z]], rgba(WATER, 0.35));
-  quad([[-X, ys, -Z], [-X, ys, Z], [-X, B, Z], [-X, B, -Z]], rgba(WATER, 0.25), rgba('#9fe0ff', 0.25));
-  // surface plane with ripples
-  quad([[-X, ys, -Z], [X, ys, -Z], [X, ys, Z], [-X, ys, Z]], rgba('#5fb2d4', 0.22), rgba('#9fe0ff', 0.35));
-  for (let k = 0; k < 5; k++) {
-    const z = -Z + (k + 0.5) * (2 * Z / 5), pts = [];
-    for (let i = 0; i <= 40; i++) { const x = -X + i * (2 * X / 40); pts.push(P([x, ys + 0.015 * Math.sin(x * 3 + t * 2 + k), z])); }
-    line(ctx, pts, rgba('#bfefff', 0.12), 1.5);
-  }
-  // contact-free shadow of the cube on the tank floor (depth cue)
-  const sh = P([0, B, 0]);
-  ctx.save(); ctx.translate(sh[0], sh[1]); ctx.scale(1, 0.22); glow(ctx, 0, 0, scale * 1.5, '#000000', 0.5); ctx.restore();
-  // cube: translucent faces sorted back → front
-  const s = 1, V = [[-s, -s, -s], [s, -s, -s], [s, s, -s], [-s, s, -s], [-s, -s, s], [s, -s, s], [s, s, s], [-s, s, s]].map(rotY);
-  const F = [[[0, 1, 2, 3], [0, 0, -1]], [[4, 5, 6, 7], [0, 0, 1]], [[0, 4, 7, 3], [-1, 0, 0]], [[1, 5, 6, 2], [1, 0, 0]], [[3, 2, 6, 7], [0, 1, 0]], [[0, 1, 5, 4], [0, -1, 0]]];
-  const pv = V.map(P), q = new DrawQueue();
-  for (const [ids, n] of F) {
-    const z = ids.reduce((a, i) => a + pv[i][2], 0) / 4, br = lambert(viewNormal(rotY(n), angle, tilt), [-0.5, 0.8, 0.6]);
-    q.push(z, () => poly(ctx, ids.map(i => pv[i]), rgba(mix('#5d8ea3', ICE, br), 0.30 + 0.35 * br), rgba('#f2fbff', 0.25 + 0.5 * br), 2));
-  }
-  q.flush();
-  // waterline on the cube, then the front/right water faces tint the submerged part
-  poly(ctx, [[-s, ys, s], [s, ys, s], [s, ys, -s], [-s, ys, -s]].map(v => P(rotY(v))), null, rgba('#e9fbff', 0.6), 2);
-  quad([[-X, ys, Z], [X, ys, Z], [X, B, Z], [-X, B, Z]], rgba(WATER, 0.42), rgba('#9fe0ff', 0.5));
-  quad([[X, ys, Z], [X, ys, -Z], [X, B, -Z], [X, B, Z]], rgba(WATER, 0.3), rgba('#9fe0ff', 0.4));
-  for (const [a, b] of [[[-X, 1.2, Z], [-X, B, Z]], [[X, 1.2, Z], [X, B, Z]], [[X, 1.2, -Z], [X, 1.2, Z]], [[-X, 1.2, Z], [X, 1.2, Z]]]) line(ctx, [P(a), P(b)], rgba(stage.theme.border, 1), 2);
-  if (pulse > 0) { const c = P([0, ys, Z * 0.6]); ring(ctx, c[0], c[1], 40 + 160 * (1 - pulse), rgba('#bfefff', pulse * 0.8), 3); }
-  return {P: v => P(rotY(v)), Ptank: P, ys};
-}
-
-function molecule(ctx, x, y, r, dirs, a = 1) {
-  // dirs: unit 2D directions of the two O–H bonds in screen space
-  for (const [dx, dy] of dirs) sphere(ctx, x + dx * r * 1.15, y + dy * r * 1.15, r * 0.55, H_COL, {alpha: a, shade: '#5d6670'});
-  sphere(ctx, x, y, r, O_COL, {alpha: a, shade: '#4a1a10'});
-}
-
-// honeycomb layer: points with bond length 1, puckered ±0.22 in z by sublattice
-const LATTICE = (() => {
-  const pts = [], R = 3.2;
-  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
-    const ax = i * Math.sqrt(3) + j * Math.sqrt(3) / 2, ay = j * 1.5;
-    for (const [dx, dy, sub] of [[0, 0, 0], [0, 1, 1]]) { const x = ax + dx, y = ay + dy - 0.5; if (Math.hypot(x, y * 1.05) < R) pts.push({x, y, z: sub ? -0.22 : 0.22}); }
-  }
-  const bonds = [];
-  pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - 1) < 0.02) bonds.push([i, j]); }));
-  // Ice rule: each O–O link carries exactly one H, and each O donates two H. Greedy orientation keeps donors ≤ 2;
-  // an O with only one in-plane H gets its second H pointing out of the layer (towards the next, undrawn layer).
-  const donors = pts.map(() => 0), hb = [];
-  for (const [i, j] of bonds) { const d = donors[i] <= donors[j] ? i : j, a = d === i ? j : i; if (donors[d] < 2) { donors[d]++; hb.push([d, a]); } else { donors[a]++; hb.push([a, d]); } }
-  pts.forEach((p, i) => { p.out = 2 - donors[i]; }); // remaining H point out of plane (0, 1 or 2)
-  return {pts, bonds, hb};
-})();
-
-// ---------- scenes ----------
-export const scenes = {
-  hook(stage, t, p, ctx) {
-    const {P, ys} = tank(stage, t, {cy: 840, pulse: 0});   // tank bottom stays above the 2-line caption (safe.captionTop)
-    const top = P([0.3, 1, 0.3]), sub = P([0.2, -0.4, 0.2]);
-    leader(stage, '수면 위: 부피의 약 8%', top, [560, 560], {sub: '얼음 0.917 · 물 1.000 g/cm³', alpha: smooth((p - 0.15) / 0.15)});
-    leader(stage, '수면 아래 약 92%', sub, [640, stage.safe.captionTop - 90], {size: 28, alpha: smooth((p - 0.35) / 0.15)});
-  },
-
-  origin(stage, t, p, ctx) {
-    const {ctx: c} = stage, cx = 500, cy = 880, A = 0.3 * Math.sin(t * 0.4), sc = 250;
-    const half = 104.5 / 2 * Math.PI / 180, d = 0.96;
-    const cam = {angle: A, tilt: 0.12, scale: sc, cx, cy, distance: 14};
-    const O = project([0, 0.25, 0], cam), H1 = project([Math.sin(half) * d, 0.25 - Math.cos(half) * d, 0], cam), H2 = project([-Math.sin(half) * d, 0.25 - Math.cos(half) * d, 0], cam);
-    glow(c, O[0], O[1], 260, O_COL, 0.08);
-    for (const H of [H1, H2]) { line(c, [O, H], stage.theme.deep, 22); line(c, [O, H], rgba(H_COL, 0.7), 12); }
-    sphere(c, H1[0], H1[1], 62 * H1[3], H_COL, {shade: '#56606a'}); sphere(c, H2[0], H2[1], 62 * H2[3], H_COL, {shade: '#56606a'});
-    sphere(c, O[0], O[1], 105 * O[3], O_COL, {shade: '#3d140b'});
-    const a1 = Math.atan2(H1[1] - O[1], H1[0] - O[0]), a2 = Math.atan2(H2[1] - O[1], H2[0] - O[0]);
-    ring(c, O[0], O[1], 170, rgba(stage.theme.accent, 0.9), 3, Math.min(a1, a2), Math.max(a1, a2));
-    stage.text('104.5°', O[0], O[1] + 205, {role: 'display', weight: 500, size: 40, color: stage.theme.accent, align: 'center'});
-    leader(stage, '산소 O', [O[0] + 60, O[1] - 70], [700, 560], {alpha: smooth((p - 0.1) / 0.2)});
-    leader(stage, '수소 H', [H1[0] + 30, H1[1] + 40], [760, stage.safe.captionTop - 110], {alpha: smooth((p - 0.25) / 0.2)});
-    scaleBar(stage, 120, stage.safe.captionTop - 80, sc * 0.1 / 0.096 * 0.96, '0.1 nm');
-    sourceLine(stage, '원자 크기는 보기 쉽게 키움 · 결합 길이 0.096 nm');
-  },
-
-  mechanism(stage, t, p, ctx) {
-    const {ctx: c} = stage, E = ctx.events;
-    const bondT = E.has('bond') ? E.get('bond').time : ctx.scene.start + ctx.scene.duration * 0.4;
-    const settle = smooth((t - ctx.scene.start - 0.2) / Math.max(0.5, bondT - ctx.scene.start - 0.2));
-    const cam = {angle: 0.35 * Math.sin(t * 0.25), tilt: 0.25, scale: 112, cx: 500, cy: 860, distance: 12};
-    // liquid → layer: molecules start packed a little closer with thermal jitter, then settle onto the lattice
-    const pos = LATTICE.pts.map((pt, i) => {
-      const jx = (rand(i) - 0.5) * 1.8 + 0.25 * Math.sin(t * 2.1 + i), jy = (rand(i + 50) - 0.5) * 1.8 + 0.25 * Math.cos(t * 1.7 + i * 2);
-      return [lerp(pt.x * 0.78 + jx, pt.x, settle), lerp(pt.y * 0.78 + jy, pt.y, settle), lerp(rand(i + 9) - 0.5, pt.z, settle)];
-    });
-    const O = pos.map(v => project(v, cam));
-    const hb = E.has('bond') ? E.after('bond', t, 0.5) : settle, flash = E.has('bond') ? E.pulse('bond', t, 0.8) : 0;
-    // H positions: along the donor→acceptor link (0.35 of O···O ≈ 0.96/2.76), blended from a tumbling liquid direction
-    const hpos = [];
-    const tumble = (i, k) => { const a = t * 1.4 + i * 2.3 + k * 1.82; return [Math.cos(a) * 0.35, Math.sin(a) * 0.35, 0.1 * Math.sin(a * 0.7)]; };
-    const count = pos.map(() => 0);
-    for (const [d, a] of LATTICE.hb) {
-      const k = count[d]++, lat = pos[a].map((v, m) => (v - pos[d][m]) * 0.35), liq = tumble(d, k);
-      hpos.push({d, a, v: pos[d].map((v, m) => v + lerp(liq[m], lat[m], settle))});
-    }
-    LATTICE.pts.forEach((pt, i) => { for (let k = 0; k < pt.out; k++) { const liq = tumble(i, count[i]++), lat = [0, 0, (pt.z > 0 ? 1 : -1) * 0.35]; hpos.push({d: i, a: -1, v: pos[i].map((v, m) => v + lerp(liq[m], lat[m], settle))}); } });
-    const q = new DrawQueue();
-    for (const h of hpos) {
-      const H = project(h.v, cam), Od = O[h.d];
-      q.push((H[2] + Od[2]) / 2 - 0.02, () => line(c, [Od, H], rgba(H_COL, 0.85), 5 * H[3]));         // covalent O–H
-      q.push(H[2], () => sphere(c, H[0], H[1], 9 * H[3], H_COL, {shade: '#5d6670'}));
-      if (h.a >= 0) {
-        const A = O[h.a];
-        q.push((H[2] + A[2]) / 2 - 0.01, () => {                                                          // hydrogen bond H···O
-          line(c, [H, A], rgba(stage.theme.accent2, 0.85 * hb), 3, {dash: [7, 7]});
-          if (flash > 0) lit(stage, g => line(g, [H, A], rgba('#ffffff', 0.95 * flash), 7));   // bond flash = signal: crisp core in lit(), the look layer adds the soft bloom
-        });
+// ---------------------------------------------------------------------------------------------------
+// 점화기(축 방향 누름 버튼): 왼쪽 버튼 → 용수철 → 걸쇠 → 망치 → 결정 → 오른쪽 금속 원통, 전선 한 가닥
+// o: {x, y, s, press 0..1, latch 0..1, hammer 0..1(0 = 걸쇠에 걸림, 1 = 결정에 닿음), cut 0..1(속 보이기), hi(강조 부품)}
+// ---------------------------------------------------------------------------------------------------
+function igniter(stage, o) {
+  const c = stage.ctx, s = o.s ?? 1, x = o.x ?? 60, y = o.y ?? 760, cut = o.cut ?? 0, press = o.press ?? 0, hm = o.hammer ?? 0;
+  const L = 560 * s, Hh = 128 * s, bx = x + 70 * s;
+  const cylX = bx + L, cylW = 110 * s, cylH = 64 * s;
+  const push = press * 46 * s;
+  c.save();
+  rect(c, x + push, y - 40 * s, 80 * s, 80 * s, 10 * s, '#232327', PAL.border, 2);
+  rect(c, x + push + 6 * s, y - 32 * s, 12 * s, 64 * s, 4 * s, '#34343a');
+  rect(c, bx, y - Hh / 2, L, Hh, 16 * s, PAL.body, PAL.border, 2);
+  for (let i = 0; i < 6; i++) line(c, [[bx + 40 * s + i * 18 * s, y - Hh / 2 + 10 * s], [bx + 40 * s + i * 18 * s, y + Hh / 2 - 10 * s]], rgba('#000000', 0.35 * (1 - cut)), 3);
+  rect(c, cylX - 6 * s, y - cylH / 2, cylW, cylH, 8 * s, PAL.metal, PAL.metalHi, 2);
+  for (let i = 1; i < 5; i++) line(c, [[cylX - 6 * s + i * cylW / 5, y - cylH / 2 + 4], [cylX - 6 * s + i * cylW / 5, y + cylH / 2 - 4]], rgba('#5a5854', 0.8), 2);
+  const crX = bx + L - 150 * s;
+  if (cut > 0.01) withAlpha(c, cut, () => {
+    const ix0 = bx + 18 * s, iy = y;
+    rect(c, bx + 10 * s, y - Hh / 2 + 10 * s, L - 20 * s, Hh - 20 * s, 10 * s, '#121215', rgba(PAL.border, 0.9), 1.5);
+    const rodX = ix0 + push, springL = (150 - press * 70) * s;
+    rect(c, rodX, iy - 22 * s, 30 * s, 44 * s, 5 * s, '#3b3b42');
+    const sp0 = rodX + 30 * s, sp1 = sp0 + springL, n = 9, pts = [];
+    for (let i = 0; i <= n * 2; i++) pts.push([lerp(sp0, sp1, i / (n * 2)), iy + (i === 0 || i === n * 2 ? 0 : (i % 2 ? -1 : 1) * 30 * s)]);
+    line(c, pts, o.hi === 'spring' ? PAL.warmHi : PAL.metalHi, 4 * s);
+    const hamX0 = sp1 + 4 * s, hamX = lerp(hamX0, crX - 60 * s, easeOut(hm));
+    rect(c, hamX, iy - 34 * s, 56 * s, 68 * s, 8 * s, o.hi === 'hammer' ? '#6b5a48' : '#55534f', PAL.metalHi, 2);
+    const ld = (o.latch ?? 0) * 22 * s, lx = bx + 268 * s;
+    poly(c, [[lx, iy + 46 * s + ld], [lx + 26 * s, iy + 46 * s + ld], [lx + 13 * s, iy + 20 * s + ld]], o.hi === 'latch' ? PAL.warm : '#77746e');
+    const hiC = o.hi === 'crystal';
+    for (let k = 0; k < 2; k++) rect(c, crX + k * 50 * s, iy - 40 * s, 44 * s, 80 * s, 4 * s, hiC ? '#EAD9B4' : PAL.crystal, hiC ? PAL.warm : '#8a8170', hiC ? 4 : 2);
+    rect(c, crX + 96 * s, iy - 26 * s, 30 * s, 52 * s, 4 * s, PAL.metal);
+    if (o.charge > 0.01) withAlpha(c, o.charge, () => {
+      for (let k = 0; k < 3; k++) {
+        K.uText(stage, '+', crX - 12 * s, iy - 18 * s + k * 22 * s, {size: 26 * s, weight: 700, color: PAL.warmHi, align: 'center'});
+        K.uText(stage, '−', crX + 136 * s, iy - 18 * s + k * 22 * s, {size: 26 * s, weight: 700, color: PAL.coolHi, align: 'center'});
       }
-    }
-    O.forEach((v, i) => q.push(v[2], () => sphere(c, v[0], v[1], 17 * v[3], O_COL, {shade: '#4a1a10'})));
-    q.flush();
-    // the empty hexagon centre
-    const hole = project([Math.sqrt(3) / 2, 0.25, 0], cam), show = smooth((p - 0.55) / 0.12);
-    withAlpha(c, show, () => { ring(c, hole[0], hole[1], 52, stage.theme.accent, 3); });
-    leader(stage, '빈 공간', [hole[0] + 40, hole[1] - 30], [700, 520], {alpha: show, color: stage.theme.accent, sub: '육각형 고리의 가운데'});
-    drawLabel(stage, '수소 결합', 120, stage.safe.captionTop - 80, {key: stage.theme.accent2, alpha: hb});
-    drawLabel(stage, '물 분자 (O 빨강 · H 흰색)', 380, stage.safe.captionTop - 80, {key: O_COL});
-    sourceLine(stage, '한 층만 그린 단순화 · 실제 얼음은 3차원 육각 구조');
-  },
-
-  phenomenon(stage, t, p, ctx) {
-    // Same molecule size in both boxes; what differs is the arrangement. Water: packed, jittered, drifting.
-    // Ice: an open honeycomb with visibly empty ring centres (one layer of ice Ih, simplified), held by dashed H-bonds.
-    const {ctx: c} = stage, T = stage.theme, w = 380, h = 470, y0 = 540, R = 14;
-    line(c, [[495, y0 - 30], [495, y0 + h + 60]], rgba(T.border, 1), 2);
-    const boxes = [[80, '물 · 0 °C', 24, false], [510, '얼음', 22, true]];
-    for (const [x0, name, n, solid] of boxes) {
-      stage.text(name, x0 + w / 2, y0 - 45, {role: 'display', weight: 700, size: 40, align: 'center', color: solid ? ICE : '#8fd0ef'});
-      rect(c, x0, y0, w, h, 14, rgba(solid ? mix(T.plate, ICE, 0.06) : T.plate, 0.9), rgba(T.border, 1), 2);
-      clipRect(c, x0, y0, w, h, 14, () => {
-        if (!solid) {
-          // 24 molecules on a tight 5×5 grid (one cell empty), small jitter + slow drift: dense but disordered
-          const cw = (w - 24) / 5, chh = (h - 24) / 5;
-          for (let i = 0; i < n; i++) {
-            const cell = i + (i >= 12 ? 1 : 0);
-            const x = x0 + 12 + cw * (cell % 5 + 0.5) + (rand(i) - 0.5) * 18 + 6 * Math.sin(t * 1.9 + i);
-            const y = y0 + 12 + chh * (Math.floor(cell / 5) + 0.5) + (rand(i + 30) - 0.5) * 22 + 6 * Math.cos(t * 1.6 + i * 2);
-            const a = t * 1.2 + i * 1.7;
-            molecule(c, x, y, R, [[Math.cos(a), Math.sin(a)], [Math.cos(a + 1.82), Math.sin(a + 1.82)]]);
-          }
-        } else {
-          // honeycomb vertices (edge L) nearest the box centre → 22 molecules; bonds = pairs at distance L
-          const L = 66, cx = x0 + w / 2, cy = y0 + h / 2 + 6, pts = [];
-          for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
-            const bx = cx + (i * Math.sqrt(3) + j * Math.sqrt(3) / 2) * L, by = cy + j * 1.5 * L;
-            pts.push([bx, by - L / 2], [bx, by + L / 2]);
-          }
-          pts.sort((u, v) => Math.hypot(u[0] - cx, u[1] - cy) - Math.hypot(v[0] - cx, v[1] - cy));
-          const v = pts.slice(0, n), bonds = [];
-          for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) if (Math.abs(Math.hypot(v[i][0] - v[j][0], v[i][1] - v[j][1]) - L) < 2) bonds.push([i, j]);
-          for (const [i, j] of bonds) line(c, [v[i], v[j]], rgba(T.accent2, 0.55), 2, {dash: [6, 7]});
-          for (let i = 0; i < v.length; i++) {
-            const nb = bonds.filter(([a, b]) => a === i || b === i).map(([a, b]) => v[a === i ? b : a]).slice(0, 2);
-            const dirs = nb.map(q => { const d = Math.hypot(q[0] - v[i][0], q[1] - v[i][1]); return [(q[0] - v[i][0]) / d, (q[1] - v[i][1]) / d]; });
-            while (dirs.length < 2) dirs.push([Math.cos(i), Math.sin(i)]);
-            molecule(c, v[i][0] + 1.5 * Math.sin(t * 6 + i), v[i][1] + 1.5 * Math.cos(t * 5 + i), R, dirs);   // only a slight vibration
-          }
-          // one empty ring centre, pointed out
-          const hole = [cx + Math.sqrt(3) / 2 * L, cy + 0.0];
-          ring(c, hole[0], hole[1], L * 0.55, rgba(T.accent, 0.85), 2);
-          stage.text('빈 공간', hole[0], hole[1], {size: 20, weight: 500, align: 'center', color: T.accent});
-        }
-      });
-      stage.text(`분자 ${n}개 · 같은 부피`, x0 + w / 2, y0 + h + 40, {size: 30, weight: 500, align: 'center', color: T.ink});
-    }
-    // density bars: an observation of the same two boxes
-    const show = smooth((p - 0.35) / 0.2);
-    for (const [k, name, rho, col] of [[0, '물', RHO_WATER, '#8fd0ef'], [1, '얼음', RHO_ICE, ICE]]) {
-      const y = stage.safe.captionTop - 148 + k * 58;   // both bars above the source line (captionTop − 34)
-      stage.text(name, 80, y, {size: 28, weight: 500, color: T.muted});
-      rect(c, 170, y - 14, 600, 28, 6, rgba(T.border, 0.8));
-      rect(c, 170, y - 14, 600 * rho * show, 28, 6, col);
-      stage.text(`${rho.toFixed(3)} g/cm³`, 790, y, {role: 'display', weight: 500, size: 28, color: T.ink, alpha: show});
-    }
-    sourceLine(stage, '분자 개수는 밀도 비(0.92)를 반영한 설명용 모형 · 얼음은 한 층만 그림');
-  },
-
-  close(stage, t, p, ctx) {
-    const E = ctx.events, pulse = E.has('float') ? E.pulse('float', t, 1.2) : 0;
-    endCard(stage, {kicker: '정리', takeaway: '틈이 많은 결정은 물보다 가볍습니다', lines: ['얼음 0.917 g/cm³ · 물 1.000 g/cm³'], p, y: 560});
-    tank(stage, t, {cx: 500, cy: 1020, scale: 62, pulse});
-  },
-};
-
-/** Drawn after the scene, before captions.
- *  Top zone (2026-12-08 user, with Instagram screenshots: "… 너무 위로 올라가있어"): no text above stage.safe.top (280) — Instagram
- *  Reels puts its back/+ buttons and the account row there and the profile grid crops it away. So the header starts at
- *  safe.top + 24, and the 0 s poster (question + topic word), kickers, tags, readouts and the closing lines all stay below
- *  280 too. The scene picture may bleed into the zone; text may not. The render loop lists offenders (layout.json) and
- *  validate.py fails them. Usable band for text and key content: 280 … 1240 (captions sit at 1260–1380). */
-export function overlays(stage, t, ctx) {
-  const [kicker, title, subtitle] = titles[ctx.scene.id] || ['', '', ''];
-  if (title || kicker) header(stage, {kicker, title, subtitle, p: ctx.scene.p, y: stage.safe.top + 24, size: 60});
-  progressBar(stage, t, ctx.tl.duration);
+    });
+    if (o.noBattery > 0.01) withAlpha(c, o.noBattery, () => {
+      const bxx = bx + 150 * s, byy = iy + 90 * s;
+      rect(c, bxx, byy, 140 * s, 50 * s, 8 * s, null, PAL.grey, 2);
+      K.uText(stage, '건전지', bxx + 70 * s, byy + 34 * s, {size: 26 * s, weight: 700, color: PAL.muted, align: 'center'});
+      line(c, [[bxx - 8, byy - 8], [bxx + 140 * s + 8, byy + 50 * s + 8]], PAL.warm, 5);
+      K.uText(stage, '없음', bxx + 170 * s, byy + 34 * s, {size: 26 * s, weight: 700, color: PAL.warmHi});
+    });
+  });
+  c.restore();
+  return {tip: [cylX + cylW - 6 * s, y], crX, bx, L};
 }
+
+// 버너 머리와 전극(가스 나오는 곳 옆, 전극 끝과 금속 사이 틈)
+function burner(stage, gx, gy, s = 1, gas = 0) {
+  const c = stage.ctx;
+  rect(c, gx - 120 * s, gy + 20 * s, 240 * s, 46 * s, 10 * s, '#3a3936', PAL.metalHi, 2);
+  for (let i = 0; i < 9; i++) circle(c, gx - 96 * s + i * 24 * s, gy + 22 * s, 4 * s, '#141414');
+  line(c, [[gx + 150 * s, gy + 160 * s], [gx + 150 * s, gy - 6 * s], [gx + 128 * s, gy - 6 * s]], '#B9B4AA', 7 * s);
+  if (gas > 0.01) withAlpha(c, gas * 0.35, () => { for (let i = 0; i < 9; i++) circle(c, gx - 96 * s + i * 24 * s, gy + 6 * s - (i % 3) * 8 * s, 10 * s, rgba('#9fb4c8', 0.25)); });
+  return {gap: [[gx + 128 * s, gy - 6 * s], [gx + 108 * s, gy + 18 * s]], wireIn: [gx + 150 * s, gy + 160 * s]};
+}
+function sparkBolt(stage, a, b, k, seed = 1, w = 5) {
+  if (k <= 0.01) return;
+  const pts = [a], n = 6;
+  for (let i = 1; i < n; i++) { const q = i / n; pts.push([lerp(a[0], b[0], q) + (rnd(seed * 13 + i) - 0.5) * 14, lerp(a[1], b[1], q) + (rnd(seed * 7 + i) - 0.5) * 12]); }
+  pts.push(b);
+  lit(stage, cx => {
+    cx.save(); cx.globalAlpha *= clamp(k);
+    circle(cx, a[0], a[1], w * 2.2, rgba(PAL.spark, 0.45)); circle(cx, b[0], b[1], w * 1.6, rgba(PAL.spark, 0.35));
+    line(cx, pts, PAL.spark, w); line(cx, pts, '#FFFFFF', w * 0.45); cx.restore();
+  });
+}
+function flame(stage, gx, gy, s, k, t) {
+  if (k <= 0.01) return;
+  lit(stage, cx => {
+    cx.save(); cx.globalAlpha *= clamp(k);
+    for (let i = 0; i < 9; i++) {
+      const x = gx - 96 * s + i * 24 * s, h = (46 + 18 * Math.sin(t * 9 + i * 1.7)) * s * k;
+      poly(cx, [[x - 9 * s, gy + 16 * s], [x, gy + 16 * s - h], [x + 9 * s, gy + 16 * s]], rgba(PAL.flame, 0.85));
+      poly(cx, [[x - 4 * s, gy + 16 * s], [x, gy + 16 * s - h * 0.55], [x + 4 * s, gy + 16 * s]], rgba('#FFD39A', 0.9));
+    }
+    cx.restore();
+  });
+}
+function wire(stage, a, b) {
+  const c = stage.ctx; c.beginPath(); c.moveTo(a[0], a[1]);
+  c.bezierCurveTo(a[0] + 90, a[1], b[0], b[1] + 160, b[0], b[1]); c.strokeStyle = '#B8322A'; c.lineWidth = 7; c.lineCap = 'round'; c.stroke();
+}
+
+// 딸깍 한 번: t0 부터 누름(dPress초) → 걸쇠 풀림 → 망치(0.08초) → 충격(전압·불꽃)
+function clickCycle(t, t0, dPress = 0.5) {
+  const press = clamp((t - t0) / dPress), tr = t0 + dPress, hammer = clamp((t - tr) / 0.08), hit = tr + 0.08;
+  const after = t - hit, back = clamp((t - hit - 0.5) / 0.4);
+  const v = after < 0 ? 0 : 13 * Math.exp(-after * 3.2);
+  return {press: press * (1 - back), latch: t >= tr ? 1 - back : 0, hammer: hammer * (1 - back), hit, v, spark: after >= 0 && after < 0.4 ? 1 - after / 0.4 : 0};
+}
+function stageSet(stage, t, cy, o = {}) {        // 점화기 + 전선 + 버너 + 불꽃 한 벌
+  const y = o.y ?? 760, by = o.by ?? 1040;
+  const ig = igniter(stage, {x: 40, y, s: 1, press: cy.press, latch: cy.latch, hammer: cy.hammer, cut: o.cut ?? 0, hi: o.hi, noBattery: o.noBattery});
+  const bn = burner(stage, 620, by, 1, o.gas ?? 0.5);
+  wire(stage, ig.tip, bn.wireIn);
+  sparkBolt(stage, bn.gap[0], bn.gap[1], cy.spark, o.seed ?? 3, o.w ?? 7);
+  flame(stage, 620, by, 1, o.flame ?? 0, t);
+  return ig;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// hook — 결과 먼저: 딸깍 → 틈에 불꽃 → 가스 불, 계기 치솟음. 포스터 글이 위.
+// ---------------------------------------------------------------------------------------------------
+function hook(stage, t, p, ctx) {
+  const cy = clickCycle(t, -0.45, 0.35);   // 망치가 0초 직전에 친다 — 첫 프레임에 이미 불꽃(결과 먼저)
+  stageSet(stage, t, cy, {y: 820, by: 1080, gas: 1, w: 9, flame: smooth((t - cy.hit - 0.05) / 0.25) * (1 - smooth((t - 3.4) / 0.6))});
+  meter(stage, cy.v, 1);
+  K.posterTitle(stage, smooth((t - 4.0) / 1.0));
+}
+
+// origin — 버너·라이터 버튼 → 딸깍 → 불꽃 / 몸통을 열면 건전지 자리 없이 작은 결정
+function origin(stage, t, p, ctx) {
+  const t2 = S(ctx, 's02'), t3 = S(ctx, 's03');
+  K.head(stage, '건전지 없는 점화', '딸깍 하면 불꽃');
+  const cy = clickCycle(t, t2 + 2.2, 0.4);
+  const cut = prog(t, t3, t3 + 1.0);
+  const ig = stageSet(stage, t, cy, {cut, hi: t > t3 + 2 ? 'crystal' : null, noBattery: prog(t, t3 + 0.8, t3 + 1.5), seed: 5,
+    flame: smooth((t - cy.hit) / 0.25) * (1 - smooth((t - cy.hit - 1.6) / 0.6))});
+  if (t > t3 + 2) K.tagBox(stage, '누르면 전기가 생기는 결정', ig.crX + 40, 640, {alpha: smooth((t - t3 - 2) / 0.4), color: PAL.warm});
+  meter(stage, cy.v, 1);
+}
+
+// history — 1880 퀴리 형제: 수정을 누르면 면에 전하 / 이름표 piezein · 壓電
+function history(stage, t, p, ctx) {
+  const t4 = S(ctx, 's04'), t5 = S(ctx, 's05');
+  K.headList(stage, t, [[0, '1880년, 퀴리 형제', '결정을 누르면 전기가'], [t5 - 0.2, '이름의 뿌리', '누를 압, 압전']]);
+  const c = stage.ctx, a1 = 1 - smooth((t - t5 + 0.3) / 0.4);
+  if (a1 > 0.01) withAlpha(c, a1, () => {
+    const press = clamp(Math.sin(Math.max(0, t - t4 - 0.8) * 2.4) * 0.5 + 0.5) * smooth((t - t4 - 0.6) / 0.5);
+    const cx = 540, cyy = 820, hgt = 260 - press * 26, wd = 200;
+    poly(c, [[cx - wd / 2, cyy - hgt / 2 + 30], [cx, cyy - hgt / 2 - 10], [cx + wd / 2, cyy - hgt / 2 + 30], [cx + wd / 2, cyy + hgt / 2], [cx - wd / 2, cyy + hgt / 2]], rgba('#d9e6ee', 0.55), '#e8f2f8', 2);
+    line(c, [[cx, cyy - hgt / 2 - 10], [cx, cyy + hgt / 2]], rgba('#ffffff', 0.35), 2);
+    arrow(c, [cx, 540], [cx, cyy - hgt / 2 - 22], PAL.warm, 8);
+    K.uText(stage, '누르는 힘', cx + 30, 580, {size: 28, weight: 700, color: PAL.warmHi, ...K.so});
+    withAlpha(c, press, () => {
+      for (let k = 0; k < 4; k++) {
+        K.uText(stage, '+', cx - wd / 2 - 30, cyy - 50 + k * 40, {size: 36, weight: 700, color: PAL.warmHi, align: 'center'});
+        K.uText(stage, '−', cx + wd / 2 + 30, cyy - 50 + k * 40, {size: 36, weight: 700, color: PAL.coolHi, align: 'center'});
+      }
+    });
+    line(c, [[160, 1130], [920, 1130]], PAL.grey, 2);
+    [[1880, '압전 발견'], [1881, '이름이 붙음']].forEach(([yr, lb], i) => {
+      const x = 360 + i * 360; line(c, [[x, 1118], [x, 1142]], PAL.line, 3);
+      K.uText(stage, String(yr), x, 1180, {size: 30, weight: 700, color: i === 0 ? PAL.warmHi : PAL.muted, align: 'center'});
+      K.uText(stage, lb, x, 1100, {size: 24, color: PAL.muted, align: 'center'});
+    });
+    topNote(stage, '수정, 전기석, 로셸염 같은 결정', fadeA(t, t4 + 0.6));
+  });
+  const a2 = smooth((t - t5 + 0.1) / 0.5);
+  if (a2 > 0.01) withAlpha(c, a2, () => {
+    K.tagBox(stage, 'piezein (그리스어)', 540, 640, {size: 40});
+    K.uText(stage, '= 누르다, 짜다', 540, 724, {size: 34, weight: 700, color: PAL.ink, align: 'center', ...K.so});
+    withAlpha(c, smooth((t - t5 - 2.6) / 0.5), () => {
+      K.uText(stage, '壓  電', 540, 930, {role: 'display', size: 120, weight: 700, color: PAL.warm, align: 'center', ...K.so});
+      K.uText(stage, '누를 압', 430, 1010, {size: 32, weight: 700, color: PAL.muted, align: 'center'});
+      K.uText(stage, '전기 전', 650, 1010, {size: 32, weight: 700, color: PAL.muted, align: 'center'});
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// 이온 격자 — 수정 같은 압전 결정의 그림(양이온 난색, 음이온 한색). press 0..1, sym = 대칭 결정(소금)
+// 비대칭 결정: 누르면 양이온 묶음이 위로, 음이온 묶음이 아래로 조금 밀려 두 중심이 갈라진다(그림용 과장).
+// ---------------------------------------------------------------------------------------------------
+function lattice(stage, cx, cy, o = {}) {
+  const c = stage.ctx, cols = o.cols ?? 6, rows = o.rows ?? 5, dx = o.dx ?? 96, press = o.press ?? 0, sym = !!o.sym, r = o.r ?? 20;
+  const dy = (o.dy ?? 88) * (1 - 0.14 * press), split = sym ? 0 : press * 14;
+  const W0 = (cols - 1) * dx * (1 + 0.05 * press), H0 = (rows - 1) * dy;
+  let px = 0, py = 0, nx = 0, ny = 0, np = 0, nn = 0;
+  const atoms = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const pos = (i + j) % 2 === 0, x = cx - W0 / 2 + i * dx * (1 + 0.05 * press), y = cy - H0 / 2 + j * dy + (pos ? -split : split);
+    atoms.push({x, y, pos});
+    if (pos) { px += x; py += y; np++; } else { nx += x; ny += y; nn++; }
+  }
+  for (const a of atoms) for (const b of atoms) if (a.pos && !b.pos && Math.hypot(a.x - b.x, a.y - b.y) < dx * 1.25) line(c, [[a.x, a.y], [b.x, b.y]], rgba(PAL.grey, 0.5), 2);
+  for (const a of atoms) {
+    circle(c, a.x, a.y, a.pos ? r * 0.85 : r * 1.15, a.pos ? '#C8662E' : '#3D6E9E');
+    K.uText(stage, a.pos ? '+' : '−', a.x, a.y + r * 0.42, {size: r * 1.1, weight: 700, color: '#F4EEE6', align: 'center'});
+  }
+  // 대칭 결정은 한 칸 더 둘러 중심이 정확히 가운데에 오도록(그림) — 평균 대신 가운데를 쓴다
+  const pc = sym ? [cx, cy] : [px / np, py / np], nc = sym ? [cx, cy] : [nx / nn, ny / nn];
+  return {pc, nc, top: cy - H0 / 2 - 40, bot: cy + H0 / 2 + 40, left: cx - W0 / 2, right: cx + W0 / 2};
+}
+function centers(stage, L, a = 1) {
+  if (a <= 0.01) return;
+  const c = stage.ctx;
+  withAlpha(c, a, () => {
+    ring(c, L.nc[0], L.nc[1], 28, PAL.coolHi, 5); circle(c, L.nc[0], L.nc[1], 6, PAL.coolHi);
+    ring(c, L.pc[0], L.pc[1], 18, PAL.warmHi, 5); circle(c, L.pc[0], L.pc[1], 6, PAL.warmHi);
+  });
+}
+
+// essence — 누르는 힘 → 전하 중심 어긋남 → 전압
+function essence(stage, t, p, ctx) {
+  const t6 = S(ctx, 's06');
+  K.head(stage, '압전 점화기의 원리', '힘 → 전하가 어긋남 → 전압');
+  const press = prog(t, t6 + 1.2, t6 + 2.6);
+  arrow(stage.ctx, [540, 500], [540, 600 + press * 8], PAL.warm, 6 + 4 * press);
+  const L = lattice(stage, 540, 830, {press, cols: 5, rows: 4});
+  centers(stage, L, smooth((t - t6 - 0.8) / 0.4));
+  withAlpha(stage.ctx, press, () => {
+    K.uText(stage, '+    +    +    +', 540, L.top - 4, {size: 40, weight: 700, color: PAL.warmHi, align: 'center'});
+    K.uText(stage, '−    −    −    −', 540, L.bot + 34, {size: 40, weight: 700, color: PAL.coolHi, align: 'center'});
+  });
+  meter(stage, press * 11, 1);
+}
+
+// crystal — 이온 격자 누름 → 두 중심이 갈라짐 → 면 전하 → 전압(계기와 같은 프레임)
+function crystal(stage, t, p, ctx) {
+  const t8 = S(ctx, 's08'), t9 = S(ctx, 's09'), t10 = S(ctx, 's10');
+  K.headList(stage, t, [[0, '결정 속', '양이온과 음이온이 줄지어'], [t8 - 0.2, '누르기 전', '두 중심이 한 점에'], [t9 - 0.2, '누르면', '두 중심이 어긋난다'], [t10 - 0.2, '그 결과', '두 면 사이에 전압']]);
+  const press = prog(t, t9 + 0.3, t9 + 2.0), c = stage.ctx;
+  const plateY = 580 + press * 26;
+  rect(c, 210, plateY - 26, 620, 26, 6, '#4a4844', PAL.metalHi, 2);
+  arrow(c, [520, 470 + press * 26], [520, plateY - 32], PAL.warm, 7 * smooth((t - t9) / 0.4));
+  const L = lattice(stage, 520, 850, {press});
+  centers(stage, L, smooth((t - t8) / 0.4));
+  topNote(stage, '양의 중심과 음의 중심이 겹치면, 밖에서는 전기가 없다', fadeA(t, t8 + 0.3) * (1 - smooth((t - t9) / 0.4)));
+  if (t > t9 + 1.4) withAlpha(c, smooth((t - t9 - 1.4) / 0.5), () => {
+    line(c, [[L.pc[0] + 50, L.pc[1]], [L.nc[0] + 50, L.nc[1]]], PAL.line, 3);
+    K.uText(stage, '어긋남', L.pc[0] + 64, (L.pc[1] + L.nc[1]) / 2 + 9, {size: 26, weight: 700, color: PAL.line, ...K.so});
+    for (let i = 0; i < 7; i++) {
+      K.uText(stage, '+', 230 + i * 96, plateY + 34, {size: 34, weight: 700, color: PAL.warmHi, align: 'center'});
+      K.uText(stage, '−', 230 + i * 96, L.bot + 50, {size: 34, weight: 700, color: PAL.coolHi, align: 'center'});
+    }
+  });
+  meter(stage, press * 11 * smooth((t - t9 - 1.0) / 0.6), 1);
+}
+
+// symmetry — 소금(대칭): 눌러도 중심 그대로, 계기 0 / PZT 대 수정: 같은 힘에 전하 수
+function symmetry(stage, t, p, ctx) {
+  const t11 = S(ctx, 's11'), t12 = S(ctx, 's12');
+  K.headList(stage, t, [[0, '예외', '완전히 대칭인 결정은 안 된다'], [t12 - 0.2, '점화기 속 재료', '피지티 세라믹']]);
+  const c = stage.ctx, a1 = 1 - smooth((t - t12 + 0.3) / 0.4);
+  if (a1 > 0.01) withAlpha(c, a1, () => {
+    const press = clamp(Math.sin(Math.max(0, t - t11 - 1.0) * 2.0) * 0.5 + 0.5) * smooth((t - t11 - 0.8) / 0.5);
+    const L = lattice(stage, 520, 830, {press, sym: true, cols: 7, rows: 5, dx: 92, dy: 88});
+    arrow(c, [520, 480], [520, L.top - 6], PAL.warm, 7);
+    centers(stage, L, 1);
+    K.tagBox(stage, '소금(염화나트륨)', 520, 1170, {size: 28});
+    topNote(stage, '눌러도 두 중심이 겹친 채', fadeA(t, t11 + 1.4));
+    meter(stage, 0, 1);
+  });
+  const a2 = smooth((t - t12 + 0.1) / 0.5);
+  if (a2 > 0.01) withAlpha(c, a2, () => {
+    const press = smooth((t - t12 - 1.4) / 0.6);
+    [[290, '수정', 2], [760, '피지티', 24]].forEach(([x, nm, n], i) => {
+      rect(c, x - 130, 640, 260, 360, 10, i ? '#3a3227' : rgba('#d9e6ee', 0.25), i ? PAL.warm : '#e8f2f8', 3);
+      arrow(c, [x, 520], [x, 630], PAL.warm, 7);
+      K.uText(stage, nm, x, 1060, {size: 34, weight: 700, color: i ? PAL.warmHi : PAL.ink, align: 'center', ...K.so});
+      for (let k = 0; k < Math.round(n * press); k++) {
+        const col = k % 6, row = Math.floor(k / 6);
+        K.uText(stage, '+', x - 100 + col * 40, 700 + row * 40, {size: 30, weight: 700, color: PAL.warmHi, align: 'center'});
+      }
+    });
+    topNote(stage, '같은 힘에 나오는 전하(그림은 비율을 줄여 나타냄)', press);
+  });
+}
+
+// hammer — 버튼 → 용수철 압축 → 걸쇠 풀림 → 망치 → 충격 / 힘-시간 그래프: 천천히 누름 대 망치
+const GRAPH = {x0: 130, x1: 850, y0: 1190, y1: 1000};
+function hammer(stage, t, p, ctx) {
+  const t13 = S(ctx, 's13'), t14 = S(ctx, 's14'), t15 = S(ctx, 's15');
+  K.headList(stage, t, [[0, '엄지 힘만으로는', '약하고 느리다'], [t14 - 0.2, '용수철, 걸쇠, 망치', '모았다가 한꺼번에'], [t15 - 0.2, '아주 짧은 순간', '만 볼트가 넘는 전압']]);
+  const cyc = clickCycle(t, t14 + 0.8, 2.6);
+  igniter(stage, {x: 40, y: 720, s: 1.12, press: cyc.press, latch: cyc.latch, hammer: cyc.hammer, cut: 1,
+    hi: t < cyc.hit - 0.3 ? 'spring' : t < cyc.hit + 0.3 ? 'latch' : 'crystal', charge: t > cyc.hit ? Math.exp(-(t - cyc.hit) * 0.5) : 0});
+  const c = stage.ctx;
+  line(c, [[GRAPH.x0, GRAPH.y0], [GRAPH.x1, GRAPH.y0]], PAL.grey, 2);
+  line(c, [[GRAPH.x0, GRAPH.y0], [GRAPH.x0, GRAPH.y1 - 20]], PAL.grey, 2);
+  K.uText(stage, '힘', GRAPH.x0 - 16, GRAPH.y1 - 4, {size: 24, weight: 700, color: PAL.muted, align: 'right'});
+  K.uText(stage, '시간', GRAPH.x1, GRAPH.y0 + 32, {size: 24, weight: 700, color: PAL.muted, align: 'right'});
+  const slowK = smooth((t - t13 - 0.5) / 1.2), hitK = smooth((t - cyc.hit) / 0.15);
+  const slow = []; for (let i = 0; i <= 40; i++) { const q = i / 40; slow.push([lerp(GRAPH.x0, GRAPH.x0 + 520 * slowK, q), GRAPH.y0 - 34 * Math.sin(Math.PI * q) * slowK]); }
+  if (slowK > 0.01) { line(c, slow, PAL.cool, 4); K.uText(stage, '천천히 누름', GRAPH.x0 + 260, GRAPH.y0 - 48, {size: 24, color: PAL.coolHi, align: 'center'}); }
+  if (hitK > 0.01) {
+    const xs = GRAPH.x0 + 640;
+    line(c, [[xs - 14, GRAPH.y0], [xs, GRAPH.y0 - 175 * hitK], [xs + 14, GRAPH.y0]], PAL.warm, 5);
+    K.uText(stage, '망치 충격', xs - 24, GRAPH.y1 + 4, {size: 24, weight: 700, color: PAL.warmHi, align: 'right'});
+  }
+  meter(stage, t > cyc.hit ? 11 * Math.exp(-(t - cyc.hit) * 0.25) : cyc.press * 0.4, 1);
+}
+
+// spark — 전선 → 틈 → 전자 가속 → 공기 분자 이온화(사태) → 빛나는 통로 → 가스 점화
+function spark(stage, t, p, ctx) {
+  const t16 = S(ctx, 's16'), t17 = S(ctx, 's17'), t18 = S(ctx, 's18'), t19 = S(ctx, 's19');
+  K.headList(stage, t, [[0, '전선 끝과 금속 사이', '좁은 틈에 걸리는 전압'], [t17 - 0.2, '공기의 한계', '1 mm 마다 약 3천 V'], [t18 - 0.2, '전자 사태', '전자가 전자를 떼어 낸다'], [t19 - 0.2, '불꽃', '데워진 공기가 빛난다']]);
+  const c = stage.ctx, gx0 = 290, gx1 = 770, gy = 800;
+  rect(c, 70, gy - 60, gx0 - 70, 120, 18, '#B9B4AA', PAL.metalHi, 2);
+  rect(c, gx1, gy - 150, 150, 300, 12, '#4a4844', PAL.metalHi, 2);
+  K.uText(stage, '전선 끝', 180, gy + 100, {size: 26, weight: 700, color: PAL.muted, align: 'center'});
+  K.uText(stage, '금속', 845, gy + 190, {size: 26, weight: 700, color: PAL.muted, align: 'center'});
+  withAlpha(c, smooth((t - t17) / 0.5), () => {
+    line(c, [[gx0, gy + 250], [gx1, gy + 250]], PAL.line, 3);
+    for (let k = 0; k <= 3; k++) { const x = lerp(gx0, gx1, k / 3); line(c, [[x, gy + 238], [x, gy + 262]], PAL.line, 3); }
+    K.uText(stage, '1 mm', lerp(gx0, gx1, 1 / 6), gy + 228, {size: 22, color: PAL.muted, align: 'center'});
+    for (let k = 0; k < 3; k++) K.uText(stage, '약 3천 V', lerp(gx0, gx1, (k + 0.5) / 3), gy + 300, {size: 24, weight: 700, color: PAL.warmHi, align: 'center'});
+  });
+  for (let i = 0; i < 70; i++) circle(c, lerp(gx0 + 10, gx1 - 10, rnd(i)), gy - 140 + rnd(i + 99) * 280, 5, rgba('#8a8a90', 0.55));
+  const av = prog(t, t18 + 0.6, t18 + 4.5);
+  if (av > 0.001) for (let gI = 0; gI < 6; gI++) {
+    const n = 2 ** gI, xq = clamp(av * 6 - gI);
+    if (xq <= 0) continue;
+    for (let k = 0; k < n; k++) {
+      const x = lerp(gx0 + gI * (gx1 - gx0) / 6, gx0 + (gI + 1) * (gx1 - gx0) / 6, xq), y = gy + (rnd(gI * 31 + k) - 0.5) * 30 * (gI + 1);
+      circle(c, x, y, 6, PAL.coolHi);
+    }
+  }
+  const ch = smooth((t - t19) / 0.3), fl = (Math.sin((t - t19) * 16) * 0.3 + 0.7) * ch;
+  if (ch > 0.01) for (let k = 0; k < 2; k++) sparkBolt(stage, [gx0, gy + (k ? 8 : -6)], [gx1, gy + (k ? -10 : 6)], fl * (k ? 0.6 : 1), 11 + k + Math.floor(t * 12), k ? 4 : 7);
+  meter(stage, t < t19 ? 10.5 : 10.5 * Math.exp(-(t - t19) * 2.0), smooth((t - t16) / 0.4));
+}
+
+// case — 건전지 없음(누를 때마다 불꽃) / 거꾸로: 전압 → 결정 떨림 → 시계, 초음파
+function caseScene(stage, t, p, ctx) {
+  const t20 = S(ctx, 's20'), t21 = S(ctx, 's21');
+  K.headList(stage, t, [[0, '건전지가 없으니', '누를 때마다 불꽃'], [t21 - 0.2, '거꾸로 쓰면', '전압을 걸면 결정이 떨린다']]);
+  const c = stage.ctx, a1 = 1 - smooth((t - t21 + 0.3) / 0.4);
+  if (a1 > 0.01) withAlpha(c, a1, () => {
+    const k = Math.floor(Math.max(0, t - t20) / 1.1), cy = clickCycle(t, t20 + k * 1.1, 0.35);
+    stageSet(stage, t, cy, {seed: 20 + k, flame: 0});
+    meter(stage, cy.v, 1);
+  });
+  const a2 = smooth((t - t21 + 0.1) / 0.5);
+  if (a2 > 0.01) withAlpha(c, a2, () => {
+    const amp = smooth((t - t21 - 0.6) / 0.4), vib = Math.sin(t * 28) * 8 * amp;
+    rect(c, 440 - vib / 2, 640, 200 + vib, 240, 8, rgba('#d9e6ee', 0.35), '#e8f2f8', 3);
+    K.uText(stage, '전압', 300, 770, {size: 34, weight: 700, color: PAL.coolHi, align: 'center'});
+    arrow(c, [350, 760], [430, 760], PAL.cool, 5);
+    const pts = []; for (let i = 0; i <= 60; i++) pts.push([680 + i * 5, 760 + Math.sin(i * 0.5 - t * 10) * 34 * amp]);
+    line(c, pts, PAL.warmHi, 4);
+    [['수정 시계', 300], ['초음파 기계', 780]].forEach(([s, x], i) => K.tagBox(stage, s, x, 1040, {size: 30, alpha: smooth((t - t21 - 2.2 - i * 0.8) / 0.4)}));
+  });
+}
+
+// close — 결론 두 줄 + 끝 한 줄, 아래에 딸깍 → 불꽃 다시
+function close(stage, t, p, ctx) {
+  const t22 = S(ctx, 's22'), cy = clickCycle(t, t22 + 0.4, 0.4);
+  stageSet(stage, t, cy, {y: 820, by: 1090, seed: 41, flame: smooth((t - cy.hit) / 0.25)});
+  K.closing(stage, K.fadeIn(t, t22, 0.5), K.fadeIn(t, t22 + 0.6, 0.5));
+}
+
+export const scenes = {hook, origin, history, essence, crystal, symmetry, hammer, spark, case: caseScene, close};
