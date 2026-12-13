@@ -1,0 +1,921 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_layer10",
+   "at": 0.18,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 10 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer20",
+   "at": 0.36,
+   "kind": "tick",
+   "params": {
+    "freq": 348,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 20 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer30",
+   "at": 0.54,
+   "kind": "tick",
+   "params": {
+    "freq": 366,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 30 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer40",
+   "at": 0.72,
+   "kind": "tick",
+   "params": {
+    "freq": 384,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 40 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer50",
+   "at": 0.9,
+   "kind": "tick",
+   "params": {
+    "freq": 402,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 50 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer60",
+   "at": 1.08,
+   "kind": "tick",
+   "params": {
+    "freq": 420,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 60 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer70",
+   "at": 1.26,
+   "kind": "tick",
+   "params": {
+    "freq": 438,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 70 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer80",
+   "at": 1.44,
+   "kind": "tick",
+   "params": {
+    "freq": 456,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 80 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer90",
+   "at": 1.62,
+   "kind": "tick",
+   "params": {
+    "freq": 474,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 90 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_layer100",
+   "at": 1.8,
+   "kind": "tick",
+   "params": {
+    "freq": 492,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "층 100 — 빨리 감기(10층마다 한 번, 층이 쌓일수록 조금 높게)"
+  },
+  {
+   "id": "h_back",
+   "at": 2.3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 520,
+    "f_end": 140,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "되감기 — 층이 위에서부터 사라져 빈 판으로"
+  },
+  {
+   "id": "h_first",
+   "at": 3.6,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 3.7369999999999997,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "첫 층을 긋기 시작(노즐이 움직이는 동안 낮게)"
+  },
+  {
+   "id": "o_cut",
+   "at": 9.84,
+   "kind": "noise",
+   "params": {
+    "dur": 1,
+    "low": 200,
+    "high": 650,
+    "attack": 0.05,
+    "release": 0.3,
+    "gain_db": -28
+   },
+   "means": "깎아 내기 — 부스러기가 떨어짐"
+  },
+  {
+   "id": "o_pour",
+   "at": 11.884,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 160,
+    "f_end": 420,
+    "q": 1.4,
+    "gain_db": -28
+   },
+   "means": "녹인 재료를 틀에 부음"
+  },
+  {
+   "id": "o_stack",
+   "at": 16.923,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.05,
+    "gain_db": -26,
+    "repeat": 8,
+    "interval": 0.12
+   },
+   "means": "층을 한 장씩 쌓음(장마다 한 번)"
+  },
+  {
+   "id": "o_1984",
+   "at": 20.19,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "연표 1984"
+  },
+  {
+   "id": "o_uv",
+   "at": 22.257,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.8,
+    "gain_db": -30
+   },
+   "means": "자외선이 액체 표면을 그음"
+  },
+  {
+   "id": "o_1989",
+   "at": 27.52,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "연표 1989"
+  },
+  {
+   "id": "o_2009",
+   "at": 35.928,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "연표 2009 — 특허가 끝남"
+  },
+  {
+   "id": "o_home",
+   "at": 37.432,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 6,
+    "interval": 0.16
+   },
+   "means": "집에서 쓰는 프린터가 하나씩 늘어남"
+  },
+  {
+   "id": "e_cut",
+   "at": 45.039,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.04,
+    "gain_db": -27,
+    "repeat": 5,
+    "interval": 0.08
+   },
+   "means": "입체를 단면으로 자름"
+  },
+  {
+   "id": "e_stack",
+   "at": 46.263,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -27,
+    "repeat": 10,
+    "interval": 0.11
+   },
+   "means": "단면을 아래부터 한 장씩 쌓음"
+  },
+  {
+   "id": "e_line",
+   "at": 51.717,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "gain_db": -31,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "평면에 선을 그음"
+  },
+  {
+   "id": "s_cut",
+   "at": 61.712,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 180,
+    "f_end": 560,
+    "q": 2,
+    "gain_db": -28
+   },
+   "means": "모델을 층 100장으로 자르는 선이 아래에서 위로"
+  },
+  {
+   "id": "s_path",
+   "at": 65.045,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 1.9569999999999965,
+    "gain_db": -31,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "한 층의 경로가 그려짐"
+  },
+  {
+   "id": "x_gear",
+   "at": 73.806,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -28,
+    "repeat": 10,
+    "interval": 0.15
+   },
+   "means": "톱니바퀴가 줄을 밀어 넣음(이 하나 지날 때마다)"
+  },
+  {
+   "id": "x_heat",
+   "at": 74.988,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1,
+    "glide_to": 220,
+    "gain_db": -30
+   },
+   "means": "노즐 온도 약 200 °C"
+  },
+  {
+   "id": "x_out",
+   "at": 82.209,
+   "kind": "noise",
+   "params": {
+    "dur": 1.4,
+    "low": 150,
+    "high": 500,
+    "attack": 0.1,
+    "release": 0.4,
+    "gain_db": -32
+   },
+   "means": "녹은 플라스틱이 구멍으로 나와 판에 깔림"
+  },
+  {
+   "id": "x_ratio",
+   "at": 91.012,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -27
+   },
+   "means": "줄 1 mm → 선 약 30 mm (같은 자)"
+  },
+  {
+   "id": "l_bond",
+   "at": 98.974,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1,
+    "glide_to": 131,
+    "gain_db": -30
+   },
+   "means": "맞닿은 면이 다시 데워져 엉겨 붙음"
+  },
+  {
+   "id": "l_wall",
+   "at": 102.281,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.2,
+    "gain_db": -32,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "바깥 벽을 그음"
+  },
+  {
+   "id": "l_fill",
+   "at": 104.587,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.2,
+    "gain_db": -32,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "속 채움 격자를 그음"
+  },
+  {
+   "id": "t_layer15_1101",
+   "at": 110.139,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 15 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer16_1109",
+   "at": 110.901,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 16 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer17_1117",
+   "at": 111.664,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 17 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer20_1117",
+   "at": 111.747,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 20 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer25_1119",
+   "at": 111.885,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 25 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer30_1120",
+   "at": 112.023,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 30 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer35_1122",
+   "at": 112.162,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 35 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer40_1123",
+   "at": 112.3,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 40 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer45_1124",
+   "at": 112.438,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 45 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer50_1126",
+   "at": 112.576,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 50 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer55_1127",
+   "at": 112.715,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 55 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer60_1129",
+   "at": 112.853,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 60 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer65_1130",
+   "at": 112.991,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 65 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer70_1131",
+   "at": 113.129,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 70 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer75_1133",
+   "at": 113.268,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 75 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer80_1134",
+   "at": 113.406,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 80 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer85_1135",
+   "at": 113.544,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 85 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer90_1137",
+   "at": 113.682,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 90 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer95_1138",
+   "at": 113.821,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 95 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer100_1140",
+   "at": 113.959,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 100 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer53_1145",
+   "at": 114.526,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 53 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer54_1146",
+   "at": 114.592,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 54 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer55_1147",
+   "at": 114.659,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 55 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer56_1147",
+   "at": 114.726,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 56 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer57_1148",
+   "at": 114.792,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 57 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer58_1149",
+   "at": 114.859,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 58 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "u_sag",
+   "at": 117.4,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.9,
+    "glide_to": 110,
+    "gain_db": -28
+   },
+   "means": "받침 없는 선이 처짐(내려가는 음)"
+  },
+  {
+   "id": "u_back",
+   "at": 121.967,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.4,
+    "f_start": 480,
+    "f_end": 160,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "24층으로 되감음(받침이 시작되는 높이)"
+  },
+  {
+   "id": "u_sup",
+   "at": 122.267,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "받침을 함께 쌓기 시작"
+  },
+  {
+   "id": "t_layer28_1225",
+   "at": 122.547,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 28 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer32_1228",
+   "at": 122.777,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 32 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer36_1230",
+   "at": 123.007,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 36 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer40_1232",
+   "at": 123.237,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 40 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer44_1235",
+   "at": 123.466,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 44 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer48_1237",
+   "at": 123.696,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 48 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer52_1239",
+   "at": 123.926,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 52 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer56_1242",
+   "at": 124.156,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 56 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer60_1244",
+   "at": 124.386,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 60 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "t_layer64_1246",
+   "at": 124.616,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -28
+   },
+   "means": "층 64 끝 — 노즐이 0.2 mm 올라감"
+  },
+  {
+   "id": "u_off",
+   "at": 124.716,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.12,
+    "click": 0.6,
+    "gain_db": -24
+   },
+   "means": "받침을 떼어 냄"
+  },
+  {
+   "id": "c_steps",
+   "at": 126.688,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.04,
+    "gain_db": -29,
+    "repeat": 6,
+    "interval": 0.1
+   },
+   "means": "층 두께별 계단"
+  },
+  {
+   "id": "c_time",
+   "at": 132.082,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "glide_to": 98,
+    "gain_db": -29
+   },
+   "means": "걸리는 시간 막대가 늘어남"
+  },
+  {
+   "id": "c_palm",
+   "at": 138.521,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.4,
+    "glide_to": 92,
+    "gain_db": -29
+   },
+   "means": "손바닥만 한 물건 — 몇 시간"
+  },
+  {
+   "id": "r_uv",
+   "at": 142.534,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "gain_db": -30,
+    "attack": 0.05,
+    "release": 0.3
+   },
+   "means": "자외선이 단면만 굳힘"
+  },
+  {
+   "id": "r_laser",
+   "at": 150.275,
+   "kind": "noise",
+   "params": {
+    "dur": 1.2,
+    "low": 300,
+    "high": 680,
+    "attack": 0.05,
+    "release": 0.3,
+    "gain_db": -32
+   },
+   "means": "레이저가 금속 가루를 녹임"
+  },
+  {
+   "id": "z_end",
+   "at": 155.645,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
+}
