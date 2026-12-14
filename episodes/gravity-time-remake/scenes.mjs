@@ -462,17 +462,17 @@ const lastPulse = (ticks, t, d = 0.35) => { let k = -1; for (let i = 0; i < tick
 
 // 다시 만들기(2026-12-14): 옛 판은 머리글이 y 146~290, 자막이 1480 이었다. 머리글을 280 아래(300~432)로, 자막을 1380 으로 옮기며
 // 장면 그림이 둘과 겹치지 않게 장면마다 그림의 위·아래 끝 [top, bot] 을 [FIT_TOP, FIT_BOT] 띠로 옮기고 줄인다(가로는 가운데 기준).
-const FIT_TOP = 470, FIT_BOT = 1232, TEXT_BOOST = 1.1;
-const FIT = {einstein: [360, 1340], rocket: [395, 1335], tower: [370, 1290], gps: [410, 1180], clocks: [420, 1290], extreme: [440, 1290], myth: [330, 1325]};
+const FIT_TOP = 470, FIT_BOT = 1232, TEXT_BOOST = 1.1, MIN_PX = 24;   // 1.1 만으로는 24 px 글자가 20~23 px 로 줄었다 — 화면에서 MIN_PX 아래인 글자만 MIN_PX 로 올린다(1/k 까지 다 되돌리면 로켓 계기판 글이 판 밖으로 넘쳤다)
+const FIT = {einstein: [360, 1340], rocket: [395, 1335], tower: [370, 1290], gps: [380, 1340], clocks: [420, 1290], extreme: [325, 1330], myth: [330, 1325]};
 function fitted(id, fn) {
   const f = FIT[id]; if (!f) return fn;
   const k = Math.min(1, (FIT_BOT - FIT_TOP) / (f[1] - f[0]));
   // 줄어든 장면의 글자는 크기를 되돌려 준다(1/k, 최대 TEXT_BOOST) — 로켓·원자시계 계기판 글씨가 휴대전화에서 너무 작았다
   const g = Math.min(TEXT_BOOST, 1 / k);
-  const big = o => (o && o.size ? {...o, size: o.size * g} : {...(o || {}), size: 32 * g});
+  const big = o => (o && o.size ? {...o, size: Math.max(o.size * g, MIN_PX / k)} : {...(o || {}), size: Math.max(32 * g, MIN_PX / k)});
   return (stage, t, p, ctx) => {
     const c = stage.ctx, text = stage.text, measure = stage.measure;
-    if (g > 1) { stage.text = (s, x, y, o) => text.call(stage, s, x, y, big(o)); stage.measure = (s, o) => measure.call(stage, s, big(o)); }
+    if (k < 1) { stage.text = (s, x, y, o) => text.call(stage, s, x, y, big(o)); stage.measure = (s, o) => measure.call(stage, s, big(o)); }
     c.save(); c.translate(540, FIT_TOP); c.scale(k, k); c.translate(-540, -f[0]);
     try { fn(stage, t, p, ctx); } finally { c.restore(); stage.text = text; stage.measure = measure; }
   };
@@ -496,7 +496,7 @@ const HOOK_DY = 125;   // 다시 만든 판: 위 계기판을 머리글(300~432)
 export const HOOK_FIG = {x: 470, feet: 1225, H: 540, cx: 690, rHead: 64, rFoot: 64};
 function hookScene(stage, t, ctx) {
   const c = stage.ctx, T = stage.theme, P = plan(ctx.tl), ef = fadeOut(t, ctx.scene.end - 0.3, 0.3), m = P.hookM(t);
-  const g = easeInOut((t - MORPH[0]) / 1.4), F = {};
+  const g = easeInOut((t - MORPH[0]) / 0.9), F = {};   // 그림이 글(0.4~1.2초)과 함께 줄어 올라가는 주제어가 머리 시계에 걸리지 않게(1.4 → 0.9초)
   for (const k of Object.keys(POSTER_FIG)) F[k] = lerp(POSTER_FIG[k], HOOK_FIG[k], g);
   const fl = t < MORPH[1] ? {} : {head: lastPulse(P.hookHead, t), foot: lastPulse(P.hookFoot, t)};
   const {yH, yF} = posterPicture(stage, m, ef, F, {flash: fl, wedge: fadeIn(t, P.lead, 0.4)});
@@ -729,7 +729,7 @@ function rocketPanel(stage, t, P, eq, acc, d) {
   stage.text('천장 · 받은 간격', xt, 486, {size: 24, weight: 700, color: T.muted});
   stage.text(iv == null ? '—' : `${fmt(iv, 3)} 초`, xt, 538, {role: 'display', size: 44, weight: 700, color: iv != null && iv > 1.0005 ? PAL.gold : T.ink});
   tx(stage, '과장 ×10^{15}', xt, 582, {size: 24, weight: 700, color: T.muted});
-  tx(stage, iv == null || iv < 1.0005 ? '실제 차이 0' : `실제 +${sciStr((iv - 1) / EXAG, 1)}초`, xt, 618, {size: 24, weight: 700, color: T.ink});
+  tx(stage, iv == null || iv < 1.0005 ? '실제 차이 0' : `실제 +${sciStr((iv - 1) / EXAG, 1)}초`, 592, 618, {size: 24, weight: 700, color: T.ink});
   // knob: acceleration (→ gravity in s10)
   panel(c, T, X, 660, Wd, 110, 0.88);
   const ka = fadeOut(t, P.eqv[0] + 0.3, 0.25), kg = fadeIn(t, P.eqv[0] + 0.55, 0.3);
@@ -761,7 +761,7 @@ function rocketPanel(stage, t, P, eq, acc, d) {
     tag(stage, '더 빨라져 달아남', 750, 988, {size: 26, color: PAL.gold, a: fadeIn(t, hl.recv, 0.3), plate: false, role: 'display'});
   });
   if (q9 > 0) withAlpha(c, q9, () => {
-    const L0 = 190, e = Math.max(0, t - P.cmp0), dd = P.delta(P.cmp0 + 0.1);
+    const L0 = 160, e = Math.max(0, t - P.cmp0), dd = P.delta(P.cmp0 + 0.1);
     stage.text('천장 시계로 잰 1초 (과장)', 592, 820, {size: 24, weight: 700, color: T.muted});
     stage.text('천장의 1초', 592, 858, {size: 24, weight: 700, color: PAL.gold});
     rect(c, 592, 874, L0 * Math.min(e, 1), 16, 4, PAL.gold);
@@ -889,7 +889,7 @@ function gpsScene(stage, t, ctx) {
         const qm = fadeIn(t, P.moving, 0.35) * fadeOut(t, P.mapIn, 0.3);
         if (qm > 0) withAlpha(c, qm, () => { const tx_ = -Math.sin(a), ty_ = Math.cos(a); arrow(c, [sx, sy], [sx - 90 * tx_, sy - 90 * ty_], rgba(PAL.cool, 0.95), 4, {head: 16}); });
         tag(stage, 'GPS 위성', 540, 418, {size: 30, color: PAL.gold, role: 'display', a: fadeIn(t, P.gpsLabel, 0.35), plate: false});
-        tag(stage, '시간 압축 · 한 바퀴 12시간', 540, 1112, {size: 24, color: T.muted, plate: false, a: qo});
+        tag(stage, '시간 압축 · 한 바퀴 12시간', 540, 1112, {size: 24, color: T.muted, a: qo});   // 판을 깔아 궤도 선이 글자를 긋지 않게
         tag(stage, '땅의 시계', GE.cx, GE.cy + GE.R + 30, {size: 24, color: PAL.slow, plate: false, a: fadeIn(t, P.weak, 0.4)});
       });
       const qa = fadeIn(t, P.alt, 0.4);
@@ -1088,7 +1088,7 @@ function closeScene(stage, t, ctx) {
   posterPicture(stage, P.posterM(t), fin, POSTER_FIG, {flash: fl});
   captionShade(c, fin);
   c.save(); c.translate(0, -90); posterTitle(stage, t, 0, fin, CLOSE_ANS);
-  withAlpha(c, fin, () => stage.text(END_LINE, 540, POSTER_Q.y2 + 95, {size: 32, weight: 500, color: stage.theme.muted, align: 'center'})); c.restore();
+  withAlpha(c, fin, () => stage.text(END_LINE, 540, POSTER_Q.y2 + 110, {size: 32, weight: 500, color: stage.theme.muted, align: 'center'})); c.restore();
 }
 
 // =====================================================================================================

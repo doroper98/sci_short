@@ -23,7 +23,7 @@
 **옛 편 10편을 최신 규격으로 다시 만들어 인스타에만 하루 한 편 — `ig_remakes/` (2026-12-14)**
 - 사용자: "옛편을 최신 규격에 맞춰 수정해서 올리는건어때. 목소리라던지 텍스트 위치라던지" → 제안(유튜브 옛 영상은 그대로, 인스타에만 매일 아침 한 편, 순서 19·23·27·20·31·24·22·28·34·29)에 "응 둘다야". 절차·규격표는 `docs/IG_REMAKES.md`.
 - **밤 제작: 여느 단계(새 편 또는 쉼)를 마친 뒤 `config/ig_remakes.json` 순서에서 영상이 없는 첫 편 하나를 만든다**(새 편 비축이 우선). 완성 SDR 영상은 `ig_remakes/<NN>-<slug>-remake/` — **finals/ 에 넣지 않는다**(유튜브에 올라간다).
-- 19 중력과 시간은 원본 손질이 끝났다(`episodes/gravity-time-remake/` — 대본 첫 문장·발음 Fable 검수 반영, 장면 배치, 가짜 시간표 스틸 확인). 이 세션은 huggingface.co·dl.fbaipublicfiles.com 이 막혀 목소리를 못 만들었다 — **목소리·`--emit-sound`·렌더·첫 순간 측정이 남았다(첫 차례).** 나머지 9편은 원본 손질부터.
+- **19 중력과 시간 완성(2026-12-14, PR 병합 전)** — `ig_remakes/19-gravity-time-remake/gravity-time-remake.mp4`, 145.97초, SDR 17.9 MB, 목소리 F1 ×1.15(20문장, 정렬 평균 0.907 · 최소 0.794 s11, `degraded: false`). validate `--hdr skip` 23/23, 첫 순간 1.0초 19.9% · 2.0초 20.7%(문턱에 가깝다) · 첫 소리 0.23초, −14.03 LUFS. 스틸에서 찾은 겹침(GPS 합계 판↔자막, 블랙홀 시계↔머리글, 24 px 아래로 줄어든 글자)을 고쳤다 — `episodes/gravity-time-remake/brief.md` 머리. 인스타 다시 만든 판 게시 dry-run 통과(19 가 다음 차례). 청취는 하지 못했다. **다음 차례는 23** — 원본 손질부터(`docs/IG_REMAKES.md` '규격에 맞추기', 나머지 8편도 같다).
 - 게시: `instagram-morning` 의 '다시 만든 판' 단계(`publish.instagram --remakes`) — 그날 아침 편이 인스타에 나간 뒤, KST 7~13시, 20시간에 한 편.
 
 **인스타 아침 게시로 복귀 — `instagram-morning` (2026-12-14)**
