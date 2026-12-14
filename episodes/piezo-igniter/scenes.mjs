@@ -105,7 +105,7 @@ function hook(stage, t, p, ctx) {
   const puff = x => { const u = Math.abs(x - mid) / half; return (B.y + 4 - PUFF.top) * Math.sqrt(Math.max(0, 1 - u ** 7)) * smooth((t - ign(x)) / 0.4) * big; };
   stageSet(stage, t, cs, {fl, puff, glow: smooth((t - 0.5) / 0.5) * big * off, w: 15, seed: 3});
   K.note(stage, '실제보다 느리게', 540, 608, {alpha: smooth((t - 0.3) / 0.3) * (1 - smooth((t - pl.hOut) / 0.4))});
-  K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]));
+  K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]), 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
 }
 
 // origin — 버너 손잡이·라이터 버튼 → 딸깍 → 불꽃 / 몸통을 열면 건전지 자리 없이 작은 결정
