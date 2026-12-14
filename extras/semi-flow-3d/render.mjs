@@ -17,7 +17,7 @@ const WD = 1080, HT = 1920, FPS = 30, NF = Math.round(W.DURATION * FPS);
 fs.mkdirSync(OUT, {recursive: true});
 
 function makeFrame() {
-  const R = createRenderer(WD, HT, 2), {W: worlds, A} = W.build(), cam = new THREE.PerspectiveCamera(35, WD / HT, 0.05, 300);
+  const R = createRenderer(WD, HT, 2), {W: worlds, A} = W.build(), cam = new THREE.PerspectiveCamera(35, WD / HT, 0.01, 300);
   const cv = createCanvas(WD, HT), c = cv.getContext('2d');
   // background: dark radial
   const bg = createCanvas(WD, HT), b = bg.getContext('2d');

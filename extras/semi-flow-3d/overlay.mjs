@@ -46,6 +46,7 @@ function chain(c, t) {
   // scrim
   const g = c.createLinearGradient(0, 1240, 0, 1540); g.addColorStop(0, 'rgba(8,9,11,0)'); g.addColorStop(0.35, 'rgba(8,9,11,0.62)'); g.addColorStop(1, 'rgba(8,9,11,0)');
   c.fillStyle = g; c.fillRect(0, 1240, 1080, 300);
+  c.fillStyle = 'rgba(8,9,11,0.35)'; c.fillRect(0, 1300, 1080, 210);
   const sl = i > 0 ? ss(lt, 0.0, 0.55) : 1;      // slide progress of the previous OUT into IN
   if (i > 0 && sl < 1) {
     text(c, '', 0, 0);
@@ -102,5 +103,7 @@ function title(c, t) {
 }
 export function drawOverlay(c, t, list, project, cam) {
   labels(c, list, project, cam);
+  const hg = c.createLinearGradient(0, 230, 0, 500); hg.addColorStop(0, 'rgba(8,9,11,0)'); hg.addColorStop(0.3, 'rgba(8,9,11,0.55)'); hg.addColorStop(0.75, 'rgba(8,9,11,0.55)'); hg.addColorStop(1, 'rgba(8,9,11,0)');
+  c.fillStyle = hg; c.fillRect(0, 230, 1080, 270);
   header(c, t); chain(c, t); title(c, t);
 }

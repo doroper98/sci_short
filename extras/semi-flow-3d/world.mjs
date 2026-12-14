@@ -194,8 +194,10 @@ export function build() {
     const m = MAT(pal[(((ix * 7 + iy * 3) % 4) + 4) % 4], {rough: 0.28, metal: 0.55, emissive: 0x000000});
     const o = mesh(dieGeo, m, A.dieGroup, V(x, y, 0.031));
     o.userData = {x, y, bad: dr() < 0.08, ord: (iy + 12) * 25 + (iy % 2 ? 12 - ix : ix + 12), ix, iy};
+    if (Math.abs(ix) <= 3 && Math.abs(iy) <= 4 && (!o.userData.bad || (ix === 0 && iy === 0))) mesh(chipGeoXY(dS), A.chipFaceM || (A.chipFaceM = MAT(0xd9cde8, {rough: 0.3, metal: 0.6, emissive: 0x3a2a60, ei: 0.25})), o, V(0, 0, 0.0062));
     A.dies.push(o);
   }
+  A.dies.forEach(d => { if (d.userData.ix === 0 && d.userData.iy === 0) d.userData.bad = false; });
   A.dies.sort((a, b) => a.userData.ord - b.userData.ord); A.dies.forEach((d, i) => d.userData.k = i / A.dies.length);
   A.badDots = A.dies.filter(d => d.userData.bad).map(d => { const o = mesh(new THREE.CircleGeometry(0.03, 16), MAT(0xff3b30, {rough: 0.6, emissive: 0xff2010, ei: 0.6}), A.dieGroup, V(d.userData.x, d.userData.y, 0.039)); o.userData.d = d; return o; });
   A.sawM = GLOW(0xffd08a, 0.9);
@@ -222,12 +224,13 @@ export function build() {
   A.mold = mesh(new THREE.BoxGeometry(1.0, 0.3, 1.0), MAT(0x2c2e34, {rough: 0.42, metal: 0.1}), A.pkgIn);
   A.moldDot = mesh(new THREE.CircleGeometry(0.035, 20), MAT(0x16171a, {rough: 0.8}), A.pkgIn); A.moldDot.rotation.x = -Math.PI / 2;
   A.die = mesh(new THREE.BoxGeometry(dS, dS, 0.012), MAT(0x6c5f8e, {rough: 0.28, metal: 0.55}), S);
+  mesh(chipGeoXY(dS), A.chipFaceM, A.die, V(0, 0, 0.0062));
+  A.dS = dS;
 
   // === Block world (the zoomed-in patch). x: -3..3, z: -2..2, silicon y: -2.4..0
   const XB = [-3, -1.9, -0.8, 0.8, 1.9, 3], ZB = [-2, -0.5, 2.0];
   A.XB = XB; A.ZB = ZB;
-  const P_ = (x0, x1, z0, z1, win = false) => ({x0, x1, z0, z1, win});
-  const cells = [P_(-3, 3, -2, -0.5), P_(-3, -1.9, -0.5, 2), P_(-0.8, 0.8, -0.5, 2), P_(1.9, 3, -0.5, 2), P_(-1.9, -0.8, -0.5, 2, true), P_(0.8, 1.9, -0.5, 2, true)];
+  const cells = blockCells();   // the patch of the chip layout inside REGION, tiled into window / non-window rects
   A.cells = cells;
   A.siM = MAT(COL.si, {rough: 0.55, metal: 0.25, emissive: 0xff7a30, ei: 0});
   A.si = boxAt(B, A.siM, -3, 3, -2.4, 0, -2, 2);
@@ -334,7 +337,7 @@ function cameraS(t, cam) {
     pullBack(P, L(1, 1.9, ss(t, 31.1, 32.6)) * L(1, 1 / 1.9, ss(t, 69.6, 70.9)), 35);
     const ub = ss(t, 31.1, 32.4) * (1 - ss(t, 70.0, 71.0)); cam.up.set(0, ub, -(1 - ub)).normalize();
   } else {
-    if (t < 72.7) { const u = sm(lin(t, CUT_OUT, 72.7)), d0 = 0.784, d1 = 8.3, d = d0 * Math.pow(d1 / d0, u); const tg = DIE_Q.clone().lerp(WAFER_C, sm(lin(t, 71.6, 72.6)));
+    if (t < 72.7) { const u = sm(lin(t, CUT_OUT, 72.7)), d0 = regionD(0.112), d1 = 8.3, d = d0 * Math.pow(d1 / d0, u); const tg = regionQ(0.112).lerp(WAFER_C, sm(lin(t, 71.6, 72.6)));
       P = {pos: [tg.x, tg.y, tg.z + d], tgt: [tg.x, tg.y, tg.z], fov: 35};
     } else { P = samplePath(KM2.slice(1), t); const u = ss(t, 72.7, 74.0); pullBack(P, L(1, 1.25, u), L(35, 40, u)); }
     cam.up.set(0, 1, 0);
@@ -364,7 +367,7 @@ function ingotGeo(g, tail) {
 function applyS(t, A, ctx) {
   const labels = [];
   const L3 = (text, p, o = {}) => labels.push({text, p: p.clone ? p : V(...p), ...o});
-  for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, ...A.polyChunks]) g.visible = false;
+  for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, A.frameD, A.frameR, ...A.polyChunks]) g.visible = false;
 
   // ===== A: furnace (0 – 10)
   if (t < 10.2) {
@@ -491,7 +494,8 @@ function applyS(t, A, ctx) {
   // ===== back on the wafer: dies, test, packaging (71.2 – 88)
   if (t >= CUT_OUT) {
     A.wafer.visible = true; A.dieGroup.visible = true;
-    if (t < 72.6) { A.frame.visible = true; A.frame.position.copy(DIE_Q).add(V(0, 0, 0.012)); fade(A.frameM, 1 - ss(t, 71.8, 72.5)); }
+    if (t < 72.6) { A.frameR.visible = true; A.frameR.position.copy(regionQ(0.112)).add(V(0, 0, 0.0005)); A.frameR.rotation.set(0, 0, 0); A.frameR.scale.setScalar(0.112 / DS); fade(A.frameRM, 1 - ss(t, 71.6, 72.2));
+      A.frameD.visible = true; A.frameD.position.copy(WAFER_C).add(V(0, 0, 0.0385)); A.frameD.rotation.set(0, 0, 0); A.frameD.scale.setScalar(0.112 / DS); fade(A.frameDM, ss(t, 71.5, 71.8) * (1 - ss(t, 72.3, 72.7))); }
     const back = ss(t, 78.8, 79.6);
     A.wafer.position.copy(WAFER_C).add(V(0, 0.6 * back, -6 * back)); A.wafer.rotation.set(0, 0, 0);
     A.waferM.roughness = 0.07; A.waferM.metalness = 0.95; A.waferM.color.setHex(COL.wafer1); fade(A.waferM, 1 - ss(t, 79.0, 79.6));
@@ -621,18 +625,65 @@ function blockApply(t, A, L3) {
 // Sequence: zoom out of the oxidised patch → resist spin-coat → scanner light path (ArF laser → illuminator slit →
 // reticle → projection lens, image shrunk 4× and inverted) → reticle and wafer scan in opposite directions →
 // step to the next fields → dive back into one field → patterned light exposes the resist → develop.
-const IN0 = 35.8, D = 30.0, RES = 43.0, SHIFT = IN0 + D - RES;
+const IN0 = 35.8, D = 33.0, RES = 43.0, BK = 3.0,   // BK: the block close-up starts BK s later than first drafted
+      SHIFT = IN0 + D - RES;
 const vt = t => t >= RES ? t + SHIFT : t;
 export const FP = V(48, 1.83, 3.6);                    // optical axis meets the wafer surface here
 const FX = 0.297, FZ = 0.234, RED = 4;                 // field on the wafer (26 × 33 mm on a 300 mm wafer, to scale)
 const RX = FX * RED, RZ = FZ * RED, SLIT = 0.288;      // reticle field and slit width (at the reticle)
 const Y_RET = 5.45, Y_LAS = 6.75;                      // heights above FP
-// reticle pattern: the block's two windows, tiled 3 × 2 (field coords, reticle scale)
-const WIN = [];
-for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) {
-  const tx0 = -RX / 2 + i * RX / 3, tz0 = -RZ / 2 + k * RZ / 2, tw = RX / 3, td = RZ / 2;
-  for (const [a, b] of [[0.18, 0.37], [0.63, 0.82]]) WIN.push([tx0 + a * tw, tx0 + b * tw, tz0 + 0.25 * td, tz0 + 0.95 * td]);
+// ---- one chip layout, used everywhere: reticle (4×, inverted), latent image, the block close-up, finished dies.
+// Normalised die coords: a → +x, b → +z on the flat wafer (top of screen is −z, so b runs down the screen).
+const CHIP = (() => {
+  const R = [], add = (a0, a1, b0, b1, big = true) => R.push([a0, a1, b0, b1, big]);
+  for (let i = 0; i < 12; i++) { const a = 0.085 + i * 0.075; add(a - 0.022, a + 0.022, 0.025, 0.06, false); add(a - 0.022, a + 0.022, 0.94, 0.975, false); }   // bond pads
+  for (let i = 0; i < 10; i++) { const b = 0.11 + i * 0.0866; add(0.025, 0.06, b - 0.022, b + 0.022, false); add(0.94, 0.975, b - 0.022, b + 0.022, false); }
+  for (let i = 0; i < 2; i++) for (let k = 0; k < 2; k++) {   // 4 CPU cores
+    const a0 = 0.1 + i * 0.19, b0 = 0.1 + k * 0.255;
+    for (let j = 0; j < 4; j++) add(a0 + 0.015 + j * 0.04, a0 + 0.037 + j * 0.04, b0 + 0.015, b0 + 0.14);
+    add(a0 + 0.015, a0 + 0.155, b0 + 0.155, b0 + 0.172);
+    for (const q of [0.015, 0.075, 0.12]) add(a0 + q, a0 + q + 0.035, b0 + 0.19, b0 + 0.225);
+  }
+  for (let j = 0; j < 6; j++) add(0.1, 0.46, 0.64 + j * 0.045, 0.664 + j * 0.045);            // cache
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 5; r++) add(0.52 + c * 0.095, 0.595 + c * 0.095, 0.1 + r * 0.09, 0.17 + r * 0.09);   // GPU array
+  for (let j = 0; j < 3; j++) add(0.52 + j * 0.12, 0.59 + j * 0.12, 0.64, 0.9);                // I/O blocks
+  for (let j = 0; j < 4; j++) add(0.86, 0.9, 0.64 + j * 0.07, 0.68 + j * 0.07);
+  add(0.477, 0.497, 0.1, 0.9); add(0.1, 0.477, 0.603, 0.618); add(0.497, 0.9, 0.603, 0.618);  // bus
+  return R;
+})();
+const REGION = [0.103, 0.283, 0.21, 0.33];   // the patch that becomes the block close-up (aspect 1.5, like the block)
+const DS = 0.105;                             // die size on the wafer in the scanner scene (4 dies per field)
+const DIE_C = [[-FX / 4, -FZ / 4], [FX / 4, -FZ / 4], [-FX / 4, FZ / 4], [FX / 4, FZ / 4]];
+const DIVE_DIE = 0;                           // the die the camera dives into
+function blockCells() {   // CHIP ∩ REGION mapped onto the block (x −3..3, z −2..2), tiled into rects
+  const [ra0, ra1, rb0, rb1] = REGION, mx = a => -3 + (a - ra0) / (ra1 - ra0) * 6, mz = b => -2 + (b - rb0) / (rb1 - rb0) * 4;
+  const wins = [];
+  for (const [a0, a1, b0, b1] of CHIP) { const x0 = mx(Math.max(a0, ra0)), x1 = mx(Math.min(a1, ra1)), z0 = mz(Math.max(b0, rb0)), z1 = mz(Math.min(b1, rb1));
+    if (x1 - x0 > 0.15 && z1 - z0 > 0.15) wins.push([x0, x1, z0, z1]); }
+  const xs = [...new Set([-3, 3, ...wins.flatMap(w => [w[0], w[1]])])].sort((a, b) => a - b), zs = [...new Set([-2, 2, ...wins.flatMap(w => [w[2], w[3]])])].sort((a, b) => a - b);
+  const cells = [];
+  for (let j = 0; j < zs.length - 1; j++) { let run = null;
+    for (let i = 0; i < xs.length - 1; i++) { const cx = (xs[i] + xs[i + 1]) / 2, cz = (zs[j] + zs[j + 1]) / 2, win = wins.some(w => cx > w[0] && cx < w[1] && cz > w[2] && cz < w[3]);
+      if (run && run.win === win) run.x1 = xs[i + 1]; else { run = {x0: xs[i], x1: xs[i + 1], z0: zs[j], z1: zs[j + 1], win}; cells.push(run); } } }
+  return cells;
 }
+function rectGeo(rects, plane) {   // merged quads; plane 'xz' (normal +y) or 'xy' (normal +z)
+  const pos = [];
+  for (const [x0, x1, c0, c1] of rects) { const q = plane === 'xz' ? [[x0, 0, c0], [x1, 0, c0], [x1, 0, c1], [x0, 0, c1]] : [[x0, c0, 0], [x1, c0, 0], [x1, c1, 0], [x0, c1, 0]];
+    for (const k of plane === 'xz' ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) pos.push(...q[k]); }   // front faces +y / +z
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
+function chipGeoXY(size) { return rectGeo(CHIP.map(([a0, a1, b0, b1]) => [(a0 - 0.5) * size, (a1 - 0.5) * size, -(b1 - 0.5) * size, -(b0 - 0.5) * size]), 'xy'); }   // die face +z, b down = −y
+function regionQ(size) { const [a0, a1, b0, b1] = REGION; return WAFER_C.clone().add(V(((a0 + a1) / 2 - 0.5) * size, -((b0 + b1) / 2 - 0.5) * size, 0.0385)); }
+function regionD(size, fov = 35) { return (REGION[1] - REGION[0]) * size / (0.9 * 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * 1080 / 1920); }
+function frameGroup(parent, w, h, t, mat) { const g = new THREE.Group(); parent.add(g);
+  for (const [x, y, fw, fh] of [[0, h / 2, w + t, t], [0, -h / 2, w + t, t], [w / 2, 0, t, h], [-w / 2, 0, t, h]]) mesh(new THREE.PlaneGeometry(fw, fh), mat, g, V(x, y, 0)); return g; }
+// reticle windows: for each of the 4 dies in the field, each chip rect → wafer rect → reticle rect (× −4)
+const WIN = [];
+DIE_C.forEach(([cx, cz], di) => CHIP.forEach(([a0, a1, b0, b1, big]) => {
+  const wx0 = cx + (a0 - 0.5) * DS, wx1 = cx + (a1 - 0.5) * DS, wz0 = cz + (b0 - 0.5) * DS, wz1 = cz + (b1 - 0.5) * DS;
+  WIN.push([-wx1 * RED, -wx0 * RED, -wz1 * RED, -wz0 * RED, big, di]);
+}));
 function frustum(mat, parent) { const g = new THREE.BoxGeometry(1, 1, 1); g.userData.orig = g.attributes.position.array.slice(); return mesh(g, mat, parent); }
 function setFrustum(o, yT, t, yB, b) {   // t, b = [x0, x1, z0, z1] world rects at heights yT (top) and yB (bottom)
   const p = o.geometry.attributes.position, O = o.geometry.userData.orig;
@@ -666,8 +717,8 @@ function buildLitho(S, A) {
   A.retG = new THREE.Group(); A.optics.add(A.retG);
   A.retPlate = mesh(new THREE.BoxGeometry(RX + 0.5, 0.07, RZ + 0.45), MAT(0xdde8f5, {rough: 0.05, transparent: true, opacity: 0.3}), A.retG, V(0, Y_RET, 0));
   A.chrome = mesh(new THREE.BoxGeometry(RX, 0.012, RZ), MAT(0x1d2026, {rough: 0.25, metal: 0.8}), A.retG, V(0, Y_RET + 0.041, 0));
-  A.winM = WIN.map(() => MAT(0xd8e6f6, {rough: 0.1, emissive: 0xb48cff, ei: 0}));
-  A.wins = WIN.map(([x0, x1, z0, z1], i) => mesh(new THREE.BoxGeometry(x1 - x0, 0.006, z1 - z0), A.winM[i], A.retG, V((x0 + x1) / 2, Y_RET + 0.05, (z0 + z1) / 2)));
+  A.winOff = MAT(0xd8e6f6, {rough: 0.1}); A.winOn = MAT(0xeadcff, {rough: 0.1, emissive: 0xb48cff, ei: 1.4});
+  A.wins = WIN.map(([x0, x1, z0, z1]) => mesh(new THREE.BoxGeometry(x1 - x0, 0.006, z1 - z0), A.winOff, A.retG, V((x0 + x1) / 2, Y_RET + 0.05, (z0 + z1) / 2)));
   for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.16, 0.12, RZ + 0.7), metal, A.optics, V(s * (RX / 2 + 0.55), Y_RET, 0));   // reticle stage rails
   mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.6, 32, 1, true, Math.PI * 0.5, Math.PI), barrelM, A.optics, V(0, 6.2, 0));           // illuminator
   for (const y of [6.0, 6.35]) { const o = mesh(new THREE.SphereGeometry(1, 28, 10), glassM, A.optics, V(0, y, 0)); o.scale.set(0.5, 0.07, 0.5); }
@@ -678,25 +729,36 @@ function buildLitho(S, A) {
   A.beamM = GLOW(0xa47bff, 0.55); A.beamIn = mesh(new THREE.BoxGeometry(1, 1, 1), A.beamM, A.optics);
   A.slitM = GLOW(0xa47bff, 0.4); A.slit = frustum(A.slitM, A.optics);
   A.coneM = GLOW(0x9b6bff, 0.14); A.cone = frustum(A.coneM, A.optics);
-  A.rayM = GLOW(0xc4a6ff, 0.34); A.rays = WIN.map(() => frustum(A.rayM, A.optics));
+  A.rayM = GLOW(0xc4a6ff, 0.3); A.rays = WIN.map(w => w[4] ? frustum(A.rayM, A.optics) : null);
   A.spotM = GLOW(0xd9c6ff, 0.9);
   // latent image on the wafer: the centre field's windows, then other fields
   A.latG = new THREE.Group(); g.add(A.latG);
   A.latM = GLOW(0x9a60ff, 0.8);
-  A.latWin = WIN.map(([x0, x1, z0, z1]) => { const o = mesh(new THREE.PlaneGeometry((x1 - x0) / RED, (z1 - z0) / RED), A.latM, A.latG); o.rotation.x = -Math.PI / 2;
-    o.position.set(-(x0 + x1) / 2 / RED, 0.0, -(z0 + z1) / 2 / RED); o.userData.f = (x0 + x1) / 2; return o; });
+  // latent image: one merged mesh per reticle column band, so the scan can reveal it band by band
+  A.latBands = [];
+  const NB = 24;
+  for (let k = 0; k < NB; k++) {
+    const f0 = -RX / 2 + k * RX / NB, f1 = f0 + RX / NB;   // band in reticle x
+    const rects = WIN.filter(w => { const c = (w[0] + w[1]) / 2; return c >= f0 && c < f1; }).map(([x0, x1, z0, z1]) => [-x1 / RED, -x0 / RED, -z1 / RED, -z0 / RED]);
+    const o = mesh(rectGeo(rects, 'xz'), A.latM, A.latG); o.userData.f = (f0 + f1) / 2; A.latBands.push(o);
+  }
   A.fields = [];
   const fM = GLOW(0xa070ff, 0.5); A.fieldM = fM;
   const rows = [];
   for (let k = -6; k <= 6; k++) { const row = []; for (let i = -5; i <= 5; i++) { const x = i * FX, z = k * FZ;
     if (Math.hypot(Math.abs(x) + FX / 2, Math.abs(z) + FZ / 2) > 1.33 || (i === 0 && k === 0)) continue; row.push([x, z]); } rows.push(k % 2 ? row.reverse() : row); }
-  rows.flat().forEach(([x, z], n, arr) => { const o = mesh(new THREE.PlaneGeometry(FX * 0.97, FZ * 0.97), fM, A.latG); o.rotation.x = -Math.PI / 2; o.position.set(x, 0, z); o.userData = {x, z, k: n / arr.length}; A.fields.push(o); });
+  const fieldGeo = rectGeo(DIE_C.map(([cx, cz]) => [cx - DS / 2, cx + DS / 2, cz - DS / 2, cz + DS / 2]), 'xz');
+  rows.flat().forEach(([x, z], n, arr) => { const o = mesh(fieldGeo, fM, A.latG, V(x, 0, z)); o.userData = {x, z, k: n / arr.length}; A.fields.push(o); });
+  // frames: one die, and the patch that becomes the block (flat on the wafer; reused upright on the finished wafer)
+  A.frameDM = GLOW(0xffb04a, 1); A.frameD = frameGroup(S, DS, DS, DS * 0.012, A.frameDM);
+  const [ra0, ra1, rb0, rb1] = REGION; A.frameRM = GLOW(0xffb04a, 1); A.frameR = frameGroup(S, (ra1 - ra0) * DS, (rb1 - rb0) * DS, DS * 0.004, A.frameRM);
   // close-up: developer puddle and aerial image
   A.devM = MAT(0x5fd3c8, {rough: 0.05, transparent: true, opacity: 0.45});
   A.dev = boxAt(A.block, A.devM, -3, 3, 0, 0.1, -2, 2);
+  A.hideL = [A.frameD, A.frameR];
 }
 
-function hideAll(A) { for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, ...A.polyChunks]) g.visible = false; }
+function hideAll(A) { for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, A.frameD, A.frameR, ...A.polyChunks]) g.visible = false; }
 
 // ---- camera for the inserted sequence
 const KL = [   // main world, offsets from FP
@@ -728,23 +790,47 @@ function camLitho(u, cam) {
       const a = (7.4 - 3.6) * 0.12 * 0.6, c = Math.cos(a), s = Math.sin(a); keys[0][1] = [FP.x + 3.4 * c + 9.2 * s, FP.y + 5.6, FP.z - 3.4 * s + 9.2 * c];
     }
     P = samplePath(keys, u); cam.up.set(0, 1, 0);
-  } else if (u < 23.4) {   // dive straight down onto the centre field
-    const k = sm(lin(u, 21.6, 23.4)), d = 7.0 * Math.pow(0.784 / 7.0, sm(lin(u, 22.0, 23.4)));
-    const from = [FP.x + 1.4, FP.y + 5.8, FP.z + 6.8], to = [FP.x, FP.y + d, FP.z + 0.001];
-    const kk = sm(lin(u, 21.6, 22.6));
-    P = {pos: from.map((v, i) => L(v, to[i], kk)), tgt: [FP.x, FP.y, FP.z], fov: 40 - 5 * k};
-    if (u > 22.6) P.pos = to;
-    const ub = 1 - ss(u, 21.8, 22.7); cam.up.set(0, ub, -(1 - ub)).normalize();
+  } else if (u < 23.4 + BK) {   // straight down: the field (4 chips) → one chip → the patch that becomes the block
+    const [dx, dz] = DIE_C[DIVE_DIE], [ra0, ra1, rb0, rb1] = REGION;
+    const rq = [dx + ((ra0 + ra1) / 2 - 0.5) * DS, dz + ((rb0 + rb1) / 2 - 0.5) * DS];
+    const dF = 1.45, dDie = 0.52, dReg = regionD(DS);
+    const kD = sm(lin(u, 23.4, 24.3)), kR = lin(u, 25.4, 26.4);
+    let d = dF, cx = 0, cz = 0;
+    if (u > 23.4) { d = dF * Math.pow(dDie / dF, kD); cx = dx * kD; cz = dz * kD; }
+    if (u > 25.4) { const e = sm(kR); d = dDie * Math.pow(dReg / dDie, e); cx = L(dx, rq[0], sm(lin(u, 25.4, 26.1))); cz = L(dz, rq[1], sm(lin(u, 25.4, 26.1))); }
+    const to = [FP.x + cx, FP.y + d, FP.z + cz + 0.0001], from = [FP.x + 1.4, FP.y + 5.8, FP.z + 6.8], kk = sm(lin(u, 21.6, 22.8));
+    P = {pos: u < 22.8 ? from.map((v, i) => L(v, to[i], kk)) : to, tgt: [FP.x + cx, FP.y, FP.z + cz], fov: L(40, 35, sm(lin(u, 21.6, 22.8)))};
+    const ub = 1 - ss(u, 21.8, 22.8); cam.up.set(0, ub, -(1 - ub)).normalize();
   } else {   // block: top-down → 3/4, ending where the etch section's camera starts
-    world = 'block'; const k = sm(lin(u, 23.45, 24.9));
+    const v = u - BK;
+    world = 'block'; const k = sm(lin(v, 23.45, 24.9));
     const E = samplePath(KB, RES); pullBack(E, 1.9, 35);
     const top = [0, 18.8, 0.001];
-    P = {pos: top.map((v, i) => L(v, E.pos[i], k)), tgt: [0, 0, 0].map((v, i) => L(v, E.tgt[i], k)), fov: 35};
-    if (u < 23.45) P.pos = top;
-    const ub = ss(u, 23.5, 24.8); cam.up.set(0, ub, -(1 - ub)).normalize();
+    P = {pos: top.map((q, i) => L(q, E.pos[i], k)), tgt: [0, 0, 0].map((q, i) => L(q, E.tgt[i], k)), fov: 35};
+    if (v < 23.45) P.pos = top;
+    const ub = ss(v, 23.5, 24.8); cam.up.set(0, ub, -(1 - ub)).normalize();
   }
   cam.fov = P.fov; cam.setViewOffset(1080, 1920, 0, 170, 1080, 1920); cam.position.set(...P.pos); cam.lookAt(V(...P.tgt)); cam.updateProjectionMatrix();
   return world;
+}
+
+function blockLitho(u, A, labels, L3) {   // close-up on the block: patterned light, then developer
+  const win = (a, b, d = 0.3) => ss(u, a, a + d) * (1 - ss(u, b - d, b));
+  blockApply(RES - 0.05, A, () => {});
+  const OX = 0.34, RS = 0.26, exp = ss(u, 25.0, 26.6), dev = ss(u, 27.6, 28.8);
+  A.cells.forEach((c, i) => { const top = c.win ? RS * (1 - dev) : RS; setBox(A.res[i], c.x0, c.x1, OX, OX + top + 1e-4, c.z0, c.z1); A.res[i].visible = top > 1e-3; });
+  A.resExpM.emissiveIntensity = 1.1 * exp * (1 - dev);
+  const beam = ss(u, 24.6, 25.1) * (1 - ss(u, 26.8, 27.3)), fl = 0.88 + 0.12 * Math.sin(u * 47);
+  A.uv.forEach(o => { const b = o.userData.b; o.visible = beam > 0.01; setBox(o, b[0], b[1], OX + RS, 4.5, b[4], b[5]); });
+  fade(A.uvM, 0.5 * beam * fl);
+  A.uvTop.visible = false; A.maskG.visible = false;
+  const pd = ss(u, 27.1, 27.6) * (1 - ss(u, 28.7, 29.3));
+  A.dev.visible = pd > 0.01; setBox(A.dev, -3, 3, OX, OX + RS + 0.12, -2, 2); fade(A.devM, pd);
+  L3('Patterned light reaches the resist', V(-1.35, OX + RS + 2.2, 0.8), {dx: -40, dy: -200, a: win(24.8, 27.0)});
+  L3('Exposed resist turns soluble', V(1.35, OX + RS, 1.6), {dx: 120, dy: 190, a: win(25.8, 27.4)});
+  L3('Developer', V(2.4, OX + RS + 0.12, 1.9), {dx: 110, dy: 150, a: win(27.3, 28.9)});
+  L3('Resist pattern = the reticle pattern, ¼ size', V(-1.35, OX, 1.4), {dx: -30, dy: 210, a: win(28.9, 30.2)});
+  return labels;
 }
 
 // ---- state for the inserted sequence
@@ -754,23 +840,7 @@ function applyLitho(u, A, ctx) {
   hideAll(A);
   const win = (a, b, d = 0.3) => ss(u, a, a + d) * (1 - ss(u, b - d, b));
   if (u < 1.0) { blockApply(IN0 - 0.01, A, nop); A.dev.visible = false; return labels; }
-  if (u >= 23.4) {
-    blockApply(RES - 0.05, A, nop);
-    const OX = 0.34, RS = 0.26, exp = ss(u, 25.0, 26.6), dev = ss(u, 27.6, 28.8);
-    A.cells.forEach((c, i) => { const top = c.win ? RS * (1 - dev) : RS; setBox(A.res[i], c.x0, c.x1, OX, OX + top + 1e-4, c.z0, c.z1); A.res[i].visible = top > 1e-3; });
-    A.resExpM.emissiveIntensity = 1.1 * exp * (1 - dev);
-    const beam = ss(u, 24.6, 25.1) * (1 - ss(u, 26.8, 27.3)), fl = 0.88 + 0.12 * Math.sin(u * 47);
-    A.uv.forEach(o => { const b = o.userData.b; o.visible = beam > 0.01; setBox(o, b[0], b[1], OX + RS, 4.5, b[4], b[5]); });
-    fade(A.uvM, 0.5 * beam * fl);
-    A.uvTop.visible = false; A.maskG.visible = false;
-    const pd = ss(u, 27.1, 27.6) * (1 - ss(u, 28.7, 29.3));
-    A.dev.visible = pd > 0.01; setBox(A.dev, -3, 3, OX, OX + RS + 0.12, -2, 2); fade(A.devM, pd);
-    L3('Patterned light reaches the resist', V(-1.35, OX + RS + 2.2, 0.8), {dx: -40, dy: -200, a: win(24.8, 27.0)});
-    L3('Exposed resist turns soluble', V(1.35, OX + RS, 1.6), {dx: 120, dy: 190, a: win(25.8, 27.4)});
-    L3('Developer', V(2.4, OX + RS + 0.12, 1.9), {dx: 110, dy: 150, a: win(27.3, 28.9)});
-    L3('Resist pattern = the reticle pattern, ¼ size', V(-1.35, OX, 1.4), {dx: -30, dy: 210, a: win(28.9, 30.2)});
-    return labels;
-  }
+  if (u >= 23.4 + BK) return blockLitho(u - BK, A, labels, L3);
   A.dev.visible = false;
   // ---- main world
   const lit = A.lit; lit.visible = true; A.wafer.visible = true;
@@ -823,7 +893,8 @@ function applyLitho(u, A, ctx) {
   let any = false;
   WIN.forEach(([x0, x1, z0, z1], i) => {
     const a0 = Math.max(x0 + rOff, -SLIT / 2), a1 = Math.min(x1 + rOff, SLIT / 2), on = a1 > a0 && below > 0.01;
-    A.winM[i].emissiveIntensity = on ? 1.4 * light : 0;
+    A.wins[i].material = on ? A.winOn : A.winOff;
+    if (!A.rays[i]) return;
     if (!on) { A.rays[i].visible = false; return; } any = true;
     const yE = L(Y_RET, yB, below);
     const bot = [-a1 / RED, -a0 / RED, -z1 / RED, -z0 / RED];
@@ -837,7 +908,7 @@ function applyLitho(u, A, ctx) {
   fade(A.coneM, light);
   // latent image
   A.latG.visible = u > 10.5; A.latG.position.set(wPos.x, FP.y + 0.012, wPos.z);
-  A.latWin.forEach(o => { const f = o.userData.f; o.visible = (rOff + f) > -SLIT / 2 && u > 11.0; });
+  A.latBands.forEach(o => { const f = o.userData.f; o.visible = (rOff + f) > -SLIT / 2 && u > 11.0; });
   fade(A.latM, 1 - 0.3 * ss(u, 19.4, 20.0));
   A.fields.forEach(o => { o.visible = u >= 19.4 && stepK >= o.userData.k; });
   fade(A.fieldM, 0.5);
@@ -845,7 +916,15 @@ function applyLitho(u, A, ctx) {
     setFrustum(A.cone, Y_RET - 0.02, [-RX / 2, RX / 2, -RZ / 2, RZ / 2], yB, [-FX / 2, FX / 2, -FZ / 2, FZ / 2]); fade(A.coneM, 0.9 + 0.6 * Math.sin(u * 140));
   }
   // dive frame
-  if (u > 22.4) { A.frame.visible = true; A.frame.position.set(FP.x, FP.y + 0.02, FP.z); A.frame.rotation.set(-Math.PI / 2, 0, 0); fade(A.frameM, ss(u, 22.4, 22.9)); }
+  const [ddx, ddz] = DIE_C[DIVE_DIE], [ra0, ra1, rb0, rb1] = REGION;
+  const rqx = ddx + ((ra0 + ra1) / 2 - 0.5) * DS, rqz = ddz + ((rb0 + rb1) / 2 - 0.5) * DS;
+  if (u > 23.2 && u < 25.9) { A.frameD.visible = true; A.frameD.position.set(FP.x + ddx, FP.y + 0.0125, FP.z + ddz); A.frameD.rotation.set(-Math.PI / 2, 0, 0); A.frameD.scale.setScalar(1); fade(A.frameDM, ss(u, 23.2, 23.5) * (1 - ss(u, 25.4, 25.9))); }
+  if (u > 24.9) { A.frameR.visible = true; A.frameR.position.set(FP.x + rqx, FP.y + 0.013, FP.z + rqz); A.frameR.rotation.set(-Math.PI / 2, 0, 0); A.frameR.scale.setScalar(1); fade(A.frameRM, ss(u, 24.9, 25.3)); }
+  L3('Each exposure field holds 4 chips', V(FP.x + FX / 2, FP.y, FP.z - FZ / 2), {dx: 90, dy: -150, a: win(22.8, 23.7)});
+  L3('One chip: the reticle pattern at ¼ size', V(FP.x + ddx + DS / 2, FP.y, FP.z + ddz + DS / 2), {dx: 40, dy: 240, a: win(24.0, 25.3)});
+  L3('CPU core', V(FP.x + ddx + (0.19 - 0.5) * DS, FP.y, FP.z + ddz + (0.1 - 0.5) * DS), {dx: -80, dy: -180, a: win(24.1, 25.2)});
+  L3('GPU', V(FP.x + ddx + (0.71 - 0.5) * DS, FP.y, FP.z + ddz + (0.1 - 0.5) * DS), {dx: 60, dy: -180, a: win(24.1, 25.2)});
+  L3('Cache', V(FP.x + ddx + (0.28 - 0.5) * DS, FP.y, FP.z + ddz + (0.9 - 0.5) * DS), {dx: -60, dy: 170, a: win(24.1, 25.2)});
   // labels
   const OP = (x, y, z) => V(FP.x + x, A.optics.position.y + y, FP.z + z);
   L3('ArF laser · deep UV, 193 nm', OP(3.4, Y_LAS + 0.35, 0), {dx: 60, dy: -90, a: win(9.2, 11.6)});
@@ -853,7 +932,7 @@ function applyLitho(u, A, ctx) {
   L3('Reticle: the pattern at 4× size', OP(RX / 2 + rOff, Y_RET, RZ / 2), {dx: 170, dy: 120, a: win(10.6, 12.6)});
   L3('Projection lens: image shrunk 4×', OP(1.1, 2.4, 0.3), {dx: 150, dy: 60, a: win(12.0, 15.2)});
   L3('Patterned light lands on the resist', V(FP.x, FP.y + 0.02, FP.z), {dx: -180, dy: 200, a: win(14.6, 17.0)});
-  L3('Reticle slides through the slit…', OP(-RX / 2 + rOff, Y_RET, RZ / 2), {dx: -150, dy: 150, a: win(12.2, 14.2)});
+  L3('Reticle slides through the slit…', OP(-RX / 2 + rOff, Y_RET, RZ / 2), {dx: -150, dy: 150, a: win(12.8, 14.6)});
   L3('…while the wafer moves ¼ as far, the other way', V(FP.x + wx, FP.y, FP.z + 1.3), {dx: 120, dy: 200, a: win(16.6, 19.0)});
   L3('EUV, 13.5 nm: mirrors instead of lenses', V(wPos.x - 0.8, FP.y, wPos.z + 0.6), {dx: 60, dy: 230, a: win(19.6, 21.4)});
   return labels;
@@ -867,9 +946,9 @@ export function apply(tau, A, ctx) {
   return applyS(tau < IN0 ? tau : tau - SHIFT, A, ctx);
 }
 export const END_T_V = vt(END_T), DURATION = vt(END_T) + 4.0;
-export const CUTS = [CUT_IN, IN0 + 1.0, IN0 + 23.4, vt(CUT_OUT)];
-const S6 = {n: 6, name: 'Photolithography', t: IN0 + 0.2, out: 'A resist pattern on the oxide', outAt: IN0 + 28.6,
+export const CUTS = [CUT_IN, IN0 + 1.0, IN0 + 23.4 + BK, vt(CUT_OUT)];
+const S6 = {n: 6, name: 'Photolithography', t: IN0 + 0.2, out: 'A resist pattern on the oxide', outAt: IN0 + 28.6 + BK,
   facts: [['A light-sensitive resist is spun on', IN0 + 3.6], ['A scanner projects the reticle pattern', IN0 + 9.2], ['The lens shrinks the image 4× as it lands', IN0 + 12.4],
-    ['Field after field, across the whole wafer', IN0 + 19.2], ['Exposed resist dissolves in developer', IN0 + 25.2]]};
+    ['Field after field, across the whole wafer', IN0 + 19.2], ['Each field holds 4 copies of the chip', IN0 + 22.8], ['Exposed resist dissolves in developer', IN0 + 25.2 + BK]]};
 export const STEPS = STEPS_S.map(s => s.n === 6 ? {...S6, inp: s.inp} : {...s, t: vt(s.t), facts: s.facts.map(([a, b]) => [a, vt(b)])});
 STEPS.forEach((s, i) => { s.end = i < STEPS.length - 1 ? STEPS[i + 1].t : END_T_V; });
