@@ -22,8 +22,7 @@ import {
 } from '../../pipeline/render/index.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const theme = {base: 'film', accent: '#FFC85A'};   // 2026-12-14 다시 만들기: 숯색 + 질감 층(옛 판은 noturno)
-export const look = {background: {cx: 0.5, cy: 0.45}};
+export const theme = {base: 'noturno', accent: '#FFC85A'};
 export const captionLayout = {};
 
 // =====================================================================================================
@@ -73,17 +72,17 @@ export const sciStr = (v, d = 1) => { const [m, e] = sci(v, d); return `${m}×10
 // ---- time anchors (words from the `tts` text; shared with sound.json through --emit-sound) ----
 const W = (sentence, word, offset = 0) => ({sentence, word, offset});
 export const A = {
-  grav1: W('s01', '중력'), flow1: W('s01', '늙는'),
+  grav1: W('s01', '중력에'), flow1: W('s01', '흐르는'),
   high: W('s02', '높은'), low: W('s02', '낮은'), fast2: W('s02', '빨리'), head2: W('s02', '머리는'), feet2: W('s02', '발보다'), age: W('s02', '늙습니다'),
-  life: W('s03', '평생'), million: W('s03', '백만분의'), notReach: W('s03', '못'), today3: W('s03', '오늘날의'), measure: W('s03', '잴'),
+  life: W('s03', '평생을'), million: W('s03', '백만분의'), notReach: W('s03', '못'), today3: W('s03', '오늘날의'), measure: W('s03', '잴'),
   jung: W('s04', '중력은'), heavy: W('s04', '무거울'), force: W('s04', '힘'), english: W('s04', '영어'), gravity: W('s04', '그래비티도'), latin: W('s04', '라틴어로'), heaviness: W('s04', '무거움을'), came: W('s04', '왔습니다'),
   y1907: W('s05', '천구백칠년'), einstein: W('s05', '아인슈타인은'), falling: W('s05', '떨어지는'), weight: W('s05', '무게를'), feel: W('s05', '느끼지'), clue: W('s05', '실마리를'),
   inGrav: W('s06', '중력'), up6: W('s06', '위로'), rocket6: W('s06', '로켓'), cannot: W('s06', '구별할'),
   floor7: W('s07', '바닥에서'), everySec: W('s07', '일초마다'), light7: W('s07', '빛'), ceil7: W('s07', '천장은'), than1: W('s07', '일초보다'), longer: W('s07', '긴'),
   climb: W('s08', '올라가는'), ceil8: W('s08', '천장이'), faster8: W('s08', '빨라져'), away: W('s08', '달아나며'),
   fromTop: W('s09', '위에서'), below9: W('s09', '아래의'), stretch: W('s09', '늘어나니'), slow9: W('s09', '느리게'),
-  gravToo: W('s10', '중력도'), strong10: W('s10', '강한'), lower10: W('s10', '아래쪽일쑤록'), slow10: W('s10', '느리게'),
-  y1959: W('s11', '천구백오십구년'), harvard: W('s11', '하버드'), m225: W('s11', '이십이'), topBottom: W('s11', '위아래에서'), gamma: W('s11', '감마선의'), freq: W('s11', '진동쑤를'), compare: W('s11', '비교해'), first: W('s11', '처음'),
+  gravToo: W('s10', '중력도'), strong10: W('s10', '강한'), lower10: W('s10', '아래쪽일수록'), slow10: W('s10', '느리게'),
+  y1959: W('s11', '천구백오십구년'), harvard: W('s11', '하버드'), m225: W('s11', '이십이점오미터'), topBottom: W('s11', '위아래에서'), gamma: W('s11', '감마선의'), freq: W('s11', '진동수를'), compare: W('s11', '비교해'), first: W('s11', '처음'),
   satnav: W('s12', '위성'), gps: W('s12', '지피에스의'), ground12: W('s12', '땅에서'), km20k: W('s12', '이만'),
   weak: W('s13', '중력이'), us45: W('s13', '사십오마이크로초'), moving: W('s13', '빠르게'), us7: W('s13', '칠마이크로초'), late13: W('s13', '늦어집니다'),
   fix: W('s14', '고치지'), notFix: W('s14', '않으면'), position: W('s14', '위치가'), km10: W('s14', '십킬로미터'), over: W('s14', '어긋납니다'),
@@ -97,7 +96,7 @@ export const A = {
 
 // ---- per-timeline plans (all motion that the sound also needs) ----
 const PLANS = new WeakMap();
-export const MORPH = [0.4, 1.2];   // 다시 만든 판: 첫 1초 안에 글이 머리글로 올라간다(옛 판 0.9~1.7)                                         // first-frame title → header
+export const MORPH = [0.9, 1.7];                                         // first-frame title → header
 export const HOOK_M0 = 8;                                                 // model seconds at t = 0 (head 1.48 s ahead)
 export const CLOCK0 = 10 * 3600 + 9 * 60 + 52;                            // both clocks read 10:09:52 at model 0 → 10:10:00 at t = 0
 export const footRead = m => CLOCK0 + m, headRead = m => CLOCK0 + m * (1 + D_HEAD);
@@ -209,7 +208,7 @@ export function plan(tl) {
 // =====================================================================================================
 // Background, palette and small helpers
 // =====================================================================================================
-function navyBackground(stage, t, ctx) {   // 옛 판(noturno) 바탕 — 다시 만든 판은 쓰지 않는다
+export function background(stage, t, ctx) {
   const {ctx: c, W, H} = stage, T = stage.theme;
   const gr = c.createLinearGradient(0, 0, W * 0.3, H); gr.addColorStop(0, '#03141D'); gr.addColorStop(1, T.deep);
   c.fillStyle = gr; c.fillRect(0, 0, W, H);
@@ -218,8 +217,7 @@ function navyBackground(stage, t, ctx) {   // 옛 판(noturno) 바탕 — 다시
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.42)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
 }
 export const PAL = {gold: '#FFC85A', hot: '#FFE3A0', cool: '#7CC4FF', slow: '#6FB4E6', light: '#D8F2FF', gamma: '#B9A2FF', good: '#8FE3BF',
-  bad: '#FF7A5C', earth: '#1B2328', earth2: '#121619',   // 다시 만든 판: 숯색 바탕에 맞춘 어두운 땅(옛 판 #123346·#0A1F2C)
-   grid: '#3D6E86', body: '#1E3A4B', body2: '#10222D', rim: '#A9CCDA', metal: '#8DA4AF', red: '#FF5A3C'};
+  bad: '#FF7A5C', earth: '#123346', earth2: '#0A1F2C', grid: '#3D6E86', body: '#1E3A4B', body2: '#10222D', rim: '#A9CCDA', metal: '#8DA4AF', red: '#FF5A3C'};
 const fadeIn = (t, t0, d = 0.4) => smooth((t - t0) / d);
 const fadeOut = (t, t1, d = 0.4) => 1 - smooth((t - t1) / d);
 const sceneFade = (t, ctx, a = 0.25, b = 0.25) => fadeIn(t, ctx.scene.start, a) * fadeOut(t, ctx.scene.end - b, b);
@@ -252,19 +250,19 @@ function panel(c, T, x, y, w, h, a = 0.86, r = 12, border = null) { rect(c, x, y
 function head(stage, kicker, title, aK, aT, sub = '', aS = aT, sh = null) {
   const {ctx: c} = stage, T = stage.theme, so = sh ? {shadow: sh, shadowBlur: 14} : {};
   if (kicker) withAlpha(c, aK, () => {
-    stage.text(kicker, 540, 300, {role: 'display', weight: 500, size: 26, color: T.accent, align: 'center', tracking: 3, ...so});
-    line(c, [[510, 324], [570, 324]], T.accent, 3, {cap: 'butt'});
+    stage.text(kicker, 540, 146, {role: 'display', weight: 500, size: 26, color: T.accent, align: 'center', tracking: 3, ...so});
+    line(c, [[510, 172], [570, 172]], T.accent, 3, {cap: 'butt'});
   });
-  if (title) withAlpha(c, aT, () => stage.text(title, 540, 378, {role: 'display', weight: 700, size: titleSize(stage, title), color: T.ink, align: 'center', ...so}));
-  if (sub) withAlpha(c, aS, () => stage.text(sub, 540, 432, {role: 'display', weight: 700, size: 32, color: T.accent, align: 'center', ...so}));
+  if (title) withAlpha(c, aT, () => stage.text(title, 540, 228, {role: 'display', weight: 700, size: titleSize(stage, title), color: T.ink, align: 'center', ...so}));
+  if (sub) withAlpha(c, aS, () => stage.text(sub, 540, 290, {role: 'display', weight: 700, size: 32, color: T.accent, align: 'center', ...so}));
 }
 const TSIZE = new Map();
 function titleSize(stage, s) { if (!TSIZE.has(s)) TSIZE.set(s, Math.min(54, 54 * 790 / stage.measure(s, {role: 'display', weight: 700, size: 54}))); return TSIZE.get(s); }
 /** darkened band behind captions (a picture adjustment, not a plate) */
 function captionShade(c, a = 1) {
-  if (a <= 0) return; const g = c.createLinearGradient(0, 1225, 0, 1490);
+  if (a <= 0) return; const g = c.createLinearGradient(0, 1345, 0, 1610);
   g.addColorStop(0, 'rgba(1,8,12,0)'); g.addColorStop(0.35, `rgba(1,8,12,${0.6 * a})`); g.addColorStop(0.75, `rgba(1,8,12,${0.6 * a})`); g.addColorStop(1, 'rgba(1,8,12,0)');
-  c.fillStyle = g; c.fillRect(0, 1225, 1080, 265);
+  c.fillStyle = g; c.fillRect(0, 1345, 1080, 265);
 }
 function strike(c, x0, x1, y, q, col = PAL.bad, w = 4) { if (q > 0) line(c, [[x0 - 4, y], [lerp(x0 - 4, x1 + 4, easeOut(q)), y]], rgba(col, 0.95), w); }
 function bracketV(c, x, y0, y1, col, w = 3, tick = 12, dir = -1) { line(c, [[x - dir * tick, y0], [x, y0], [x, y1], [x - dir * tick, y1]], col, w); }
@@ -351,7 +349,7 @@ function earthGround(c, groundY, a = 1, o = {}) {
   withAlpha(c, a, () => {
     const g = c.createRadialGradient(cx, cy, R0 - 400, cx, cy, R0); g.addColorStop(0, PAL.earth2); g.addColorStop(1, PAL.earth);
     circle(c, cx, cy, R0, g);
-    ring(c, cx, cy, R0 + 3, rgba('#6FC3E8', 0.18), 6); ring(c, cx, cy, R0 + 1, rgba('#A8E2FF', 0.32), 2);
+    ring(c, cx, cy, R0 + 3, rgba('#6FC3E8', 0.35), 6); ring(c, cx, cy, R0 + 1, rgba('#A8E2FF', 0.5), 2);
   });
 }
 
@@ -394,19 +392,18 @@ export function overlays(stage, t, ctx) {
   head(stage, cur[1], cur[2], k > 0 && prev[1] !== cur[1] ? a * inn : a, a * inn);
   progressBar(stage, t, ctx.tl.duration);
 }
-const POSTER_Q = {y: 820, y2: 990, q: '머리와 발, 어디가 더 빨리 늙을까', ans: '중력과 시간'};   // ans = 주제어(첫 프레임에 답을 쓰지 않는다)
-let QSIZE = 0; const ASIZE_OF = {};
-const CLOSE_ANS = '머리가 더 빨리', END_LINE = '다음 원리도 이어서 — 과학쑛츠';   // 맺음: 답 + 끝 한 줄(읽지 않음)
+const POSTER_Q = {y: 880, y2: 1040, q: '머리와 발, 어디가 더 빨리 늙을까', ans: '머리가 더 빨리'};
+let QSIZE = 0, ASIZE = 0;
 /** t = 0 poster text (white question + huge answer in the central square) shrinking into the hook header; also the close bookend */
-function posterTitle(stage, t, q = easeInOut((t - MORPH[0]) / (MORPH[1] - MORPH[0])), a = 1, ans = POSTER_Q.ans) {
+function posterTitle(stage, t, q = easeInOut((t - MORPH[0]) / (MORPH[1] - MORPH[0])), a = 1) {
   const c = stage.ctx, T = stage.theme;
   const TR = -0.03, fit = (s, w, max) => Math.min(max, max * w / stage.measure(s, {role: 'display', weight: 700, size: max, tracking: TR * max}));
-  QSIZE ||= fit(POSTER_Q.q + '?', 800, 96); const AS = ASIZE_OF[ans] ||= fit(ans, 800, 230);
+  QSIZE ||= fit(POSTER_Q.q + '?', 800, 96); ASIZE ||= fit(POSTER_Q.ans, 800, 230);
   const HS = titleSize(stage, POSTER_Q.q);
-  const y1 = lerp(POSTER_Q.y, 378, q), s1_ = lerp(QSIZE, HS, q), y2 = lerp(POSTER_Q.y2, 432, q), s2 = lerp(AS, 32, q), tr = lerp(TR, -0.011, q);
+  const y1 = lerp(POSTER_Q.y, 228, q), s1_ = lerp(QSIZE, HS, q), y2 = lerp(POSTER_Q.y2, 290, q), s2 = lerp(ASIZE, 32, q), tr = lerp(TR, -0.011, q);
   if (q < 1) withAlpha(c, (1 - q) * a, () => {
-    const g2 = c.createLinearGradient(0, 700, 0, 1110); g2.addColorStop(0, 'rgba(1,8,12,0)'); g2.addColorStop(0.24, 'rgba(1,8,12,0.78)'); g2.addColorStop(0.78, 'rgba(1,8,12,0.78)'); g2.addColorStop(1, 'rgba(1,8,12,0)');
-    c.fillStyle = g2; c.fillRect(0, 700, 1080, 410);
+    const g2 = c.createLinearGradient(0, 760, 0, 1170); g2.addColorStop(0, 'rgba(1,8,12,0)'); g2.addColorStop(0.24, 'rgba(1,8,12,0.78)'); g2.addColorStop(0.78, 'rgba(1,8,12,0.78)'); g2.addColorStop(1, 'rgba(1,8,12,0)');
+    c.fillStyle = g2; c.fillRect(0, 760, 1080, 410);
   });
   withAlpha(c, a, () => {
     const sh = q < 0.5 ? 'rgba(0,0,0,0.9)' : null;
@@ -415,11 +412,11 @@ function posterTitle(stage, t, q = easeInOut((t - MORPH[0]) / (MORPH[1] - MORPH[
     const x0 = 540 - (wb + wq * kq) / 2;
     stage.text(POSTER_Q.q, x0, y1, {role: 'display', weight: 700, size: s1, color: T.ink, shadow: sh, shadowBlur: 20, tracking: tr * s1});
     if (kq > 0) stage.text('?', x0 + wb, y1, {role: 'display', weight: 700, size: s1, color: T.ink, alpha: kq, shadow: sh, shadowBlur: 20, tracking: tr * s1});
-    stage.text(ans, 540, y2, {role: 'display', weight: 700, size: s2, color: T.accent, align: 'center', tracking: tr * s2, shadow: q < 0.5 ? 'rgba(0,0,0,0.9)' : null, shadowBlur: 26});
+    stage.text(POSTER_Q.ans, 540, y2, {role: 'display', weight: 700, size: s2, color: T.accent, align: 'center', tracking: tr * s2, shadow: q < 0.5 ? 'rgba(0,0,0,0.9)' : null, shadowBlur: 26});
   });
 }
 /** the poster picture: gravity grid, ground, the standing person and the two clocks (model time m) */
-export const POSTER_FIG = {x: 470, feet: 1225, H: 820, cx: 722, rHead: 80, rFoot: 80};
+export const POSTER_FIG = {x: 470, feet: 1330, H: 900, cx: 722, rHead: 80, rFoot: 80};
 function posterPicture(stage, m, a = 1, fig = POSTER_FIG, o = {}) {
   const c = stage.ctx, yH = fig.feet - fig.H * 0.935, yF = fig.feet - fig.rFoot - 6;
   withAlpha(c, a, () => {
@@ -460,16 +457,7 @@ export function modelSignature(tl) {
 /** 1 at a tick, fading over d s (ticks: sorted times) */
 const lastPulse = (ticks, t, d = 0.35) => { let k = -1; for (let i = 0; i < ticks.length && ticks[i] <= t; i++) k = i; return k < 0 ? 0 : clamp(1 - (t - ticks[k]) / d); };
 
-// 다시 만들기(2026-12-14): 옛 판은 머리글이 y 146~290, 자막이 1480 이었다. 머리글을 280 아래(300~432)로, 자막을 1380 으로 옮기며
-// 장면 그림이 둘과 겹치지 않게 장면마다 그림의 위·아래 끝 [top, bot] 을 [FIT_TOP, FIT_BOT] 띠로 옮기고 줄인다(가로는 가운데 기준).
-const FIT_TOP = 470, FIT_BOT = 1232;
-const FIT = {rocket: [395, 1335], tower: [370, 1290], gps: [410, 1180], clocks: [420, 1290], extreme: [440, 1290], myth: [330, 1325]};
-function fitted(id, fn) {
-  const f = FIT[id]; if (!f) return fn;
-  const k = Math.min(1, (FIT_BOT - FIT_TOP) / (f[1] - f[0]));
-  return (stage, t, p, ctx) => { const c = stage.ctx; c.save(); c.translate(540, FIT_TOP); c.scale(k, k); c.translate(-540, -f[0]); fn(stage, t, p, ctx); c.restore(); };
-}
-const RAW = {
+export const scenes = {
   hook(stage, t, p, ctx) { checkSoundTable(ctx); hookScene(stage, t, ctx); },
   origin(stage, t, p, ctx) { originScene(stage, t, ctx); },
   einstein(stage, t, p, ctx) { einsteinScene(stage, t, ctx); },
@@ -481,11 +469,9 @@ const RAW = {
   myth(stage, t, p, ctx) { mythScene(stage, t, ctx); },
   close(stage, t, p, ctx) { closeScene(stage, t, ctx); },
 };
-export const scenes = Object.fromEntries(Object.entries(RAW).map(([id, fn]) => [id, fitted(id, fn)]));
 
 // ------------------------------------------------------------------ hook: poster → the two clocks drift apart (×10¹⁵) → a lifetime of real difference
-const HOOK_DY = 125;   // 다시 만든 판: 위 계기판을 머리글(300~432) 아래로
-export const HOOK_FIG = {x: 470, feet: 1225, H: 540, cx: 690, rHead: 64, rFoot: 64};
+export const HOOK_FIG = {x: 470, feet: 1305, H: 760, cx: 690, rHead: 64, rFoot: 64};
 function hookScene(stage, t, ctx) {
   const c = stage.ctx, T = stage.theme, P = plan(ctx.tl), ef = fadeOut(t, ctx.scene.end - 0.3, 0.3), m = P.hookM(t);
   const g = easeInOut((t - MORPH[0]) / 1.4), F = {};
@@ -509,26 +495,26 @@ function hookScene(stage, t, ctx) {
     });
     // top tile: the shown difference of the two clocks (×10¹⁵), then a lifetime of the real difference
     const qa = fadeIn(t, P.lead, 0.4) * fadeOut(t, P.life, 0.35), ql = fadeIn(t, P.life + 0.25, 0.4);
-    if (qa + ql > 0) panel(c, T, 150, 345 + HOOK_DY, 780, 175, 0.86 * Math.max(qa, ql));
+    if (qa + ql > 0) panel(c, T, 150, 345, 780, 175, 0.86 * Math.max(qa, ql));
     if (qa > 0) withAlpha(c, qa, () => {
-      stage.text('두 시계의 차이', 180, 384 + HOOK_DY, {size: 26, weight: 700, color: T.muted});
-      tx(stage, '과장 ×10^{15}', 900, 384 + HOOK_DY, {size: 26, weight: 700, color: T.muted, align: 'right'});
-      stage.text(`머리 +${fmt(m * D_HEAD, 1)}초`, 180, 448 + HOOK_DY, {role: 'display', size: 52, weight: 700, color: PAL.gold});
-      tx(stage, `실제: 1초마다 ${sciStr(HEAD_RATE, 1)}초`, 900, 452 + HOOK_DY, {size: 28, weight: 700, color: T.ink, align: 'right'});
+      stage.text('두 시계의 차이', 180, 384, {size: 26, weight: 700, color: T.muted});
+      tx(stage, '과장 ×10^{15}', 900, 384, {size: 26, weight: 700, color: T.muted, align: 'right'});
+      stage.text(`머리 +${fmt(m * D_HEAD, 1)}초`, 180, 448, {role: 'display', size: 52, weight: 700, color: PAL.gold});
+      tx(stage, `실제: 1초마다 ${sciStr(HEAD_RATE, 1)}초`, 900, 452, {size: 28, weight: 700, color: T.ink, align: 'right'});
     });
     if (ql > 0) withAlpha(c, ql, () => {
       const yrs = LIFE_Y * easeInOut((t - P.lifeRun[0]) / (P.lifeRun[1] - P.lifeRun[0])), us = LIFE_US * yrs / LIFE_Y;
       const today0 = fadeIn(t, P.today, 0.25), today = fadeIn(t, P.today + 0.25, 0.3);
-      if (today0 < 1) stage.text('평생 쌓이는 차이 (실제 값)', 180, 382 + HOOK_DY, {size: 26, weight: 700, color: T.muted, alpha: 1 - today0});
-      if (today > 0) stage.text('오늘날의 원자시계로 잴 수 있는 크기', 180, 382 + HOOK_DY, {size: 26, weight: 700, color: PAL.good, alpha: today});
-      stage.text(`${Math.round(yrs)}년`, 900, 382 + HOOK_DY, {role: 'display', size: 34, weight: 700, color: T.ink, align: 'right'});
+      if (today0 < 1) stage.text('평생 쌓이는 차이 (실제 값)', 180, 382, {size: 26, weight: 700, color: T.muted, alpha: 1 - today0});
+      if (today > 0) stage.text('오늘날의 원자시계로 잴 수 있는 크기', 180, 382, {size: 26, weight: 700, color: PAL.good, alpha: today});
+      stage.text(`${Math.round(yrs)}년`, 900, 382, {role: 'display', size: 34, weight: 700, color: T.ink, align: 'right'});
       const X0 = 180, X1 = 900, fw = (X1 - X0) * us;
-      rect(c, X0, 425 + HOOK_DY, X1 - X0, 28, 6, rgba('#000000', 0.35), rgba(T.border, 1), 1.5);
-      if (fw > 0.5) rect(c, X0, 425 + HOOK_DY, fw, 28, 6, PAL.gold);
+      rect(c, X0, 425, X1 - X0, 28, 6, rgba('#000000', 0.35), rgba(T.border, 1), 1.5);
+      if (fw > 0.5) rect(c, X0, 425, fw, 28, 6, PAL.gold);
       const mk = fadeIn(t, P.million, 0.3);
-      line(c, [[X1, 414 + HOOK_DY], [X1, 464 + HOOK_DY]], rgba(T.ink, 0.6 + 0.4 * mk), 3);
-      stage.text('100만분의 1초 (1 μs)', X1, 490 + HOOK_DY, {size: 26, weight: 700, color: mix(T.muted, T.ink, mk), align: 'right'});
-      if (us > 0.02) stage.text(`${fmt(us, 2)} μs`, X0 + fw, 490 + HOOK_DY, {size: 28, weight: 700, color: PAL.gold, align: 'center', role: 'display'});
+      line(c, [[X1, 414], [X1, 464]], rgba(T.ink, 0.6 + 0.4 * mk), 3);
+      stage.text('100만분의 1초 (1 μs)', X1, 490, {size: 26, weight: 700, color: mix(T.muted, T.ink, mk), align: 'right'});
+      if (us > 0.02) stage.text(`${fmt(us, 2)} μs`, X0 + fw, 490, {size: 28, weight: 700, color: PAL.gold, align: 'center', role: 'display'});
     });
   });
 }
@@ -1079,8 +1065,7 @@ function closeScene(stage, t, ctx) {
   const fl = {head: lastPulse(P.closeHead, t), foot: lastPulse(P.closeFoot, t)};
   posterPicture(stage, P.posterM(t), fin, POSTER_FIG, {flash: fl});
   captionShade(c, fin);
-  c.save(); c.translate(0, -90); posterTitle(stage, t, 0, fin, CLOSE_ANS);
-  withAlpha(c, fin, () => stage.text(END_LINE, 540, POSTER_Q.y2 + 95, {size: 32, weight: 500, color: stage.theme.muted, align: 'center'})); c.restore();
+  posterTitle(stage, t, 0, fin);
 }
 
 // =====================================================================================================
