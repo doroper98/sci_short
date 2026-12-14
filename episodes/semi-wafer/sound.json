@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "notes": "미리 보기 단계 — 소리 사건은 제작 때 장면 시각에 맞춰 채운다(전기로 아크 = purify '전기로에서', 씨앗이 녹은 규소에 닿는 순간 = pull '담그고', 철사 톱 = slice '다이아몬드'). 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": []
+}
