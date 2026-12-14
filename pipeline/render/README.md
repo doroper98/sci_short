@@ -5,7 +5,7 @@ Node 22 + `@napi-rs/canvas` 1.0.11(정확히 고정) + ffmpeg. 1080×1920, 30 fp
 
 ```bash
 cd pipeline/render && npm install          # node_modules는 Git에 넣지 않음 (플랫폼 바이너리 포함)
-                                           # 선택 의존성 three(0.187.0)도 함께 설치된다 — 3D 층을 쓰는 편(episodes/weather-radar)만 쓴다
+                                           # three(0.187.0)도 함께 설치된다 — 3D 층(three3d.mjs)이 쓴다 (2026-12-14 부터 정식 의존성)
 npm test                                   # node --test tests/test_*.mjs
 ~/.venv-scishort-render/bin/python fetch_fonts.py   # GmarketSans + Noto Sans KR → assets/fonts/ (Git 제외)
 ```
@@ -22,9 +22,40 @@ npm test                                   # node --test tests/test_*.mjs
 | `encode.mjs` | `renderVideo({stage, duration, frame, out})` → visual.mp4(무음) + 빛 지도 `gain.mp4`·`gain.json`, `renderStills({stage, times, frame, outDir})` → JPG + `contact-sheet.jpg`(+ 빛 지도 `contact-sheet-hdr.jpg`). `frame(t)` 는 `async` 여도 된다(`await` 한다 — 2026-11-15, 헤드리스 브라우저에서 3D 층을 받아 오는 편) |
 | `hdr.mjs` | `lit(stage, c => …, {gain})` — 빛나는 것을 화면에 그리면서 빛 지도에 흰색으로 찍는다(HDR 판에서 그곳만 흰색보다 밝아진다). `ensureGain`, `clearGain`, `whiteContext`, `cssAlpha`. 규칙은 [docs/HDR.md](../../docs/HDR.md) |
 | `look.mjs` | 질감 층(2026-11-22): `loadLook`, `filmBackground(stage)`(숯색 방사형 바탕, 디더), `filmLook(stage, t)`(프레임 맨 마지막: `lit()` 둘레 은은한 번짐 → 약한 비네트 → 종이 같은 고정 질감(흑백 그레인, 무늬는 영상 내내 같음), 결정적), `grainParams`. 설정 `config/look.json`, 기준 [docs/ANIMATION_QUALITY.md](../../docs/ANIMATION_QUALITY.md) 2026-11-22 절 |
+| `three3d.mjs` | 3D 층(2026-12-14): `THREE`, `drawThree(stage, scene, camera, {alpha, gain, ss, rect})` → `{project}`, 재질 `mat`(무광)·`glowMat`(빛나는 것, 빛 지도에 찍힘)·`flatMat`. 브라우저·WebGL 없이 `soft3d.mjs` 가 그린다. 아래 '3D 층'. `index.mjs` 는 내보내지 않는다(따로 import) |
+| `soft3d.mjs` | three.js 장면용 소프트웨어 래스터라이저(z-버퍼, 2배 초표본, 지연 음영, 스튜디오 조명). 편은 직접 쓰지 않는다 |
 | `fetch_fonts.py` | 글꼴 내려받기·변환, `assets/fonts/fonts-manifest.json`에 sha256 기록 |
 
 `index.mjs`가 전부 다시 내보냅니다: `import {createStage, …} from '../../pipeline/render/index.mjs'`.
+
+## 3D 층 — three.js (2026-12-14)
+
+2026-12-14 사용자: "파이프라인에 threejs를 정식으로 추가 하고, 압전소자도 리메이크 하자". 반도체 공정 영상(PR 260, `extras/semi-flow-3d`)에서 쓴 소프트웨어 렌더러를 도구로 옮겼다. node 와 `npm install` 만 있으면 밤 제작 환경에서 돈다(헤드리스 브라우저·GL 없음).
+
+```js
+import {THREE, drawThree, mat, glowMat} from '../../pipeline/render/three3d.mjs';
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 100);
+const body = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mat('#C9B48A'));            // 무광 덩어리
+const spark = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 8), glowMat('#9FD8FF', 3)); // 빛나는 것
+scene.add(body, spark);
+export const scenes = {
+  crystal(stage, t, p) {
+    body.rotation.y = p * Math.PI; cam.position.set(0, 1, 6); cam.lookAt(0, 0, 0);   // 시간 t·진행 p 로 상태를 정한다(결정적)
+    const v = drawThree(stage, scene, cam, {rect: [0, 480, 1080, 820]});           // 2D 바탕 위에 3D, 이 띠만 그림
+    const q = v.project(new THREE.Vector3(0, 0.6, 0));                               // 3D 점의 화면 자리 → 2D 이름표
+    drawLabel(stage, '양이온', q.x, q.y - 40);
+  },
+};
+```
+
+- 순서: 바탕(2D) → `drawThree`(3D) → 계기·이름표·머리글(2D) → 자막. 글자는 3D 안에 만들지 않는다.
+- 영상미 문법 그대로: 물체는 `mat()`(무광, roughness 0.5 이상), 빛나는 것(에너지·신호·불꽃)만 `glowMat()`. `glowMat` 자리는 HDR 빛 지도에 자동으로 찍힌다(`lit()` 와 같은 뜻). `mat()` 의 `emissive` 는 빛 지도에 찍히지 않으니 빛나는 것에 쓰지 않는다.
+- `drawThree` 는 화면 픽셀을 직접 합성한다: `stage.ctx` 의 변환·clip·globalAlpha 를 따르지 않는다. 투명도는 `{alpha}`, 그릴 띠는 `{rect}`.
+- 장면 함수에서 매 프레임 같은 Scene·Mesh 를 다시 쓰고 위치·회전·재질만 바꾼다(프레임마다 기하를 새로 만들면 느리고 메모리가 샌다). 기하를 바꿔야 하면 `geometry.attributes.position` 을 고치고 `needsUpdate`·`computeVertexNormals()`.
+- 속도(4코어 클라우드 상자): 1080×1920 전체 한 프레임 약 0.45초, `rect` 로 띠만 그리면 그 넓이만큼 준다. 155초 편 전체를 3D 로 그리면 렌더가 30~40분 늘어난다 — 3D 가 화면 일부면 `rect`, 거친 미리 보기는 `{ss: 1}`.
+- 그림자(shadow map)·텍스처·선(Line)·점(Points)은 그리지 않는다(메시만). 선은 가는 원기둥(`CylinderGeometry`)이나 2D 로 그린다.
+- 시험: `tests/test_three3d.mjs`(바탕 보존, 빛 지도, rect, 결정성).
+- 64 기상 레이더·시냅스 편의 헤드리스 Chromium 3D 는 그 편들에만 남긴다. 새 편은 이 길을 쓴다.
 
 ## 글꼴 역할
 
