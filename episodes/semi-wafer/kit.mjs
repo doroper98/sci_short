@@ -105,7 +105,11 @@ export const POSTER = {q: ['모래 속 규소는 어떻게', '웨이퍼가 될�
 export function posterTitle(stage, q, hold = 1) {
   const c = stage.ctx, NS = Math.round(POSTER.QS * 0.85), ny = POSTER.ay + POSTER.AS * 0.5 + NS * 0.9, yTop = POSTER.qy - 60, yBot = ny + NS * 0.6 + 30;
   if (q < 1) unlitRect(stage, 0, yTop, W, yBot - yTop, 1);
-  if (q < 1) withAlpha(c, 1 - q, () => midBand(c, yTop, yBot, 0.74));
+  if (q < 1) withAlpha(c, 1 - q, () => {   // 아래 끝을 길게 풀어 웨이퍼 위에 띠의 경계가 서지 않게
+    const g = c.createLinearGradient(0, yTop, 0, yBot + 80);
+    g.addColorStop(0, 'rgba(9,9,11,0)'); g.addColorStop(0.15, 'rgba(9,9,11,0.74)'); g.addColorStop(0.62, 'rgba(9,9,11,0.74)'); g.addColorStop(1, 'rgba(9,9,11,0)');
+    c.fillStyle = g; c.fillRect(0, yTop, W, yBot + 80 - yTop);
+  });
   const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), e = smooth(q), aHead = smooth((q - 0.7) / 0.3) * hold;
   if (aTwo > 0.01) withAlpha(c, aTwo, () => {
     POSTER.q.forEach((s, i) => stage.text(s, 540, POSTER.qy + i * POSTER.QS * 1.3, {role: 'display', weight: 700, size: POSTER.QS, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22}));
