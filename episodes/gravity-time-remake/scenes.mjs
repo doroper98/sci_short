@@ -463,7 +463,7 @@ const lastPulse = (ticks, t, d = 0.35) => { let k = -1; for (let i = 0; i < tick
 // 다시 만들기(2026-12-14): 옛 판은 머리글이 y 146~290, 자막이 1480 이었다. 머리글을 280 아래(300~432)로, 자막을 1380 으로 옮기며
 // 장면 그림이 둘과 겹치지 않게 장면마다 그림의 위·아래 끝 [top, bot] 을 [FIT_TOP, FIT_BOT] 띠로 옮기고 줄인다(가로는 가운데 기준).
 const FIT_TOP = 470, FIT_BOT = 1232, TEXT_BOOST = 1.1;
-const FIT = {rocket: [395, 1335], tower: [370, 1290], gps: [410, 1180], clocks: [420, 1290], extreme: [440, 1290], myth: [330, 1325]};
+const FIT = {einstein: [360, 1340], rocket: [395, 1335], tower: [370, 1290], gps: [410, 1180], clocks: [420, 1290], extreme: [440, 1290], myth: [330, 1325]};
 function fitted(id, fn) {
   const f = FIT[id]; if (!f) return fn;
   const k = Math.min(1, (FIT_BOT - FIT_TOP) / (f[1] - f[0]));

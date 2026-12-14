@@ -68,11 +68,37 @@ jobs:
           python -m publish.instagram --wait-plan --report plan.json
           python -c "import json;p=json.load(open('plan.json'));print('action='+p['action']);print('sleep='+str(int(p['sleep_sec'])))" >> "$GITHUB_OUTPUT"
           python -c "import json;print('계획: '+json.load(open('plan.json'))['note'])" >> "$GITHUB_STEP_SUMMARY"
+      - name: 다시 만든 판 한 편 — relay 로 기다리기 전에 (그날 아침 편을 이미 올린 뒤의 실행)
+        # relay(다음 공개가 5시간보다 멂)는 오전 창 안에서도 5시간을 기다리고, 다음 실행은 창 밖이라 다시 만든 판이 그날 빠졌다
+        # (PR 257 Codex 리뷰). 그래서 기다리기 전에 확인하고, 기록도 이 자리에서 커밋한다(끝의 기록 커밋은 relay 를 건너뜀).
+        if: ${{ steps.plan.outputs.action == 'relay' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then echo "IG_ACCESS_TOKEN 없음 — 건너뜀" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          export PUBLISH_SHA="$(git rev-parse HEAD)"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ARGS=(--remakes --report ig-remake-report.json)
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+          RC=0; python -m publish.instagram "${ARGS[@]}" || RC=$?
+          python -c "import json;print('다시 만든 판: '+json.load(open('ig-remake-report.json')).get('note',''))" >> "$GITHUB_STEP_SUMMARY" || true
+          if [ "$DRY_RUN" = "true" ]; then exit $RC; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MISSING=0
+          python .github/scripts/stage_records.py no-youtube-report.json no-instagram-report.json no-tiktok-report.json ig-remake-report.json || MISSING=1
+          if ! git diff --cached --quiet; then
+            git commit -m "publish: 인스타 다시 만든 판 게시 기록 [skip ci]"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+          if [ $RC -ne 0 ]; then exit $RC; fi
+          exit $MISSING
       - name: 유튜브 공개까지 기다림
-        if: ${{ env.DRY_RUN != 'true' && (steps.plan.outputs.action == 'wait' || steps.plan.outputs.action == 'relay') }}
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' && (steps.plan.outputs.action == 'wait' || steps.plan.outputs.action == 'relay') }}
         run: sleep "${{ steps.plan.outputs.sleep }}"
       - name: 이어 기다리기 (이 워크플로를 다시 실행)
-        if: ${{ env.DRY_RUN != 'true' && steps.plan.outputs.action == 'relay' }}
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' && steps.plan.outputs.action == 'relay' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run instagram-morning.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
