@@ -1,5 +1,5 @@
 // 2D text on top of the 3D picture: title, step header, the IN → OUT chain, facts, and labels pinned to 3D points.
-import {STEPS, END_T, DURATION} from './world.mjs';
+import {STEPS, END_T_V as END_T} from './world.mjs';
 const TAU = Math.PI * 2;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
@@ -42,7 +42,7 @@ function chainRow(c, label, s, y, col, a, size) {
 function chain(c, t) {
   const i = STEPS.findIndex(s => t >= s.t && t < s.end); if (i < 0) return;
   const s = STEPS[i], lt = t - s.t, A = ss(t, 2.8, 3.3) * (1 - ss(t, END_T - 0.2, END_T + 0.3));
-  const outAt = s.t + (s.end - s.t) * 0.55, ou = ss(t, outAt, outAt + 0.4);
+  const outAt = s.outAt ?? s.t + (s.end - s.t) * 0.55, ou = ss(t, outAt, outAt + 0.4);
   // scrim
   const g = c.createLinearGradient(0, 1240, 0, 1540); g.addColorStop(0, 'rgba(8,9,11,0)'); g.addColorStop(0.35, 'rgba(8,9,11,0.62)'); g.addColorStop(1, 'rgba(8,9,11,0)');
   c.fillStyle = g; c.fillRect(0, 1240, 1080, 300);

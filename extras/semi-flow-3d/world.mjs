@@ -43,7 +43,7 @@ function setBox(o, x0, x1, y0, y1, z0, z1) {
 }
 
 // ------------------------------------------------------------------ timeline (seconds)
-export const STEPS = [
+const STEPS_S = [
   {n: 1, name: 'Sand to silicon', t: 2.8, inp: 'Quartz sand + carbon', out: 'Silicon, about 99% pure',
     facts: [['Melted together by electric arcs', 4.4], ['The oxygen leaves as CO gas', 6.6]]},
   {n: 2, name: 'Purification', t: 9.4, out: 'Ultra-pure polysilicon',
@@ -71,9 +71,9 @@ export const STEPS = [
   {n: 13, name: 'Packaging', t: 77.0, out: 'A finished, packaged chip',
     facts: [['Cut apart, attached and wired', 77.3], ['Sealed, then tested once more', 81.6]]},
 ];
-STEPS.forEach((s, i) => { s.inp = s.inp || STEPS[i - 1].out; s.end = i < STEPS.length - 1 ? STEPS[i + 1].t : 84.0; });
-export const END_T = 84.0, DURATION = 88.0;
-export const CUT_IN = 31.0, CUT_OUT = 71.2;   // matched cuts between the wafer and the close-up block
+STEPS_S.forEach((s, i) => { s.inp = s.inp || STEPS_S[i - 1].out; });
+const END_T = 84.0;
+const CUT_IN = 31.0, CUT_OUT = 71.2;   // matched cuts between the wafer and the close-up block
 
 // ------------------------------------------------------------------ colours
 const COL = {
@@ -88,7 +88,8 @@ const COL = {
 export function build() {
   const W = {main: new THREE.Scene(), block: new THREE.Scene()};
   const S = W.main, B = W.block;
-  const A = {}; // handles
+  const A_block = B;
+  const A = {block: B}; // handles
 
   // === Station A: arc furnace at x=0
   const gA = A.gA = new THREE.Group(); S.add(gA);
@@ -277,6 +278,7 @@ export function build() {
   });
   for (const sc of [S, B]) sc.traverse(o => { if (o.isMesh && o.geometry?.type === 'LatheGeometry') o.material.side = THREE.DoubleSide; });
   A.ingotM.side = THREE.DoubleSide; A.crops.forEach(o => o.material.side = THREE.DoubleSide);
+  buildLitho(S, A);
   return {W, A};
 }
 
@@ -316,7 +318,7 @@ export const WAFER_C = V(48, 3.2, 3.6), PKG_C = V(48, 2.0, 6.0);
 const ZOOM_Q = V(48 + 0.25, 3.2 + 0.15, 3.6 + 0.03);
 const DIE_Q = V(48 + 0.0, 3.2 + 0.0, 3.6 + 0.04);
 
-export function camera(t, cam) {
+function cameraS(t, cam) {
   let world = 'main', P;
   if (t < CUT_IN) {
     P = samplePath(KM, t); pullBack(P, t < 29.0 ? 1.7 * (1 + 0.22 * ss(t, 19.5, 21.5) * (1 - ss(t, 23.6, 24.6))) : L(1.7, 1, ss(t, 29.0, 30.2)), t < 29.0 ? 44 : L(44, 35, ss(t, 29.0, 30.2)));
@@ -359,10 +361,10 @@ function ingotGeo(g, tail) {
 }
 
 // ------------------------------------------------------------------ apply(t)
-export function apply(t, A, ctx) {
+function applyS(t, A, ctx) {
   const labels = [];
   const L3 = (text, p, o = {}) => labels.push({text, p: p.clone ? p : V(...p), ...o});
-  for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, ...A.polyChunks]) g.visible = false;
+  for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, ...A.polyChunks]) g.visible = false;
 
   // ===== A: furnace (0 – 10)
   if (t < 10.2) {
@@ -610,3 +612,264 @@ function blockApply(t, A, L3) {
   if (t > 65.6 && t < 70.0) L3('Copper lines + vias', V(2.6, base + 1.2 + 0.5, 1.6), {dx: 40, dy: -260, a: ss(t, 65.6, 65.9) * (1 - ss(t, 69.7, 70.0))});
   if (t > 66.0 && t < 70.0) L3('Transistors', V(-1.35, -0.2, 2.0), {dx: -90, dy: 190, a: ss(t, 66.0, 66.3) * (1 - ss(t, 69.7, 70.0))});
 }
+
+// ======================================================================================
+// Lithography in detail (inserted after oxidation). Video time τ:
+//   [0, IN0)            story time t = τ
+//   [IN0, IN0 + D)      this sequence, local time u = τ − IN0
+//   [IN0 + D, …)        story time t = τ − SHIFT (resumes at RES = 43.0, the start of etching)
+// Sequence: zoom out of the oxidised patch → resist spin-coat → scanner light path (ArF laser → illuminator slit →
+// reticle → projection lens, image shrunk 4× and inverted) → reticle and wafer scan in opposite directions →
+// step to the next fields → dive back into one field → patterned light exposes the resist → develop.
+const IN0 = 35.8, D = 30.0, RES = 43.0, SHIFT = IN0 + D - RES;
+const vt = t => t >= RES ? t + SHIFT : t;
+export const FP = V(48, 1.83, 3.6);                    // optical axis meets the wafer surface here
+const FX = 0.297, FZ = 0.234, RED = 4;                 // field on the wafer (26 × 33 mm on a 300 mm wafer, to scale)
+const RX = FX * RED, RZ = FZ * RED, SLIT = 0.288;      // reticle field and slit width (at the reticle)
+const Y_RET = 5.45, Y_LAS = 6.75;                      // heights above FP
+// reticle pattern: the block's two windows, tiled 3 × 2 (field coords, reticle scale)
+const WIN = [];
+for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) {
+  const tx0 = -RX / 2 + i * RX / 3, tz0 = -RZ / 2 + k * RZ / 2, tw = RX / 3, td = RZ / 2;
+  for (const [a, b] of [[0.18, 0.37], [0.63, 0.82]]) WIN.push([tx0 + a * tw, tx0 + b * tw, tz0 + 0.25 * td, tz0 + 0.95 * td]);
+}
+function frustum(mat, parent) { const g = new THREE.BoxGeometry(1, 1, 1); g.userData.orig = g.attributes.position.array.slice(); return mesh(g, mat, parent); }
+function setFrustum(o, yT, t, yB, b) {   // t, b = [x0, x1, z0, z1] world rects at heights yT (top) and yB (bottom)
+  const p = o.geometry.attributes.position, O = o.geometry.userData.orig;
+  for (let i = 0; i < p.count; i++) { const top = O[i * 3 + 1] > 0, r = top ? t : b, sx = O[i * 3] > 0, sz = O[i * 3 + 2] > 0;
+    p.setXYZ(i, sx ? r[1] : r[0], top ? yT : yB, sz ? r[3] : r[2]); }
+  p.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere(); o.visible = true;
+}
+
+function buildLitho(S, A) {
+  const g = A.lit = new THREE.Group(); S.add(g);
+  const metal = MAT(0x8d949e, {rough: 0.35, metal: 0.85}), dark = MAT(0x2a2d33, {rough: 0.5, metal: 0.4});
+  // spin coater
+  A.chuck = mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 40), dark, g);
+  A.cupM = MAT(0x3a3f47, {rough: 0.3, metal: 0.2, transparent: true, opacity: 0.55, side: THREE.DoubleSide});
+  A.cup = mesh(lathe([[1.6, 0], [1.75, 0.05], [1.8, 0.55], [1.55, 0.7], [1.5, 0.66], [1.68, 0.52], [1.62, 0.08], [0.6, 0.05]]), A.cupM, g);
+  A.nozzle = mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 16), metal, g);
+  A.resM = MAT(0xe9b23a, {rough: 0.3, metal: 0.05, emissive: 0x9a6bff, ei: 0});
+  A.resDisc = mesh(new THREE.CylinderGeometry(1, 1, 0.014, 96), A.resM, g);
+  A.drop = mesh(new THREE.SphereGeometry(0.12, 20, 14), MAT(0xf0bb40, {rough: 0.2}), g);
+  const r = rng(404); A.fling = Array.from({length: 26}, () => { const o = mesh(new THREE.SphereGeometry(0.03, 10, 8), MAT(0xf0bb40, {rough: 0.2}), g); o.userData = {a: r() * TAU, ph: r()}; return o; });
+  // scanner: stage, projection lens (cut away), reticle, illuminator, laser
+  A.stage = mesh(new THREE.BoxGeometry(3.6, 0.35, 3.0), MAT(0x30343b, {rough: 0.4, metal: 0.5}), g);
+  A.stageTop = mesh(new THREE.BoxGeometry(3.0, 0.04, 2.6), MAT(0x4a5059, {rough: 0.25, metal: 0.7}), g);
+  A.optics = new THREE.Group(); g.add(A.optics);
+  const glassM = MAT(0xcfe3ff, {rough: 0.05, metal: 0.1, transparent: true, opacity: 0.11}); A.glassM = glassM;
+  const barrelM = MAT(0x7a828d, {rough: 0.35, metal: 0.8, side: THREE.DoubleSide}); A.barrelM = barrelM;
+  mesh(new THREE.CylinderGeometry(1.15, 1.15, 3.6, 48, 1, true, Math.PI * 0.5, Math.PI), barrelM, A.optics, V(0, 2.75, 0));     // back half only
+  for (const y of [0.95, 4.55]) { const o = mesh(new THREE.TorusGeometry(1.15, y < 1 ? 0.035 : 0.07, 10, 48), metal, A.optics, V(0, y, 0)); o.rotation.x = Math.PI / 2; }
+  [[1.05, 1.2, 0.95], [1.6, 0.9, 0.8], [2.25, 0.75, 0.6], [3.0, 1.0, 0.85], [3.75, 1.05, 1.0]].forEach(([y, rr, th]) => {
+    const o = mesh(new THREE.SphereGeometry(1, 40, 14), glassM, A.optics, V(0, y, 0)); o.scale.set(rr * 0.98, 0.13 * th, rr * 0.98); });
+  A.retG = new THREE.Group(); A.optics.add(A.retG);
+  A.retPlate = mesh(new THREE.BoxGeometry(RX + 0.5, 0.07, RZ + 0.45), MAT(0xdde8f5, {rough: 0.05, transparent: true, opacity: 0.3}), A.retG, V(0, Y_RET, 0));
+  A.chrome = mesh(new THREE.BoxGeometry(RX, 0.012, RZ), MAT(0x1d2026, {rough: 0.25, metal: 0.8}), A.retG, V(0, Y_RET + 0.041, 0));
+  A.winM = WIN.map(() => MAT(0xd8e6f6, {rough: 0.1, emissive: 0xb48cff, ei: 0}));
+  A.wins = WIN.map(([x0, x1, z0, z1], i) => mesh(new THREE.BoxGeometry(x1 - x0, 0.006, z1 - z0), A.winM[i], A.retG, V((x0 + x1) / 2, Y_RET + 0.05, (z0 + z1) / 2)));
+  for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.16, 0.12, RZ + 0.7), metal, A.optics, V(s * (RX / 2 + 0.55), Y_RET, 0));   // reticle stage rails
+  mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.6, 32, 1, true, Math.PI * 0.5, Math.PI), barrelM, A.optics, V(0, 6.2, 0));           // illuminator
+  for (const y of [6.0, 6.35]) { const o = mesh(new THREE.SphereGeometry(1, 28, 10), glassM, A.optics, V(0, y, 0)); o.scale.set(0.5, 0.07, 0.5); }
+  A.mirror = mesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), MAT(0xe8eef6, {rough: 0.03, metal: 1}), A.optics, V(0, Y_LAS, 0)); A.mirror.rotation.z = Math.PI / 4;
+  A.laser = mesh(new THREE.BoxGeometry(1.6, 0.7, 0.8), MAT(0x23262c, {rough: 0.45, metal: 0.3}), A.optics, V(3.4, Y_LAS, 0));
+  mesh(new THREE.BoxGeometry(0.06, 0.3, 0.3), MAT(0x9b6bff, {rough: 0.3, emissive: 0x9b6bff, ei: 1.2}), A.optics, V(2.58, Y_LAS, 0));
+  // light
+  A.beamM = GLOW(0xa47bff, 0.55); A.beamIn = mesh(new THREE.BoxGeometry(1, 1, 1), A.beamM, A.optics);
+  A.slitM = GLOW(0xa47bff, 0.4); A.slit = frustum(A.slitM, A.optics);
+  A.coneM = GLOW(0x9b6bff, 0.14); A.cone = frustum(A.coneM, A.optics);
+  A.rayM = GLOW(0xc4a6ff, 0.34); A.rays = WIN.map(() => frustum(A.rayM, A.optics));
+  A.spotM = GLOW(0xd9c6ff, 0.9);
+  // latent image on the wafer: the centre field's windows, then other fields
+  A.latG = new THREE.Group(); g.add(A.latG);
+  A.latM = GLOW(0x9a60ff, 0.8);
+  A.latWin = WIN.map(([x0, x1, z0, z1]) => { const o = mesh(new THREE.PlaneGeometry((x1 - x0) / RED, (z1 - z0) / RED), A.latM, A.latG); o.rotation.x = -Math.PI / 2;
+    o.position.set(-(x0 + x1) / 2 / RED, 0.0, -(z0 + z1) / 2 / RED); o.userData.f = (x0 + x1) / 2; return o; });
+  A.fields = [];
+  const fM = GLOW(0xa070ff, 0.5); A.fieldM = fM;
+  const rows = [];
+  for (let k = -6; k <= 6; k++) { const row = []; for (let i = -5; i <= 5; i++) { const x = i * FX, z = k * FZ;
+    if (Math.hypot(Math.abs(x) + FX / 2, Math.abs(z) + FZ / 2) > 1.33 || (i === 0 && k === 0)) continue; row.push([x, z]); } rows.push(k % 2 ? row.reverse() : row); }
+  rows.flat().forEach(([x, z], n, arr) => { const o = mesh(new THREE.PlaneGeometry(FX * 0.97, FZ * 0.97), fM, A.latG); o.rotation.x = -Math.PI / 2; o.position.set(x, 0, z); o.userData = {x, z, k: n / arr.length}; A.fields.push(o); });
+  // close-up: developer puddle and aerial image
+  A.devM = MAT(0x5fd3c8, {rough: 0.05, transparent: true, opacity: 0.45});
+  A.dev = boxAt(A.block, A.devM, -3, 3, 0, 0.1, -2, 2);
+}
+
+function hideAll(A) { for (const g of [A.gA, A.gB, A.gC, A.gD, A.lump, A.ingot, A.wafer, A.frame, A.dieGroup, A.probe, A.pkg, A.die, A.lit, ...A.polyChunks]) g.visible = false; }
+
+// ---- camera for the inserted sequence
+const KL = [   // main world, offsets from FP
+  [7.4, [3.4, 5.6, 9.2], [0, 0.1, 0], 40], [9.0, [9.4, 7.4, 29.5], [1.4, 4.9, 0], 40], [10.9, [7.6, 7.8, 28.0], [1.4, 5.0, 0], 40],
+  [12.7, [2.8, 7.8, 7.6], [0.2, 5.0, 0], 40], [14.7, [11.6, 3.8, 4.6], [0, 3.0, 0], 40], [16.8, [3.8, 2.0, 5.8], [0, 0.6, 0], 40],
+  [19.0, [-5.0, 3.4, 7.4], [0, 0.3, 0], 40], [21.4, [1.4, 5.8, 6.8], [0, 0, 0], 40],
+];
+function camLitho(u, cam) {
+  const W2 = (p) => [FP.x + p[0], FP.y + p[1], FP.z + p[2]];
+  let P, world = 'main';
+  if (u < 1.0) {   // block: from the 3/4 view to straight down
+    world = 'block'; const A0 = samplePath(KB, IN0); pullBack(A0, 1.9, 35); const k = sm(u / 1.0);
+    const top = [0, 18.8, 0.001];
+    P = {pos: A0.pos.map((v, i) => L(v, top[i], k)), tgt: A0.tgt.map(v => L(v, 0, k)), fov: 35};
+    const ub = 1 - ss(u, 0.2, 0.95); cam.up.set(0, ub, -(1 - ub)).normalize();
+  } else if (u < 2.2) {   // wafer face-on, zooming out
+    const k = sm(lin(u, 1.0, 2.2)), d = 0.784 * Math.pow(8.3 / 0.784, k), tg = ZOOM_Q.clone().lerp(WAFER_C, sm(lin(u, 1.2, 2.1)));
+    P = {pos: [tg.x, tg.y, tg.z + d], tgt: [tg.x, tg.y, tg.z], fov: 35}; cam.up.set(0, 1, 0);
+  } else if (u < 7.4) {
+    const k = sm(lin(u, 2.2, 3.6)), a = (u - 3.6) * 0.12;
+    const p1 = W2([3.4, 5.6, 9.2]), t1 = W2([0, 0.1, 0]);
+    const p0 = [WAFER_C.x, WAFER_C.y, WAFER_C.z + 8.3], t0 = [WAFER_C.x, WAFER_C.y, WAFER_C.z];
+    const rot = (p) => { const dx = p[0] - FP.x, dz = p[2] - FP.z, c = Math.cos(a * 0.6), s = Math.sin(a * 0.6); return [FP.x + dx * c + dz * s, p[1], FP.z - dx * s + dz * c]; };
+    const p1r = u > 3.6 ? rot(p1) : p1;
+    P = {pos: p0.map((v, i) => L(v, p1r[i], k)), tgt: t0.map((v, i) => L(v, t1[i], k)), fov: L(35, 40, k)}; cam.up.set(0, 1, 0);
+  } else if (u < 21.6) {
+    const keys = KL.map(([t, p, q, f]) => [t, W2(p), W2(q), f]);
+    if (u < 9.0) { // start key = where the spin-coat orbit ended
+      const a = (7.4 - 3.6) * 0.12 * 0.6, c = Math.cos(a), s = Math.sin(a); keys[0][1] = [FP.x + 3.4 * c + 9.2 * s, FP.y + 5.6, FP.z - 3.4 * s + 9.2 * c];
+    }
+    P = samplePath(keys, u); cam.up.set(0, 1, 0);
+  } else if (u < 23.4) {   // dive straight down onto the centre field
+    const k = sm(lin(u, 21.6, 23.4)), d = 7.0 * Math.pow(0.784 / 7.0, sm(lin(u, 22.0, 23.4)));
+    const from = [FP.x + 1.4, FP.y + 5.8, FP.z + 6.8], to = [FP.x, FP.y + d, FP.z + 0.001];
+    const kk = sm(lin(u, 21.6, 22.6));
+    P = {pos: from.map((v, i) => L(v, to[i], kk)), tgt: [FP.x, FP.y, FP.z], fov: 40 - 5 * k};
+    if (u > 22.6) P.pos = to;
+    const ub = 1 - ss(u, 21.8, 22.7); cam.up.set(0, ub, -(1 - ub)).normalize();
+  } else {   // block: top-down → 3/4, ending where the etch section's camera starts
+    world = 'block'; const k = sm(lin(u, 23.45, 24.9));
+    const E = samplePath(KB, RES); pullBack(E, 1.9, 35);
+    const top = [0, 18.8, 0.001];
+    P = {pos: top.map((v, i) => L(v, E.pos[i], k)), tgt: [0, 0, 0].map((v, i) => L(v, E.tgt[i], k)), fov: 35};
+    if (u < 23.45) P.pos = top;
+    const ub = ss(u, 23.5, 24.8); cam.up.set(0, ub, -(1 - ub)).normalize();
+  }
+  cam.fov = P.fov; cam.setViewOffset(1080, 1920, 0, 170, 1080, 1920); cam.position.set(...P.pos); cam.lookAt(V(...P.tgt)); cam.updateProjectionMatrix();
+  return world;
+}
+
+// ---- state for the inserted sequence
+function applyLitho(u, A, ctx) {
+  const labels = [], L3 = (text, p, o = {}) => labels.push({text, p, ...o});
+  const nop = () => {};
+  hideAll(A);
+  const win = (a, b, d = 0.3) => ss(u, a, a + d) * (1 - ss(u, b - d, b));
+  if (u < 1.0) { blockApply(IN0 - 0.01, A, nop); A.dev.visible = false; return labels; }
+  if (u >= 23.4) {
+    blockApply(RES - 0.05, A, nop);
+    const OX = 0.34, RS = 0.26, exp = ss(u, 25.0, 26.6), dev = ss(u, 27.6, 28.8);
+    A.cells.forEach((c, i) => { const top = c.win ? RS * (1 - dev) : RS; setBox(A.res[i], c.x0, c.x1, OX, OX + top + 1e-4, c.z0, c.z1); A.res[i].visible = top > 1e-3; });
+    A.resExpM.emissiveIntensity = 1.1 * exp * (1 - dev);
+    const beam = ss(u, 24.6, 25.1) * (1 - ss(u, 26.8, 27.3)), fl = 0.88 + 0.12 * Math.sin(u * 47);
+    A.uv.forEach(o => { const b = o.userData.b; o.visible = beam > 0.01; setBox(o, b[0], b[1], OX + RS, 4.5, b[4], b[5]); });
+    fade(A.uvM, 0.5 * beam * fl);
+    A.uvTop.visible = false; A.maskG.visible = false;
+    const pd = ss(u, 27.1, 27.6) * (1 - ss(u, 28.7, 29.3));
+    A.dev.visible = pd > 0.01; setBox(A.dev, -3, 3, OX, OX + RS + 0.12, -2, 2); fade(A.devM, pd);
+    L3('Patterned light reaches the resist', V(-1.35, OX + RS + 2.2, 0.8), {dx: -40, dy: -200, a: win(24.8, 27.0)});
+    L3('Exposed resist turns soluble', V(1.35, OX + RS, 1.6), {dx: 120, dy: 190, a: win(25.8, 27.4)});
+    L3('Developer', V(2.4, OX + RS + 0.12, 1.9), {dx: 110, dy: 150, a: win(27.3, 28.9)});
+    L3('Resist pattern = the reticle pattern, ¼ size', V(-1.35, OX, 1.4), {dx: -30, dy: 210, a: win(28.9, 30.2)});
+    return labels;
+  }
+  A.dev.visible = false;
+  // ---- main world
+  const lit = A.lit; lit.visible = true; A.wafer.visible = true;
+  const flat = ss(u, 2.2, 3.4), spin = ss(u, 3.4, 4.2) * (1 - ss(u, 7.0, 7.6));
+  const spinA = (u - 3.4) * 9 * spin;   // radians, looks fast without strobing too much
+  // wafer pose
+  const wPos = WAFER_C.clone().lerp(V(FP.x, FP.y - 0.025 + 0.0, FP.z), flat);
+  // stage motion (scan and step), relative offsets on the wafer plane
+  const rOff = L(-(RX / 2 + SLIT / 2), RX / 2 + SLIT / 2, sm(lin(u, 11.2, 19.0)));    // reticle offset along x
+  let wx = 0, wz = 0;
+  if (u > 9.0 && u < 19.4) wx = -rOff / RED * ss(u, 9.0, 11.2) * (1 - ss(u, 19.0, 19.4));
+  const stepK = lin(u, 19.4, 21.2); let curField = null;
+  if (u >= 19.4 && u < 21.6) { const n = A.fields.length, idx = Math.min(n - 1, Math.floor(stepK * n)); curField = A.fields[idx].userData;
+    const back = ss(u, 21.2, 21.6); wx = -curField.x * (1 - back); wz = -curField.z * (1 - back); }
+  wPos.x += wx; wPos.z += wz;
+  A.wafer.position.copy(wPos);
+  A.wafer.rotation.set(-Math.PI / 2 * flat, spinA, 0, 'YXZ');
+  const tint = new THREE.Color(0x4d68c9);
+  A.waferM.color.setHex(COL.wafer1).lerp(tint, 0.75); A.waferM.roughness = 0.08; A.waferM.metalness = 0.6; fade(A.waferM, 1);
+  if (u < 2.2) { A.frame.visible = true; A.frame.position.copy(ZOOM_Q).add(V(0, 0, 0.012)); A.frame.rotation.set(0, 0, 0); fade(A.frameM, 1 - ss(u, 1.5, 2.1)); }
+  // spin coater
+  const coat = ss(u, 2.8, 3.3) * (1 - ss(u, 7.4, 8.2));
+  A.chuck.visible = flat > 0.2; A.chuck.position.set(FP.x + wx, FP.y - 0.2 - (1 - flat) * 0.4, FP.z + wz); A.chuck.rotation.y = spinA;
+  A.cup.visible = coat > 0.01; A.cup.position.set(FP.x, FP.y - 0.45 - 1.2 * (1 - coat), FP.z); fade(A.cupM, coat);
+  const nz = ss(u, 3.2, 3.8) * (1 - ss(u, 4.9, 5.5)); A.nozzle.visible = nz > 0.01; A.nozzle.position.set(FP.x, FP.y + 0.9 + 1.2 + 2.6 * (1 - nz), FP.z);
+  const dropK = lin(u, 3.9, 4.4); A.drop.visible = u > 3.9 && u < 4.6; A.drop.position.set(FP.x, FP.y + 0.9 - 0.85 * dropK * dropK, FP.z); A.drop.scale.set(1, 1 + 0.4 * dropK, 1);
+  const rr = L(0.15, 1.35, ss(u, 4.35, 6.2));
+  A.resDisc.visible = u > 4.35; A.resDisc.scale.set(rr, 1, rr); A.resDisc.position.set(wPos.x, FP.y + 0.003, wPos.z);
+  A.resM.emissiveIntensity = 0;
+  A.fling.forEach(o => { const d = o.userData, ph = (u * 1.6 + d.ph) % 1, on = u > 4.8 && u < 7.0; o.visible = on && rr > 1.2;
+    const rad = 1.35 + ph * 0.5, a = d.a + spinA * 0.2; o.position.set(FP.x + Math.cos(a) * rad, FP.y + 0.04 + ph * 0.25 - ph * ph * 0.5, FP.z + Math.sin(a) * rad); });
+  L3('Resist drop', V(FP.x, FP.y + 0.9, FP.z), {dx: 180, dy: -150, a: win(3.8, 5.0)});
+  L3('Spinning fast spreads a thin, even film', V(FP.x + 1.0, FP.y + 0.02, FP.z + 0.8), {dx: 60, dy: 190, a: win(5.2, 7.4)});
+  // scanner
+  const sc = ss(u, 7.4, 8.8) * (1 - ss(u, 21.4, 22.3));
+  A.stage.visible = A.stageTop.visible = ss(u, 7.0, 7.8) > 0.01;
+  A.stage.position.set(FP.x + wx, FP.y - 0.42 - (1 - ss(u, 7.0, 7.8)) * 3, FP.z + wz); A.stageTop.position.set(A.stage.position.x, A.stage.position.y + 0.19, A.stage.position.z);
+  A.optics.visible = sc > 0.01; A.optics.position.set(FP.x, FP.y + 7 * (1 - ss(u, 7.4, 8.8)) + 8 * ss(u, 21.4, 22.3), FP.z);
+  fade(A.glassM, sc); fade(A.barrelM, sc);
+  A.retG.position.x = rOff;
+  const light = ss(u, 9.0, 9.6) * (1 - ss(u, 19.0, 19.3)), fl = 0.9 + 0.1 * Math.sin(u * 53);
+  const oy = A.optics.position.y - FP.y;   // optics y offset
+  // laser → mirror → illuminator → slit
+  A.beamIn.visible = light > 0.01; A.beamIn.scale.set(lin(u, 9.0, 9.6) * 2.55 + 1e-3, 0.18, 0.18); A.beamIn.position.set(2.58 - A.beamIn.scale.x / 2, Y_LAS, 0); fade(A.beamM, light * fl);
+  const down = ss(u, 9.5, 10.3);
+  if (down > 0.01 && light > 0.01) setFrustum(A.slit, Y_LAS, [-0.09, 0.09, -0.09, 0.09], L(Y_LAS, Y_RET + 0.06, down), [-SLIT / 2, SLIT / 2, -RZ / 2, RZ / 2]); else A.slit.visible = false;
+  fade(A.slitM, light * fl * 0.9);
+  // through the reticle: only the clear windows inside the slit pass light; the lens inverts and shrinks the image 4×
+  const below = ss(u, 10.2, 11.2) * light, yB = 0.004 - oy;   // wafer surface in optics-local y
+  let any = false;
+  WIN.forEach(([x0, x1, z0, z1], i) => {
+    const a0 = Math.max(x0 + rOff, -SLIT / 2), a1 = Math.min(x1 + rOff, SLIT / 2), on = a1 > a0 && below > 0.01;
+    A.winM[i].emissiveIntensity = on ? 1.4 * light : 0;
+    if (!on) { A.rays[i].visible = false; return; } any = true;
+    const yE = L(Y_RET, yB, below);
+    const bot = [-a1 / RED, -a0 / RED, -z1 / RED, -z0 / RED];
+    const k = below; const tb = [L(a0, bot[0], 0), L(a1, bot[1], 0), z0, z1];
+    // grow downward: interpolate bottom rect along the ray
+    const s = (Y_RET - yE) / (Y_RET - yB); const mid = [L(a0, -a0 / RED, s), L(a1, -a1 / RED, s), L(z0, -z0 / RED, s), L(z1, -z1 / RED, s)];
+    setFrustum(A.rays[i], Y_RET - 0.01, [a0, a1, z0, z1], yE, [Math.min(mid[0], mid[1]), Math.max(mid[0], mid[1]), Math.min(mid[2], mid[3]), Math.max(mid[2], mid[3])]);
+  });
+  fade(A.rayM, fl * 0.9);
+  if (below > 0.01) setFrustum(A.cone, Y_RET - 0.02, [-SLIT / 2, SLIT / 2, -RZ / 2, RZ / 2], L(Y_RET, yB, below), [-SLIT / 2 / RED, SLIT / 2 / RED, -RZ / 2 / RED, RZ / 2 / RED]); else A.cone.visible = false;
+  fade(A.coneM, light);
+  // latent image
+  A.latG.visible = u > 10.5; A.latG.position.set(wPos.x, FP.y + 0.012, wPos.z);
+  A.latWin.forEach(o => { const f = o.userData.f; o.visible = (rOff + f) > -SLIT / 2 && u > 11.0; });
+  fade(A.latM, 1 - 0.3 * ss(u, 19.4, 20.0));
+  A.fields.forEach(o => { o.visible = u >= 19.4 && stepK >= o.userData.k; });
+  fade(A.fieldM, 0.5);
+  if (curField && u < 21.2) {   // flash for each stepped field
+    setFrustum(A.cone, Y_RET - 0.02, [-RX / 2, RX / 2, -RZ / 2, RZ / 2], yB, [-FX / 2, FX / 2, -FZ / 2, FZ / 2]); fade(A.coneM, 0.9 + 0.6 * Math.sin(u * 140));
+  }
+  // dive frame
+  if (u > 22.4) { A.frame.visible = true; A.frame.position.set(FP.x, FP.y + 0.02, FP.z); A.frame.rotation.set(-Math.PI / 2, 0, 0); fade(A.frameM, ss(u, 22.4, 22.9)); }
+  // labels
+  const OP = (x, y, z) => V(FP.x + x, A.optics.position.y + y, FP.z + z);
+  L3('ArF laser · deep UV, 193 nm', OP(3.4, Y_LAS + 0.35, 0), {dx: 60, dy: -90, a: win(9.2, 11.6)});
+  L3('Illuminator: even light in a narrow slit', OP(0.5, 6.2, 0), {dx: -200, dy: 70, a: win(9.9, 12.0)});
+  L3('Reticle: the pattern at 4× size', OP(RX / 2 + rOff, Y_RET, RZ / 2), {dx: 170, dy: 120, a: win(10.6, 12.6)});
+  L3('Projection lens: image shrunk 4×', OP(1.1, 2.4, 0.3), {dx: 150, dy: 60, a: win(12.0, 15.2)});
+  L3('Patterned light lands on the resist', V(FP.x, FP.y + 0.02, FP.z), {dx: -180, dy: 200, a: win(14.6, 17.0)});
+  L3('Reticle slides through the slit…', OP(-RX / 2 + rOff, Y_RET, RZ / 2), {dx: -150, dy: 150, a: win(12.2, 14.2)});
+  L3('…while the wafer moves ¼ as far, the other way', V(FP.x + wx, FP.y, FP.z + 1.3), {dx: 120, dy: 200, a: win(16.6, 19.0)});
+  L3('EUV, 13.5 nm: mirrors instead of lenses', V(wPos.x - 0.8, FP.y, wPos.z + 0.6), {dx: 60, dy: 230, a: win(19.6, 21.4)});
+  return labels;
+}
+
+// ---- public API in video time
+export function camera(tau, cam) { return tau < IN0 ? cameraS(tau, cam) : tau < IN0 + D ? camLitho(tau - IN0, cam) : cameraS(tau - SHIFT, cam); }
+export function apply(tau, A, ctx) {
+  if (tau >= IN0 && tau < IN0 + D) return applyLitho(tau - IN0, A, ctx);
+  A.dev.visible = false; A.frame.rotation.set(0, 0, 0);
+  return applyS(tau < IN0 ? tau : tau - SHIFT, A, ctx);
+}
+export const END_T_V = vt(END_T), DURATION = vt(END_T) + 4.0;
+export const CUTS = [CUT_IN, IN0 + 1.0, IN0 + 23.4, vt(CUT_OUT)];
+const S6 = {n: 6, name: 'Photolithography', t: IN0 + 0.2, out: 'A resist pattern on the oxide', outAt: IN0 + 28.6,
+  facts: [['A light-sensitive resist is spun on', IN0 + 3.6], ['A scanner projects the reticle pattern', IN0 + 9.2], ['The lens shrinks the image 4× as it lands', IN0 + 12.4],
+    ['Field after field, across the whole wafer', IN0 + 19.2], ['Exposed resist dissolves in developer', IN0 + 25.2]]};
+export const STEPS = STEPS_S.map(s => s.n === 6 ? {...S6, inp: s.inp} : {...s, t: vt(s.t), facts: s.facts.map(([a, b]) => [a, vt(b)])});
+STEPS.forEach((s, i) => { s.end = i < STEPS.length - 1 ? STEPS[i + 1].t : END_T_V; });

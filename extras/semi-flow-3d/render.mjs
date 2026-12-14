@@ -30,7 +30,7 @@ function makeFrame() {
     worlds.main.updateMatrixWorld(true); worlds.block.updateMatrixWorld(true);
     const img = c.getImageData(0, 0, WD, HT); R.composite(img.data, R.render(which === 'main' ? worlds.main : worlds.block, cam)); c.putImageData(img, 0, 0);
     // soft vignette + flash on the matched cuts
-    const fl = Math.max(0, 1 - Math.abs(t - W.CUT_IN) / 0.18) + Math.max(0, 1 - Math.abs(t - W.CUT_OUT) / 0.18);
+    const fl = W.CUTS.reduce((a, c) => a + Math.max(0, 1 - Math.abs(t - c) / 0.18), 0);
     if (fl > 0) { c.fillStyle = `rgba(255,214,160,${0.35 * fl})`; c.fillRect(0, 0, WD, HT); }
     drawOverlay(c, t, list, R.project, cam);
     return {cv, c};

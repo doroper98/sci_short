@@ -14,3 +14,12 @@ Facts reuse the sourced list in `extras/semi-overview-en/README.md` (arc furnace
 
 ## Same rule for the series (eps 101–108)
 Each episode opens on the previous episode's output (ep 2 starts from ep 1's polished wafer, ep 3 from ep 2's oxidised wafer, …) and ends by showing what it hands to the next one. The IN → OUT line is the shared visual, so the episodes read as one chain even when they are posted days apart.
+
+## Lithography in detail (semi-process-flow-litho-en.mp4, ~111 s)
+Step 6 is expanded into a 30 s sequence (video 35.8–65.8 s), then the video resumes at etching:
+resist spin-coat → scanner light path (ArF 193 nm laser → illuminator slit → reticle at 4× size → projection lens,
+image shrunk 4× and inverted) → reticle and wafer scan in opposite directions (wafer at ¼ the reticle's travel) →
+step to the next fields across the wafer (EUV note: 13.5 nm, mirrors instead of lenses) → close-up: patterned light
+exposes the resist → developer dissolves the exposed (positive) resist. Field to scale: 26 × 33 mm on a 300 mm wafer.
+`world.mjs` keeps the old story time internally and exports video-time `camera`, `apply`, `STEPS`, `DURATION`, `CUTS`.
+Render: `node extras/semi-flow-3d/render.mjs --video --procs 4 --name semi-process-flow-litho-en.mp4`.
