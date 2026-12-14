@@ -293,7 +293,7 @@ function essence(stage, t, p, ctx) {
     const da = fa(t, pl.e9Dope);
     withAlpha(c, da, () => circle(c, x0 + ix * st, y0 + iy * st, 7, PAL.warm));
     K.tracer(c, x0 + ix * st, y0 + iy * st, 22, da);
-    K.bigNumber(stage, '수백만 개에 1개', 540, 1150, {size: 64, color: PAL.warmHi, sub: '전기 성질을 맞추려 넣는 불순물', alpha: fa(t, pl.e9Many)});
+    K.bigNumber(stage, '수백만 개에 1개', 540, 1110, {size: 64, color: PAL.warmHi, sub: '전기 성질을 맞추려 넣는 불순물', alpha: fa(t, pl.e9Many)});
     K.note(stage, `점 ${K.fmt(cols * rows)}개 — 실제 비율은 이런 화면 수백 장에 1개`, 540, NOTE_Y, {alpha: fa(t, pl.e9Many)});
     K.tagBox(stage, '원래 섞인 불순물은 이보다 훨씬 적게', 540, 520, {size: 28, color: PAL.warm, alpha: fa(t, pl.e9Less)});
   });
@@ -571,14 +571,14 @@ const S20 = dieCells(100, 10).length, S30 = dieCells(150, 10).length;   // 반�
 function scaleScene(stage, t, p, ctx) {
   const pl = P(ctx), c = stage.ctx, pxmm = 1.45;
   K.headList(stage, t, [[pl.a24 - 0.2, '크기', '클수록 한 장에서 칩이 많다']]);
-  const aS = fa(t, pl.a24Small), aB = fa(t, pl.a24Big);
+  const aS = fa(t, pl.a24 + 0.2), aB = fa(t, pl.a24Chip);
   wafer(stage, 270, 850, 100 * pxmm, {die: 10 * pxmm, alpha: aS, gleam: 0.4});
   wafer(stage, 690, 850, 150 * pxmm, {die: 10 * pxmm, alpha: aB, gleam: 0.4});
   K.uText(stage, '20 cm', 270, 590, {size: 34, weight: 700, color: PAL.ink, align: 'center', alpha: aS, ...K.so});
   K.uText(stage, '30 cm', 690, 590, {size: 34, weight: 700, color: PAL.ink, align: 'center', alpha: aB, ...K.so});
-  K.bigNumber(stage, `칩 ${S20}개`, 270, 1110, {size: 52, alpha: aS * fa(t, pl.a24Chip), color: PAL.coolHi});
-  K.bigNumber(stage, `칩 ${S30}개`, 690, 1110, {size: 52, alpha: aB});
-  K.note(stage, '10 mm 칩 기준 · 그림의 칸을 센 값 · 가장자리에 걸린 칩은 뺌', 540, NOTE_Y, {alpha: aB});
+  K.bigNumber(stage, `칩 ${S20}개`, 270, 1110, {size: 52, alpha: fa(t, pl.a24Small), color: PAL.coolHi});
+  K.bigNumber(stage, `칩 ${S30}개`, 690, 1110, {size: 52, alpha: fa(t, pl.a24Big)});
+  K.note(stage, '10 mm 칩 기준 · 그림의 칸을 센 값 · 가장자리에 걸린 칩은 뺌', 540, NOTE_Y, {alpha: fa(t, pl.a24Big)});
 }
 
 // ---------------------------------------------------------------------------------------------------
