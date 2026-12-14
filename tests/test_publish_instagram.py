@@ -739,3 +739,56 @@ class WhoamiTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@mock.patch.object(ig, "probe_reel", lambda p: dict(PROBE_OK))
+class RemakeTest(unittest.TestCase):
+    """2026-12-14 사용자: 옛 편을 최신 규격으로 다시 만들어 인스타에만 하루 한 편("응 둘다야") — ig_remakes/."""
+
+    def _rec(self, ep: Path, posted_at: str) -> None:
+        ig.write_record(ep, ig.IgRecord(media_id="m", permalink=None, posted_at=posted_at, ig_user_id="1", username="u",
+                                        video_file="v", video_bytes=1, video_md5="m", caption_chars=1, hashtags=[]))
+
+    def _setup(self, root: Path) -> tuple[Path, Path]:
+        finals, remakes = root / "finals", root / "ig_remakes"
+        finals.mkdir(); remakes.mkdir()
+        return finals, remakes
+
+    def test_order_window_and_morning_first(self) -> None:
+        import datetime as dt
+        with tempfile.TemporaryDirectory() as d:
+            finals, remakes = self._setup(Path(d))
+            morning_kst = dt.datetime(2026, 12, 15, 7, 5, tzinfo=dt.timezone(dt.timedelta(hours=9)))
+            now = morning_kst.astimezone(dt.timezone.utc)
+            _episode(remakes, name="19-gravity-time-remake", slug="gravity-time-remake")
+            _episode(remakes, name="23-other-remake", slug="other-remake")
+            (remakes / "20-bomb-remake").mkdir()                                        # 영상 아직 없음 — 건너뜀
+            today = _yt(_episode(finals, name="99-piezo", slug="piezo"),
+                        publish_at=(now - dt.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            out = ig.remake_next(_cfg(), remakes, finals, dry_run=True, order=[20, 23, 19], morning={99}, now=now)
+            self.assertEqual(out["results"], [])                                         # 그날 아침 편이 먼저
+            self.assertIn("아침 편", out["note"])
+            self._rec(today, now.isoformat())
+            out = ig.remake_next(_cfg(), remakes, finals, dry_run=True, order=[20, 23, 19], morning={99}, now=now)
+            self.assertEqual([Path(r["dir"]).name for r in out["results"]], ["23-other-remake"])  # 순서 · 영상 있는 편
+            late = now + dt.timedelta(hours=8)                                           # KST 15시
+            out = ig.remake_next(_cfg(), remakes, finals, dry_run=True, order=[23, 19], morning={99}, now=late)
+            self.assertEqual(out["results"], [])
+            out = ig.remake_next(_cfg(), remakes, finals, dry_run=True, order=[23, 19], morning={99}, now=late, any_time=True)
+            self.assertEqual(len(out["results"]), 1)
+
+    def test_one_per_day_and_backlog_skips_remade_numbers(self) -> None:
+        import datetime as dt
+        with tempfile.TemporaryDirectory() as d:
+            finals, remakes = self._setup(Path(d))
+            now = dt.datetime(2026, 12, 16, 0, 10, tzinfo=dt.timezone.utc)               # KST 09:10
+            a = _episode(remakes, name="19-gravity-time-remake", slug="gravity-time-remake")
+            _episode(remakes, name="23-other-remake", slug="other-remake")
+            self._rec(a, (now - dt.timedelta(hours=10)).isoformat())                      # 어제가 아니라 10시간 전
+            out = ig.remake_next(_cfg(), remakes, finals, dry_run=False, order=[19, 23], morning=set(), now=now, env=ENV)
+            self.assertEqual(out["results"], [])
+            self.assertIn("20시간", out["note"])
+            _yt(_episode(finals, name="19-gravity-time", slug="gravity-time"))
+            _yt(_episode(finals, name="21-old", slug="old"))
+            self.assertEqual([p.name for p in ig.ig_backlog(finals, set(), now=now)], ["21-old"])
+            self.assertEqual(ig.remake_next(_cfg(), remakes, finals, dry_run=True, order=[], morning=set(), now=now)["results"], [])

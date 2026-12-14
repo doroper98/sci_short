@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """업로드·게시 기록 파일을 git 에 올리고(stage), 올라간 편의 기록이 빠지지 않았는지 확인한다(GitHub Actions 용).
 
-    stage_records.py [upload-report.json] [instagram-report.json] [tiktok-report.json]
+    stage_records.py [upload-report.json] [instagram-report.json] [tiktok-report.json] [instagram-report.json ...]
+
+넷째부터의 보고서는 인스타 보고서로 본다(2026-12-14 옛 편을 다시 만든 판 — ig_remakes/<NN>-<slug>/instagram_post.json).
 
 2026-11-07 사고: 셸에서 `git add -- finals/*/youtube_upload.json finals/*/instagram_post.json` 을 썼는데,
 인스타 기록이 하나도 없어 두 번째 패턴이 그대로 남자 git add 전체가 실패했고(`|| true` 로 묻힘)
@@ -25,12 +27,14 @@ def staged_files() -> set[str]:
 
 
 def main(argv: list[str]) -> int:
-    files = sorted(p.as_posix() for name in RECORDS for p in Path("finals").glob(f"*/{name}") if p.is_file())
+    files = sorted(p.as_posix() for root in ("finals", "ig_remakes") for name in RECORDS
+                   for p in Path(root).glob(f"*/{name}") if p.is_file())
     if files:
         subprocess.run(["git", "add", "--", *files], check=True)
     staged = staged_files()
     missing: list[str] = []
-    for report, name in zip(argv[:3], RECORDS):
+    names = list(RECORDS) + ["instagram_post.json"] * max(0, len(argv) - 3)
+    for report, name in zip(argv, names):
         p = Path(report)
         if not p.is_file():
             continue

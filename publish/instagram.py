@@ -738,12 +738,15 @@ def order_new_first(backlog: list[Path], morning: set[int], *, slot: str, prefer
 
 
 def ig_backlog(finals: Path, morning: set[int] | None = None, *, now: dt.datetime | None = None,
-               lead_hours: float = 0.0) -> list[Path]:
-    """유튜브에 있고(on_youtube) 인스타에는 아직 없는 편, 번호 순. meta.json instagram=false 는 뺀다."""
+               lead_hours: float = 0.0, remade: set[int] | None = None) -> list[Path]:
+    """유튜브에 있고(on_youtube) 인스타에는 아직 없는 편, 번호 순. meta.json instagram=false 는 뺀다.
+    remade(2026-12-14): 인스타용으로 다시 만든 판(ig_remakes/)이 있는 옛 번호도 뺀다 — 그 편은 다시 만든 판이 대신 나간다."""
     morning = morning_numbers() if morning is None else morning
+    remade = remake_numbers(finals.parent / REMAKES_DIRNAME) if remade is None else remade
     out = []
     for d in episode_dirs(finals):
         if read_record(d) is not None or load_meta(d).get("instagram") is False \
+                or parse_dir_name(d)[0] in remade \
                 or not on_youtube(d, morning, now=now, lead_hours=lead_hours):
             continue
         out.append(d.resolve())
@@ -879,6 +882,95 @@ def wait_plan(finals: Path, *, now: dt.datetime | None = None, morning: set[int]
             "public_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "note": note}
 
 
+# ───────────────────── 옛 편을 다시 만든 판(인스타 전용, 2026-12-14) ─────────────────────
+# 사용자(2026-12-14): "옛편을 최신 규격에 맞춰 수정해서 올리는건어때. 목소리라던지 텍스트 위치라던지" → 제작 세션의 제안
+# "유튜브 옛 영상은 그대로 두고, 다시 만든 판은 인스타에만 매일 아침 유튜브 공개 뒤 한 편씩"에 "응 둘다야".
+# 다시 만든 판은 finals/ 가 아니라 ig_remakes/<옛 번호>-<slug>/ 에 둔다(finals 에 넣으면 병합 push 가 유튜브에 올린다).
+# 하루 한 편, 그날 아침 편(유튜브 공개 뒤 인스타)이 먼저, KST 7~13시에만. 순서는 config/ig_remakes.json order(옛 번호).
+# 20시간·7~13시 수치는 제작 세션이 정했다.
+REMAKES_DIRNAME = "ig_remakes"
+DEFAULT_REMAKES = REPO / REMAKES_DIRNAME
+DEFAULT_REMAKE_CONFIG = REPO / "config" / "ig_remakes.json"
+REMAKE_GAP_HOURS = 20
+REMAKE_WINDOW_KST = (7, 13)
+
+
+def remake_order(path: Path = DEFAULT_REMAKE_CONFIG) -> list[int]:
+    """다시 만든 판을 올릴 순서(옛 번호). 파일이 없으면 빈 목록(= 이 길을 쓰지 않음)."""
+    if not path.is_file():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    order = raw.get("order", [])
+    if not all(isinstance(n, int) for n in order):
+        raise UploadError(f"{_rel(path)}: order 는 옛 번호(정수)의 목록입니다(현재 {order!r})")
+    return order
+
+
+def remake_numbers(remakes: Path) -> set[int]:
+    """다시 만든 판 폴더가 있는 옛 번호(영상이 아직 없어도 — 그 번호의 옛 판은 자동으로 고르지 않는다)."""
+    return {n for n in (parse_dir_name(d)[0] for d in episode_dirs(remakes)) if n is not None}
+
+
+def _has_video(d: Path) -> bool:
+    return any(p.is_file() for p in d.glob("*.mp4"))
+
+
+def _posted_within(dirs: list[Path], hours: float, now: dt.datetime) -> bool:
+    for d in dirs:
+        rec = read_record(d)
+        if rec and rec.posted_at:
+            try:
+                t = dt.datetime.fromisoformat(rec.posted_at)
+            except ValueError:
+                continue
+            if (now - t).total_seconds() < hours * 3600:
+                return True
+    return False
+
+
+def remake_next(cfg: IgConfig, remakes: Path = DEFAULT_REMAKES, finals: Path = DEFAULT_FINALS, *, dry_run: bool,
+                order: list[int] | None = None, send: Transport | None = None, env: dict[str, str] | None = None,
+                sleep: Callable[[float], None] = time.sleep, morning: set[int] | None = None,
+                now: dt.datetime | None = None, any_time: bool = False) -> dict[str, Any]:
+    """다시 만든 판 한 편(하루 한 편). 쉬는 경우: 순서가 비었음 · KST 7~13시 밖(any_time 이면 봄) · 그날 아침 편이 아직
+    인스타에 없음(아침 편이 먼저) · 최근 REMAKE_GAP_HOURS 안에 다시 만든 판을 올림 · 영상이 준비된 편이 없음."""
+    empty = {"posted": 0, "skipped": 0, "dry-run": 0, "error": 0}
+    order = remake_order() if order is None else order
+    morning = morning_numbers() if morning is None else morning
+    now = now or _utcnow()
+
+    def rest(note: str) -> dict[str, Any]:
+        return {"ok": True, "counts": empty, "results": [], "lane": "remake", "note": note}
+
+    if not order:
+        return rest("다시 만든 판의 순서(config/ig_remakes.json)가 비어 있습니다")
+    by_num: dict[int, Path] = {}
+    for d in episode_dirs(remakes):
+        n = parse_dir_name(d)[0]
+        if n is not None:
+            by_num.setdefault(n, d.resolve())
+    todo = [by_num[n] for n in order if n in by_num and read_record(by_num[n]) is None
+            and load_meta(by_num[n]).get("instagram") is not False]
+    ready = [d for d in todo if _has_video(d)]
+    waiting = f" · 남은 편 {len([n for n in order if n not in by_num or read_record(by_num[n]) is None])}편(영상 준비 {len(ready)})"
+    if not ready:
+        return rest("올릴 다시 만든 판이 없습니다(영상이 준비된 편 없음)" + waiting)
+    kst_hour = now.astimezone(dt.timezone(dt.timedelta(hours=9))).hour
+    if not any_time and not (REMAKE_WINDOW_KST[0] <= kst_hour < REMAKE_WINDOW_KST[1]):
+        return rest(f"KST {REMAKE_WINDOW_KST[0]}~{REMAKE_WINDOW_KST[1]}시 밖이라 쉽니다" + waiting)
+    pending = [d for d in episode_dirs(finals) if parse_dir_name(d)[0] in morning and read_record(d) is None
+               and load_meta(d).get("instagram") is not False and fresh_on_youtube(d, morning, now=now)
+               and (youtube_public_at(d) or now) <= now]
+    if pending:
+        return rest(f"그날 아침 편({_rel(pending[0])})이 아직 인스타에 없어 기다립니다 — 아침 편이 먼저" + waiting)
+    if not dry_run and _posted_within(episode_dirs(remakes), REMAKE_GAP_HOURS, now):
+        return rest(f"최근 {REMAKE_GAP_HOURS}시간 안에 다시 만든 판을 올려 쉽니다(하루 한 편)" + waiting)
+    res = process_episode(ready[0], cfg, dry_run=dry_run, send=send, env=env, sleep=sleep, morning=set())
+    counts = {k: int(res["status"] == k) for k in empty}
+    return {"ok": counts["error"] == 0, "counts": counts, "results": [res], "lane": "remake",
+            "note": "다시 만든 판 게시" + waiting}
+
+
 def mark_posted(dir_: Path, ref: str, *, note: str = "") -> IgRecord:
     """이미 손으로 올린 편을 기록해 자동 게시가 건너뛰게 한다. ref 는 미디어 ID 또는 게시물 주소."""
     ep = load_episode(dir_, caption=False, thumbnail=False)
@@ -917,6 +1009,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="--next 와 함께: 유튜브 공개 전 여유(시간)를 config max_lead_hours 대신 이 값으로(instagram-morning 은 0)")
     ap.add_argument("--wait-plan", action="store_true",
                     help="instagram-morning 계획만 낸다(post/wait/relay/none, 기다릴 초) — 게시하지 않는다")
+    ap.add_argument("--remakes", action="store_true",
+                    help="옛 편을 다시 만든 판(ig_remakes/) 한 편 — 하루 한 편, 그날 아침 편 뒤, KST 7~13시(2026-12-14)")
+    ap.add_argument("--remakes-dir", type=Path, default=DEFAULT_REMAKES)
+    ap.add_argument("--any-time", action="store_true", help="--remakes 와 함께: KST 7~13시 창을 보지 않는다(수동 실행)")
     ap.add_argument("--env-file", type=Path, help="KEY=VALUE 파일(.env)에서 비밀값을 읽는다")
     ap.add_argument("--report", type=Path, help="결과 JSON 을 이 파일에도 쓴다(GitHub Actions 용)")
     a = ap.parse_args(argv)
@@ -944,6 +1040,9 @@ def main(argv: list[str] | None = None) -> int:
                 if not info["candidates"]:
                     _log("연결된 인스타 비즈니스 계정을 찾지 못했습니다 — 페이지 연결·토큰 권한 확인")
                 out = {"ok": bool(info["candidates"]), **info, "config_ig_user_id": cfg.ig_user_id, "matches_config": None}
+        elif a.remakes:
+            out = remake_next(cfg, a.remakes_dir, a.finals, dry_run=a.dry_run, env=env, any_time=a.any_time)
+            _log(out["note"])
         elif a.wait_plan:
             out = wait_plan(a.finals)
             _log(out["note"])
