@@ -1,12 +1,12 @@
 // 101 반도체 공정 1 웨이퍼 — 장면. 시각은 모두 plan.mjs(같은 시계)에서 온다.
 // 영상미 문법: 같은 원판(웨이퍼)이 처음과 끝을 잇고, 가운데는 원자 배열(격자)과 초크랄스키 장치 단면 하나가 축이다.
-// 순서: 결과(닦인 웨이퍼) → 이름·재료 → 역사 → 본질(씨앗 배열 그대로 굳음 / 순도 / 경계) → 1단계 순수하게(전기로 → 증류 → 지멘스 막대)
+// 순서: 결과(웨이퍼가 거울면으로 닦임) → 이름·재료 → 역사 → 본질(씨앗 배열 그대로 굳음 / 순도 / 경계) → 1단계 순수하게(전기로 → 증류 → 지멘스 막대)
 //       → 2단계 결정 키우기(도가니 · 씨앗 · 목 · 어깨 · 몸통) → 3단계 자르고 닦기(철사 톱 · 갈기 · 홈) → 크기 → 맺음.
 // 빛나는 것(lit): 전기로 아크, 가열기, 녹은 규소, 뜨거운 지멘스 막대, 굳는 면의 빛, 전자(신호), 부싯돌 불똥. 웨이퍼·잉곳 겉면은 무광.
 // 색: 난색 = 열·녹은 규소·불순물·주제어, 한색 = 굳은 결정의 원자·전자, 금속빛 회색 = 웨이퍼·잉곳.
 // 모형 메모: 장치·크기 비율은 그림용(장면마다 화면 쪽지). 원자 격자는 2차원 정사각 배열로 그렸다(실제 규소는 다이아몬드 구조).
 import * as K from './kit.mjs';
-import {plan} from './plan.mjs';
+import {plan, FLINT, ELECTRON} from './plan.mjs';
 import {clamp, lerp, smooth, easeInOut, line, circle, rect, withAlpha, lit, rgba, mix, ring, arrow, poly} from '../../pipeline/render/index.mjs';
 const {PAL} = K;
 
@@ -43,7 +43,7 @@ function wafer(stage, cx, cy, r, o = {}) {
     }
     c.scale(1, sq);
     const g = c.createLinearGradient(-r, -r, r, r);
-    const base = mix(PAL.siDim, PAL.si, mirror);
+    const base = mix(o.rough ? mix(PAL.siDim, '#2A2D33', 0.35) : PAL.siDim, PAL.si, mirror);
     g.addColorStop(0, mix(base, PAL.siHi, 0.25 * mirror)); g.addColorStop(clamp(gl - 0.12), base);
     g.addColorStop(clamp(gl), mix(base, '#F4F7FA', 0.75 * mirror)); g.addColorStop(clamp(gl + 0.12), base); g.addColorStop(1, mix(base, '#2A2E34', 0.5));
     c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = g; c.fill();
@@ -169,15 +169,33 @@ function spinArrows(c, y, rx, a = 1, dir = 1) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// hook — 결과 먼저: 0초에 이미 거울처럼 닦인 웨이퍼가 반사 띠를 흘리며 있다. 왼쪽 아래에 출발점(모래). s01 끝에 머리글로 접힌다.
+// hook — 결과 먼저: 0초의 갈아 낸 웨이퍼가 2초 안에 거울면으로 닦인다(빨리 감기). 왼쪽 아래에 출발점(모래). s01 끝에 머리글로 접힌다.
 // ---------------------------------------------------------------------------------------------------
+// 결과 먼저(2026-11-16 규칙): 0~POLISH 초에 갈아 낸 거친 웨이퍼가 닦는 앞면이 지나가며 거울면이 된다 — 3단계(s22 '거울처럼 닦습니다')의
+// 마지막 고리를 빨리 감기로 먼저 보인다. 웨이퍼는 칩을 만들기 전의 맨 원판(칩 칸 없음), 아래 끝에 홈.
+export const HOOK = {cx: 540, cy: 850, r: 400, polish: 1.8};
 function hook(stage, t, p, ctx) {
-  const pl = P(ctx), c = stage.ctx, q = prog(t, pl.morph[0], pl.morph[1]);
-  wafer(stage, 590, 960, 238, {die: 30, gleam: 0.15 + ((t * 0.22) % 1) * 0.7, mirror: 1});
-  sandPile(c, 175, 1195, 190, 80, 1);
-  K.uText(stage, '모래', 175, 1090, {size: 30, weight: 700, color: PAL.sand, align: 'center', ...K.so});
-  arrow(c, [262, 1135], [345, 1075], PAL.grey, 4, {head: 16});
-  K.tagBox(stage, '불순물: 원자 10억 개에 1개 이하', 590, 1228, {size: 28, alpha: fa(t, pl.h1Num), color: PAL.warm});
+  const pl = P(ctx), c = stage.ctx, q = prog(t, pl.morph[0], pl.morph[1]), {cx, cy, r} = HOOK;
+  const pol = clamp(t / HOOK.polish), gl = 0.2 + ((t * 0.12) % 1) * 0.6;
+  // 닦는 앞면: 왼쪽 위 → 오른쪽 아래로 일정한 빠르기(빨리 감기). 앞면 뒤는 거울면, 앞은 갈아 낸 거친 면.
+  const d = lerp(-r * 1.45, r * 1.45, pol), nx = Math.SQRT1_2, ny = Math.SQRT1_2;
+  wafer(stage, cx, cy, r, {mirror: 0, gleam: gl, rough: true});
+  if (pol > 0) {
+    c.save(); c.beginPath();
+    const L = 2000, ox = cx + nx * d, oy = cy + ny * d;   // 반평면 n·(x−o) < 0
+    c.moveTo(ox - ny * L, oy + nx * L); c.lineTo(ox + ny * L, oy - nx * L); c.lineTo(ox + ny * L - nx * L, oy - nx * L - ny * L); c.lineTo(ox - ny * L - nx * L, oy + nx * L - ny * L); c.closePath(); c.clip();
+    wafer(stage, cx, cy, r, {mirror: 1, gleam: gl});
+    c.restore();
+    if (pol < 1) {   // 앞면 표시(무광 선)
+      c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip();
+      line(c, [[cx + nx * d - ny * r * 1.2, cy + ny * d + nx * r * 1.2], [cx + nx * d + ny * r * 1.2, cy + ny * d - nx * r * 1.2]], rgba(PAL.siHi, 0.9), 5);
+      c.restore();
+    }
+  }
+  sandPile(c, 120, 1205, 180, 74, 1, 200);
+  K.uText(stage, '모래', 120, 1105, {size: 30, weight: 700, color: PAL.sand, align: 'center', alpha: fa(t, 0.5), ...K.so});
+  K.note(stage, '닦기 · 빨리 감기', 880, 1205, {alpha: fa(t, 0.4) * (1 - fa(t, HOOK.polish + 1.0))});
+  K.tagBox(stage, '불순물: 원자 10억 개에 1개 이하', 540, 1185, {size: 28, alpha: fa(t, pl.h1Num), color: PAL.warm});
   K.posterTitle(stage, q, 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
 }
 
@@ -221,8 +239,8 @@ function origin(stage, t, p, ctx) {
     K.bigNumber(stage, 'silex', 540, 860, {size: 84, color: PAL.warmHi, sub: '라틴어 · 부싯돌', alpha: fa(t, pl.o5Silex)});
     const fx = 540, fy = 1080, fA = fa(t, pl.o5Flint);
     withAlpha(c, fA, () => poly(c, [[fx - 120, fy + 40], [fx - 80, fy - 50], [fx + 10, fy - 70], [fx + 110, fy - 20], [fx + 120, fy + 50], [fx - 20, fy + 70]], '#3B3A40', rgba('#77767E', 0.9), 2));
-    const sp = (t - pl.o5Flint) * 2 % 1;
-    if (fA > 0.5 && sp < 0.4) lit(stage, cc => { for (let i = 0; i < 7; i++) { const an = -0.6 - rnd(i) * 1.6, d = 40 + sp * 160; cc.fillStyle = rgba(PAL.meltHi, 1 - sp * 2.2); cc.beginPath(); cc.arc(fx + 110 + Math.cos(an) * d, fy - 30 + Math.sin(an) * d, 4, 0, TAU); cc.fill(); } }, {gain: 0.8});
+    const hit = pl.flintHits.filter(h => h <= t).pop(), sp = hit == null ? 1 : (t - hit) / FLINT.period;   // 친 순간부터 0.2초 불똥(plan 의 같은 시각)
+    if (sp < 0.4) lit(stage, cc => { for (let i = 0; i < 7; i++) { const an = -0.6 - rnd(i) * 1.6, d = 40 + sp * 160; cc.fillStyle = rgba(PAL.meltHi, 1 - sp * 2.2); cc.beginPath(); cc.arc(fx + 110 + Math.cos(an) * d, fy - 30 + Math.sin(an) * d, 4, 0, TAU); cc.fill(); } }, {gain: 0.8});
   });
 }
 
@@ -235,7 +253,7 @@ function history(stage, t, p, ctx) {
   const px = 540, py = 860, up = prog(t, pl.y6Pull, pl.y6Pull + 2.2), thick = prog(t, pl.y7Grow - 0.6, pl.y7Grow + 0.6);
   rect(c, px - 170, py, 340, 140, 18, rgba('#101013', 1), rgba(PAL.quartz, 0.8), 3);
   lit(stage, cc => { const g = cc.createLinearGradient(0, py, 0, py + 140); g.addColorStop(0, rgba(PAL.meltHi, 0.95)); g.addColorStop(1, rgba(PAL.melt, 0.8)); cc.fillStyle = g; cc.fillRect(px - 164, py + 8, 328, 126); }, {gain: 0.45});
-  const len = lerp(20, 230, up), wR = lerp(7, 34, thick), tip = py + 8;
+  const len = lerp(20, 230, up), wR = lerp(16, 40, thick), tip = py + 8;
   line(c, [[px, 470], [px, tip - len - 40]], rgba('#8A8A90', 0.9), 3);
   rect(c, px - 6, tip - len - 40, 12, 40, 2, PAL.si, null);
   const g = c.createLinearGradient(px - wR, 0, px + wR, 0); g.addColorStop(0, PAL.siDim); g.addColorStop(0.35, PAL.siHi); g.addColorStop(1, '#3E434A');
@@ -306,7 +324,7 @@ function essence(stage, t, p, ctx) {
     c.save(); c.beginPath(); c.rect(540, 840, 410, 260); c.clip(); lattice(c, 745, 970, 14, 10, 38, 0.5, PAL.cool, 1, 5); c.restore();
     line(c, [[540, 830], [540, 1110]], PAL.flaw, 4, {dash: [10, 8]});
     K.uText(stage, '배열이 어긋난 경계', 560, 812, {size: 28, weight: 700, color: PAL.flaw, align: 'left', ...K.so});
-    const u = ((t - pl.e10El) / 2.2) % 1, on = t > pl.e10El;
+    const u = ((t - pl.e10El) / ELECTRON.period) % 1, on = t > pl.e10El;
     if (on) lit(stage, cc => {
       cc.fillStyle = PAL.coolHi;
       cc.beginPath(); cc.arc(140 + u * 800, 650, 10, 0, TAU); cc.fill();
@@ -324,7 +342,7 @@ function essence(stage, t, p, ctx) {
 function purify(stage, t, p, ctx) {
   const pl = P(ctx), c = stage.ctx;
   K.headList(stage, t, [[pl.u11 - 0.2, '1단계 · 순수하게', '모래를 전기로에서 규소로'], [pl.u12 - 0.2, '1단계 · 순수하게', '액체로 바꿔 증류한다'], [pl.u13 - 0.2, '1단계 · 순수하게', '뜨거운 막대 위에 규소만 쌓는다'], [pl.u14 - 0.2, '1단계 · 순수하게', '아주 순수하지만 다결정']]);
-  const k = t < pl.u12 - 0.2 ? 0 : t < pl.u13 - 0.2 ? 1 : t < pl.u14 - 0.2 ? 2 : 3;
+  const k = t < pl.u11Pct ? 0 : t < pl.u12Liq ? 1 : t < pl.u13Gas ? 2 : 3;   // 지금 만들어진 것을 켠다
   chain(stage, ['모래', '규소 98%', '액체', '막대'], k, 470);
   // 전기로
   const a1 = 1 - fa(t, pl.u12 - 0.3);
@@ -340,7 +358,7 @@ function purify(stage, t, p, ctx) {
     arrow(c, [730, 1050], [800, 1050], PAL.grey, 4, {head: 16});
     const aP = fa(t, pl.u11Pct);
     withAlpha(c, aP, () => { for (let i = 0; i < 7; i++) poly(c, [[830 + rnd(i) * 90, 1090 - rnd(i + 3) * 60], [860 + rnd(i) * 90, 1060 - rnd(i + 3) * 60], [890 + rnd(i) * 90, 1085 - rnd(i + 3) * 60], [870 + rnd(i) * 90, 1110 - rnd(i + 3) * 60]], PAL.siDim, rgba(PAL.si, 1), 1.5); });
-    K.bigNumber(stage, '98%', 880, 900, {size: 84, sub: '규소 순도', alpha: aP});
+    K.bigNumber(stage, '98%', 850, 900, {size: 84, sub: '규소 순도', alpha: aP});
   });
   // 증류
   const a2 = fa(t, pl.u12 - 0.2) * (1 - fa(t, pl.u13 - 0.3));
@@ -363,14 +381,14 @@ function purify(stage, t, p, ctx) {
   // 지멘스 막대
   const a3 = fa(t, pl.u13 - 0.2) * (1 - fa(t, pl.u14 - 0.3));
   if (a3 > 0.01) withAlpha(c, a3, () => {
-    const dome = 300, cyD = 830;
+    const dome = 280, cyD = 880;
     c.save(); c.strokeStyle = rgba(PAL.quartz, 0.7); c.lineWidth = 3; c.beginPath(); c.moveTo(240, 1150); c.lineTo(240, cyD); c.arc(540, cyD, dome, Math.PI, 0); c.lineTo(840, 1150); c.stroke(); c.restore();
     line(c, [[220, 1150], [860, 1150]], PAL.grey, 4);
     const th = lerp(14, 52, prog(t, pl.u13Gas, pl.u14 + 0.5)), hot = fa(t, pl.u13Hot - 0.2);
-    const rod = cc => { cc.fillStyle = mix(PAL.si, PAL.meltHi, 0.55); for (const x of [450, 630]) cc.fillRect(x - th / 2, 660, th, 490); cc.fillRect(450 - th / 2, 660, 180 + th, th); };
+    const rod = cc => { cc.fillStyle = mix(PAL.si, PAL.meltHi, 0.55); for (const x of [450, 630]) cc.fillRect(x - th / 2, 700, th, 450); cc.fillRect(450 - th / 2, 700, 180 + th, th); };
     rod(c); lit(stage, cc => { cc.save(); cc.globalAlpha *= 0.6 * hot; rod(cc); cc.restore(); }, {gain: 0.5 * hot});
     c.strokeStyle = rgba('#2A2E34', 0.6); c.lineWidth = 1.5;
-    for (let k2 = 1; k2 < 5; k2++) { const w2 = th * k2 / 5; if (w2 > 6) for (const x of [450, 630]) { c.strokeRect(x - w2 / 2, 660 + th / 2, w2, 480); } }
+    for (let k2 = 1; k2 < 5; k2++) { const w2 = th * k2 / 5; if (w2 > 6) for (const x of [450, 630]) { c.strokeRect(x - w2 / 2, 700 + th / 2, w2, 440); } }
     for (let i = 0; i < 10; i++) { const u = ((t - pl.u13) * 0.4 + rnd(i)) % 1, x = 300 + rnd(i * 5) * 480; arrow(c, [x, 1140 - u * 420], [x, 1110 - u * 420], rgba(PAL.cool, 0.7 * (1 - u)), 3, {head: 10}); }
     K.tagBox(stage, '증기', 330, 1080, {size: 26, alpha: fa(t, pl.u13Gas), color: PAL.cool});
     K.bigNumber(stage, '1,100 °C 넘게', 540, 560, {size: 60, alpha: fa(t, pl.u13Hot)});
@@ -380,7 +398,7 @@ function purify(stage, t, p, ctx) {
   // 다결정 단면
   const a4 = fa(t, pl.u14 - 0.2);
   if (a4 > 0.01) withAlpha(c, a4, () => {
-    const cx = 540, cy = 880, R = 250, n = 7, st = 2 * R / n, V = [];
+    const cx = 540, cy = 905, R = 240, n = 7, st = 2 * R / n, V = [];
     for (let i = 0; i <= n; i++) { V.push([]); for (let j = 0; j <= n; j++) { const edge = i === 0 || j === 0 || i === n || j === n; V[i].push([cx - R + i * st + (edge ? 0 : (rnd(i * 17 + j) - 0.5) * st * 0.7), cy - R + j * st + (edge ? 0 : (rnd(i * 23 + j * 3) - 0.5) * st * 0.7)]); } }
     c.save(); c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.clip();
     c.fillStyle = PAL.siDim; c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
@@ -419,7 +437,7 @@ function pull(stage, t, p, ctx) {
   K.bigNumber(stage, '1,400 °C 넘게', 810, 560, {size: 58, sub: '규소가 녹는 온도 약 1,414 °C', alpha: fa(t, pl.c15Hot) * (1 - fa(t, pl.c16 - 0.3))});
   K.tagBox(stage, '씨앗 결정', 380, 600, {size: 26, alpha: fa(t, pl.c16Seed) * (1 - fa(t, pl.c17Lat - 0.2)), color: PAL.cool});
   spinArrows(c, CZ.surf - 140, 70, fa(t, pl.c16Spin), 1);
-  spinArrows(c, CZ.bot + 70, 220, fa(t, pl.c16Spin) * 0.8, -1);
+  spinArrows(c, CZ.bot + 42, 220, fa(t, pl.c16Spin) * 0.8, -1);
   withAlpha(c, fa(t, pl.c16Up), () => arrow(c, [640, 760], [640, 600], PAL.cool, 5, {head: 18}));
   // 굳는 면 확대(씨앗 배열 → 녹은 원자가 따라 줄 섬)
   const aI = fa(t, pl.c17Lat - 0.2);
@@ -438,7 +456,7 @@ function pull(stage, t, p, ctx) {
     K.uText(stage, '원자 배열', ix, iy - R - 22, {size: 26, weight: 700, color: PAL.muted, align: 'center', ...K.so});
   });
   K.tagBox(stage, '아래쪽 끝에서 계속 자란다', 330, 900, {size: 26, alpha: fa(t, pl.c17Grow), color: PAL.cool});
-  K.note(stage, '장치 단면 · 실제로는 아르곤 기체 속에서, 결정과 도가니를 서로 반대로 돌린다', 540, NOTE_Y, {alpha: fa(t, pl.c16Spin), size: 22});
+  K.note(stage, '장치 단면 · 실제로는 아르곤 기체 속, 결정과 도가니를 반대로 돌림', 540, NOTE_Y, {alpha: fa(t, pl.c16Spin)});
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -503,7 +521,7 @@ function neck(stage, t, p, ctx) {
     K.uText(stage, '사람 약 1.7 m', hx, ground + 36, {size: 26, weight: 700, color: PAL.muted, align: 'center', ...K.so});
     arrow(c, [ix + 110, ground], [ix + 110, top], PAL.ink, 3, {head: 12}); arrow(c, [ix + 110, top], [ix + 110, ground], PAL.ink, 3, {head: 12});
     K.uText(stage, '약 2 m', ix + 130, (top + ground) / 2, {size: 34, weight: 700, color: PAL.ink, align: 'left', ...K.so});
-    K.tagBox(stage, '잉곳', ix, top - 100, {size: 30, alpha: fa(t, pl.n20Name), color: PAL.cool});
+    K.tagBox(stage, '잉곳', ix, ground + 40, {size: 30, alpha: fa(t, pl.n20Name), color: PAL.cool});
   });
 }
 
@@ -516,15 +534,25 @@ function slice(stage, t, p, ctx) {
   const a1 = 1 - fa(t, pl.l22 - 0.3);
   if (a1 > 0.01) withAlpha(c, a1, () => {
     const y = 820, h = 230, x0 = 170, x1 = 900, cut = prog(t, pl.l21Wire, pl.l21Cut + 0.3), spread = prog(t, pl.l21Cut + 0.2, pl.l21Cut + 1.4);
-    const n = 15, step = (x1 - x0) / n;
-    for (let i = n - 1; i >= 0; i--) {   // 조각(뒤에서 앞으로)
-      const xs = x0 + i * step + spread * (i - n / 2) * 10;
-      c.fillStyle = mix(PAL.siDim, PAL.si, 0.5); c.fillRect(xs, y - h / 2, step - (spread > 0 ? 3 : 0), h);
-      c.fillStyle = PAL.siHi; c.beginPath(); c.ellipse(xs + step, y, 22, h / 2, 0, 0, TAU); c.fill();
+    const n = 15, step = (x1 - x0) / n, wy = lerp(y - h / 2 - 40, y + h / 2 + 24, cut);
+    const cyl = (xa, xb) => { const g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, PAL.siDim); g.addColorStop(0.3, PAL.siHi); g.addColorStop(1, '#3E434A'); c.fillStyle = g; c.fillRect(xa, y - h / 2, xb - xa, h); };
+    if (spread <= 0) {   // 자르는 중: 한 덩어리 잉곳 + 철사가 지나간 홈(위에서 아래로)
+      cyl(x0, x1);
+      c.fillStyle = mix(PAL.si, PAL.siHi, 0.4); c.beginPath(); c.ellipse(x1, y, 22, h / 2, 0, 0, TAU); c.fill();
+      const kd = clamp(wy - (y - h / 2), 0, h);
+      for (let i = 1; i < n; i++) line(c, [[x0 + i * step, y - h / 2], [x0 + i * step, y - h / 2 + kd]], '#141417', 3);
+      if (cut < 0.999) withAlpha(c, fa(t, pl.l21Wire), () => {   // 철사(화면 안쪽으로 뻗은 선 — 옆에서 보면 점)
+        line(c, [[x0 - 60, wy], [x1 + 60, wy]], rgba('#9A9CA2', 0.5), 2, {dash: [4, 8]});
+        for (let i = 1; i < n; i++) circle(c, x0 + i * step, wy, 5, '#E6E8EC');
+      });
+    } else {             // 다 잘림: 원판이 벌어진다(뒤에서 앞으로)
+      for (let i = n - 1; i >= 0; i--) {
+        const xs = x0 + i * step + spread * (i - n / 2) * 10;
+        cyl(xs, xs + step - 3);
+        c.fillStyle = mix(PAL.si, PAL.siHi, 0.4); c.beginPath(); c.ellipse(xs + step - 3, y, 20, h / 2, 0, 0, TAU); c.fill();
+        c.strokeStyle = rgba('#20242A', 0.7); c.lineWidth = 1.5; c.stroke();
+      }
     }
-    const wy = lerp(y - h / 2 - 90, y + h / 2 + 30, cut);
-    if (cut < 0.999) for (let i = 1; i < n; i++) line(c, [[x0 + i * step, 600], [x0 + i * step, wy]], rgba('#E6E8EC', 0.9), 2);
-    if (cut < 0.999) line(c, [[x0 - 40, wy], [x1 + 40, wy]], rgba('#E6E8EC', 0.6), 2);
     K.tagBox(stage, '다이아몬드 가루를 입힌 철사', 540, 560, {size: 26, alpha: fa(t, pl.l21Wire) * (1 - cut), color: PAL.border});
     K.bigNumber(stage, '약 0.8 mm', 540, 1090, {size: 72, sub: '자른 원판 두께', alpha: fa(t, pl.l21Thick)});
     K.note(stage, '다 닦은 300 mm 웨이퍼는 약 0.775 mm', 540, NOTE_Y, {alpha: fa(t, pl.l21Thick)});
@@ -545,9 +573,9 @@ function slice(stage, t, p, ctx) {
   }
   const a3 = fa(t, pl.l23 - 0.2);
   if (a3 > 0.01) withAlpha(c, a3, () => {
-    const cx = 420, cy = 800, R = 260;
+    const cx = 360, cy = 800, R = 240;
     wafer(stage, cx, cy, R, {mirror: 1, gleam: 0.45});
-    const nx = cx, ny = cy + R, mx = 790, my = 960, MR = 160, za = fa(t, pl.l23Notch);
+    const nx = cx, ny = cy + R, mx = 800, my = 960, MR = 140, za = fa(t, pl.l23Notch);
     K.tracer(c, nx, ny - 6, 26, za);
     withAlpha(c, za, () => {
       line(c, [[nx + 24, ny - 12], [mx - MR * 0.8, my + MR * 0.5]], PAL.grey, 2, {dash: [6, 6]});
@@ -560,7 +588,7 @@ function slice(stage, t, p, ctx) {
     });
     withAlpha(c, fa(t, pl.l23Dir), () => { arrow(c, [mx, my + 20], [mx, my - 120], PAL.warm, 5, {head: 18}); });
     K.tagBox(stage, '원자 배열의 방향 표시', 760, 560, {size: 28, alpha: fa(t, pl.l23Dir), color: PAL.warm});
-    K.note(stage, '지름 200 mm 이상은 홈, 그보다 작은 웨이퍼는 가장자리를 평평하게 깎아 표시', 540, NOTE_Y, {alpha: fa(t, pl.l23Dir), size: 22});
+    K.note(stage, '200 mm 이상은 홈, 더 작은 웨이퍼는 평평하게 깎은 면으로 표시', 540, NOTE_Y, {alpha: fa(t, pl.l23Dir)});
   });
 }
 

@@ -1,11 +1,588 @@
 {
  "version": 1,
- "notes": "미리 보기 단계 — 소리 사건은 제작 때 장면 시각에 맞춰 채운다(전기로 아크 = purify '전기로에서', 씨앗이 녹은 규소에 닿는 순간 = pull '담그고', 철사 톱 = slice '다이아몬드'). 음악 없음.",
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
  "ambient": {
   "enabled": false
  },
  "music": {
   "enabled": false
  },
- "events": []
+ "events": [
+  {
+   "id": "h_polish",
+   "at": 0,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      1.7,
+      1
+     ],
+     [
+      1.85,
+      0
+     ]
+    ],
+    "low": 180,
+    "high": 560,
+    "gain_db": -24
+   },
+   "means": "훅 — 닦는 앞면이 거친 면을 거울면으로 바꾸는 1.8초(빨리 감기)"
+  },
+  {
+   "id": "h_mirror",
+   "at": 1.8,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.6,
+    "attack": 0.1,
+    "gain_db": -32
+   },
+   "means": "거울면이 다 됨"
+  },
+  {
+   "id": "h_num",
+   "at": 3.48,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "이름표 — 10억 개에 1개 이하"
+  },
+  {
+   "id": "o_chip",
+   "at": 9.277,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "칩 한 칸 표시"
+  },
+  {
+   "id": "o_ruler",
+   "at": 10.94,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.5,
+    "glide_to": 262,
+    "gain_db": -31
+   },
+   "means": "30 cm 자"
+  },
+  {
+   "id": "o_tilt",
+   "at": 15.434,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 220,
+    "f_end": 520,
+    "q": 1.4,
+    "gain_db": -32
+   },
+   "means": "웨이퍼를 옆으로 눕혀 얇음을 보임(1초)"
+  },
+  {
+   "id": "o_bar",
+   "at": 20.965,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.2,
+    "glide_to": 220,
+    "gain_db": -31
+   },
+   "means": "지각 원소 막대가 자람(1.2초)"
+  },
+  {
+   "id": "o_flint1",
+   "at": 25.511,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.04,
+    "click": 0.5,
+    "gain_db": -26
+   },
+   "means": "부싯돌 딸깍 1 — 불똥"
+  },
+  {
+   "id": "o_flint2",
+   "at": 26.011,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.04,
+    "click": 0.5,
+    "gain_db": -26
+   },
+   "means": "부싯돌 딸깍 2 — 불똥"
+  },
+  {
+   "id": "o_flint3",
+   "at": 26.511,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.04,
+    "click": 0.5,
+    "gain_db": -26
+   },
+   "means": "부싯돌 딸깍 3 — 불똥"
+  },
+  {
+   "id": "y_1916",
+   "at": 29.717,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1916"
+  },
+  {
+   "id": "y_pull",
+   "at": 35.164,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 2.2,
+    "glide_to": 196,
+    "gain_db": -32,
+    "attack": 0.2
+   },
+   "means": "결정을 끌어올림(2.2초)"
+  },
+  {
+   "id": "y_1950",
+   "at": 37.956,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1950년 무렵"
+  },
+  {
+   "id": "y_grow",
+   "at": 41.727,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.2,
+    "glide_to": 220,
+    "gain_db": -32
+   },
+   "means": "결정이 굵어짐(1.2초)"
+  },
+  {
+   "id": "e_front",
+   "at": 47.462,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 5.482999999999997,
+    "glide_to": 147,
+    "gain_db": -32,
+    "attack": 0.3,
+    "release": 0.4
+   },
+   "means": "굳는 면이 내려가며 원자가 줄을 섬"
+  },
+  {
+   "id": "e_dope",
+   "at": 54.908,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "넣는 불순물 한 개(주황 점)"
+  },
+  {
+   "id": "e_scatter1",
+   "at": 64.939,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.15,
+    "click": 0.2,
+    "gain_db": -25
+   },
+   "means": "전자가 경계에서 흩어짐 1"
+  },
+  {
+   "id": "e_scatter2",
+   "at": 67.139,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.15,
+    "click": 0.2,
+    "gain_db": -25
+   },
+   "means": "전자가 경계에서 흩어짐 2"
+  },
+  {
+   "id": "u_arc",
+   "at": 71.063,
+   "kind": "noise",
+   "params": {
+    "dur": 4.6710000000000065,
+    "low": 150,
+    "high": 650,
+    "attack": 0.03,
+    "release": 0.3,
+    "gain_db": -31
+   },
+   "means": "전기로 아크(지직)"
+  },
+  {
+   "id": "u_pct",
+   "at": 72.885,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "98% 규소 덩어리"
+  },
+  {
+   "id": "u_dist",
+   "at": 79.624,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 500,
+    "f_end": 200,
+    "q": 1.3,
+    "gain_db": -32
+   },
+   "means": "증류 — 맑은 액체가 내려감"
+  },
+  {
+   "id": "u_off",
+   "at": 80.768,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -28,
+    "repeat": 3,
+    "interval": 0.25
+   },
+   "means": "불순물이 빠져나감"
+  },
+  {
+   "id": "u_hot",
+   "at": 83.075,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1,
+    "glide_to": 196,
+    "gain_db": -31
+   },
+   "means": "막대가 1,100 °C 넘게 달궈짐"
+  },
+  {
+   "id": "u_layer",
+   "at": 86.549,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 1.6,
+    "attack": 0.3,
+    "gain_db": -33
+   },
+   "means": "규소가 막대에 겹겹이 쌓임"
+  },
+  {
+   "id": "u_poly",
+   "at": 92.98,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 4,
+    "interval": 0.25
+   },
+   "means": "다결정 — 알갱이 경계가 드러남"
+  },
+  {
+   "id": "c_melt",
+   "at": 98.881,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     110,
+     165
+    ],
+    "dur": 1.6,
+    "attack": 0.4,
+    "gain_db": -31
+   },
+   "means": "덩어리가 녹음"
+  },
+  {
+   "id": "c_dip",
+   "at": 103.355,
+   "kind": "noise",
+   "params": {
+    "dur": 0.35,
+    "low": 300,
+    "high": 650,
+    "attack": 0.01,
+    "release": 0.25,
+    "gain_db": -28
+   },
+   "means": "씨앗이 녹은 규소에 닿음(쉿)"
+  },
+  {
+   "id": "c_up",
+   "at": 105.581,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.5,
+    "glide_to": 175,
+    "gain_db": -32
+   },
+   "means": "끌어올리기 시작"
+  },
+  {
+   "id": "c_lat",
+   "at": 108.613,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "gain_db": -31
+   },
+   "means": "확대 — 원자가 씨앗 배열대로 줄을 섬"
+  },
+  {
+   "id": "n_flaw",
+   "at": 118.923,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "담글 때 생긴 흠"
+  },
+  {
+   "id": "n_out",
+   "at": 119.923,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "흠이 목 옆면으로 빠져나감"
+  },
+  {
+   "id": "n_wide",
+   "at": 121.42,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.4850000000000052,
+    "glide_to": 196,
+    "gain_db": -31
+   },
+   "means": "어깨를 넓혀 지름 30 cm"
+  },
+  {
+   "id": "n_scale",
+   "at": 124.668,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 200,
+    "f_end": 450,
+    "q": 1.3,
+    "gain_db": -32
+   },
+   "means": "사람 옆의 2 m 잉곳으로"
+  },
+  {
+   "id": "n_one",
+   "at": 130.577,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2.295000000000016,
+    "glide_to": 165,
+    "gain_db": -32,
+    "attack": 0.2
+   },
+   "means": "추적 고리가 잉곳 끝까지 — 하나의 결정"
+  },
+  {
+   "id": "l_saw",
+   "at": 134.974,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      4.523000000000025,
+      0.8
+     ],
+     [
+      4.723000000000013,
+      0
+     ]
+    ],
+    "low": 250,
+    "high": 650,
+    "gain_db": -27
+   },
+   "means": "철사 톱이 잉곳을 지나감"
+  },
+  {
+   "id": "l_apart",
+   "at": 139.547,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 5,
+    "interval": 0.2
+   },
+   "means": "잘린 원판이 벌어짐"
+  },
+  {
+   "id": "l_lap",
+   "at": 142.097,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "갈기"
+  },
+  {
+   "id": "l_etch",
+   "at": 142.518,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "약품"
+  },
+  {
+   "id": "l_mirror",
+   "at": 144.264,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.4,
+    "attack": 0.2,
+    "gain_db": -32
+   },
+   "means": "닦기 — 거울면"
+  },
+  {
+   "id": "l_notch",
+   "at": 147.747,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "홈 확대"
+  },
+  {
+   "id": "l_dir",
+   "at": 149.691,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "glide_to": 294,
+    "gain_db": -31
+   },
+   "means": "방향 화살표"
+  },
+  {
+   "id": "a_small",
+   "at": 156.312,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "20 cm 웨이퍼의 칩 수"
+  },
+  {
+   "id": "a_big",
+   "at": 157.375,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "30 cm 웨이퍼의 칩 수"
+  },
+  {
+   "id": "z_end",
+   "at": 161.019,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
 }
