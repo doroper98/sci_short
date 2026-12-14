@@ -171,6 +171,25 @@
       "thumbnail": "0초 프레임(호수에 비친 초록·분홍 오로라 커튼, 큰 제목 \"오로라 / 왜 극지방에서만 보일까\"). 2026-11-05 첫 프레임 = 썸네일 규칙으로 보완"
     },
     {
+      "number": 100,
+      "slug": "galaxy-ripple",
+      "title": "수억 년 전에 흔들린 우리은하 원반은 왜 아직도 출렁일까 — 우리은하의 출렁임",
+      "status": "final",
+      "folder": "finals/100-galaxy-ripple",
+      "video": "finals/100-galaxy-ripple/galaxy-ripple.mp4",
+      "duration_sec": 159.7,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 49034725,
+      "sha256": "7ea46844faef8f2c9771ca2ad14d4b405ef4910f58417b247c41695c965857a4",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/galaxy-ripple",
+      "upload_info": "finals/100-galaxy-ripple/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"수억 년 전에 흔들린 원반은 / 왜 아직도 출렁일까?\", 그 아래 가장 큰 주황 주제어 \"우리은하의 출렁임\". 뒤에는 높이-위아래 속도 그림에서 감기기 시작한 주황 별 무리의 나선. 답은 쓰지 않음)",
+      "hdr": "finals/100-galaxy-ripple/hdr/galaxy-ripple.hdr.mp4",
+      "hdr_bytes": 33888917
+    },
+    {
       "number": 11,
       "slug": "eddington-limit",
       "title": "에딩턴 한계 — 빛이 별을 밀어낸다",

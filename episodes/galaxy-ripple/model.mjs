@@ -9,6 +9,8 @@
 // 흐트러짐(fade 장면): 별마다 작은 무작위 걸음을 누적해 나선을 흐린다(가스 구름 등의 작은 당김을 나타낸 그림).
 // 결정적: Math.random() 을 쓰지 않는다(lit 이 두 번 부르고, 프레임마다 같은 별이어야 한다).
 export const P0 = 60, ANH = 0.45, W0 = 2 * Math.PI / P0;
+// 고른 분포의 폭과 떠밂의 크기(정규화). 떠밂을 폭보다 크게 잡아 나선이 또렷하게 보이게 했다 — 실제 가이아 나선은 고른 바탕 위의 옅은 무늬다(화면 쪽지 "모형").
+export const SIGMA = 0.3, DV = 0.7;
 export const omega = A => W0 / (1 + ANH * A);
 export const period = A => 2 * Math.PI / omega(A);
 
@@ -16,7 +18,7 @@ const rnd = i => { const a = Math.sin(i * 127.1 + 311.7) * 43758.5453; return a 
 function gauss(i) { const u = Math.max(1e-6, rnd(i * 2 + 1)), v = rnd(i * 2 + 2); return [Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2832 * v), Math.sqrt(-2 * Math.log(u)) * Math.sin(6.2832 * v)]; }
 
 /** 별 무리. sigma = 고르게 퍼진 분포의 폭, dv = 떠밀림 크기(세로축 방향, +는 위). */
-export function makeStars(n = 2600, {sigma = 0.36, dv = 0.42, seed = 1} = {}) {
+export function makeStars(n = 2600, {sigma = SIGMA, dv = DV, seed = 1} = {}) {
   const out = [];
   for (let i = 0; i < n; i++) {
     const [gx, gy] = gauss(i * 7 + seed * 1000);

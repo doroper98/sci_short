@@ -57,6 +57,13 @@ export function note(stage, s, x, y, o = {}) {
   const a = o.alpha ?? 1; if (a <= 0.01) return;
   withAlpha(stage.ctx, a, () => uText(stage, s, x, y, {size: o.size || 24, weight: 500, color: o.color || PAL.muted, align: o.align || 'center', maxWidth: o.maxWidth || 960, ...so}));
 }
+/** 쪽지 + 어두운 판(별이 빽빽한 자리 위에서도 읽히게). */
+export function notePlate(stage, s, x, y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= 0.01) return;
+  const c = stage.ctx, size = o.size || 24, w = stage.measure(s, {size, weight: 500}) + 32, h = size + 18;
+  unlitRect(stage, x - w / 2 - 2, y - h / 2 - 2, w + 4, h + 4, 1);
+  withAlpha(c, a, () => { rect(c, x - w / 2, y - h / 2, w, h, 10, rgba('#0E0E10', 0.86)); stage.text(s, x, y + 1, {size, weight: 500, color: PAL.muted, align: 'center'}); });
+}
 /** 큰 숫자. */
 export function bigNumber(stage, s, x, y, o = {}) {
   const a = o.alpha ?? 1; if (a <= 0.01) return;

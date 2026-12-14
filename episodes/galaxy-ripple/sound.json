@@ -1,7 +1,475 @@
 {
  "version": 1,
- "notes": "미리 보기 단계 — 소리 사건은 제작 때 장면 시각에 맞춰 채운다(떠밂 = kick 장면 '떠밀면', 궁수자리 왜소은하가 원반을 지나는 순간). 음악 없음.",
- "ambient": {"enabled": false},
- "music": {"enabled": false},
- "events": []
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_wind",
+   "at": 0,
+   "kind": "swell",
+   "params": {
+    "dur": 2.4,
+    "freqs": [
+     110,
+     165
+    ],
+    "attack": 0.08,
+    "gain_db": -30
+   },
+   "means": "훅 — 나선이 빠르게 감기는 첫 2초(낮은 울림)"
+  },
+  {
+   "id": "w_center",
+   "at": 7.546,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "은하 중심 표시"
+  },
+  {
+   "id": "w_ruler",
+   "at": 8.83,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.8,
+    "glide_to": 294,
+    "gain_db": -30
+   },
+   "means": "중심에서 태양까지 자가 늘어남(0.8초)"
+  },
+  {
+   "id": "w_sun",
+   "at": 10.235,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "태양 둘레 고리"
+  },
+  {
+   "id": "g_sat",
+   "at": 14.639,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "gain_db": -31
+   },
+   "means": "가이아 위성"
+  },
+  {
+   "id": "g_scan",
+   "at": 15.762,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.03,
+    "gain_db": -32,
+    "repeat": 20,
+    "interval": 0.41
+   },
+   "means": "별이 하나씩 재어짐(표시가 늘어나는 동안)"
+  },
+  {
+   "id": "g_count",
+   "at": 23.667,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.2,
+    "glide_to": 392,
+    "gain_db": -29
+   },
+   "means": "약 6백만 개로 세어 올라감(1.2초)"
+  },
+  {
+   "id": "b_pull",
+   "at": 35.628,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1,
+    "glide_to": 110,
+    "gain_db": -30
+   },
+   "means": "가운데 면으로 당기는 화살표"
+  },
+  {
+   "id": "b_sun",
+   "at": 38.342,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "태양 — 가운데 면 위 약 70광년"
+  },
+  {
+   "id": "e_kick",
+   "at": 45.661,
+   "kind": "tick",
+   "params": {
+    "freq": 82,
+    "decay": 0.25,
+    "click": 0.2,
+    "gain_db": -22
+   },
+   "means": "떠밂(맛보기) — 무더기가 위로 밀림"
+  },
+  {
+   "id": "e_wind",
+   "at": 46.882,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6,
+    "f_start": 180,
+    "f_end": 520,
+    "q": 1.4,
+    "gain_db": -30
+   },
+   "means": "안쪽이 앞질러 감기기 시작"
+  },
+  {
+   "id": "p_ring",
+   "at": 58.22,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "gain_db": -31
+   },
+   "means": "별이 그림에서 고리를 돌기 시작"
+  },
+  {
+   "id": "p_lap_in1",
+   "at": 60.486,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 1바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_out1",
+   "at": 61.281,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "바깥 별(낮은 음) 1바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_in2",
+   "at": 62.121,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 2바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_out2",
+   "at": 63.523,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "바깥 별(낮은 음) 2바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_in3",
+   "at": 63.756,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 3바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_in4",
+   "at": 65.391,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 4바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_out3",
+   "at": 65.766,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "바깥 별(낮은 음) 3바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_in5",
+   "at": 67.026,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 5바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_out4",
+   "at": 68.008,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "바깥 별(낮은 음) 4바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_lap_in6",
+   "at": 68.661,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "안쪽 별(높은 음) 6바퀴 — 출발점을 지남, 계기의 바퀴 수가 오름"
+  },
+  {
+   "id": "p_force",
+   "at": 70.357,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 0.8,
+    "glide_to": 147,
+    "gain_db": -31
+   },
+   "means": "힘 그래프 — 거리만큼 세지지 않음"
+  },
+  {
+   "id": "k_push",
+   "at": 83.199,
+   "kind": "tick",
+   "params": {
+    "freq": 73,
+    "decay": 0.3,
+    "click": 0.25,
+    "gain_db": -20
+   },
+   "means": "떠밂 — 별 무리가 한꺼번에 위로 밀림"
+  },
+  {
+   "id": "k_wind",
+   "at": 87.906,
+   "kind": "whoosh",
+   "params": {
+    "dur": 6.037000000000006,
+    "f_start": 160,
+    "f_end": 560,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "안쪽 별이 앞지르며 나선으로 감김(시간 계기가 오르는 동안)"
+  },
+  {
+   "id": "n_back",
+   "at": 102.829,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 520,
+    "f_end": 150,
+    "q": 1.3,
+    "gain_db": -30
+   },
+   "means": "거꾸로 감아 되돌림(1.4초)"
+  },
+  {
+   "id": "n_fwd",
+   "at": 104.429,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.7080000000000068,
+    "f_start": 150,
+    "f_end": 480,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "다시 감음"
+  },
+  {
+   "id": "n_age",
+   "at": 105.637,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "시간 막대 약 3억~9억 년 전"
+  },
+  {
+   "id": "q_cross1",
+   "at": 109.934,
+   "kind": "tick",
+   "params": {
+    "freq": 65,
+    "decay": 0.35,
+    "click": 0.15,
+    "gain_db": -22
+   },
+   "means": "왜소은하가 원반 면을 지남 1번째(고리 표시)"
+  },
+  {
+   "id": "q_cross2",
+   "at": 113.425,
+   "kind": "tick",
+   "params": {
+    "freq": 65,
+    "decay": 0.35,
+    "click": 0.15,
+    "gain_db": -22
+   },
+   "means": "왜소은하가 원반 면을 지남 2번째(고리 표시)"
+  },
+  {
+   "id": "d_who",
+   "at": 118.329,
+   "kind": "tone",
+   "params": {
+    "freq": 233,
+    "dur": 0.7,
+    "glide_to": 208,
+    "gain_db": -31
+   },
+   "means": "물음표 — 범인 미확정"
+  },
+  {
+   "id": "d_place1",
+   "at": 125.655,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.07,
+    "gain_db": -27
+   },
+   "means": "자리 1의 시기 막대"
+  },
+  {
+   "id": "d_place2",
+   "at": 125.955,
+   "kind": "tick",
+   "params": {
+    "freq": 331,
+    "decay": 0.07,
+    "gain_db": -27
+   },
+   "means": "자리 2의 시기 막대"
+  },
+  {
+   "id": "d_place3",
+   "at": 126.255,
+   "kind": "tick",
+   "params": {
+    "freq": 368,
+    "decay": 0.07,
+    "gain_db": -27
+   },
+   "means": "자리 3의 시기 막대"
+  },
+  {
+   "id": "d_big",
+   "at": 129.26,
+   "kind": "tick",
+   "params": {
+    "freq": 73,
+    "decay": 0.3,
+    "click": 0.2,
+    "gain_db": -24
+   },
+   "means": "큰 흔들림 한 번(굵은 화살표)"
+  },
+  {
+   "id": "d_many",
+   "at": 133.952,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.05,
+    "gain_db": -30,
+    "repeat": 6,
+    "interval": 0.18
+   },
+   "means": "작은 당김 여러 번"
+  },
+  {
+   "id": "f_gas",
+   "at": 139.066,
+   "kind": "noise",
+   "params": {
+    "dur": 3.305999999999983,
+    "low": 120,
+    "high": 480,
+    "attack": 0.3,
+    "release": 0.5,
+    "gain_db": -33
+   },
+   "means": "가스 구름이 지나며 나선이 흐려짐(10억 년까지)"
+  },
+  {
+   "id": "f_back",
+   "at": 144.968,
+   "kind": "whoosh",
+   "params": {
+    "dur": 4.155999999999983,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "지금의 나선으로 돌아옴"
+  },
+  {
+   "id": "z_end",
+   "at": 152.209,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
 }
