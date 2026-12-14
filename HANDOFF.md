@@ -7,6 +7,14 @@
 
 이 절이 가장 최신 상태입니다. 아래의 날짜별 기록은 경과입니다.
 
+**109 유전자 가위 — 브리프·대본·3D 장면 시안, 대기열 101 바로 뒤 (2026-12-14)**
+- 사용자: "유전자 가위의 작동방식에 대한 주제를 대기열에 넣어". 한 편짜리. 범위는 `docs/TOPIC_BACKLOG.md` 묶음 31.
+- `config/daily.json`: 101 바로 뒤의 '다른 주제' 자리에 109 를 넣고, 사이에 두던 93·60·82·40·85·41·84 를 한 자리씩 뒤로 밀었다(84 는 108 뒤). 반도체 시리즈 101~108 의 자리와 예상 날짜(101 = 12-18 … 108 = 2027-01-01)는 그대로. 109 공개는 어림 12-19. 자리는 제작 세션의 제안이라 109 줄만 옮기면 미룰 수 있다.
+- `episodes/gene-scissors/`(109): 대본 23문장 794음절(어림 155.7초, Fable 검수 필수 3 + 권장 5 + 발음 반영), 장면 10개(hook · origin · history · essence · find · pair · cut · repair · case · close), 첫 프레임 주제어 **유전자 가위**. 사실과 출처 9건은 brief.md.
+- 3D 를 처음부터 쓴 첫 편이다: `pipeline/render/three3d.mjs` 로 이중나선 26염기쌍 · 카스나인 단백질 · 두 날을 세우고, 빛나는 것은 신호(PAM) · 맞은 글자 · 끊긴 틈뿐. 글자·이름표는 3D 뒤에 2D 로 얹는다. 3D 는 y 420~1260 띠에만 그린다.
+- 시각표는 `plan.mjs` 하나(99 압전 점화기와 같은 방식)이고 `sound.json` 은 `make_sound.mjs` 가 만든다 — 아직 비어 있다. **밤 제작에서 narrate 뒤에 `node episodes/gene-scissors/make_sound.mjs` 를 먼저 돌린 다음 stills 부터 간다.**
+- 이 세션(클라우드)에는 `pipeline/render/node_modules` 와 두 venv 가 없어 스틸·목소리를 만들지 못했다. **남은 일: 스틸을 뽑아 3D 카메라·이름표 자리와 첫 2초 규칙을 눈으로 확인하는 것(첫 차례).**
+
 **three.js 3D 층을 파이프라인 정식 도구로 (2026-12-14)**
 - 사용자: "파이프라인에 threejs를 정식으로 추가 하고, 압전소자도 리메이크 하자". 반도체 영상(PR 260)의 소프트웨어 렌더러를 `pipeline/render/soft3d.mjs` 로 옮기고, 편이 쓰는 입구 `pipeline/render/three3d.mjs`(`drawThree`·`mat`·`glowMat`·`flatMat`)를 더했다. three 0.187.0 은 선택 → 정식 의존성. 브라우저·GL 없음, 시험 `tests/test_three3d.mjs`.
 - 규칙: 이 뒤에 장면을 새로 짜는 편은 입체가 원리를 보여 주는 물체를 3D 로. 100·101 은 2D 시안 그대로 둬도 된다. 쓰는 법 `pipeline/render/README.md` '3D 층', 절차 SKILL 4단계.

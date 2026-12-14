@@ -1,0 +1,7 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음. 이 파일은 아직 시안이라 비어 있다: 제작 때 narrate 뒤에 `node episodes/gene-scissors/make_sound.mjs` 를 먼저 돌려 채운 다음 sfx 단계로 간다.",
+ "ambient": {"enabled": false},
+ "music": {"enabled": false},
+ "events": []
+}
