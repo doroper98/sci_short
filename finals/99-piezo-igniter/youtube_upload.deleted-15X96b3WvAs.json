@@ -30,5 +30,6 @@
  "sweep": null,
  "publish_at": "2026-12-14T22:00:00Z",
  "slot_key": "2026-12-15-morning",
- "schema_version": 1
+ "schema_version": 1,
+ "_deleted": "2026-12-14 22:41 KST 사용자가 Studio 에서 삭제(\"내가 지웠어\"). 2D 판 — 3D 판으로 바꿔 다시 올림(사용자: \"압전점화기 3d 판으로 올려야해\"). 이 파일은 기록 보관용이며 업로드 도구는 읽지 않는다."
 }
