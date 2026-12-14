@@ -1,8 +1,8 @@
 {
   "file": "piezo-igniter.hdr.mp4",
-  "bytes": 11013813,
-  "sha256": "7f971fd303fc427183850fb2f9d5108fb64b379b69f30fe87816e8ed35ca89e2",
-  "created": "2026-12-13T12:09:37+00:00",
+  "bytes": 12432852,
+  "sha256": "77bc567adf4ab0fc59b9319a86689d4da616eeb0214f970c7c85f2daa2ae9d2d",
+  "created": "2026-12-14T08:37:57+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -22,8 +22,8 @@
   "frames": 4653,
   "lit_frames": 616,
   "sdr_white_code": 573,
-  "peak_code": 730,
-  "peak_nits_estimate": 1081,
-  "encode_seconds": 225.3,
+  "peak_code": 760,
+  "peak_nits_estimate": 1479,
+  "encode_seconds": 162.3,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
