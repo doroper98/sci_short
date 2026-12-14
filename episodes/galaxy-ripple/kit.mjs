@@ -104,16 +104,18 @@ export function headList(stage, t, L, a = 1) {
 // ---------------------------------------------------------------------------------------------------
 // 포스터(0초 = 썸네일): 흰 물음 두 줄, 그 아래 주제어(우리은하의 출렁임)가 가장 크게. 답은 쓰지 않는다.
 // ---------------------------------------------------------------------------------------------------
-export const POSTER = {q: ['수억 년 전에 흔들린 원반은', '왜 아직도 출렁일까?'], head: '수억 년 전의 흔들림, 왜 아직 남았을까?', a: '우리은하의 출렁임', qy: 312, ay: 500, QS: 56, AS: 100};
-export function posterTitle(stage, q) {
+export const POSTER = {q: ['수억 년 전에 흔들린 원반은', '왜 아직도 출렁일까?'], head: '우리은하의 출렁임', a: '우리은하의 출렁임', qy: 312, ay: 500, QS: 56, AS: 100};
+// 2026-12-14 사용자("규칙 넣고 둘 다 고쳐"): 줄어든 머리글은 주제어만. 큰 주제어가 머리글 자리로 줄어 올라가 흰 머리글이 되고
+// 훅 장면 끝까지 머문다(hold = 머리글의 남은 밝기).
+export function posterTitle(stage, q, hold = 1) {
   const c = stage.ctx, yTop = POSTER.qy - 60, yBot = POSTER.ay + POSTER.AS * 0.55 + 40;
   if (q < 1) unlitRect(stage, 0, yTop, W, yBot - yTop, 1);
   if (q < 1) withAlpha(c, 1 - q, () => midBand(c, yTop, yBot, 0.74));
-  const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), aOne = smooth((q - 0.4) / 0.3);
+  const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), e = smooth(q), aHead = smooth((q - 0.7) / 0.3) * hold;
   if (aTwo > 0.01) withAlpha(c, aTwo, () => POSTER.q.forEach((s, i) => stage.text(s, 540, POSTER.qy + i * POSTER.QS * 1.3, {role: 'display', weight: 700, size: POSTER.QS, color: '#FFFFFF', align: 'center', shadow: sh, shadowBlur: 22})));
-  if (aOne > 0.01 && q < 1) withAlpha(c, aOne, () => stage.text(POSTER.head, 540, TOP.title, {role: 'display', weight: 700, size: 50, color: PAL.ink, align: 'center', maxWidth: 980, ...so}));
-  const sa = lerp(POSTER.AS, 60, q);
-  withAlpha(c, 1 - smooth(q / 0.6), () => stage.text(POSTER.a, 540, lerp(POSTER.ay, TOP.title + 40, q), {role: 'display', weight: 700, size: sa, color: PAL.warm, align: 'center', shadow: sh, shadowBlur: 28, tracking: -0.02 * sa}));
+  if (aHead > 0.01) { unlitRect(stage, 0, TOP.band[0], W, TOP.band[1] - TOP.band[0], 1); withAlpha(c, aHead, () => stage.text(POSTER.head, 540, TOP.title, {role: 'display', weight: 700, size: 50, color: PAL.ink, align: 'center', maxWidth: 980, ...so})); }
+  const sa = lerp(POSTER.AS, 50, e), aA = 1 - smooth((q - 0.7) / 0.3);
+  if (aA > 0.01) withAlpha(c, aA, () => stage.text(POSTER.a, 540, lerp(POSTER.ay, TOP.title, e), {role: 'display', weight: 700, size: sa, color: PAL.warm, align: 'center', shadow: sh, shadowBlur: 28 * (1 - e) + 6, tracking: -0.02 * sa}));
 }
 
 // ---------------------------------------------------------------------------------------------------

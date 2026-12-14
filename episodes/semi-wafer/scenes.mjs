@@ -178,7 +178,7 @@ function hook(stage, t, p, ctx) {
   K.uText(stage, '모래', 175, 1090, {size: 30, weight: 700, color: PAL.sand, align: 'center', ...K.so});
   arrow(c, [262, 1135], [345, 1075], PAL.grey, 4, {head: 16});
   K.tagBox(stage, '불순물: 원자 10억 개에 1개 이하', 590, 1228, {size: 28, alpha: fa(t, pl.h1Num), color: PAL.warm});
-  K.posterTitle(stage, q);
+  K.posterTitle(stage, q, 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
 }
 
 // ---------------------------------------------------------------------------------------------------
