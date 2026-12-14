@@ -1,8 +1,8 @@
 {
   "file": "galaxy-ripple.mp4",
-  "bytes": 49034725,
-  "sha256": "7ea46844faef8f2c9771ca2ad14d4b405ef4910f58417b247c41695c965857a4",
-  "created": "2026-12-14T11:53:18+00:00",
+  "bytes": 47492411,
+  "sha256": "f1628e173e550e4cd03fec3a172e5d51efdcd30173cc5f6ae7d8ae44abd622c2",
+  "created": "2026-12-14T15:12:56+00:00",
   "title": "우리은하 원반은 왜 아직도 출렁일까",
   "timeline_duration": 159.685,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2452992,
         "duration": "159.700000",
-        "bit_rate": "2285318",
+        "bit_rate": "2207299",
         "bits_per_raw_sample": "8",
         "nb_frames": "4791",
         "extradata_size": 50,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 7664880,
         "duration": "159.685000",
-        "bit_rate": "162447",
+        "bit_rate": "163084",
         "nb_frames": "7486",
         "extradata_size": 5,
         "disposition": {
@@ -126,15 +126,15 @@
       }
     ],
     "format": {
-      "filename": "/home/user/sci_short/outputs/galaxy-ripple/final/galaxy-ripple.mp4",
+      "filename": "/tmp/w100/out/final/galaxy-ripple.mp4",
       "nb_streams": 2,
       "nb_programs": 0,
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "159.700000",
-      "size": "49034725",
-      "bit_rate": "2456341",
+      "size": "47492411",
+      "bit_rate": "2379081",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,20 +146,20 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-20.23",
-    "input_tp": "-1.94",
-    "input_lra": "4.80",
-    "input_thresh": "-30.48",
-    "output_i": "-14.20",
-    "output_tp": "-1.50",
-    "output_lra": "4.90",
-    "output_thresh": "-24.46",
-    "normalization_type": "dynamic",
-    "target_offset": "0.20"
-  },
-  "encoded_audio": {
     "input_i": "-14.03",
     "input_tp": "-1.42",
+    "input_lra": "4.90",
+    "input_thresh": "-24.30",
+    "output_i": "-14.15",
+    "output_tp": "-1.50",
+    "output_lra": "4.80",
+    "output_thresh": "-24.41",
+    "normalization_type": "dynamic",
+    "target_offset": "0.15"
+  },
+  "encoded_audio": {
+    "input_i": "-14.02",
+    "input_tp": "-1.47",
     "input_lra": "4.90"
   },
   "targets": {
@@ -186,13 +186,13 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 22.8,
-      "1.0": 25.5,
-      "1.5": 25.5,
-      "2.0": 23.8,
-      "3.0": 23.9
+      "0.5": 18.8,
+      "1.0": 21.3,
+      "1.5": 22.3,
+      "2.0": 21.4,
+      "3.0": 21.3
     },
-    "luma0_pct": 18.5,
+    "luma0_pct": 18.0,
     "first_sound_sec": 0.13,
     "pass": true
   },
