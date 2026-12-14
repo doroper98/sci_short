@@ -40,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import shutil
@@ -783,8 +784,10 @@ def recently_posted(finals: Path, hours: float, now: dt.datetime | None = None) 
 def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None = None, dry_run: bool,
             send: Transport | None = None, env: dict[str, str] | None = None,
             sleep: Callable[[float], None] = time.sleep, morning: set[int] | None = None,
-            now: dt.datetime | None = None, fresh_only: bool = False) -> dict[str, Any]:
+            now: dt.datetime | None = None, fresh_only: bool = False,
+            lead_hours: float | None = None) -> dict[str, Any]:
     """일정 게시 한 번(2026-11-08 사용자 결정). 한 번에 최대 한 편.
+    lead_hours(2026-12-14): 주면 cfg.max_lead_hours 대신 쓴다 — instagram-morning 은 0(유튜브 공개 뒤에만).
     fresh_only(시간 창 밖 실행, 2026-12-03): 최근 FRESH_HOURS 안에 유튜브에 공개된 새 편만 고른다(옛 편은 고르지 않음).
 
     유튜브보다 먼저 나가지 않는다(2026-11-22, 사용자 "이것과 관련해서는 니가 다 판단해서 해"): 아침 대기열 편은 유튜브
@@ -796,7 +799,7 @@ def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None
     empty = {"posted": 0, "skipped": 0, "dry-run": 0, "error": 0}
     morning = morning_numbers() if morning is None else morning
     now = now or _utcnow()
-    lead = float(cfg.max_lead_hours)
+    lead = float(cfg.max_lead_hours if lead_hours is None else lead_hours)
     held = held_for_youtube(finals, morning, lambda d: read_record(d) is not None or load_meta(d).get("instagram") is False,
                             now=now, lead_hours=lead)
     held_note = f" · 유튜브 공개 전이라 미룬 편 {len(held)}편" if held else ""
@@ -826,6 +829,54 @@ def ig_next(cfg: IgConfig, finals: Path, *, slot: str, prefer: list[Path] | None
     left = len([d for d in backlog if read_record(d) is None]) - (1 if dry_run and results[-1]["status"] == "dry-run" else 0)
     return {"ok": counts["error"] == 0, "counts": counts, "results": results, "slot": slot, "held": [_rel(d) for d in held],
             "note": f"{label} 게시 · 인스타에 아직 없는 편 {max(left, 0)}편" + held_note}
+
+
+# 2026-12-14 사용자 "인스타도 아침에 올려"(유튜브와 같은 편, 17시 창 대신): instagram-morning 이 유튜브 아침 공개(07:00 KST)
+# 직후 그 편을 게시한다. GitHub 예약 실행은 매시간으로 걸어도 하루 두세 번만 돌아(12-14 에는 03:32 뒤 실행 없음 → 76 소금이
+# 07:00 공개 뒤 인스타에 안 나감) 정각에 맞출 수 없다. 그래서 실행이 다음 공개 시각까지 기다렸다가(한 번에 최대 5시간 — 작업
+# 한도 6시간) 게시하고, 더 멀면 5시간 기다린 뒤 자기 자신을 다시 실행해 이어 기다린다(relay). 아래 수치는 제작 세션의 제안이다.
+WAIT_GRACE_SEC = 180                 # 유튜브 공개 시각 뒤 이만큼 더 기다린 뒤 게시(공개 처리 여유)
+WAIT_STEP_MAX_SEC = 5 * 3600         # 한 실행이 기다리는 최대 시간(GitHub 작업 한도 6시간 안)
+WAIT_HORIZON_HOURS = 24              # 이보다 먼 공개분은 기다리지 않는다(내일 아침 편까지)
+
+
+def wait_plan(finals: Path, *, now: dt.datetime | None = None, morning: set[int] | None = None,
+              grace_sec: int = WAIT_GRACE_SEC, step_max_sec: int = WAIT_STEP_MAX_SEC,
+              horizon_hours: float = WAIT_HORIZON_HOURS) -> dict[str, Any]:
+    """instagram-morning 의 계획. 아침 대기열 편 가운데 인스타에 없고(instagram=false 아님) 유튜브 공개 시각을 아는 편만 본다.
+    post: 최근 FRESH_HOURS 안에 유튜브에 공개된 편이 있다 — 지금 게시(공개가 늦은 편이 대상).
+    wait: 다음 공개가 step_max_sec 안 — 공개 시각 + grace_sec 까지 기다린 뒤 게시.
+    relay: 다음 공개가 horizon_hours 안이지만 step_max_sec 보다 멀다 — step_max_sec 기다린 뒤 워크플로를 다시 실행.
+    none: 할 일 없음(옛 편 따라잡기는 하지 않는다 — 수동 실행 catch_up 만)."""
+    morning = morning_numbers() if morning is None else morning
+    now = now or _utcnow()
+    todo: list[tuple[dt.datetime, Path]] = []
+    for d in episode_dirs(finals):
+        if parse_dir_name(d)[0] not in morning or read_record(d) is not None or load_meta(d).get("instagram") is False:
+            continue
+        t = youtube_public_at(d)
+        if t is None or t == _UNKNOWN_TIME:
+            continue
+        if now - dt.timedelta(hours=FRESH_HOURS) <= t <= now + dt.timedelta(hours=horizon_hours):
+            todo.append((t, d.resolve()))
+    ready = [x for x in todo if x[0] <= now]
+    upcoming = sorted((x for x in todo if x[0] > now), key=lambda x: x[0])
+    if ready:
+        t, d = max(ready, key=lambda x: x[0])
+        action, sleep_sec = "post", 0
+    elif upcoming:
+        t, d = upcoming[0]
+        need = int(math.ceil((t - now).total_seconds())) + grace_sec
+        action, sleep_sec = ("wait", need) if need <= step_max_sec else ("relay", step_max_sec)
+    else:
+        return {"ok": True, "action": "none", "sleep_sec": 0, "target": None, "public_at": None,
+                "note": f"인스타에 올릴 아침 편이 없습니다(최근 {FRESH_HOURS}시간 공개분·{horizon_hours:g}시간 안 공개 예정분 없음)"}
+    kst = t.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime("%m-%d %H:%M KST")
+    note = {"post": f"{_rel(d)} — 유튜브 공개({kst}) 뒤라 지금 게시",
+            "wait": f"{_rel(d)} — 유튜브 공개({kst})까지 기다린 뒤 게시 · {sleep_sec // 60}분 대기",
+            "relay": f"{_rel(d)} — 유튜브 공개({kst})가 멀어 {sleep_sec // 60}분 기다린 뒤 다시 실행"}[action]
+    return {"ok": True, "action": action, "sleep_sec": sleep_sec, "target": _rel(d),
+            "public_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "note": note}
 
 
 def mark_posted(dir_: Path, ref: str, *, note: str = "") -> IgRecord:
@@ -862,6 +913,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--prefer", type=Path, action="append", default=[], help="--next morning 에서 먼저 올릴 편(이번 유튜브 업로드 — 유튜브 공개 전이면 걸러진다)")
     ap.add_argument("--fresh-only", action="store_true",
                     help=f"--next 와 함께: 시간 창 밖 실행 — 최근 {FRESH_HOURS}시간 안에 유튜브에 공개된 새 편만 고른다(옛 편 따라잡기 안 함)")
+    ap.add_argument("--lead-hours", type=float,
+                    help="--next 와 함께: 유튜브 공개 전 여유(시간)를 config max_lead_hours 대신 이 값으로(instagram-morning 은 0)")
+    ap.add_argument("--wait-plan", action="store_true",
+                    help="instagram-morning 계획만 낸다(post/wait/relay/none, 기다릴 초) — 게시하지 않는다")
     ap.add_argument("--env-file", type=Path, help="KEY=VALUE 파일(.env)에서 비밀값을 읽는다")
     ap.add_argument("--report", type=Path, help="결과 JSON 을 이 파일에도 쓴다(GitHub Actions 용)")
     a = ap.parse_args(argv)
@@ -889,8 +944,14 @@ def main(argv: list[str] | None = None) -> int:
                 if not info["candidates"]:
                     _log("연결된 인스타 비즈니스 계정을 찾지 못했습니다 — 페이지 연결·토큰 권한 확인")
                 out = {"ok": bool(info["candidates"]), **info, "config_ig_user_id": cfg.ig_user_id, "matches_config": None}
+        elif a.wait_plan:
+            out = wait_plan(a.finals)
+            _log(out["note"])
         elif a.next:
-            out = ig_next(cfg, a.finals, slot=a.next, prefer=a.prefer, dry_run=a.dry_run, env=env, fresh_only=a.fresh_only)
+            if a.lead_hours is not None and not 0 <= a.lead_hours <= 48:
+                raise UploadError(f"--lead-hours 는 0~48: {a.lead_hours}")
+            out = ig_next(cfg, a.finals, slot=a.next, prefer=a.prefer, dry_run=a.dry_run, env=env, fresh_only=a.fresh_only,
+                          lead_hours=a.lead_hours)
             _log(out["note"])
         elif a.mark_posted:
             if len(a.episodes) != 1:

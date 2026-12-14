@@ -412,6 +412,59 @@ class YoutubeFirstTest(unittest.TestCase):
             self.assertEqual(ig.load_config(p).max_lead_hours, 0)
 
 
+class WaitPlanTest(unittest.TestCase):
+    """2026-12-14 사용자 "인스타도 아침에 올려": instagram-morning 은 유튜브 아침 공개까지 기다렸다가 같은 편을 게시한다."""
+
+    def _rec(self, ep: Path) -> None:
+        ig.write_record(ep, ig.IgRecord(media_id="m", permalink=None, posted_at="2026-11-22T00:00:00+00:00",
+                                        ig_user_id="1", username="u", video_file="v", video_bytes=1, video_md5="m",
+                                        caption_chars=1, hashtags=[]))
+
+    def test_post_wait_relay_none(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _episode(root, name="14-old", slug="old")                                        # 옛 편 — 자동으로 고르지 않음
+            self.assertEqual(ig.wait_plan(root, now=NOW, morning={76})["action"], "none")
+            ep = _yt(_episode(root, name="76-salt", slug="salt"), publish_at=_z(10))         # 10시간 뒤 공개
+            plan = ig.wait_plan(root, now=NOW, morning={76})
+            self.assertEqual((plan["action"], plan["sleep_sec"]), ("relay", ig.WAIT_STEP_MAX_SEC))
+            _yt(ep, publish_at=_z(4))                                                        # 4시간 뒤 → 공개 + 3분까지
+            plan = ig.wait_plan(root, now=NOW, morning={76})
+            self.assertEqual((plan["action"], plan["sleep_sec"]), ("wait", 4 * 3600 + ig.WAIT_GRACE_SEC))
+            self.assertEqual(plan["target"], yu._rel(ep))
+            _yt(ep, publish_at=_z(-2))                                                       # 2시간 전 공개 → 지금
+            self.assertEqual(ig.wait_plan(root, now=NOW, morning={76})["action"], "post")
+            _yt(ep, publish_at=_z(-30))                                                      # 24시간 넘게 밀림 → 자동 아님
+            self.assertEqual(ig.wait_plan(root, now=NOW, morning={76})["action"], "none")
+            _yt(ep, publish_at=_z(30))                                                       # 24시간보다 먼 공개 예정
+            self.assertEqual(ig.wait_plan(root, now=NOW, morning={76})["action"], "none")
+
+    def test_posted_or_opted_out_is_never_planned_and_ready_beats_upcoming(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            today = _yt(_episode(root, name="76-salt", slug="salt"), publish_at=_z(-5))
+            _yt(_episode(root, name="99-piezo", slug="piezo"), publish_at=_z(19))
+            plan = ig.wait_plan(root, now=NOW, morning={76, 99})
+            self.assertEqual((plan["action"], plan["target"]), ("post", yu._rel(today)))   # 오늘 편 먼저
+            self._rec(today)                                                               # 손으로 게시한 뒤
+            plan = ig.wait_plan(root, now=NOW, morning={76, 99})
+            self.assertEqual(plan["action"], "relay")                                     # 다시 올리지 않고 내일 편을 기다림
+            self.assertTrue(plan["target"].endswith("99-piezo"))
+            (root / "99-piezo" / "meta.json").write_text(json.dumps({"instagram": False}), encoding="utf-8")
+            self.assertEqual(ig.wait_plan(root, now=NOW, morning={76, 99})["action"], "none")
+
+    def test_zero_lead_never_posts_before_youtube(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _episode(root, name="14-old", slug="old")
+            _yt(_episode(root, name="76-salt", slug="salt"), publish_at=_z(0.5))              # 30분 뒤 공개
+            out = ig.ig_next(_cfg(), root, slot="morning", dry_run=True, morning={76}, now=NOW, fresh_only=True,
+                             lead_hours=0)
+            self.assertEqual(out["results"], [])                                             # 여유 0 — 공개 전엔 안 나감
+            out = ig.ig_next(_cfg(), root, slot="morning", dry_run=True, morning={76}, now=NOW, fresh_only=True)
+            self.assertEqual([Path(r["dir"]).name for r in out["results"]], ["76-salt"])     # config 여유 3시간이면 나감
+
+
 @mock.patch.object(ig, "probe_reel", lambda p: dict(PROBE_OK))
 class PostFlowTest(unittest.TestCase):
     def test_full_post_upload_transfer(self) -> None:

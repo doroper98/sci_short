@@ -49,6 +49,9 @@
 #   2026-11-16 한 주 시험(17:00 공개) 때 인스타가 유튜브보다 먼저 나갈 수 있던 미결은 위 2026-11-22 규칙으로 풀렸다.
 # - 틱톡(2026-11-08 사용자 결정 "반자동: 직접 게시"): 올리지 않는다. 같은 편의 영상 주소·설명을 이슈에 넣고
 #   사용자가 휴대전화로 올린다(publish/tiktok.py, docs/TIKTOK.md). 유튜브가 쉰 날은 옛 편 하나를 '틱톡 게시' 이슈로.
+# 2026-12-14 사용자 "인스타도 아침에 올려": 이 워크플로는 더는 인스타에 게시하지 않는다. 인스타는 instagram-morning 이
+#   유튜브 아침 공개 직후 같은 편을 올린다(이 워크플로가 끝나면 workflow_run 으로 깨어나 공개 시각까지 기다림). 아래 '인스타' 설명은
+#   그 전의 기록이다. 틱톡 안내는 그대로.
 name: youtube-daily
 
 on:
@@ -65,7 +68,7 @@ on:
         type: boolean
         default: false
       slot:
-        description: "auto(예약 실행과 같음: 맡을 예약 목표를 미리 올림) / morning(새 편, 없으면 다시 올리기) / evening(다시 올리기 한 편만, 없으면 쉼). evening 이 아니면 인스타·틱톡 포함"
+        description: "auto(예약 실행과 같음: 맡을 예약 목표를 미리 올림) / morning(새 편, 없으면 다시 올리기) / evening(다시 올리기 한 편만, 없으면 쉼). evening 이 아니면 틱톡 안내 포함(인스타는 instagram-morning)"
         type: choice
         options:
           - auto
@@ -140,20 +143,6 @@ jobs:
           if [ "$SWEEP_ONLY" = "true" ]; then ARGS=(--sweep --report upload-report.json); fi
           if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
           python -m publish.youtube "${ARGS[@]}"
-      - name: 인스타 릴스 아침 게시 (즉시 공개 · 창 밖 실행은 오늘 공개된 새 편만)
-        if: ${{ always() && inputs.sweep_only != true }}
-        env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          MORNING_SIDE: ${{ needs.gate.outputs.morning_side }}
-        run: |
-          if [ -z "$IG_ACCESS_TOKEN" ] && [ "$DRY_RUN" != "true" ]; then echo "IG_ACCESS_TOKEN 없음 — 인스타 건너뜀" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          ARGS=(--next morning --report instagram-report.json)
-          if [ "$MORNING_SIDE" != "true" ]; then ARGS+=(--fresh-only); fi
-          while read -r p; do
-            if [ -n "$p" ]; then ARGS+=(--prefer "$p"); fi
-          done < <(python .github/scripts/uploaded_dirs.py upload-report.json)
-          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
-          python -m publish.instagram "${ARGS[@]}"
       - name: 틱톡 직접 게시 안내 (올리지 않음 · 창 밖 실행은 오늘 공개된 새 편만)
         if: ${{ always() && inputs.sweep_only != true }}
         env:
@@ -172,9 +161,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           MISSING=0
-          python .github/scripts/stage_records.py upload-report.json instagram-report.json tiktok-report.json || MISSING=1
+          python .github/scripts/stage_records.py upload-report.json no-instagram-report.json tiktok-report.json || MISSING=1
           if git diff --cached --quiet; then echo "기록 변경 없음"; exit $MISSING; fi
-          MSG="publish: 유튜브·인스타 아침 기록 [skip ci]"
+          MSG="publish: 유튜브 아침 기록 [skip ci]"
           if [ "$SLOT" = "evening" ]; then MSG="publish: 유튜브 저녁 기록 [skip ci]"; fi
           if [ "$SLOT" = "auto" ]; then MSG="publish: 유튜브 업로드 기록 [skip ci]"; fi
           if [ "$SWEEP_ONLY" = "true" ]; then MSG="publish: 유튜브 48시간 점검 기록 [skip ci]"; fi
@@ -186,4 +175,4 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python .github/scripts/youtube_report.py report upload-report.json instagram-report.json tiktok-report.json
+        run: python .github/scripts/youtube_report.py report upload-report.json no-instagram-report.json tiktok-report.json
