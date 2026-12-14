@@ -129,7 +129,7 @@ function hook(stage, t, p, ctx) {
   const pl = P(ctx), tau = 430 + t * 18;
   dots(stage, HP, kickedPts(tau), PAL.warm, 0.85, 2.6, 1);
   K.note(stage, '별 2,600개로 만든 모형 · 시간은 빠르게', 540, NOTE_Y, {alpha: fadeA(t, 0.6)});
-  K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]));
+  K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]), 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
 }
 
 // where — 위에서 본 우리은하: 중심 → 태양까지 자 '약 2만 7천 광년' → 태양 둘레에 고리
