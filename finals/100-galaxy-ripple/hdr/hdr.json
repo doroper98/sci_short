@@ -1,8 +1,8 @@
 {
   "file": "galaxy-ripple.hdr.mp4",
-  "bytes": 43178271,
-  "sha256": "8d59f3a8826f3eb209626286d26b65b142b8f22a5648e5574fdc6fa5b753ac77",
-  "created": "2026-12-14T15:18:10+00:00",
+  "bytes": 42381108,
+  "sha256": "b0d6fc783a678e162cc2ae80557e5ebc93f550a447a9d67451f8649880d5054e",
+  "created": "2026-12-14T19:43:49+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -22,8 +22,8 @@
   "frames": 4791,
   "lit_frames": 2716,
   "sdr_white_code": 573,
-  "peak_code": 690,
-  "peak_nits_estimate": 710,
-  "encode_seconds": 255.6,
+  "peak_code": 685,
+  "peak_nits_estimate": 674,
+  "encode_seconds": 228.7,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

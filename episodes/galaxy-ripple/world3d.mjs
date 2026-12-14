@@ -281,8 +281,10 @@ export function setGaia(x, y, s, spin, z = 60) {
 // 가스 구름(fade): 반투명 공 두 겹. 암흑물질 덩어리(doubt)도 같은 공을 쓴다(ball).
 // =====================================================================================================
 const GASG = group('gas');
-const gas = Array.from({length: 5}, () => { const g = new THREE.Group(); g.add(new THREE.Mesh(sphere, mat('#6E6A72', {roughness: 1, opacity: 0.22}))); g.add(new THREE.Mesh(sphere, mat('#7A7680', {roughness: 1, opacity: 0.3}))); g.children[1].scale.setScalar(0.6); g.children[1].userData.sortBias = -0.1; GASG.add(g); return g; });
-export function setGas(i, x, y, z, r, a) { const g = gas[i]; g.visible = a > 0.01; g.position.copy(V(x, y, z)); g.scale.set(r * U, r * 0.8 * U, r * U); g.children[0].material.opacity = 0.22 * a; g.children[1].material.opacity = 0.3 * a; }
+// 12-15: 공 두 겹은 가장자리가 딱딱해 보였다 → 크기를 줄여 가며 옅은 공 여섯 겹을 겹쳐 가장자리를 부드럽게 흐린다.
+const GAS_LAYERS = [[1.0, 0.05], [0.86, 0.06], [0.72, 0.07], [0.58, 0.08], [0.44, 0.09], [0.3, 0.1]];
+const gas = Array.from({length: 5}, () => { const g = new THREE.Group(); GAS_LAYERS.forEach(([k, o], j) => { const m = new THREE.Mesh(sphere, mat(j < 3 ? '#6E6A72' : '#7A7680', {roughness: 1, opacity: o})); m.scale.setScalar(k); m.userData.sortBias = -0.02 * j; g.add(m); }); GASG.add(g); return g; });
+export function setGas(i, x, y, z, r, a) { const g = gas[i]; g.visible = a > 0.01; g.position.copy(V(x, y, z)); g.scale.set(r * U, r * 0.8 * U, r * U); g.children.forEach((m, j) => { m.material.opacity = GAS_LAYERS[j][1] * a; }); }
 
 /** 장면 시작마다: 공·고리·판 비우기. */
 export function reset() { resetBalls(); resetRings(); resetSlabs(); }

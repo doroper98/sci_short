@@ -1,8 +1,8 @@
 {
   "file": "galaxy-ripple.mp4",
-  "bytes": 47492411,
-  "sha256": "f1628e173e550e4cd03fec3a172e5d51efdcd30173cc5f6ae7d8ae44abd622c2",
-  "created": "2026-12-14T15:12:56+00:00",
+  "bytes": 57499534,
+  "sha256": "777da3f9ab350eca05c626c32f4b8afd783eadb25847b6a86527059c91dd39b1",
+  "created": "2026-12-14T19:38:00+00:00",
   "title": "우리은하 원반은 왜 아직도 출렁일까",
   "timeline_duration": 159.685,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2452992,
         "duration": "159.700000",
-        "bit_rate": "2207299",
+        "bit_rate": "2708594",
         "bits_per_raw_sample": "8",
         "nb_frames": "4791",
         "extradata_size": 50,
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "159.700000",
-      "size": "47492411",
-      "bit_rate": "2379081",
+      "size": "57499534",
+      "bit_rate": "2880377",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -186,13 +186,13 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 18.8,
-      "1.0": 21.3,
-      "1.5": 22.3,
-      "2.0": 21.4,
-      "3.0": 21.3
+      "0.5": 20.3,
+      "1.0": 22.7,
+      "1.5": 22.1,
+      "2.0": 21.2,
+      "3.0": 21.6
     },
-    "luma0_pct": 18.0,
+    "luma0_pct": 19.2,
     "first_sound_sec": 0.13,
     "pass": true
   },

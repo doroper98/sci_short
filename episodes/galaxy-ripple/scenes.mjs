@@ -104,13 +104,13 @@ function galaxyEdge3d({cx, cy, R, a, rot, ripple, mid = 0}) {
 // hook — 결과 먼저: 0초에 이미 감긴 나선(달팽이 껍질)이 3D 면 위에서 돌고, 카메라가 돌아 들어간다. 포스터 글이 위, s01 끝에 머리글로 접힌다.
 // ---------------------------------------------------------------------------------------------------
 // 훅 전용 별 무리(같은 모형, 별을 더 많이·무리를 더 넓게): 첫 2초 동안 화면이 크게 바뀌어야 한다(첫 순간 점검).
-const HP = {cx: 540, cy: 930, S: 400};
+const HP = {cx: 540, cy: 930, S: 360};   // 12-15: 400·yaw -22 이면 첫 프레임 나선 바깥이 왼쪽 끝에서 잘렸다
 const HOOK_STARS = makeStars(8000, {seed: 2, sigma: 0.38, dv: 0.8});
 export const hookTau = t => 150 + 135 * Math.min(t, 2) + 12 * Math.max(0, t - 2);   // 첫 2초는 빨리 감고(결과 먼저), 그 뒤는 천천히
 function hook(stage, t, p, ctx) {
   const pl = P(ctx), tau = hookTau(t), pts = HOOK_STARS.map(s => kicked(s, tau));
   const lo = 1236, q = smooth(t / 5.4);
-  phase3d(stage, HP, {yaw: lerp(-22, -9, q), pitch: lerp(15, 8, q), axesA: 0, panel: true, pts, col: PAL.warm, a: 0.85, r: 4.6, glow: 1,
+  phase3d(stage, HP, {yaw: lerp(-14, -9, q), pitch: lerp(15, 8, q), axesA: 0, panel: true, pts, col: PAL.warm, a: 0.85, r: 6.4, glow: 1,
     keep: (x, y) => (y <= lo ? 1 : 0), rect: [0, 180, 1080, 1560]});      // 자막 자리 아래는 옅게
   K.notePlate(stage, '모형 · 별의 움직임은 실제보다 아주 빠르게', 540, 1212, {alpha: fadeA(t, 0.6)});
   K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]), 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
