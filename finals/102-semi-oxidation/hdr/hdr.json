@@ -1,0 +1,29 @@
+{
+  "file": "semi-oxidation.hdr.mp4",
+  "bytes": 17791780,
+  "sha256": "87bcea86f348111b68b7638b7ce29f0299728f2988bbb50327c98f96e5d18fd9",
+  "created": "2026-12-15T15:38:34+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 164.267,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4928,
+  "lit_frames": 2447,
+  "sdr_white_code": 573,
+  "peak_code": 772,
+  "peak_nits_estimate": 1677,
+  "encode_seconds": 195.7,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
