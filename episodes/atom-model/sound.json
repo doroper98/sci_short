@@ -1,0 +1,521 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_unravel",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5,
+    "f_start": 160,
+    "f_end": 560,
+    "q": 1.2,
+    "gain_db": -22
+   },
+   "means": "궤도 고리가 점으로 풀려 구름으로 퍼진다(첫 소리)"
+  },
+  {
+   "id": "h_back",
+   "at": 3.6,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 520,
+    "f_end": 180,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "구름이 다시 고리 그림으로 모인다(처음 상태)"
+  },
+  {
+   "id": "i_atom",
+   "at": 8.653,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "쪼갤 수 없는 공(아톰)"
+  },
+  {
+   "id": "i_dalton",
+   "at": 13.947,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.1,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.25
+   },
+   "means": "돌턴의 공 두 종류가 정해진 비율로 붙는다"
+  },
+  {
+   "id": "i_electron",
+   "at": 17.975,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -27,
+    "repeat": 5,
+    "interval": 0.09
+   },
+   "means": "덩어리에 전자가 박힌다"
+  },
+  {
+   "id": "i_fire0",
+   "at": 25.409,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire1",
+   "at": 25.729,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire2",
+   "at": 26.049,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire3",
+   "at": 26.369,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire4",
+   "at": 26.689,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire5",
+   "at": 27.009,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_fire6",
+   "at": 27.329,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -30
+   },
+   "means": "알파 입자 하나를 쏜다"
+  },
+  {
+   "id": "i_bounce",
+   "at": 27.877,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.15,
+    "click": 0.8,
+    "gain_db": -20
+   },
+   "means": "알파 입자가 금박에서 뒤로 튕겨 나온다(드묾)"
+  },
+  {
+   "id": "i_nucleus",
+   "at": 35.587,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.9,
+    "glide_to": 110,
+    "gain_db": -26
+   },
+   "means": "원자가 줄어들어 작은 핵만 남는다"
+  },
+  {
+   "id": "p_orbit",
+   "at": 40.691,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.2,
+    "gain_db": -30,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "전자가 핵 둘레를 돈다"
+  },
+  {
+   "id": "c_light",
+   "at": 46.992,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 4.5290000000000035,
+    "gain_db": -32,
+    "attack": 0.3,
+    "release": 0.2
+   },
+   "means": "도는 전하가 빛을 내보낸다(퍼지는 고리)"
+  },
+  {
+   "id": "c_spiral",
+   "at": 51.521,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2.243000000000002,
+    "glide_to": 587,
+    "gain_db": -26
+   },
+   "means": "나선을 그리며 떨어진다 — 돌수록 빨라짐(오르는 음)"
+  },
+  {
+   "id": "c_hit",
+   "at": 53.764,
+   "kind": "noise",
+   "params": {
+    "dur": 0.12,
+    "low": 120,
+    "high": 500,
+    "attack": 0.002,
+    "release": 0.09,
+    "gain_db": -20
+   },
+   "means": "전자가 핵에 닿음 — 원자가 무너짐(계산상)"
+  },
+  {
+   "id": "c_real",
+   "at": 56.938,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.4
+   },
+   "means": "실제 원자 — 크기 그대로"
+  },
+  {
+   "id": "b_orbit1",
+   "at": 63.762,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "허락된 궤도 1"
+  },
+  {
+   "id": "b_orbit2",
+   "at": 64.062,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "허락된 궤도 2"
+  },
+  {
+   "id": "b_orbit3",
+   "at": 64.362,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "허락된 궤도 3"
+  },
+  {
+   "id": "b_jump",
+   "at": 70.315,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.6,
+    "glide_to": 262,
+    "gain_db": -26
+   },
+   "means": "전자가 안쪽 궤도로 건너가며 정해진 색의 빛"
+  },
+  {
+   "id": "v_wave",
+   "at": 78.09,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2,
+    "gain_db": -30,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "궤도 위 알갱이가 떨리는 파동으로"
+  },
+  {
+   "id": "v_spread",
+   "at": 86.902,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 180,
+    "f_end": 520,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "파동이 핵 둘레 구름으로 퍼진다"
+  },
+  {
+   "id": "m_dot0",
+   "at": 92.577,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_dot1",
+   "at": 93.127,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_dot2",
+   "at": 93.677,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_dot3",
+   "at": 94.227,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_dot4",
+   "at": 94.777,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_dot5",
+   "at": 95.327,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -26
+   },
+   "means": "잰 순간 한 점에서 발견"
+  },
+  {
+   "id": "m_fill",
+   "at": 95.862,
+   "kind": "noise",
+   "params": {
+    "dur": 4.949000000000012,
+    "low": 300,
+    "high": 690,
+    "attack": 0.5,
+    "release": 0.6,
+    "gain_db": -34
+   },
+   "means": "잰 점이 빠르게 쌓인다"
+  },
+  {
+   "id": "m_peak",
+   "at": 105.554,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.2,
+    "gain_db": -24
+   },
+   "means": "가장 많은 거리 — 0.053 nm 봉우리"
+  },
+  {
+   "id": "m_bohr",
+   "at": 107.379,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.2,
+    "gain_db": -26
+   },
+   "means": "보어의 첫 궤도 반지름과 겹침"
+  },
+  {
+   "id": "t_still",
+   "at": 115.39,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.6,
+    "gain_db": -30
+   },
+   "means": "구름 — 빛 계기 0"
+  },
+  {
+   "id": "t_squeeze",
+   "at": 118.722,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 4.189999999999998,
+    "glide_to": 523,
+    "gain_db": -27
+   },
+   "means": "구름을 좁힐수록 운동 에너지가 커진다(오르는 음)"
+  },
+  {
+   "id": "t_settle",
+   "at": 126.975,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "glide_to": 196,
+    "gain_db": -27
+   },
+   "means": "가장 낮은 상태에 멈춤"
+  },
+  {
+   "id": "t_floor",
+   "at": 129.719,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.2,
+    "gain_db": -26
+   },
+   "means": "그 아래로 내려갈 수 없음"
+  },
+  {
+   "id": "f_s",
+   "at": 135.504,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.15,
+    "gain_db": -26
+   },
+   "means": "공 모양 s"
+  },
+  {
+   "id": "f_p",
+   "at": 136.647,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.15,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.18
+   },
+   "means": "아령 모양 p"
+  },
+  {
+   "id": "f_bond",
+   "at": 146.931,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 247,
+    "gain_db": -28
+   },
+   "means": "두 원자의 구름이 겹친다"
+  },
+  {
+   "id": "y_ghost",
+   "at": 152.144,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.4,
+    "glide_to": 165,
+    "gain_db": -30
+   },
+   "means": "행성 그림이 겹쳤다 사라짐"
+  },
+  {
+   "id": "z_end",
+   "at": 157.056,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 3,
+    "gain_db": -32,
+    "attack": 0.6,
+    "release": 1.2
+   },
+   "means": "맺음"
+  }
+ ]
+}

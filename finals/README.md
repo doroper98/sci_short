@@ -96,6 +96,7 @@
 | 81 | 1만 2천 년 뒤엔 왜 북극성이 바뀔까 — 지구 자전축의 세차운동 | 126.1초 | [81-axial-precession/](81-axial-precession/) | [upload.md](81-axial-precession/upload.md) | 2026-12-06 |
 | 83 | 0.7그램이 어떻게 화약 1만 5천 톤이 될까 — 핵폭탄 | 162.7초 | [83-nuclear-bomb/](83-nuclear-bomb/) | [upload.md](83-nuclear-bomb/upload.md) | 2026-12-10 |
 | 88 | 전자는 한 시간에 8 cm, 불은 왜 바로 켜질까 — 전류 | 165.7초 | [88-electric-current/](88-electric-current/) | [upload.md](88-electric-current/upload.md) | 2026-12-08 |
+| 93 | 1초도 못 버틸 원자가 왜 무너지지 않을까 — 원자 모형 | 164.8초 | [93-atom-model/](93-atom-model/) | [upload.md](93-atom-model/upload.md) | 2026-12-15 |
 | 95 | 별똥별은 왜 해마다 같은 날 쏟아질까 — 쌍둥이자리 유성우 | 166.3초 | [95-geminids/](95-geminids/) | [upload.md](95-geminids/upload.md) | 2026-12-09 |
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
