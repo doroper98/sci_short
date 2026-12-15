@@ -1289,6 +1289,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"모래 속 규소는 어떻게 / 웨이퍼가 될까?\", 그 아래 가장 큰 주황 주제어 \"웨이퍼\", 그 아래 줄 흰 글 \"1 of 8\". 뒤에는 갈아 낸 회색 웨이퍼(닦기 직전), 왼쪽 아래에 모래. 답은 쓰지 않음)",
       "hdr": "finals/101-semi-wafer/hdr/semi-wafer.hdr.mp4",
       "hdr_bytes": 13374043
+    },
+    {
+      "number": 102,
+      "slug": "semi-oxidation",
+      "title": "왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8)",
+      "status": "final",
+      "folder": "finals/102-semi-oxidation",
+      "video": "finals/102-semi-oxidation/semi-oxidation.mp4",
+      "duration_sec": 164.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 20911712,
+      "sha256": "b99c569bed67b85361e6499607f9599d7d098aa2a2f29e3feded8225f9a53d56",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/semi-oxidation",
+      "upload_info": "finals/102-semi-oxidation/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"왜 웨이퍼를 1,000도로 달궈 / 일부러 키울까?\", 그 아래 가장 큰 주황 주제어 \"산화막\", 그 아래 줄 흰 글 \"2 of 8\". 뒤에는 비스듬히 누운 은회색 맨 웨이퍼와 그 밑을 두른 가열 코일. 답은 쓰지 않음)",
+      "hdr": "finals/102-semi-oxidation/hdr/semi-oxidation.hdr.mp4",
+      "hdr_bytes": 17791780
     }
   ],
   "legacy": [
