@@ -1,8 +1,8 @@
 {
   "file": "semi-wafer.hdr.mp4",
-  "bytes": 13374043,
-  "sha256": "449bec334b3f197de709115faa32210de22d7d772d1f7316a630a84aad44125e",
-  "created": "2026-12-14T12:35:54+00:00",
+  "bytes": 19939206,
+  "sha256": "e3a549e807b1d3ea078ee0b2bd4e82ee805e4f7f297a436e920a1f357672f789",
+  "created": "2026-12-14T15:04:56+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -20,10 +20,10 @@
     "max_fall": 300
   },
   "frames": 5070,
-  "lit_frames": 1846,
+  "lit_frames": 1827,
   "sdr_white_code": 573,
-  "peak_code": 692,
-  "peak_nits_estimate": 725,
-  "encode_seconds": 184.5,
+  "peak_code": 720,
+  "peak_nits_estimate": 973,
+  "encode_seconds": 454.8,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
