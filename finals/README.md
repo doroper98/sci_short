@@ -86,6 +86,7 @@
 | 57 | 지진파 — 단층은 한 번 미끄러졌는데, 흔들림은 왜 두 번 올까 | 168.0초 | [57-seismic-waves/](57-seismic-waves/) | [upload.md](57-seismic-waves/upload.md) | 2026-11-27 |
 | 58 | 쓰나미는 어떻게 생기고, 어떻게 바다를 건널까 — 바닥까지 물 전체가 움직이는 파도라서, 깊은 바다에서는 낮고 빠르고 얕은 해안에서는 느려지고 높아진다 | 164.9초 | [58-tsunami/](58-tsunami/) | [upload.md](58-tsunami/upload.md) | 2026-11-27 |
 | 59 | 3D 프린터는 2cm 물건 하나를 어떻게 층 100장으로 쌓아 만들까 — 3D 프린터 | 162.4초 | [59-3d-printer/](59-3d-printer/) | [upload.md](59-3d-printer/upload.md) | 2026-12-13 |
+| 60 | 녹는점보다 400도 낮은 불로 쇳가루를 어떻게 굳힐까 — 분말야금 | 165.1초 | [60-powder-metallurgy/](60-powder-metallurgy/) | [upload.md](60-powder-metallurgy/upload.md) | 2026-12-16 |
 | 61 | 저주파 레이더 — 스텔스기를 찾는 긴 파장 | 168.8초 | [61-low-band-radar/](61-low-band-radar/) | [upload.md](61-low-band-radar/upload.md) | 2026-12-01 |
 | 62 | 심전도 — 심장 박동의 물결 | 174.8초 | [62-heartbeat-ecg/](62-heartbeat-ecg/) | [upload.md](62-heartbeat-ecg/upload.md) | 2026-11-27 |
 | 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
@@ -104,7 +105,7 @@
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 
-합계 73편, 199.9분, 1731 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 74편, 202.7분, 1755 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
