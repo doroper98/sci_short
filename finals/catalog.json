@@ -1308,6 +1308,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"왜 웨이퍼를 1,000도로 달궈 / 일부러 키울까?\", 그 아래 가장 큰 주황 주제어 \"산화막\", 그 아래 줄 흰 글 \"2 of 8\". 뒤에는 비스듬히 누운 은회색 맨 웨이퍼와 그 밑을 두른 가열 코일. 답은 쓰지 않음)",
       "hdr": "finals/102-semi-oxidation/hdr/semi-oxidation.hdr.mp4",
       "hdr_bytes": 17791780
+    },
+    {
+      "number": 110,
+      "slug": "immortal-jellyfish",
+      "title": "다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리",
+      "status": "final",
+      "folder": "finals/110-immortal-jellyfish",
+      "video": "finals/110-immortal-jellyfish/immortal-jellyfish.mp4",
+      "duration_sec": 148.6,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 33780115,
+      "sha256": "649a5a33bbf317edef94760b6f6f5a57e457ceb9df393518dbfab8197472d5da",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/immortal-jellyfish",
+      "upload_info": "finals/110-immortal-jellyfish/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"다 자란 해파리가 / 어떻게 다시 어려질까?\", 그 아래 가장 큰 주황 주제어 \"불멸의 해파리\". 뒤에는 바닷속의 큰 해파리 한 마리 — 분홍·보라 갓, 무지개색 촉수. 답은 쓰지 않음)",
+      "hdr": "finals/110-immortal-jellyfish/hdr/immortal-jellyfish.hdr.mp4",
+      "hdr_bytes": 22795995
     }
   ],
   "legacy": [

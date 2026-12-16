@@ -39,8 +39,8 @@ export function plan(tl) {
     // limit
     l18: S('s18').start, l18Off: w('l18Off', 's18', '떨어져'), l18Same: w('l18Same', 's18', '똑같은'),
     l19: S('s19').start, l19Japan: w('l19Japan', 's19', '일본의'), l19Years: w('l19Years', 's19', '이 년'), l19Ten: w('l19Ten', 's19', '열 번'), l19End: S('s19').end,
-    l20: S('s20').start, l20Fish: w('l20Fish', 's20', '물고기나'), l20Eat: w('l20Eat', 's20', '먹히면'), l20Die: w('l20Die', 's20', '죽습니다'),
-    l21: S('s21').start, l21Good: w('l21Good', 's21', '조건이'), l21Old: w('l21Old', 's21', '늙어'),
+    l20: S('s20').start, l20Fish: w('l20Fish', 's20', '물꼬기나'), l20Eat: w('l20Eat', 's20', '먹히면'), l20Die: w('l20Die', 's20', '죽습니다'),
+    l21: S('s21').start, l21Good: w('l21Good', 's21', '조껀이'), l21Old: w('l21Old', 's21', '늙어'),
     // close
     z22: S('s22').start, end: tl.duration,
   };
