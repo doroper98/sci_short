@@ -171,7 +171,9 @@ function filament(t, pl) {
     W.cyl(W.V(540, 820, 0), r, L, PAL.wu, a, [0, 0, 90], {metal: 0.3});
     W.cyl(W.V(540, 820, 0), r * 1.03, L, PAL.heat, a * 0.6 * (1 - draw * 0.6), [0, 0, 90], {glow: true});
     // 두드리는 망치 두 개(위·아래) — 막대를 따라 옮겨 가며 친다
-    const dh = t - pl.o5Hit, hx = 540 - L / 2 + L * clamp((dh + 0.12) / 1.2), hit = dh > -0.12 && dh < 1.08 ? 1 - Math.abs(Math.sin((dh + 0.12) * Math.PI / 0.24)) : 0, off = r + 10 + 50 * (1 - hit);   // 소리 o_hit 다섯 번(0.24초 간격)에 맞춰 닿는다
+    const dh = t - pl.o5Hit, hk = clamp(dh / 0.24, 0, 4), hb = Math.floor(hk), hf = hk - hb;
+    const hx = 540 - L / 2 + L * (0.1 + 0.2 * (hb + smooth((hf - 0.25) / 0.5)));   // 닿은 자리에서는 멈추고, 망치가 들린 동안 다음 자리로 옮긴다
+    const hit = dh > -0.12 && dh < 1.08 ? 1 - Math.abs(Math.sin(dh * Math.PI / 0.24)) : 0, off = r + 50 * (1 - hit);   // 소리 o_hit(dh = 0, 0.24, …, 0.96)에 hit = 1 — 막대에 닿는다
     if (t > pl.o5Hit - 0.3) { W.box(hx - 40, 820 - off - 90, 80, 90, 120, PAL.tool, a, {metal: 0.4}); W.box(hx - 40, 820 + off, 80, 90, 120, PAL.tool, a, {metal: 0.4}); }
   }
   if (swap > 0.01) {
@@ -256,8 +258,9 @@ function essence(stage, t, p, ctx) {
   for (const s of ESS.occ) pos.set(s, [s.x, s.y, 0]);
   for (const v of ESS.vac) gone.add(v);
   for (const h of hops) {   // 원자 하나가 이웃 빈자리로 뛴다(0.35초)
-    if (t < h.t) break;
-    const u = smooth((t - h.t) / 0.35), from = [h.from.x, h.from.y], to = [h.to.x, h.to.y];
+    if (t < h.t - 0.3) break;
+    const u = smooth((t - h.t + 0.3) / 0.3),   // 소리 e_hop(h.t)에 빈자리에 닿는다
+      from = [h.from.x, h.from.y], to = [h.to.x, h.to.y];
     pos.delete(h.from); gone.delete(h.to); gone.add(h.from);
     pos.set(h.to, [lerp(from[0], to[0], u), lerp(from[1], to[1], u), 14 * Math.sin(u * Math.PI)]);
   }
@@ -287,7 +290,7 @@ function essence(stage, t, p, ctx) {
     for (const s of [inner, outer]) if (s) for (const o of ESS.nb(s).filter(o => o.inside)) W.rod(W.V(s.x, s.y, 16), W.V(o.x, o.y, 16), 8, PAL.warm, surfA, {flat: true});
   }
   three(stage, [sway(t, 3), 10, [540, 830]], 1);
-  for (const h of hops) { const a = fa(t, h.t - 0.25, 0.2) * (1 - fa(t, h.t + 0.6, 0.3)); if (a > 0.01) { const u = smooth((t - h.t) / 0.35), q = W.project(W.V(lerp(h.from.x, h.to.x, u), lerp(h.from.y, h.to.y, u), 0)); K.tracer(stage.ctx, q[0], q[1], 22, a); } }
+  for (const h of hops) { const a = fa(t, h.t - 0.55, 0.2) * (1 - fa(t, h.t + 0.3, 0.3)); if (a > 0.01) { const u = smooth((t - h.t + 0.3) / 0.3), q = W.project(W.V(lerp(h.from.x, h.to.x, u), lerp(h.from.y, h.to.y, u), 0)); K.tracer(stage.ctx, q[0], q[1], 22, a); } }
   // 2D: 상태 쪽지·셈
   K.tagBox(stage, hot > 0.5 ? '뜨거움 — 녹는점 아래' : '차가움 — 제자리에서 떨기만', 540, 560, {size: 28, alpha: 1 - fa(t, pl.e7 - 0.3), color: hot > 0.5 ? PAL.warm : PAL.border});
   K.tagBox(stage, '속 원자: 이웃 6', 250, 1110, {size: 26, alpha: surfA, color: PAL.border});
@@ -545,7 +548,7 @@ function uses(stage, t, p, ctx) {
   }
   if (a2 > 0.01) {
     W.reset();
-    const sp = (t - pl.u20) * 20 / 0.3;   // 이 하나(20°)가 0.3초마다 — 소리 u_gear 와 같은 박자
+    const sp = (t - pl.u20Gear) * 20 / 0.3 - 10;   // 이 하나(20°)가 0.3초마다 맞물림 자리(+x)를 지난다 — 소리 u_gear(u20Gear + 0.3k)에 이의 가운데가 그 자리
     W.gear(W.V(400, 830, 0), 200, 80, PAL.fe, 1, [-62, 0, 0], sp, {n: 18});
     W.gear(W.V(400 + 200 * 0.92 + 134 * 0.92, 830 - 0, 0), 134, 80, PAL.feHi, 1, [-62, 0, 0], -sp * 18 / 12 + 15, {n: 12});
     W.cyl(W.V(400, 830, 0), 40, 200, PAL.tool, 1, [-62 + 90, 0, 0], {metal: 0.4}); W.cyl(W.V(400 + 307, 830, 0), 32, 200, PAL.tool, 1, [-62 + 90, 0, 0], {metal: 0.4});

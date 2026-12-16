@@ -958,14 +958,14 @@
       "duration_sec": 165.1,
       "width": 1080,
       "height": 1920,
-      "bytes": 23620838,
-      "sha256": "2659745ac6b7d5df5c7e64a72090f07e6ac5aa76f72a37c00f66bff4c6013092",
+      "bytes": 24258960,
+      "sha256": "875a558d9e10d5c54c8119d414719574925f017862f8dd63c18f89331e685a69",
       "video_date": "2026-12-16",
       "episode_code": "episodes/powder-metallurgy",
       "upload_info": "finals/60-powder-metallurgy/upload.md",
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"녹는점보다 400도 낮은 불로 / 쇳가루를 어떻게 굳힐까?\", 그 아래 가장 큰 주황 주제어 \"분말야금\". 뒤에는 둥근 받침 위에 톱니바퀴 모양으로 부어 놓은 은회색 쇳가루 더미와 그 위의 펀치. 답은 쓰지 않음)",
       "hdr": "finals/60-powder-metallurgy/hdr/powder-metallurgy.hdr.mp4",
-      "hdr_bytes": 21789776
+      "hdr_bytes": 21961178
     },
     {
       "number": 61,
