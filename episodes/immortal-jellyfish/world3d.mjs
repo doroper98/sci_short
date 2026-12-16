@@ -116,7 +116,7 @@ export function makeMedusa(parent, o = {}) {
     const showBell = s < 0.97;
     for (const m of [bell, inner, rim]) { m.visible = showBell; m.scale.set(bx, by, bx); }
     rim.position.y = -0.05 * by; rim.scale.set(bx * 1.02, 1, bx * 1.02);
-    M.bell.opacity = (o.opacity ?? 0.62) * al * (1 - smooth((s - 0.6) / 0.35)); M.inner.opacity = 0.28 * al * (1 - smooth(s / 0.6));
+    M.bell.opacity = (o.opacity ?? 0.62) * al * (1 - smooth((s - 0.6) / 0.35)) * (1 - (st.clear ?? 0));   // clear: 갓을 더 투명하게(origin '거의 투명' — 붉은 소화 기관이 드러남) M.inner.opacity = 0.28 * al * (1 - smooth(s / 0.6)) * (1 - (st.clear ?? 0));
     M.rim.opacity = al; M.rim.transparent = al < 1;
     stomach.visible = s < 0.9; stomach.scale.set(0.34 * bx + 0.2 * s, 0.5 * by, 0.34 * bx + 0.2 * s); stomach.position.set(0, 0.25 * by, 0);
     M.stomach.opacity = al; M.stomach.transparent = al < 1;

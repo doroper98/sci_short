@@ -765,7 +765,7 @@
    "id": "l_fish",
    "at": {
     "sentence": "s20",
-    "word": "물고기나",
+    "word": "물꼬기나",
     "offset": 0
    },
    "kind": "whoosh",
@@ -800,7 +800,7 @@
    "id": "l_good",
    "at": {
     "sentence": "s21",
-    "word": "조건이",
+    "word": "조껀이",
     "offset": 0
    },
    "kind": "tone",

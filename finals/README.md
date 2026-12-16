@@ -43,6 +43,7 @@
 | 101 | 모래 속 규소는 어떻게 웨이퍼가 될까 — 웨이퍼 (반도체 공정 1 of 8) | 169.0초 | [101-semi-wafer/](101-semi-wafer/) | [upload.md](101-semi-wafer/upload.md) | 2026-12-14 |
 | 102 | 왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8) | 164.3초 | [102-semi-oxidation/](102-semi-oxidation/) | [upload.md](102-semi-oxidation/upload.md) | uncommitted |
 | 11 | 에딩턴 한계 — 빛이 별을 밀어낸다 | 171.5초 | [11-eddington-limit/](11-eddington-limit/) | [upload.md](11-eddington-limit/upload.md) | 2026-11-27 |
+| 110 | 다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리 | 148.6초 | [110-immortal-jellyfish/](110-immortal-jellyfish/) | [upload.md](110-immortal-jellyfish/upload.md) | uncommitted |
 | 12 | 퀘이사 — 별처럼 보인 블랙홀 | 174.3초 | [12-quasar/](12-quasar/) | [upload.md](12-quasar/upload.md) | 2026-11-27 |
 | 13 | 감마선 폭발 — 우주에서 가장 밝은 섬광 | 175.5초 | [13-gamma-ray-burst/](13-gamma-ray-burst/) | [upload.md](13-gamma-ray-burst/upload.md) | 2026-11-27 |
 | 14 | 감기 주사는 왜 없을까 — 범인이 200가지 | 172.1초 | [14-cold-vaccine/](14-cold-vaccine/) | [upload.md](14-cold-vaccine/upload.md) | 2026-11-27 |
