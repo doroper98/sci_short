@@ -1,0 +1,28 @@
+{
+ "media_id": "18024428705735253",
+ "permalink": "https://www.instagram.com/reel/Dg_dFqkvWAd/",
+ "posted_at": "2026-12-16T01:46:56+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "atom-model.mp4",
+ "video_bytes": 43382492,
+ "video_md5": "a506d02c79ed24fa8eaf499794c6c0c3",
+ "caption_chars": 459,
+ "hashtags": [
+  "#원자",
+  "#원자모형",
+  "#양자역학",
+  "#물리",
+  "#과학"
+ ],
+ "container_id": "17992597430923112",
+ "shortcode": "Dg_dFqkvWAd",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 93,
+ "slug": "atom-model",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
