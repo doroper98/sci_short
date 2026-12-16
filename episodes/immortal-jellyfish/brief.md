@@ -1,6 +1,6 @@
 # 불멸의 해파리는 어떻게 다시 어려질까
 
-110번. 2026-12-15 사용자 요청: "해파리의 일생에 대해서도 만들자. 이것도 threejs로 만드는거 알지? 그리고 알록달록 예쁘게 만드는거야. 만들어봐. 내용은 불멸의 해파리야." 공개일은 정하지 않았다(대기열 순서로). 주제 범위·대본·색 구성은 제작 세션의 제안.
+110번. 2026-12-15 사용자 요청: "해파리의 일생에 대해서도 만들자. 이것도 threejs로 만드는거 알지? 그리고 알록달록 예쁘게 만드는거야. 만들어봐. 내용은 불멸의 해파리야." 공개일은 2026-12-19 07:00(2026-12-16 사용자가 반도체 1편과 2편 사이 19일 자리를 고름 — "1"). 주제 범위·대본·색 구성은 제작 세션의 제안.
 
 - slug: `immortal-jellyfish` · 만든 날: 2026-12-15
 - 절차와 각 항목의 뜻: [docs/EPISODE_FLOW.md](../../docs/EPISODE_FLOW.md) · 품질 기준: [ANIMATION_QUALITY](../../docs/ANIMATION_QUALITY.md), [SOUND_DESIGN](../../docs/SOUND_DESIGN.md), [NARRATION_AND_CAPTIONS](../../docs/NARRATION_AND_CAPTIONS.md)
