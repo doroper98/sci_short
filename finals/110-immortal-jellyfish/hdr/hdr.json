@@ -1,8 +1,8 @@
 {
   "file": "immortal-jellyfish.hdr.mp4",
-  "bytes": 22712559,
-  "sha256": "5a66bc88983f39ec53a24cddb066529cf2dfd46c04e57e53ba96fa6fef2e4ece",
-  "created": "2026-12-16T13:07:48+00:00",
+  "bytes": 22795995,
+  "sha256": "4954b8f0406247d3c2fdb74ca81d38020a96e159afc9952c7826cf5c7ecc50b2",
+  "created": "2026-12-16T14:00:47+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -22,8 +22,8 @@
   "frames": 4457,
   "lit_frames": 4457,
   "sdr_white_code": 573,
-  "peak_code": 636,
-  "peak_nits_estimate": 401,
-  "encode_seconds": 211.8,
+  "peak_code": 632,
+  "peak_nits_estimate": 385,
+  "encode_seconds": 229.8,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
