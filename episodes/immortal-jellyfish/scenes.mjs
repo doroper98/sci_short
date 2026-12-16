@@ -22,7 +22,7 @@ const prog = (t, a, b) => easeInOut(clamp((t - a) / Math.max(1e-6, b - a)));
 const fadeA = (t, t0, d = 0.4) => smooth((t - t0) / d);
 const win = (t, a, b, d = 0.4) => smooth((t - a) / d) * (1 - smooth((t - b) / d));
 const swim = t => Math.max(0, Math.sin(t * 2.6)) ** 2;     // 갓을 오므리는 박자(헤엄)
-const NOTE_Y = 1214;
+const NOTE_Y = 1236;   // 쪽지는 바닥(1190)의 덩어리·뿌리줄기 아래, 두 줄 자막(1260~) 위
 const bottomNote = (stage, s, a = 1) => K.note(stage, s, 540, NOTE_Y, {alpha: a});
 
 /** 3D 한 번 그리기: 보일 묶음, 카메라 [yaw, pitch, pivot, zoom], 투명도. 바다 무대(env)는 늘 함께. */
@@ -92,7 +92,7 @@ function origin(stage, t, p, ctx) {
   const a1 = 1 - smooth((t - pl.o3 + 0.3) / 0.4), a2 = smooth((t - pl.o3 + 0.1) / 0.4);
   if (a1 > 0.01) {
     const m = W.solo.medusa, cx = 540, cy = 760, R = 210;
-    m.set({pos: W.V(cx, cy + Math.sin(t * 1.2) * 10, 0), R, pulse: swim(t), t, spin: t * 8});
+    m.set({pos: W.V(cx, cy + Math.sin(t * 1.2) * 10, 0), R, pulse: swim(t), t, spin: t * 8, clear: 0.6 * fadeA(t, pl.o2Clear, 0.8)});
     three(stage, t, ['solo'], CAM.solo, a1);
     // 크기 막대: 갓 지름 = 약 4.5 mm
     const qs = prog(t, pl.o2Name + 0.2, pl.o2Name + 0.9);
@@ -132,7 +132,7 @@ function origin(stage, t, p, ctx) {
 // history — 1980년대 이탈리아: 병 속 해파리 → 잊힘 → 바닥에 폴립만
 function history(stage, t, p, ctx) {
   const pl = P(ctx), c = stage.ctx, J = W.jar;
-  K.headList(stage, t, [[0, '1980년대 이탈리아', '우연히 드러난 비밀'], [pl.h5 - 0.2, '병 속에 잊힌 해파리', '나중에 보니 폴립만']]);
+  K.headList(stage, t, [[0, '1980년대 이탈리아', '우연히 드러난 비밀'], [pl.h5 - 0.2, '1980년대 이탈리아', '병 속에 잊힌 해파리'], [pl.h5Later, '병 속에 잊힌 해파리', '나중에 보니 폴립만']]);
   const size = 170, cx = 540, cy = 930;
   J.set({c: W.V(cx, cy, 0), size});
   const gone = prog(t, pl.h5Later - 0.6, pl.h5Later + 0.6), grow = prog(t, pl.h5Later - 0.3, pl.h5Polyp + 0.3);
@@ -184,7 +184,7 @@ function cycle(stage, t, p, ctx) {
   // 폴립 무리: '폴립이'부터 한 폴립, '가지를'부터 뿌리줄기가 뻗고, '무리를'에 셋
   const g0 = prog(t, pl.c8Polyp - 0.2, pl.c8Polyp + 0.9), spread = prog(t, pl.c8Branch, pl.c8Colony + 0.4), g1 = prog(t, pl.c8Branch + 0.3, pl.c8Colony + 0.8);
   const bud = prog(t, pl.c9Bud - 0.3, pl.c9Off) * (1 - smooth((t - pl.c9Off) / 0.1));
-  Rg.colony.set({c: W.V(ST.polyp[0], ST.polyp[1], 0), span: 380, spread: Math.max(0.05, spread), grows: [g1, g0, g1], buds: [0, 0, bud], t, h: 150});
+  Rg.colony.set({c: W.V(ST.polyp[0], ST.polyp[1], 0), span: 380, spread: Math.max(0.05, spread), grows: [g1, g0, g1], buds: [0, 0, bud], t, h: 150, alpha: fadeA(t, pl.c8Polyp - 0.3)});
   // 어린 해파리: 오른쪽 폴립의 싹에서 떨어져 오른쪽으로 → 헤엄치며 커서 위(다 자란 자리)로
   const y0 = W.V(ST.polyp[0] + 160, ST.polyp[1] - 120, 0), y1 = W.V(ST.young[0], ST.young[1], 0), y2 = W.V(ST.adult[0], ST.adult[1], 0);
   const up = prog(t, pl.c9Swim, pl.c9Swim + 1.2), pos2 = up > 0 ? y1.clone().lerp(y2, up) : y0.clone().lerp(y1, off);
@@ -197,7 +197,7 @@ function cycle(stage, t, p, ctx) {
   arcs.forEach(([a0, a1, at]) => curve(c, partial(arcPts(cx, cy, rr, a0, a1), prog(t, at, at + 0.8)), PAL.muted, 4, fadeA(t, at) * 0.85));
   K.tagBox(stage, '플라눌라(애벌레)', 230, 760, {alpha: win(t, pl.c7Plan, pl.c8Polyp + 0.4), color: PAL.lime, size: 28});
   K.tagBox(stage, '폴립 무리', 540, 1135 - 230, {alpha: fadeA(t, pl.c8Colony) * (1 - smooth((t - pl.c9Bud) / 0.3)), color: PAL.coral, size: 28});
-  K.tagBox(stage, '싹', 760, 1010, {alpha: win(t, pl.c9Bud, pl.c9Off + 0.5), color: PAL.pink, size: 28});
+  K.tagBox(stage, '싹', 830, 1060, {alpha: win(t, pl.c9Bud, pl.c9Off + 0.5), color: PAL.pink, size: 28});
   K.tagBox(stage, '어린 해파리', 850, 760, {alpha: win(t, pl.c9Off + 0.3, pl.c9Swim + 0.6), color: PAL.pink, size: 28});
   K.tagBox(stage, '다 자란 해파리', 540, 470, {alpha: fadeA(t, pl.c9Swim + 1.2) * (1 - smooth((t - pl.c10Release) / 0.3)), color: PAL.lilac, size: 28});
   K.tagBox(stage, '알과 정자', 830, 560, {alpha: win(t, pl.c10Release, pl.c10Die + 0.2), color: PAL.gold, size: 28});
@@ -235,10 +235,14 @@ function cell(stage, t, p, ctx) {
   K.headList(stage, t, [[0, '분화 전환', '세포가 다른 종류로 바뀐다'], [pl.k17 - 0.2, '2022년 연구', '비결의 단서']]);
   const a1 = 1 - smooth((t - pl.k17 + 0.3) / 0.4), a2 = smooth((t - pl.k17 + 0.1) / 0.4);
   if (a1 > 0.01) {
-    const t0 = pl.k16Change - 1.2, t1 = pl.k16Change + 0.8;
-    W.cells.set({c: W.V(540, 840, 0), gap: 112, q: i => prog(t, t0 + (i % 7) * 0.22 + Math.floor(i / 7) * 0.05, t0 + (i % 7) * 0.22 + 0.7 + Math.floor(i / 7) * 0.05) * (t1 > t0 ? 1 : 0)});
+    // s15 '분화' — 가운데 세포 하나가 먼저 다른 종류로 바뀌어 보이고(추적 고리), s16 '이 해파리의'부터 나머지가 왼쪽에서 오른쪽으로 바뀐다
+    const t0 = pl.k16This - 0.2, span = Math.max(1.4, pl.k16Change + 0.6 - t0), PRE = 17;
+    W.cells.set({c: W.V(540, 840, 0), gap: 112, q: i => i === PRE ? prog(t, pl.k15Name, pl.k15Name + 1.0)
+      : prog(t, t0 + (i % 7) / 6 * (span - 0.7) + Math.floor(i / 7) * 0.04, t0 + (i % 7) / 6 * (span - 0.7) + 0.7 + Math.floor(i / 7) * 0.04)});
     three(stage, t, ['cells'], CAM.cells, a1, 0.4);
-    const q = prog(t, pl.k16Change - 1.2, pl.k16Change + 0.6);
+    const [px, py] = W.project(W.cells.list[PRE].mesh.position);
+    K.tracer(c, px, py, 54, a1 * win(t, pl.k15Name - 0.2, pl.k16This));
+    const q = prog(t, pl.k16This, pl.k16Change + 0.6);
     K.tagBox(stage, '해파리 몸의 세포', 540, 540, {alpha: a1 * fadeA(t, pl.k16Fixed) * (1 - q), color: PAL.sky, size: 30});
     K.tagBox(stage, '폴립 몸의 세포로', 540, 540, {alpha: a1 * smooth((q - 0.6) / 0.4), color: PAL.coral, size: 30});
     K.note(stage, '설명용 그림 — 색과 모양은 세포의 종류를 나타냄', 540, NOTE_Y, {alpha: a1 * fadeA(t, pl.k15Name)});
@@ -274,12 +278,13 @@ function limit(stage, t, p, ctx) {
   if (A[1] > 0.01) {
     const k = pl.loops.filter(x => t >= x).length, last = pl.loops[Math.max(0, k - 1)], since = t - last;
     const dip = k > 0 && since < 0.42 ? Math.sin(Math.PI * since / 0.42) : 0;   // 한 번 되돌아갈 때마다 잠깐 줄었다 다시 핌(아주 빠르게 돌린 그림)
-    W.solo.medusa.set({pos: W.V(540, 840, 0), R: 150, pulse: swim(t), t, shrink: dip * 0.55, spin: t * 10});
+    W.solo.medusa.set({pos: W.V(540, 820, 0), R: 115, pulse: swim(t), t, shrink: dip * 0.55, spin: t * 10});
     three(stage, t, ['solo'], CAM.solo, A[1]);
-    withAlpha(c, A[1], () => { const cx = 540, cy = 840, r = 255;
-      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i / 10 * Math.PI * 2, on = i < k;
-        ring(c, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 16, on ? PAL.warmHi : PAL.grey, on ? 7 : 3); }
-      K.bigNumber(stage, `${k}번`, 540, 570, {size: 76, color: PAL.warmHi, sub: '2년 동안 다시 젊어진 횟수'}); });
+    withAlpha(c, A[1], () => { const cx = 540, cy = 885, r = 255;   // 동그라미 열 개: 위 끝(630)이 큰 숫자 아래 줄(559) 밑, 아래 끝(1140)이 쪽지 위
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i / 10 * Math.PI * 2, on = i < k, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        if (on) withAlpha(c, 1, () => { c.beginPath(); c.arc(x, y, 18, 0, 6.2832); c.fillStyle = PAL.warmHi; c.fill(); });
+        else ring(c, x, y, 18, PAL.grey, 4); }
+      K.bigNumber(stage, `${k}번`, 540, 500, {size: 76, color: PAL.warmHi, sub: '2년 동안 다시 젊어진 횟수'}); });
   }
   if (A[2] > 0.01) {
     const F = W.fish, q = prog(t, pl.l20Fish - 0.3, pl.l20Eat + 0.4), x = lerp(-150, 600, q) + Math.max(0, t - pl.l20Eat - 0.4) * 260;

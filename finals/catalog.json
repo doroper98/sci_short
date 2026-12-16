@@ -949,6 +949,25 @@
       "hdr_bytes": 12148085
     },
     {
+      "number": 60,
+      "slug": "powder-metallurgy",
+      "title": "녹는점보다 400도 낮은 불로 쇳가루를 어떻게 굳힐까 — 분말야금",
+      "status": "final",
+      "folder": "finals/60-powder-metallurgy",
+      "video": "finals/60-powder-metallurgy/powder-metallurgy.mp4",
+      "duration_sec": 165.1,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 24258960,
+      "sha256": "875a558d9e10d5c54c8119d414719574925f017862f8dd63c18f89331e685a69",
+      "video_date": "2026-12-16",
+      "episode_code": "episodes/powder-metallurgy",
+      "upload_info": "finals/60-powder-metallurgy/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"녹는점보다 400도 낮은 불로 / 쇳가루를 어떻게 굳힐까?\", 그 아래 가장 큰 주황 주제어 \"분말야금\". 뒤에는 둥근 받침 위에 톱니바퀴 모양으로 부어 놓은 은회색 쇳가루 더미와 그 위의 펀치. 답은 쓰지 않음)",
+      "hdr": "finals/60-powder-metallurgy/hdr/powder-metallurgy.hdr.mp4",
+      "hdr_bytes": 21961178
+    },
+    {
       "number": 61,
       "slug": "low-band-radar",
       "title": "저주파 레이더 — 스텔스기를 찾는 긴 파장",
@@ -1308,6 +1327,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"왜 웨이퍼를 1,000도로 달궈 / 일부러 키울까?\", 그 아래 가장 큰 주황 주제어 \"산화막\", 그 아래 줄 흰 글 \"2 of 8\". 뒤에는 비스듬히 누운 은회색 맨 웨이퍼와 그 밑을 두른 가열 코일. 답은 쓰지 않음)",
       "hdr": "finals/102-semi-oxidation/hdr/semi-oxidation.hdr.mp4",
       "hdr_bytes": 17791780
+    },
+    {
+      "number": 110,
+      "slug": "immortal-jellyfish",
+      "title": "다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리",
+      "status": "final",
+      "folder": "finals/110-immortal-jellyfish",
+      "video": "finals/110-immortal-jellyfish/immortal-jellyfish.mp4",
+      "duration_sec": 148.6,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 33780115,
+      "sha256": "649a5a33bbf317edef94760b6f6f5a57e457ceb9df393518dbfab8197472d5da",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/immortal-jellyfish",
+      "upload_info": "finals/110-immortal-jellyfish/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"다 자란 해파리가 / 어떻게 다시 어려질까?\", 그 아래 가장 큰 주황 주제어 \"불멸의 해파리\". 뒤에는 바닷속의 큰 해파리 한 마리 — 분홍·보라 갓, 무지개색 촉수. 답은 쓰지 않음)",
+      "hdr": "finals/110-immortal-jellyfish/hdr/immortal-jellyfish.hdr.mp4",
+      "hdr_bytes": 22795995
     }
   ],
   "legacy": [
