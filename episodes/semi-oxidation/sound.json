@@ -1,0 +1,889 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_grow",
+   "at": 0,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.9,
+    "glide_to": 196,
+    "attack": 0.03,
+    "release": 0.3,
+    "gain_db": -26
+   },
+   "means": "훅 — 가열로 속 산화막이 자라는 1.9초(빨리 감기, 색이 바뀜)"
+  },
+  {
+   "id": "h_hum",
+   "at": 0,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      1.8,
+      0.8
+     ],
+     [
+      2.2,
+      0
+     ]
+    ],
+    "low": 120,
+    "high": 400,
+    "gain_db": -30
+   },
+   "means": "가열 — 뜨거운 관의 낮은 소리"
+  },
+  {
+   "id": "h_heat",
+   "at": 2.441,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "이름표 — 약 1,000 °C"
+  },
+  {
+   "id": "h_rewind",
+   "at": 5.297,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 500,
+    "f_end": 180,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "되감기 — 맨 웨이퍼로"
+  },
+  {
+   "id": "o_air",
+   "at": 8.516,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 220,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -33
+   },
+   "means": "공기 속 산소 분자가 내려앉음"
+  },
+  {
+   "id": "o_layer",
+   "at": 11.243,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -27,
+    "repeat": 2,
+    "interval": 0.6
+   },
+   "means": "겉 원자 층이 산화규소로 바뀜(두 층)"
+  },
+  {
+   "id": "o_stop",
+   "at": 13.67,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.8,
+    "glide_to": 147,
+    "gain_db": -31
+   },
+   "means": "더 자라지 않고 멈춤 — 분자가 튕겨 나감"
+  },
+  {
+   "id": "y_1955",
+   "at": 15.863,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1955"
+  },
+  {
+   "id": "y_coil",
+   "at": 19.445,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.4,
+    "glide_to": 175,
+    "gain_db": -32,
+    "attack": 0.3
+   },
+   "means": "가열로 코일이 달궈짐"
+  },
+  {
+   "id": "y_steam",
+   "at": 20.666,
+   "kind": "noise",
+   "params": {
+    "dur": 1.2,
+    "low": 250,
+    "high": 650,
+    "attack": 0.05,
+    "release": 0.5,
+    "gain_db": -31
+   },
+   "means": "수증기가 섞여 듦(쉿)"
+  },
+  {
+   "id": "y_cover",
+   "at": 23.11,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.4,
+    "attack": 0.2,
+    "gain_db": -32
+   },
+   "means": "웨이퍼 겉이 막으로 덮임 — 색이 바뀜"
+  },
+  {
+   "id": "y_block",
+   "at": 26.821,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.06,
+    "gain_db": -28,
+    "repeat": 4,
+    "interval": 0.22
+   },
+   "means": "붕소가 막에 막혀 멈춤"
+  },
+  {
+   "id": "y_win",
+   "at": 28.524,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "glide_to": 294,
+    "gain_db": -31
+   },
+   "means": "막에 창이 열림"
+  },
+  {
+   "id": "y_in",
+   "at": 30.146,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.2,
+    "glide_to": 110,
+    "gain_db": -31
+   },
+   "means": "창으로 들어간 붕소가 규소 속 영역을 만듦"
+  },
+  {
+   "id": "e_trap",
+   "at": 37.582,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.15,
+    "click": 0.2,
+    "gain_db": -25,
+    "repeat": 3,
+    "interval": 0.35
+   },
+   "means": "겉면의 함정에 전자가 붙잡힘"
+  },
+  {
+   "id": "e_free",
+   "at": 38.404,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 1.4,
+    "attack": 0.15,
+    "gain_db": -32
+   },
+   "means": "산화막이 생기자 전자가 막힘 없이 흐름"
+  },
+  {
+   "id": "e_coat",
+   "at": 41.89,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "덧바른 막 — 틈"
+  },
+  {
+   "id": "e_join",
+   "at": 48.44,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 262,
+    "gain_db": -31
+   },
+   "means": "끊긴 결합이 이어짐"
+  },
+  {
+   "id": "f_load",
+   "at": 52.085,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.6,
+    "glide_to": 147,
+    "gain_db": -31,
+    "attack": 0.2
+   },
+   "means": "웨이퍼 받침이 관 속으로 올라감"
+  },
+  {
+   "id": "f_heat",
+   "at": 53.126,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.4,
+    "glide_to": 196,
+    "gain_db": -32,
+    "attack": 0.3
+   },
+   "means": "온도계 800 → 1,200 °C"
+  },
+  {
+   "id": "f_o2",
+   "at": 57.275,
+   "kind": "noise",
+   "params": {
+    "dur": 1.4,
+    "low": 300,
+    "high": 650,
+    "attack": 0.1,
+    "release": 0.4,
+    "gain_db": -33
+   },
+   "means": "산소 기체가 흘러 듦"
+  },
+  {
+   "id": "f_h2o",
+   "at": 59.302,
+   "kind": "noise",
+   "params": {
+    "dur": 1.4,
+    "low": 200,
+    "high": 500,
+    "attack": 0.1,
+    "release": 0.4,
+    "gain_db": -32
+   },
+   "means": "수증기가 흘러 듦"
+  },
+  {
+   "id": "g_react1",
+   "at": 67.817,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 1"
+  },
+  {
+   "id": "g_react2",
+   "at": 68.367,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 2"
+  },
+  {
+   "id": "g_react3",
+   "at": 68.917,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 3"
+  },
+  {
+   "id": "g_react4",
+   "at": 69.467,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 4"
+  },
+  {
+   "id": "g_react5",
+   "at": 70.017,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 5"
+  },
+  {
+   "id": "g_react6",
+   "at": 70.567,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 6"
+  },
+  {
+   "id": "g_react7",
+   "at": 71.117,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 7"
+  },
+  {
+   "id": "g_react8",
+   "at": 71.667,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 8"
+  },
+  {
+   "id": "g_react9",
+   "at": 72.217,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 9"
+  },
+  {
+   "id": "g_react10",
+   "at": 72.767,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 10"
+  },
+  {
+   "id": "g_react11",
+   "at": 73.317,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 11"
+  },
+  {
+   "id": "g_react12",
+   "at": 73.867,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 12"
+  },
+  {
+   "id": "g_react13",
+   "at": 74.417,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 13"
+  },
+  {
+   "id": "g_react14",
+   "at": 74.967,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 14"
+  },
+  {
+   "id": "g_down",
+   "at": 75.206,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.2,
+    "glide_to": 123,
+    "gain_db": -31
+   },
+   "means": "경계가 규소 속으로 내려감"
+  },
+  {
+   "id": "g_react15",
+   "at": 75.517,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 15"
+  },
+  {
+   "id": "g_react16",
+   "at": 76.067,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 16"
+  },
+  {
+   "id": "g_react17",
+   "at": 76.617,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 17"
+  },
+  {
+   "id": "g_react18",
+   "at": 77.167,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 18"
+  },
+  {
+   "id": "g_react19",
+   "at": 77.717,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 19"
+  },
+  {
+   "id": "g_react20",
+   "at": 78.267,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 20"
+  },
+  {
+   "id": "g_react21",
+   "at": 78.817,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 21"
+  },
+  {
+   "id": "g_react22",
+   "at": 79.367,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 22"
+  },
+  {
+   "id": "g_react23",
+   "at": 79.917,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 23"
+  },
+  {
+   "id": "g_react24",
+   "at": 80.467,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 24"
+  },
+  {
+   "id": "g_react25",
+   "at": 81.017,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 25"
+  },
+  {
+   "id": "g_up",
+   "at": 81.347,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1,
+    "glide_to": 220,
+    "gain_db": -31
+   },
+   "means": "막 윗면이 솟음"
+  },
+  {
+   "id": "g_react26",
+   "at": 81.567,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 26"
+  },
+  {
+   "id": "g_react27",
+   "at": 82.117,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "분자가 경계에서 규소와 반응 27"
+  },
+  {
+   "id": "g_100",
+   "at": 83.836,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "자 — 100 nm"
+  },
+  {
+   "id": "g_44",
+   "at": 85.698,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "자 — 그중 44 nm 는 원래 규소 자리"
+  },
+  {
+   "id": "r_lin",
+   "at": 91.499,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "gain_db": -32
+   },
+   "means": "곧은 구간 — 일정한 빠르기"
+  },
+  {
+   "id": "r_slow",
+   "at": 95.631,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 131,
+    "gain_db": -32
+   },
+   "means": "휘는 구간 — 느려짐"
+  },
+  {
+   "id": "r_1965",
+   "at": 97.332,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1965"
+  },
+  {
+   "id": "r_eq",
+   "at": 100.078,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.2,
+    "attack": 0.15,
+    "gain_db": -33
+   },
+   "means": "두 구간을 한 식으로"
+  },
+  {
+   "id": "d_clock",
+   "at": 102.941,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 5.534999999999994,
+    "glide_to": 196,
+    "gain_db": -33,
+    "attack": 0.3,
+    "release": 0.4
+   },
+   "means": "같은 시계 0 → 60분, 두 막이 자람"
+  },
+  {
+   "id": "d_dry",
+   "at": 104.331,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "건식 약 60 nm"
+  },
+  {
+   "id": "d_wet",
+   "at": 106.376,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "습식 약 400 nm"
+  },
+  {
+   "id": "d_many",
+   "at": 112.295,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -30,
+    "repeat": 5,
+    "interval": 0.15
+   },
+   "means": "막 속에 녹아든 물 분자"
+  },
+  {
+   "id": "d_less",
+   "at": 116.115,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "덜 촘촘한 습식 막"
+  },
+  {
+   "id": "d_brown",
+   "at": 124.463,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -29
+   },
+   "means": "간섭색 — 갈색"
+  },
+  {
+   "id": "d_violet",
+   "at": 125.244,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -29
+   },
+   "means": "간섭색 — 보라"
+  },
+  {
+   "id": "d_blue",
+   "at": 125.665,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -29
+   },
+   "means": "간섭색 — 파랑"
+  },
+  {
+   "id": "t_on",
+   "at": 130.883,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 262,
+    "gain_db": -31
+   },
+   "means": "게이트 켬 — 전류가 흐름"
+  },
+  {
+   "id": "t_block",
+   "at": 134.067,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.12,
+    "gain_db": -27,
+    "repeat": 2,
+    "interval": 0.4
+   },
+   "means": "전자가 산화막에 막힘"
+  },
+  {
+   "id": "t_thin",
+   "at": 137.5,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 4.00800000000001,
+    "glide_to": 330,
+    "gain_db": -32,
+    "attack": 0.2
+   },
+   "means": "게이트 산화막이 얇아짐(100 nm → 원자 다섯 층)"
+  },
+  {
+   "id": "t_leak",
+   "at": 146.297,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.04,
+    "gain_db": -30,
+    "repeat": 5,
+    "interval": 0.25
+   },
+   "means": "전자가 얇은 막을 뚫고 샘"
+  },
+  {
+   "id": "t_hf",
+   "at": 148.963,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 1.4,
+    "attack": 0.2,
+    "gain_db": -32
+   },
+   "means": "하프늄 산화물 막으로 바뀜 — 새는 전자가 멈춤"
+  },
+  {
+   "id": "t_thin2",
+   "at": 154.388,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "맞닿는 자리의 얇은 산화규소 층"
+  },
+  {
+   "id": "z_end",
+   "at": 157.943,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
+}

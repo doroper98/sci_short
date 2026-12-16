@@ -1,8 +1,8 @@
 {
   "file": "semi-wafer.mp4",
-  "bytes": 20127357,
-  "sha256": "45b0e07a74df9471a468da5c318103d85b9a028e2d3e3eb4a4299ecb1fa301b2",
-  "created": "2026-12-14T12:32:05+00:00",
+  "bytes": 29886415,
+  "sha256": "24c3e534b54112c346fa00673db7ec8a5bc842e4b2c8289df277f2de1300481f",
+  "created": "2026-12-14T14:55:51+00:00",
   "title": "모래 속 규소는 어떻게 웨이퍼가 될까 — 반도체 공정 1 of 8",
   "timeline_duration": 168.997,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2595840,
         "duration": "169.000000",
-        "bit_rate": "779048",
+        "bit_rate": "1236687",
         "bits_per_raw_sample": "8",
         "nb_frames": "5070",
         "extradata_size": 50,
@@ -95,8 +95,8 @@
         "start_time": "0.000000",
         "duration_ts": 8111856,
         "duration": "168.997000",
-        "bit_rate": "164883",
-        "nb_frames": "7923",
+        "bit_rate": "169307",
+        "nb_frames": "7919",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -126,15 +126,15 @@
       }
     ],
     "format": {
-      "filename": "/home/user/sci_short/outputs/semi-wafer/final/semi-wafer.mp4",
+      "filename": "/tmp/w101/out/final/semi-wafer.mp4",
       "nb_streams": 2,
       "nb_programs": 0,
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "169.000000",
-      "size": "20127357",
-      "bit_rate": "952774",
+      "size": "29886415",
+      "bit_rate": "1414741",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,21 +146,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-19.18",
-    "input_tp": "-1.89",
-    "input_lra": "4.80",
-    "input_thresh": "-29.52",
-    "output_i": "-14.12",
+    "input_i": "-14.03",
+    "input_tp": "-1.25",
+    "input_lra": "4.60",
+    "input_thresh": "-24.38",
+    "output_i": "-13.94",
     "output_tp": "-1.50",
-    "output_lra": "4.60",
-    "output_thresh": "-24.47",
+    "output_lra": "4.30",
+    "output_thresh": "-24.29",
     "normalization_type": "dynamic",
-    "target_offset": "0.12"
+    "target_offset": "-0.06"
   },
   "encoded_audio": {
     "input_i": "-14.03",
-    "input_tp": "-1.25",
-    "input_lra": "4.60"
+    "input_tp": "-1.43",
+    "input_lra": "4.30"
   },
   "targets": {
     "lufs": -14.0,
@@ -186,13 +186,13 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 2.9,
-      "1.0": 13.9,
-      "1.5": 23.4,
-      "2.0": 22.9,
-      "3.0": 23.6
+      "0.5": 5.1,
+      "1.0": 13.6,
+      "1.5": 21.6,
+      "2.0": 23.2,
+      "3.0": 24.1
     },
-    "luma0_pct": 15.7,
+    "luma0_pct": 14.0,
     "first_sound_sec": 0.0,
     "pass": true
   },
