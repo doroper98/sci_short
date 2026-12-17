@@ -73,8 +73,11 @@ const dotGeo = new THREE.SphereGeometry(1, 8, 6);            // 알갱이(포자
 // 갓 아랫면 y = −0.03, 주름은 y −0.03 ~ −0.15, 대는 아래로 stem 만큼.
 // set({pos, size(px, 갓 반지름), stem(갓 반지름 배수), tiltX, tiltZ, spin(도), alpha, wet(0..1 갓 표면 물기 — 살짝 밝게)})
 // =====================================================================================================
-const CAP_PROFILE = [[0.001, 0.56], [0.3, 0.53], [0.58, 0.44], [0.8, 0.3], [0.94, 0.15], [1.0, 0.04], [0.98, -0.02], [0.9, -0.035], [0.16, -0.035], [0.001, -0.035]]
+const CAP_PROFILE = [[0.001, 0.56], [0.3, 0.53], [0.58, 0.44], [0.8, 0.3], [0.94, 0.15], [1.0, 0.04], [0.98, -0.02], [0.9, -0.035], [0.16, -0.035], [0.001, -0.035]].reverse()   // 아래 → 위 순서라야 바깥면이 앞면(뒤집히면 안쪽 면이 보여 어두워짐)
   .map(([x, y]) => new THREE.Vector2(x, y));
+// 갓 윗면 높이(반지름 r) — 윤곽선을 그대로 보간한다(점박이를 겉면 위에 얹으려고)
+const CAP_TOP = [[0, 0.56], [0.3, 0.53], [0.58, 0.44], [0.8, 0.3], [0.94, 0.15], [1.0, 0.04]];
+function capTopY(r) { for (let k = 0; k + 1 < CAP_TOP.length; k++) { const [x0, y0] = CAP_TOP[k], [x1, y1] = CAP_TOP[k + 1]; if (r <= x1) return y0 + (y1 - y0) * (r - x0) / (x1 - x0); } return 0.04; }
 const CAPG = colorize(new THREE.LatheGeometry(CAP_PROFILE, 40), (x, y) => y < -0.01 ? C(PAL.lilac) : grad([[0, PAL.peach], [0.45, PAL.capRim], [1, PAL.cap]], (y + 0.02) / 0.58));
 const STEMG = colorize(new THREE.CylinderGeometry(0.15, 0.2, 1, 22, 4, false), (x, y) => grad([[0, PAL.stemLo], [1, PAL.cream]], y + 0.5));
 const GILLG = colorize(new THREE.BoxGeometry(1, 1, 1, 1, 1, 1), (x, y) => grad([[0, PAL.gillLo], [1, PAL.lilac]], y + 0.5));
@@ -92,7 +95,7 @@ export function makeMushroom(parent) {
     m.rotation.y = -a; m.scale.set(r1 - r0, 0.12, 0.014); g.add(m); gills.push(m); }
   const spots = [];
   [[0.0, 0.0, 0.07], [0.38, 1.2, 0.05], [0.42, 3.4, 0.055], [0.6, 2.2, 0.045], [0.62, 4.7, 0.05], [0.3, 5.6, 0.04], [0.7, 0.4, 0.04]].forEach(([r, a, s]) => {
-    const y = 0.56 - 0.55 * r * r - 0.02; const m = new THREE.Mesh(SPOTG, spotM); m.position.set(Math.cos(a) * r, y + 0.01, Math.sin(a) * r); m.scale.set(s, s * 0.35, s); g.add(m); spots.push(m); });
+    const y = capTopY(r); const m = new THREE.Mesh(SPOTG, spotM); m.position.set(Math.cos(a) * r, y + 0.01, Math.sin(a) * r); m.scale.set(s, s * 0.35, s); g.add(m); spots.push(m); });
   return {g, cap, stem, gills, set(st) {
     const al = st.alpha ?? 1; g.visible = al > 0.01; if (!g.visible) return;
     g.position.copy(st.pos); g.scale.setScalar((st.size ?? 200) * U); g.rotation.set((st.tiltX ?? 0) * D2R, (st.spin ?? 0) * D2R, (st.tiltZ ?? 0) * D2R);

@@ -125,11 +125,11 @@ function ruler(c, stage, x, y0, y1, label, a, col = PAL.cream) {
 function hook(stage, t, _p, ctx) {
   const pl = P(ctx), f0 = frameOf(TALL, 460);
   const k = prog(t, pl.hRise[0], pl.hRise[1]) * (1 - prog(t, pl.hFade[0], pl.hFade[1]));
-  const zoom = 1 + 0.32 * smooth((t - 0.1) / 0.9) * (1 - smooth((t - 2.4) / 1.6));
+  const zoom = 1 + (0.32 * smooth((t - 0.1) / 0.9) + 0.2 * smooth((t - 1.0) / 1.2)) * (1 - smooth((t - 2.4) / 1.6));   // 1초까지 다가가고, 2초까지 한 번 더
   heroDraw(stage, t, TALL, {H: 460,
     spores: flowDots(t, f0, {n: 170, q: k, speed: 0.22, r: 6, upto: lerp(0.35, 1, k)}),
     air: coolAir(t, f0, k, k * 0.8), airA: 1,
-    vapor: vaporDots(t, f0, k * 0.8), cam: [-8 + t * 1.5, 7, [540, 900], zoom]});
+    vapor: vaporDots(t, f0, k * 0.8), cam: [-8 + 14 * smooth(t / 2.2) - 6 * smooth((t - 2.4) / 1.6), 7, [540, 900], zoom]});
   bottomNote(stage, '실제보다 빠르게 · 색은 그림용', fadeA(t, 1.2) * (1 - smooth((t - (ctx.scene.end - 0.4)) / 0.4)));
   K.posterTitle(stage, prog(t, pl.morph[0], pl.morph[1]), 1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
 }

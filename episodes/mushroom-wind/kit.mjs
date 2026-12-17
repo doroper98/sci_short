@@ -16,7 +16,7 @@ export const PAL = {
   dust: '#B48C74', drop: '#A9DDF5', vapor: '#E4F6FF', cloud: '#F4F0FF', sun: '#FFE3AE', rose: '#F7A8C8', gold: '#FFD98A',
   warmLayer: '#FFD9C2', coldLayer: '#BFD9FF',
   cap: '#FF9E8E', capRim: '#FFB79C', stemLo: '#EAD7BE', gillLo: '#B9A8E8', spore: '#FFE7D6', sporeHi: '#FFD2E4', air: '#9ED4FF',
-  moss: '#6FAF86', mossHi: '#9ED8A8', leaf: '#F2B27A', bark: '#9C7461', barkHi: '#C79A80',
+  moss: '#6FAF86', mossHi: '#9ED8A8', leaf: '#F2B27A', bark: '#5E4034', barkHi: '#80604E',
 };
 export const so = {shadow: 'rgba(0,0,0,0.9)', shadowBlur: 16};
 export const fadeIn = (t, t0, d = 0.4) => smooth((t - t0) / d);
