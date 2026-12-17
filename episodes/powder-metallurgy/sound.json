@@ -1,0 +1,1097 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_press",
+   "at": 0,
+   "kind": "tone",
+   "params": {
+    "freq": 82,
+    "dur": 0.85,
+    "glide_to": 65,
+    "attack": 0.02,
+    "release": 0.25,
+    "gain_db": -24
+   },
+   "means": "훅 — 위 펀치가 가루를 누름(빨리 감기)"
+  },
+  {
+   "id": "h_heat",
+   "at": 0.55,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1.3,
+      0.8
+     ],
+     [
+      1.8,
+      0
+     ]
+    ],
+    "low": 110,
+    "high": 380,
+    "gain_db": -29
+   },
+   "means": "달궈짐 — 낮은 열 울림"
+  },
+  {
+   "id": "h_thud",
+   "at": 0.85,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.18,
+    "click": 0.3,
+    "gain_db": -24
+   },
+   "means": "누름이 멈춤 — 빈틈이 줄어든 덩어리"
+  },
+  {
+   "id": "h_fuse",
+   "at": 1.8,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 1.2,
+    "attack": 0.1,
+    "gain_db": -31
+   },
+   "means": "알갱이가 한 덩어리(톱니바퀴)로 굳음"
+  },
+  {
+   "id": "h_rewind",
+   "at": 5.768,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 480,
+    "f_end": 170,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "되감기 — 처음의 가루 더미로"
+  },
+  {
+   "id": "o_pour",
+   "at": 11.664,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      2,
+      0.9
+     ],
+     [
+      2.6,
+      0
+     ]
+    ],
+    "low": 140,
+    "high": 520,
+    "gain_db": -31
+   },
+   "means": "도가니의 쇳물이 틀로 흘러듦"
+  },
+  {
+   "id": "o_heat",
+   "at": 14.231,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 2.6,
+    "glide_to": 196,
+    "attack": 0.3,
+    "gain_db": -32
+   },
+   "means": "두 덩어리를 함께 달굼(온도계가 오름)"
+  },
+  {
+   "id": "o_femelt",
+   "at": 15.181,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.9,
+    "glide_to": 110,
+    "gain_db": -30
+   },
+   "means": "철 덩어리가 1,538 °C 에서 녹아 내려앉음"
+  },
+  {
+   "id": "o_w",
+   "at": 15.296,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "텅스텐의 녹는점 3,422 °C 표시"
+  },
+  {
+   "id": "o_press",
+   "at": 23.185,
+   "kind": "tick",
+   "params": {
+    "freq": 110,
+    "decay": 0.16,
+    "click": 0.3,
+    "gain_db": -26
+   },
+   "means": "텅스텐 가루를 눌러 막대로"
+  },
+  {
+   "id": "o_amp",
+   "at": 24.687,
+   "kind": "tone",
+   "params": {
+    "freq": 120,
+    "dur": 1.6,
+    "glide_to": 120,
+    "attack": 0.1,
+    "release": 0.4,
+    "gain_db": -32
+   },
+   "means": "막대에 전류 — 낮은 웅 소리"
+  },
+  {
+   "id": "o_hit",
+   "at": 28.648,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.07,
+    "click": 0.4,
+    "gain_db": -28,
+    "repeat": 5,
+    "interval": 0.24
+   },
+   "means": "막대를 두드림(다섯 번)"
+  },
+  {
+   "id": "o_fil",
+   "at": 30.771,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 1.3,
+    "attack": 0.15,
+    "gain_db": -32
+   },
+   "means": "필라멘트가 빛남"
+  },
+  {
+   "id": "e_hop1",
+   "at": 38.855,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "원자가 이웃한 빈자리로 뜀 1"
+  },
+  {
+   "id": "e_hop2",
+   "at": 39.355,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "원자가 이웃한 빈자리로 뜀 2"
+  },
+  {
+   "id": "e_hop3",
+   "at": 39.855,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "원자가 이웃한 빈자리로 뜀 3"
+  },
+  {
+   "id": "e_hop4",
+   "at": 40.355,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "원자가 이웃한 빈자리로 뜀 4"
+  },
+  {
+   "id": "e_hop5",
+   "at": 40.855,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -31
+   },
+   "means": "원자가 이웃한 빈자리로 뜀 5"
+  },
+  {
+   "id": "e_neck1",
+   "at": 45.419,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 1"
+  },
+  {
+   "id": "e_neck2",
+   "at": 45.856,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 2"
+  },
+  {
+   "id": "e_neck3",
+   "at": 46.292,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 3"
+  },
+  {
+   "id": "e_neck4",
+   "at": 46.729,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 4"
+  },
+  {
+   "id": "e_neck5",
+   "at": 47.165,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 5"
+  },
+  {
+   "id": "e_neck6",
+   "at": 47.602,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 6"
+  },
+  {
+   "id": "e_neck7",
+   "at": 48.039,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 7"
+  },
+  {
+   "id": "e_neck8",
+   "at": 48.475,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 8"
+  },
+  {
+   "id": "e_neck9",
+   "at": 48.912,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 9"
+  },
+  {
+   "id": "e_neck10",
+   "at": 49.348,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 10"
+  },
+  {
+   "id": "e_neck11",
+   "at": 49.785,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 11"
+  },
+  {
+   "id": "e_neck12",
+   "at": 50.221,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 12"
+  },
+  {
+   "id": "e_neck13",
+   "at": 50.658,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 13"
+  },
+  {
+   "id": "e_neck14",
+   "at": 51.095,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 14"
+  },
+  {
+   "id": "e_neck15",
+   "at": 51.531,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 15"
+  },
+  {
+   "id": "e_neck16",
+   "at": 51.968,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 16"
+  },
+  {
+   "id": "e_neck17",
+   "at": 52.404,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 17"
+  },
+  {
+   "id": "e_neck18",
+   "at": 52.841,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 18"
+  },
+  {
+   "id": "e_neck19",
+   "at": 53.278,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 19"
+  },
+  {
+   "id": "e_neck20",
+   "at": 53.714,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 20"
+  },
+  {
+   "id": "e_neck21",
+   "at": 54.151,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 21"
+  },
+  {
+   "id": "e_neck22",
+   "at": 54.587,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "겉 원자가 맞닿은 자리(목)에 닿음 22"
+  },
+  {
+   "id": "p_stream",
+   "at": 57.43,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0.8
+     ],
+     [
+      3,
+      0.8
+     ],
+     [
+      3.5,
+      0
+     ]
+    ],
+    "low": 120,
+    "high": 400,
+    "gain_db": -32
+   },
+   "means": "쇳물 줄기"
+  },
+  {
+   "id": "p_jet",
+   "at": 58.611,
+   "kind": "noise",
+   "params": {
+    "dur": 2.8,
+    "low": 300,
+    "high": 680,
+    "attack": 0.08,
+    "release": 0.6,
+    "gain_db": -32
+   },
+   "means": "센 물줄기(쉿)"
+  },
+  {
+   "id": "p_drop1",
+   "at": 60.954,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 1"
+  },
+  {
+   "id": "p_drop2",
+   "at": 61.554,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 2"
+  },
+  {
+   "id": "p_drop3",
+   "at": 62.154,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 3"
+  },
+  {
+   "id": "p_hair",
+   "at": 62.256,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "크기 자 — 머리카락 굵기"
+  },
+  {
+   "id": "p_drop4",
+   "at": 62.754,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 4"
+  },
+  {
+   "id": "p_drop5",
+   "at": 63.354,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 5"
+  },
+  {
+   "id": "p_drop6",
+   "at": 63.954,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 6"
+  },
+  {
+   "id": "p_drop7",
+   "at": 64.554,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "굳은 알갱이가 더미에 떨어짐 7"
+  },
+  {
+   "id": "p_mix",
+   "at": 70.182,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0.7
+     ],
+     [
+      1.2,
+      0.7
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "low": 150,
+    "high": 450,
+    "gain_db": -33
+   },
+   "means": "가루를 섞음"
+  },
+  {
+   "id": "k_fill",
+   "at": 73.053,
+   "kind": "noise",
+   "params": {
+    "dur": 1,
+    "low": 200,
+    "high": 600,
+    "attack": 0.05,
+    "release": 0.4,
+    "gain_db": -33
+   },
+   "means": "가루를 금형에 부음"
+  },
+  {
+   "id": "k_press",
+   "at": 74.596,
+   "kind": "tone",
+   "params": {
+    "freq": 73,
+    "dur": 2,
+    "glide_to": 98,
+    "attack": 0.2,
+    "release": 0.4,
+    "gain_db": -27
+   },
+   "means": "펀치가 누름 — 압력이 600 MPa 로 오름"
+  },
+  {
+   "id": "k_ton",
+   "at": 76.7,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.2,
+    "click": 0.3,
+    "gain_db": -26
+   },
+   "means": "손톱만 한 넓이에 6톤"
+  },
+  {
+   "id": "k_v10",
+   "at": 83.76,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "빈틈 10 %"
+  },
+  {
+   "id": "k_eject",
+   "at": 85.262,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1,
+    "glide_to": 147,
+    "gain_db": -31
+   },
+   "means": "아래 펀치가 덩어리를 밀어 올림"
+  },
+  {
+   "id": "k_break",
+   "at": 90.82,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 4,
+    "interval": 0.13
+   },
+   "means": "모서리 알갱이가 떨어져 나감"
+  },
+  {
+   "id": "f_belt",
+   "at": 93.782,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.6
+     ],
+     [
+      9,
+      0.6
+     ],
+     [
+      10,
+      0
+     ]
+    ],
+    "low": 90,
+    "high": 300,
+    "gain_db": -33
+   },
+   "means": "소결로 — 띠가 돌고 히터가 웅웅"
+  },
+  {
+   "id": "f_temp",
+   "at": 95.768,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "glide_to": 196,
+    "attack": 0.2,
+    "gain_db": -31
+   },
+   "means": "온도 1,120 °C"
+  },
+  {
+   "id": "f_gap",
+   "at": 99.435,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -27,
+    "repeat": 2,
+    "interval": 0.25
+   },
+   "means": "녹는점까지 418 °C 남음"
+  },
+  {
+   "id": "f_gas",
+   "at": 102.752,
+   "kind": "noise",
+   "params": {
+    "dur": 2,
+    "low": 250,
+    "high": 600,
+    "attack": 0.1,
+    "release": 0.5,
+    "gain_db": -33
+   },
+   "means": "질소·수소가 흘러 듦"
+  },
+  {
+   "id": "n_atom1",
+   "at": 111.03,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 1"
+  },
+  {
+   "id": "n_atom2",
+   "at": 111.48,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 2"
+  },
+  {
+   "id": "n_atom3",
+   "at": 111.93,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 3"
+  },
+  {
+   "id": "n_atom4",
+   "at": 112.38,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 4"
+  },
+  {
+   "id": "n_atom5",
+   "at": 112.83,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 5"
+  },
+  {
+   "id": "n_atom6",
+   "at": 113.28,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 6"
+  },
+  {
+   "id": "n_atom7",
+   "at": 113.73,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 7"
+  },
+  {
+   "id": "n_atom8",
+   "at": 114.18,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 8"
+  },
+  {
+   "id": "n_atom9",
+   "at": 114.63,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 9"
+  },
+  {
+   "id": "n_atom10",
+   "at": 115.08,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 10"
+  },
+  {
+   "id": "n_atom11",
+   "at": 115.53,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 11"
+  },
+  {
+   "id": "n_atom12",
+   "at": 115.98,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 12"
+  },
+  {
+   "id": "n_atom13",
+   "at": 116.43,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 13"
+  },
+  {
+   "id": "n_atom14",
+   "at": 116.88,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 14"
+  },
+  {
+   "id": "n_atom15",
+   "at": 117.33,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 15"
+  },
+  {
+   "id": "n_atom16",
+   "at": 117.78,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -32
+   },
+   "means": "원자가 목에 모임 16"
+  },
+  {
+   "id": "n_round",
+   "at": 120.617,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 147,
+    "gain_db": -31
+   },
+   "means": "틈이 둥글어지며 줄어듦"
+  },
+  {
+   "id": "n_gb",
+   "at": 127.791,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "목 자리의 경계선"
+  },
+  {
+   "id": "u_cut",
+   "at": 130.808,
+   "kind": "noise",
+   "params": {
+    "dur": 1.4,
+    "low": 300,
+    "high": 680,
+    "attack": 0.02,
+    "release": 0.2,
+    "gain_db": -32
+   },
+   "means": "깎아 내는 쪽 — 부스러기"
+  },
+  {
+   "id": "u_gear",
+   "at": 137.907,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -30,
+    "repeat": 6,
+    "interval": 0.3
+   },
+   "means": "맞물린 톱니바퀴가 돎"
+  },
+  {
+   "id": "u_shaft",
+   "at": 146.089,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 2.2,
+    "glide_to": 110,
+    "attack": 0.3,
+    "release": 0.5,
+    "gain_db": -32
+   },
+   "means": "축이 돎 — 틈 속 기름이 배어 나옴"
+  },
+  {
+   "id": "m_press",
+   "at": 152.102,
+   "kind": "tick",
+   "params": {
+    "freq": 98,
+    "decay": 0.18,
+    "click": 0.3,
+    "gain_db": -25
+   },
+   "means": "다시 누름"
+  },
+  {
+   "id": "m_bake",
+   "at": 153.245,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "glide_to": 175,
+    "attack": 0.2,
+    "gain_db": -31
+   },
+   "means": "다시 구움"
+  },
+  {
+   "id": "z_end",
+   "at": 157.827,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     147,
+     220
+    ],
+    "dur": 2.4,
+    "attack": 0.4,
+    "gain_db": -32
+   },
+   "means": "맺음"
+  }
+ ]
+}

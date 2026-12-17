@@ -39,7 +39,11 @@
 | 08 | 한 칸에 열 배 — 지진 규모·데시벨·pH와 로그 | 165.8초 | [08-log-scale/](08-log-scale/) | [upload.md](08-log-scale/upload.md) | 2026-11-27 |
 | 09 | 별은 왜 반짝일까 — 반짝임은 공기가 만든다 | 175.7초 | [09-twinkle/](09-twinkle/) | [upload.md](09-twinkle/upload.md) | 2026-11-27 |
 | 10 | 오로라는 왜 극지방에서만 보일까 | 161.3초 | [10-aurora/](10-aurora/) | [upload.md](10-aurora/upload.md) | 2026-11-27 |
+| 100 | 수억 년 전에 흔들린 우리은하 원반은 왜 아직도 출렁일까 — 우리은하의 출렁임 | 159.7초 | [100-galaxy-ripple/](100-galaxy-ripple/) | [upload.md](100-galaxy-ripple/upload.md) | uncommitted |
+| 101 | 모래 속 규소는 어떻게 웨이퍼가 될까 — 웨이퍼 (반도체 공정 1 of 8) | 169.0초 | [101-semi-wafer/](101-semi-wafer/) | [upload.md](101-semi-wafer/upload.md) | 2026-12-14 |
+| 102 | 왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8) | 164.3초 | [102-semi-oxidation/](102-semi-oxidation/) | [upload.md](102-semi-oxidation/upload.md) | uncommitted |
 | 11 | 에딩턴 한계 — 빛이 별을 밀어낸다 | 171.5초 | [11-eddington-limit/](11-eddington-limit/) | [upload.md](11-eddington-limit/upload.md) | 2026-11-27 |
+| 110 | 다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리 | 148.6초 | [110-immortal-jellyfish/](110-immortal-jellyfish/) | [upload.md](110-immortal-jellyfish/upload.md) | uncommitted |
 | 12 | 퀘이사 — 별처럼 보인 블랙홀 | 174.3초 | [12-quasar/](12-quasar/) | [upload.md](12-quasar/upload.md) | 2026-11-27 |
 | 13 | 감마선 폭발 — 우주에서 가장 밝은 섬광 | 175.5초 | [13-gamma-ray-burst/](13-gamma-ray-burst/) | [upload.md](13-gamma-ray-burst/upload.md) | 2026-11-27 |
 | 14 | 감기 주사는 왜 없을까 — 범인이 200가지 | 172.1초 | [14-cold-vaccine/](14-cold-vaccine/) | [upload.md](14-cold-vaccine/upload.md) | 2026-11-27 |
@@ -82,6 +86,7 @@
 | 57 | 지진파 — 단층은 한 번 미끄러졌는데, 흔들림은 왜 두 번 올까 | 168.0초 | [57-seismic-waves/](57-seismic-waves/) | [upload.md](57-seismic-waves/upload.md) | 2026-11-27 |
 | 58 | 쓰나미는 어떻게 생기고, 어떻게 바다를 건널까 — 바닥까지 물 전체가 움직이는 파도라서, 깊은 바다에서는 낮고 빠르고 얕은 해안에서는 느려지고 높아진다 | 164.9초 | [58-tsunami/](58-tsunami/) | [upload.md](58-tsunami/upload.md) | 2026-11-27 |
 | 59 | 3D 프린터는 2cm 물건 하나를 어떻게 층 100장으로 쌓아 만들까 — 3D 프린터 | 162.4초 | [59-3d-printer/](59-3d-printer/) | [upload.md](59-3d-printer/upload.md) | 2026-12-13 |
+| 60 | 녹는점보다 400도 낮은 불로 쇳가루를 어떻게 굳힐까 — 분말야금 | 165.1초 | [60-powder-metallurgy/](60-powder-metallurgy/) | [upload.md](60-powder-metallurgy/upload.md) | 2026-12-16 |
 | 61 | 저주파 레이더 — 스텔스기를 찾는 긴 파장 | 168.8초 | [61-low-band-radar/](61-low-band-radar/) | [upload.md](61-low-band-radar/upload.md) | 2026-12-01 |
 | 62 | 심전도 — 심장 박동의 물결 | 174.8초 | [62-heartbeat-ecg/](62-heartbeat-ecg/) | [upload.md](62-heartbeat-ecg/upload.md) | 2026-11-27 |
 | 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
@@ -94,12 +99,13 @@
 | 81 | 1만 2천 년 뒤엔 왜 북극성이 바뀔까 — 지구 자전축의 세차운동 | 126.1초 | [81-axial-precession/](81-axial-precession/) | [upload.md](81-axial-precession/upload.md) | 2026-12-06 |
 | 83 | 0.7그램이 어떻게 화약 1만 5천 톤이 될까 — 핵폭탄 | 162.7초 | [83-nuclear-bomb/](83-nuclear-bomb/) | [upload.md](83-nuclear-bomb/upload.md) | 2026-12-10 |
 | 88 | 전자는 한 시간에 8 cm, 불은 왜 바로 켜질까 — 전류 | 165.7초 | [88-electric-current/](88-electric-current/) | [upload.md](88-electric-current/upload.md) | 2026-12-08 |
+| 93 | 1초도 못 버틸 원자가 왜 무너지지 않을까 — 원자 모형 | 164.8초 | [93-atom-model/](93-atom-model/) | [upload.md](93-atom-model/upload.md) | 2026-12-15 |
 | 95 | 별똥별은 왜 해마다 같은 날 쏟아질까 — 쌍둥이자리 유성우 | 166.3초 | [95-geminids/](95-geminids/) | [upload.md](95-geminids/upload.md) | 2026-12-09 |
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 
-합계 68편, 186.2분, 1570 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 74편, 202.7분, 1756 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

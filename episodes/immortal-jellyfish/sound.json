@@ -1,0 +1,833 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_swim",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.45,
+    "f_start": 140,
+    "f_end": 320,
+    "q": 1.2,
+    "gain_db": -22
+   },
+   "means": "해파리가 갓을 오므려 헤엄침(물 밀어내는 소리)"
+  },
+  {
+   "id": "h_sink",
+   "at": 0.12,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.88,
+    "glide_to": 131,
+    "gain_db": -22
+   },
+   "means": "갓이 줄며 가라앉아 덩어리가 됨(내려가는 음)"
+  },
+  {
+   "id": "h_grow",
+   "at": 0.85,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.15,
+    "glide_to": 330,
+    "gain_db": -24
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "h_bud",
+   "at": 2.45,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.08,
+    "gain_db": -22
+   },
+   "means": "싹이 떨어져 나감"
+  },
+  {
+   "id": "h_swim2",
+   "at": 3.25,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.45,
+    "f_start": 140,
+    "f_end": 320,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "해파리가 갓을 오므려 헤엄침(물 밀어내는 소리)"
+  },
+  {
+   "id": "o_name",
+   "at": {
+    "sentence": "s02",
+    "word": "투리톱시스",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "이름표"
+  },
+  {
+   "id": "o_red",
+   "at": {
+    "sentence": "s02",
+    "word": "소화",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "붉은 소화 기관 표시"
+  },
+  {
+   "id": "o_ship",
+   "at": {
+    "sentence": "s03",
+    "word": "배가",
+    "offset": 0
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      0.5
+     ],
+     [
+      2.4,
+      0.5
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "low": 90,
+    "high": 300,
+    "gain_db": -30
+   },
+   "means": "배가 물을 가르며 감(낮은 물소리)"
+  },
+  {
+   "id": "o_drop",
+   "at": {
+    "sentence": "s03",
+    "word": "세계",
+    "offset": 0.3
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 300,
+    "f_end": 120,
+    "q": 1.4,
+    "gain_db": -27
+   },
+   "means": "배가 바닷물을 쏟아 해파리가 다른 바다에 나옴"
+  },
+  {
+   "id": "i_year",
+   "at": {
+    "sentence": "s04",
+    "word": "천구백팔십년대",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "연도 표시"
+  },
+  {
+   "id": "i_jar",
+   "at": {
+    "sentence": "s05",
+    "word": "병에",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.15,
+    "gain_db": -26
+   },
+   "means": "유리병에 넣음(병 소리)"
+  },
+  {
+   "id": "i_polyp",
+   "at": {
+    "sentence": "s05",
+    "word": "나중에",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.2,
+    "glide_to": 330,
+    "gain_db": -26
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "i_found",
+   "at": {
+    "sentence": "s05",
+    "word": "폴립들만",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.08,
+    "gain_db": -24
+   },
+   "means": "병 안에 폴립만 남음"
+  },
+  {
+   "id": "e_shrink",
+   "at": {
+    "sentence": "s06",
+    "word": "세포가",
+    "offset": -0.3
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 1.2,
+    "glide_to": 131,
+    "gain_db": -27
+   },
+   "means": "갓이 줄며 가라앉아 덩어리가 됨(내려가는 음)"
+  },
+  {
+   "id": "e_change",
+   "at": {
+    "sentence": "s06",
+    "word": "바뀌어",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -27,
+    "repeat": 5,
+    "interval": 0.08
+   },
+   "means": "세포의 색이 바뀜(빠른 여러 음)"
+  },
+  {
+   "id": "e_grow",
+   "at": {
+    "sentence": "s06",
+    "word": "어린 몸을",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.3,
+    "glide_to": 330,
+    "gain_db": -27
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "c_egg",
+   "at": {
+    "sentence": "s07",
+    "word": "알과",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "알과 정자가 만남"
+  },
+  {
+   "id": "c_plan",
+   "at": {
+    "sentence": "s07",
+    "word": "플라눌라에서",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "glide_to": 262,
+    "gain_db": -28
+   },
+   "means": "플라눌라"
+  },
+  {
+   "id": "c_settle",
+   "at": {
+    "sentence": "s08",
+    "word": "바닥에",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "바닥에 붙음"
+  },
+  {
+   "id": "c_polyp",
+   "at": {
+    "sentence": "s08",
+    "word": "폴립이",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1,
+    "glide_to": 330,
+    "gain_db": -27
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "c_branch",
+   "at": {
+    "sentence": "s08",
+    "word": "가지를",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1,
+    "glide_to": 330,
+    "gain_db": -28
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "c_bud",
+   "at": {
+    "sentence": "s09",
+    "word": "떨어져",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.08,
+    "gain_db": -24
+   },
+   "means": "어린 해파리가 폴립에서 떨어져 나감"
+  },
+  {
+   "id": "c_swim",
+   "at": {
+    "sentence": "s09",
+    "word": "헤엄치며",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.45,
+    "f_start": 140,
+    "f_end": 320,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "해파리가 갓을 오므려 헤엄침(물 밀어내는 소리)"
+  },
+  {
+   "id": "c_release",
+   "at": {
+    "sentence": "s10",
+    "word": "내보내고",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 6,
+    "interval": 0.07
+   },
+   "means": "알과 정자를 내보냄"
+  },
+  {
+   "id": "c_die",
+   "at": {
+    "sentence": "s10",
+    "word": "생을",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.2,
+    "glide_to": 98,
+    "gain_db": -28
+   },
+   "means": "보통 해파리는 생을 마침(흐려짐)"
+  },
+  {
+   "id": "r_hurt",
+   "at": {
+    "sentence": "s11",
+    "word": "다치거나",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.12,
+    "low": 200,
+    "high": 600,
+    "attack": 0.002,
+    "release": 0.08,
+    "gain_db": -26
+   },
+   "means": "몸을 다침"
+  },
+  {
+   "id": "r_shrink",
+   "at": {
+    "sentence": "s12",
+    "word": "줄고",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 2.6,
+    "glide_to": 131,
+    "gain_db": -24
+   },
+   "means": "갓이 줄며 가라앉아 덩어리가 됨(내려가는 음)"
+  },
+  {
+   "id": "r_land",
+   "at": {
+    "sentence": "s12",
+    "word": "덩어리가",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.15,
+    "gain_db": -24
+   },
+   "means": "덩어리가 바닥에 닿음"
+  },
+  {
+   "id": "r_root",
+   "at": {
+    "sentence": "s13",
+    "word": "뿌리",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.6,
+    "glide_to": 330,
+    "gain_db": -26
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "r_polyp",
+   "at": {
+    "sentence": "s13",
+    "word": "새 폴립이",
+    "offset": -0.6
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 2,
+    "glide_to": 330,
+    "gain_db": -25
+   },
+   "means": "뿌리줄기가 뻗고 폴립이 솟음(오르는 음)"
+  },
+  {
+   "id": "r_back",
+   "at": {
+    "sentence": "s14",
+    "word": "거꾸로",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.9,
+    "glide_to": 196,
+    "gain_db": -26
+   },
+   "means": "고리를 거꾸로 — 어른에서 폴립으로"
+  },
+  {
+   "id": "k_name",
+   "at": {
+    "sentence": "s15",
+    "word": "분화",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "분화 전환"
+  },
+  {
+   "id": "k_fixed",
+   "at": {
+    "sentence": "s16",
+    "word": "정해진",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "역할이 정해진 세포"
+  },
+  {
+   "id": "k_change",
+   "at": {
+    "sentence": "s16",
+    "word": "바뀝니다",
+    "offset": -0.4
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -27,
+    "repeat": 8,
+    "interval": 0.09
+   },
+   "means": "세포가 하나씩 다른 종류로 바뀜"
+  },
+  {
+   "id": "k_genes",
+   "at": {
+    "sentence": "s17",
+    "word": "디엔에이를",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 6,
+    "interval": 0.07
+   },
+   "means": "유전자 토막이 나타남"
+  },
+  {
+   "id": "k_more",
+   "at": {
+    "sentence": "s17",
+    "word": "많아",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.5,
+    "glide_to": 392,
+    "gain_db": -27
+   },
+   "means": "고치고 지키는 유전자가 더 많음"
+  },
+  {
+   "id": "l_clone",
+   "at": {
+    "sentence": "s18",
+    "word": "떨어져",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.08,
+    "gain_db": -25
+   },
+   "means": "같은 무리에서 해파리가 떨어져 나감"
+  },
+  {
+   "id": "l_same",
+   "at": {
+    "sentence": "s18",
+    "word": "똑같은",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 4,
+    "interval": 0.12
+   },
+   "means": "똑같은 복제본(같은 음 반복)"
+  },
+  {
+   "id": "l_loop0",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 0.5
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 1번째"
+  },
+  {
+   "id": "l_loop1",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 0.92
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 316,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 2번째"
+  },
+  {
+   "id": "l_loop2",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 1.34
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 338,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 3번째"
+  },
+  {
+   "id": "l_loop3",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 1.76
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 4번째"
+  },
+  {
+   "id": "l_loop4",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 2.18
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 382,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 5번째"
+  },
+  {
+   "id": "l_loop5",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 2.6
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 404,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 6번째"
+  },
+  {
+   "id": "l_loop6",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 3.02
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 426,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 7번째"
+  },
+  {
+   "id": "l_loop7",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 3.44
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 448,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 8번째"
+  },
+  {
+   "id": "l_loop8",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 3.86
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 470,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 9번째"
+  },
+  {
+   "id": "l_loop9",
+   "at": {
+    "sentence": "s19",
+    "word": "일본의",
+    "offset": 4.28
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 492,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "다시 젊어짐 10번째"
+  },
+  {
+   "id": "l_fish",
+   "at": {
+    "sentence": "s20",
+    "word": "물꼬기나",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.8,
+    "f_start": 120,
+    "f_end": 420,
+    "q": 1.3,
+    "gain_db": -25
+   },
+   "means": "물고기가 다가옴"
+  },
+  {
+   "id": "l_eat",
+   "at": {
+    "sentence": "s20",
+    "word": "먹히면",
+    "offset": 0.3
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.1,
+    "low": 150,
+    "high": 450,
+    "attack": 0.002,
+    "release": 0.06,
+    "gain_db": -23
+   },
+   "means": "해파리가 먹힘"
+  },
+  {
+   "id": "l_good",
+   "at": {
+    "sentence": "s21",
+    "word": "조껀이",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.8,
+    "glide_to": 330,
+    "gain_db": -28
+   },
+   "means": "조건이 좋으면"
+  },
+  {
+   "id": "z_swim",
+   "at": {
+    "sentence": "s22",
+    "word": "불멸의",
+    "offset": 0.6
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.45,
+    "f_start": 140,
+    "f_end": 320,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "해파리가 갓을 오므려 헤엄침(물 밀어내는 소리)"
+  }
+ ]
+}

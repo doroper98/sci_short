@@ -1,8 +1,8 @@
 {
   "file": "piezo-igniter.mp4",
-  "bytes": 15349794,
-  "sha256": "07301deb81f665cdc6ac5d00c8bcbe2057af2ac8c18bb6a34ee4955f8f5f7cee",
-  "created": "2026-12-13T12:04:52+00:00",
+  "bytes": 17465624,
+  "sha256": "d4d19c0a4932677036ef11ecbac397ada8b66a76d1daf75e32be5124a1f91872",
+  "created": "2026-12-14T08:34:37+00:00",
   "title": "오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까",
   "timeline_duration": 155.094,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2382336,
         "duration": "155.100000",
-        "bit_rate": "618463",
+        "bit_rate": "726569",
         "bits_per_raw_sample": "8",
         "nb_frames": "4653",
         "extradata_size": 50,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 7444512,
         "duration": "155.094000",
-        "bit_rate": "164394",
+        "bit_rate": "165421",
         "nb_frames": "7271",
         "extradata_size": 5,
         "disposition": {
@@ -126,15 +126,15 @@
       }
     ],
     "format": {
-      "filename": "/home/user/sci_short/outputs/piezo-igniter/final/piezo-igniter.mp4",
+      "filename": "/tmp/w/out/final/piezo-igniter.mp4",
       "nb_streams": 2,
       "nb_programs": 0,
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "155.100000",
-      "size": "15349794",
-      "bit_rate": "791736",
+      "size": "17465624",
+      "bit_rate": "900870",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,21 +146,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-18.69",
-    "input_tp": "-1.95",
-    "input_lra": "4.70",
-    "input_thresh": "-28.95",
-    "output_i": "-14.24",
-    "output_tp": "-1.50",
-    "output_lra": "4.20",
-    "output_thresh": "-24.47",
-    "normalization_type": "dynamic",
-    "target_offset": "0.24"
-  },
-  "encoded_audio": {
     "input_i": "-14.04",
     "input_tp": "-1.45",
-    "input_lra": "4.30"
+    "input_lra": "4.30",
+    "input_thresh": "-24.29",
+    "output_i": "-13.87",
+    "output_tp": "-1.50",
+    "output_lra": "4.20",
+    "output_thresh": "-24.11",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.13"
+  },
+  "encoded_audio": {
+    "input_i": "-14.03",
+    "input_tp": "-1.44",
+    "input_lra": "4.20"
   },
   "targets": {
     "lufs": -14.0,
@@ -186,13 +186,13 @@
   },
   "first_moment": {
     "changed_pct": {
-      "0.5": 8.9,
-      "1.0": 20.3,
-      "1.5": 24.1,
-      "2.0": 24.0,
-      "3.0": 6.1
+      "0.5": 8.5,
+      "1.0": 18.0,
+      "1.5": 21.6,
+      "2.0": 21.5,
+      "3.0": 5.1
     },
-    "luma0_pct": 13.9,
+    "luma0_pct": 13.5,
     "first_sound_sec": 0.0,
     "pass": true
   },
