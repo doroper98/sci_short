@@ -9,8 +9,11 @@ import * as THREE from 'three';
 
 const _m = new THREE.Matrix4(), _nm = new THREE.Matrix3(), _v = new THREE.Vector3(), _n = new THREE.Vector3();
 
-export function createRenderer(W, H, ss = 2) {
+export function createRenderer(W, H, ss = 2, opts = {}) {
   const w = W * ss, h = H * ss, n = w * h;
+  // 시험(2026-12-17, 품질 비교): opts.hq 가 참이면 고급 경로 — GGX 반사 + 환경광 확산 + 그림자 지도 + SSAO + 쉰(sheen)
+  // + 3D 층 블룸 + 피사계 심도 + AgX 톤매핑. 거짓이면 기존 경로와 픽셀까지 같다.
+  const HQ = !!opts.hq;
   const depth = new Float32Array(n), mat = new Int32Array(n);
   const P = new Float32Array(n * 3), N = new Float32Array(n * 3), A = new Float32Array(n * 3);
   const col = new Float32Array(n * 3), cov = new Float32Array(n), glow = new Float32Array(n * 3);
@@ -61,7 +64,7 @@ export function createRenderer(W, H, ss = 2) {
           depth[row] = z; mat[row] = mi;
           P[k] = px; P[k + 1] = pyy; P[k + 2] = pz; N[k] = nx; N[k + 1] = ny; N[k + 2] = nz; A[k] = ar; A[k + 1] = ag; A[k + 2] = ab;
         } else {
-          shadeInto(px, pyy, pz, nx, ny, nz, ar, ag, ab, M, cam, tmpC);
+          if (HQ) shadeHQ(px, pyy, pz, nx, ny, nz, ar, ag, ab, M, cam, tmpC, 1); else shadeInto(px, pyy, pz, nx, ny, nz, ar, ag, ab, M, cam, tmpC);
           const a = M.opacity;
           if (mode === 2) { glow[k] += tmpC[0] * a; glow[k + 1] += tmpC[1] * a; glow[k + 2] += tmpC[2] * a; }
           else {
@@ -128,6 +131,250 @@ export function createRenderer(W, H, ss = 2) {
     o[0] = ar * kd * dr + (sr * 0.25 + e[0] * es) * Fr + M.er;
     o[1] = ag * kd * dg + (sg * 0.25 + e[1] * es) * Fg + M.eg;
     o[2] = ab * kd * db + (sbb * 0.25 + e[2] * es) * Fb + M.eb;
+  }
+
+  // ================= 고급 경로(opts.hq) =================
+  const aoBuf = new Float32Array(W * H).fill(1), distOut = new Float32Array(W * H);
+  const bloomOut = HQ ? new Float32Array(W * H * 3) : null;
+  // --- 환경: 위는 차가운 하늘빛, 아래는 따뜻한 반사, 앞왼쪽 큰 소프트박스, 오른쪽 뒤 작은 띠 조명 ---
+  const ENVH = new Float64Array(3);
+  const [SBX, SBY, SBZ] = nrm(-0.4, 0.35, 0.85), [SCX, SCY, SCZ] = nrm(0.75, 0.15, -0.3);
+  function envHQ(rx, ry, rz, blur) {   // blur 0 = 날카로운 반사, 1 = 확산(조도)
+    const t = ry;
+    let r = 0.16 + 0.10 * t, g = 0.17 + 0.11 * t, b = 0.21 + 0.16 * t;
+    if (t > 0) { const k = t * (2 - t); r += 0.55 * k; g += 0.6 * k; b += 0.72 * k; }
+    else { const k = -t; r -= 0.08 * k; g -= 0.085 * k; b -= 0.1 * k; }
+    const p = 2 + (1 - blur) * 30;        // 소프트박스 로브: 흐릴수록 넓게
+    let sb = rx * SBX + ry * SBY + rz * SBZ; sb = sb > 0 ? Math.pow(sb, p) * (1.6 + 1.4 * (1 - blur)) * (0.35 + 0.65 * (1 - blur)) : 0;
+    let sc = rx * SCX + ry * SCY + rz * SCZ; sc = sc > 0 ? Math.pow(sc, p * 1.5) * (0.9 + 1.2 * (1 - blur)) * (0.3 + 0.7 * (1 - blur)) : 0;
+    ENVH[0] = r + sb * 1.0 + sc * 0.75; ENVH[1] = g + sb * 0.93 + sc * 0.85; ENVH[2] = b + sb * 0.84 + sc * 1.05;
+    return ENVH;
+  }
+  // --- 그림자 지도(키 조명, 정사영) ---
+  const SM = 2048, smap = HQ ? new Float32Array(SM * SM) : null;
+  const sh = {on: false, cx: 0, cy: 0, cz: 0, R: 1, rx: 0, ry: 0, rz: 0, ux: 0, uy: 0, uz: 0, bias: 0.02};
+  function buildShadow(opaque) {
+    sh.on = false; if (!opaque.length) return;
+    // 그림자를 드리우는 물체들의 경계구(중심 평균, 반지름은 최대 거리)
+    let sx = 0, sy = 0, sz = 0, cnt = 0; const cs = [];
+    for (const {o} of opaque) { o.geometry.boundingSphere || o.geometry.computeBoundingSphere();
+      const c = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), r = o.geometry.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis();
+      cs.push([c, r]); sx += c.x; sy += c.y; sz += c.z; cnt++; }
+    sh.cx = sx / cnt; sh.cy = sy / cnt; sh.cz = sz / cnt;
+    let R = 0; for (const [c, r] of cs) R = Math.max(R, Math.hypot(c.x - sh.cx, c.y - sh.cy, c.z - sh.cz) + r);
+    sh.R = R * 1.02;
+    // 기저: L = 키 조명 방향, right·up 은 L 에 수직
+    let ux = 0, uy = 1, uz = 0; if (Math.abs(KY) > 0.95) { ux = 1; uy = 0; }
+    let rx = uy * KZ - uz * KY, ry = uz * KX - ux * KZ, rz = ux * KY - uy * KX; const rl = Math.hypot(rx, ry, rz); rx /= rl; ry /= rl; rz /= rl;
+    ux = KY * rz - KZ * ry; uy = KZ * rx - KX * rz; uz = KX * ry - KY * rx;
+    Object.assign(sh, {rx, ry, rz, ux, uy, uz});
+    sh.texel = 2 * sh.R / SM; sh.bias = sh.texel * 2.5;
+    smap.fill(-Infinity);
+    const sc = SM / (2 * sh.R);
+    for (const {o} of opaque) {
+      const g = o.geometry, pos = g.attributes.position; if (!pos) continue;
+      const mw = o.matrixWorld.elements, pa = pos.array, idx = g.index ? g.index.array : null, count = idx ? idx.length : pos.count;
+      const X = [0, 0, 0], Y = [0, 0, 0], Z = [0, 0, 0];
+      for (let t = 0; t < count; t += 3) {
+        for (let j = 0; j < 3; j++) { const vi = idx ? idx[t + j] : t + j, lx = pa[vi * 3], ly = pa[vi * 3 + 1], lz = pa[vi * 3 + 2];
+          const wx = mw[0] * lx + mw[4] * ly + mw[8] * lz + mw[12] - sh.cx, wy = mw[1] * lx + mw[5] * ly + mw[9] * lz + mw[13] - sh.cy, wz = mw[2] * lx + mw[6] * ly + mw[10] * lz + mw[14] - sh.cz;
+          X[j] = (wx * rx + wy * ry + wz * rz + sh.R) * sc; Y[j] = (sh.R - (wx * ux + wy * uy + wz * uz)) * sc; Z[j] = wx * KX + wy * KY + wz * KZ; }
+        const area = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0]); if (Math.abs(area) < 1e-9) continue;
+        const minX = Math.max(0, Math.floor(Math.min(X[0], X[1], X[2]))), maxX = Math.min(SM - 1, Math.ceil(Math.max(X[0], X[1], X[2])));
+        const minY = Math.max(0, Math.floor(Math.min(Y[0], Y[1], Y[2]))), maxY = Math.min(SM - 1, Math.ceil(Math.max(Y[0], Y[1], Y[2])));
+        const ia = 1 / area;
+        for (let y = minY; y <= maxY; y++) for (let x = minX; x <= maxX; x++) {
+          const px = x + 0.5, py = y + 0.5;
+          const e0 = ((X[1] - px) * (Y[2] - py) - (X[2] - px) * (Y[1] - py)) * ia, e1 = ((X[2] - px) * (Y[0] - py) - (X[0] - px) * (Y[2] - py)) * ia, e2 = 1 - e0 - e1;
+          if (e0 < 0 || e1 < 0 || e2 < 0) continue;
+          const z = e0 * Z[0] + e1 * Z[1] + e2 * Z[2], k = y * SM + x; if (z > smap[k]) smap[k] = z;
+        }
+      }
+    }
+    sh.on = true;
+  }
+  // 0 = 그늘, 1 = 빛. 5탭 PCF.
+  function shadowAt(px, py, pz, nx, ny, nz) {
+    if (!sh.on) return 1;
+    const off = sh.texel * 1.5, wx = px + nx * off - sh.cx, wy = py + ny * off - sh.cy, wz = pz + nz * off - sh.cz;
+    const sc = SM / (2 * sh.R), X = (wx * sh.rx + wy * sh.ry + wz * sh.rz + sh.R) * sc, Y = (sh.R - (wx * sh.ux + wy * sh.uy + wz * sh.uz)) * sc, Z = wx * KX + wy * KY + wz * KZ;
+    let lit = 0;
+    for (let i = 0; i < 9; i++) { const dx = (i % 3 - 1) * 1.6, dy = ((i / 3 | 0) - 1) * 1.6;
+      const xi = Math.min(SM - 1, Math.max(0, Math.floor(X + dx))), yi = Math.min(SM - 1, Math.max(0, Math.floor(Y + dy)));
+      if (smap[yi * SM + xi] <= Z + sh.bias) lit++; }
+    return lit / 9;
+  }
+  // --- SSAO(출력 해상도, 월드 공간 반구 표본) ---
+  const AOK = 12, AOR = 0.42, aoDirs = [];
+  for (let i = 0; i < AOK; i++) { // 골든 나선 반구 방향, 가까운 표본을 더 많이
+    const z = 1 - (i + 0.5) / AOK, r = Math.sqrt(1 - z * z), ph = i * 2.39996, s = 0.25 + 0.75 * ((i * 7 % AOK) + 0.5) / AOK;
+    aoDirs.push([Math.cos(ph) * r * s, Math.sin(ph) * r * s, z * s]); }
+  function computeAO(VP, cam) {
+    const vp = VP.elements, half = ss >> 1, tmp = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let i = (y * ss + half) * w + x * ss + half; const o = y * W + x;
+      if (mat[i] < 0) { // 가운데 표본이 비면 같은 칸의 다른 표본을 쓴다(삼각형 이음새)
+        i = -1; for (let sy = 0; sy < ss && i < 0; sy++) for (let sx = 0; sx < ss; sx++) { const q = (y * ss + sy) * w + x * ss + sx; if (mat[q] >= 0) { i = q; break; } } }
+      if (i < 0) { aoBuf[o] = 1; distOut[o] = Infinity; tmp[o] = 1; continue; }
+      const k = i * 3, px = P[k], py = P[k + 1], pz = P[k + 2];
+      let nx = N[k], ny = N[k + 1], nz = N[k + 2]; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      const dvx = cam.x - px, dvy = cam.y - py, dvz = cam.z - pz, d0 = Math.hypot(dvx, dvy, dvz);
+      if (nx * dvx + ny * dvy + nz * dvz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      distOut[o] = d0;
+      // 접선 기저(화소마다 돌려 띠를 깬다 — 결정적 해시)
+      const rot = ((x * 73856093 ^ y * 19349663) >>> 0) % 628 / 100;
+      let tx = Math.abs(nx) < 0.9 ? 1 : 0, ty = tx ? 0 : 1, tz = 0;
+      let bx = ny * tz - nz * ty, by = nz * tx - nx * tz, bz = nx * ty - ny * tx; let bl = Math.hypot(bx, by, bz); bx /= bl; by /= bl; bz /= bl;
+      tx = by * nz - bz * ny; ty = bz * nx - bx * nz; tz = bx * ny - by * nx;
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      let occ = 0;
+      for (const [ax, ay, az] of aoDirs) {
+        const u = ax * cr - ay * sr, v = ax * sr + ay * cr;
+        const sx = px + (tx * u + bx * v + nx * az) * AOR, sy = py + (ty * u + by * v + ny * az) * AOR, sz = pz + (tz * u + bz * v + nz * az) * AOR;
+        const cw = vp[3] * sx + vp[7] * sy + vp[11] * sz + vp[15]; if (cw <= 0) continue;
+        const qx = Math.floor(((vp[0] * sx + vp[4] * sy + vp[8] * sz + vp[12]) / cw * 0.5 + 0.5) * w), qy = Math.floor((1 - ((vp[1] * sx + vp[5] * sy + vp[9] * sz + vp[13]) / cw * 0.5 + 0.5)) * h);
+        if (qx < 0 || qy < 0 || qx >= w || qy >= h) continue;
+        const j = qy * w + qx; if (mat[j] < 0) continue;
+        const jk = j * 3, ds = Math.hypot(cam.x - P[jk], cam.y - P[jk + 1], cam.z - P[jk + 2]), dsm = Math.hypot(cam.x - sx, cam.y - sy, cam.z - sz);
+        const diff = dsm - ds;
+        if (diff > 0.02) occ += diff < AOR * 2 ? 1 : Math.max(0, 1 - (diff - AOR * 2) / AOR);
+      }
+      tmp[o] = 1 - 0.85 * occ / AOK;
+    }
+    // 깊이를 보는 4×4 흐림(해시 무늬 지우기)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = y * W + x; if (distOut[o] === Infinity) continue;
+      let s = 0, c = 0; const d = distOut[o];
+      for (let dy = -2; dy <= 2; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue;
+        for (let dx = -2; dx <= 2; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue; const q = yy * W + xx;
+          if (Math.abs(distOut[q] - d) > 0.3) continue; s += tmp[q]; c++; } }
+      aoBuf[o] = c ? s / c : tmp[o];
+    }
+  }
+  // --- GGX 음영 ---
+  function shadeHQ(px, py, pz, nx, ny, nz, ar, ag, ab, M, cam, o, ao) {
+    if (M.unlit) { o[0] = ar + M.er; o[1] = ag + M.eg; o[2] = ab + M.eb; return; }
+    let nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+    let vx = cam.x - px, vy = cam.y - py, vz = cam.z - pz; const vl = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1; vx /= vl; vy /= vl; vz /= vl;
+    let ndv = nx * vx + ny * vy + nz * vz;
+    if (ndv < 0) { nx = -nx; ny = -ny; nz = -nz; ndv = -ndv; }
+    ndv = Math.max(ndv, 1e-3);
+    const metal = M.metal, rough = Math.max(0.05, M.rough), a = rough * rough, a2 = a * a, kk = (rough + 1) * (rough + 1) / 8;
+    const f0r = 0.04 + (ar - 0.04) * metal, f0g = 0.04 + (ag - 0.04) * metal, f0b = 0.04 + (ab - 0.04) * metal;
+    const kd = 1 - metal, gv = ndv / (ndv * (1 - kk) + kk);
+    const sh0 = shadowAt(px, py, pz, nx, ny, nz);
+    let dr = 0, dg = 0, db = 0, sr = 0, sg = 0, sbb = 0;
+    const light = (Lx, Ly, Lz, ir, ig, ib, vis) => {
+      const ndl = nx * Lx + ny * Ly + nz * Lz; if (ndl <= 0 || vis <= 0) return;
+      // 감싸는 확산(부드러운 물체 느낌)
+      const wrap = (ndl + 0.15) / 1.15;
+      dr += wrap * ir * vis; dg += wrap * ig * vis; db += wrap * ib * vis;
+      let hx = Lx + vx, hy = Ly + vy, hz = Lz + vz; const hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1; hx /= hl; hy /= hl; hz /= hl;
+      const ndh = Math.max(0, nx * hx + ny * hy + nz * hz), vdh = Math.max(0, vx * hx + vy * hy + vz * hz);
+      const dd = ndh * ndh * (a2 - 1) + 1, D = a2 / (Math.PI * dd * dd), G = gv * ndl / (ndl * (1 - kk) + kk);
+      const fw = Math.pow(1 - vdh, 5), spec = Math.min(40, D * G / (4 * ndv) * Math.PI) * vis;
+      sr += spec * ir * (f0r + (1 - f0r) * fw); sg += spec * ig * (f0g + (1 - f0g) * fw); sbb += spec * ib * (f0b + (1 - f0b) * fw);
+    };
+    light(KX, KY, KZ, 1.15, 1.08, 1.0, 0.18 + 0.82 * sh0);   // 키(그림자 받음)
+    light(FX, FY, FZ, 0.2, 0.26, 0.36, 1);                    // 채움
+    light(RX, RY, RZ, 0.55, 0.6, 0.72, 1);                    // 윤곽
+    // 환경 확산(조도) × AO
+    const ed = envHQ(nx, ny, nz, 1), er = ed[0] * 0.42 * ao, eg = ed[1] * 0.42 * ao, eb = ed[2] * 0.42 * ao;
+    // 환경 반사: 거칠수록 흐린 환경, 프레넬(거칠기 보정)
+    const d2 = 2 * ndv, rx = d2 * nx - vx, ry = d2 * ny - vy, rz = d2 * nz - vz;
+    const es = envHQ(rx, ry, rz, rough), fe = Math.pow(1 - ndv, 5), mx = Math.max(1 - rough, 0);
+    const so = Math.min(1, ao + 0.2) * (0.35 + 0.65 * sh0 * 0.5 + 0.325);   // 반사 가림
+    const Fr = f0r + (Math.max(mx, f0r) - f0r) * fe, Fg = f0g + (Math.max(mx, f0g) - f0g) * fe, Fb = f0b + (Math.max(mx, f0b) - f0b) * fe;
+    const envAtt = 1 - 0.5 * rough;
+    // 쉰(sheen): 거친 비금속의 가장자리에 부드러운 빛(구름·솜 같은 몽글한 느낌)
+    const shn = kd * Math.pow(1 - ndv, 2.5) * 0.6 * Math.max(0, rough - 0.3) * ao;
+    o[0] = ar * kd * (dr + er) + sr * 0.9 + es[0] * Fr * envAtt * so + shn * (0.6 + 0.4 * ar) + M.er;
+    o[1] = ag * kd * (dg + eg) + sg * 0.9 + es[1] * Fg * envAtt * so + shn * (0.6 + 0.4 * ag) + M.eg;
+    o[2] = ab * kd * (db + eb) + sbb * 0.9 + es[2] * Fb * envAtt * so + shn * (0.65 + 0.35 * ab) + M.eb;
+  }
+  // --- 피사계 심도: 초점 = 카메라 정면 광선이 z=0 평면(무대 면)과 만나는 거리 ---
+  const DOF_A = 70, DOF_MAX = 7;
+  function depthOfField(camera, cam) {
+    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+    let f = Math.abs(fwd.z) > 1e-3 ? -cam.z / fwd.z : NaN;
+    if (!(f > 0)) { const ds = []; for (let i = 0; i < W * H; i += 7) if (distOut[i] < Infinity) ds.push(distOut[i]); ds.sort((p, q) => p - q); f = ds.length ? ds[ds.length >> 1] : 1; }
+    const coc = new Float32Array(W * H); let any = false;
+    for (let i = 0; i < W * H; i++) { const d = distOut[i]; if (d === Infinity) continue; const c = Math.min(DOF_MAX, DOF_A * Math.abs(d - f) / d); coc[i] = c; if (c > 0.6) any = true; }
+    if (!any) return;
+    const acc = new Float32Array(W * H * 4), wsum = new Float32Array(W * H), src = out.slice();
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, j = i * 4, a = src[j + 3]; if (a <= 0) continue;
+      const r = distOut[i] === Infinity ? 0 : coc[i];
+      if (r <= 0.6) { acc[j] += src[j]; acc[j + 1] += src[j + 1]; acc[j + 2] += src[j + 2]; acc[j + 3] += a; wsum[i] += 1; continue; }
+      const R = Math.ceil(r), r2 = r * r; let cnt = 0;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= r2) cnt++;
+      const wgt = 1 / cnt, d = distOut[i];
+      for (let dy = -R; dy <= R; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue;
+        for (let dx = -R; dx <= R; dx++) { if (dx * dx + dy * dy > r2) continue; const xx = x + dx; if (xx < 0 || xx >= W) continue;
+          const q = yy * W + xx;
+          if (distOut[q] < d - 0.3 && coc[q] < r * 0.5) continue;   // 또렷한 앞 물체 위로는 번지지 않는다
+          const k = q * 4; acc[k] += src[j] * wgt; acc[k + 1] += src[j + 1] * wgt; acc[k + 2] += src[j + 2] * wgt; acc[k + 3] += a * wgt; wsum[q] += wgt; } }
+    }
+    // 원래 덮여 있던 화소는 받은 무게로 다시 나눈다(반지름이 서로 다른 이웃 때문에 비치지 않게), 가장자리 밖은 1 을 넘을 때만
+    for (let i = 0; i < W * H; i++) { const j = i * 4, ws = wsum[i]; if (ws <= 0) { out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0; continue; }
+      const a = acc[j + 3], s = src[j + 3] > 0.98 ? 1 / ws : (ws > 1 ? 1 / ws : 1);
+      out[j] = acc[j] * s; out[j + 1] = acc[j + 1] * s; out[j + 2] = acc[j + 2] * s; out[j + 3] = Math.min(1, a * s); }
+  }
+  // --- 3D 층 블룸: 톤매핑 전 밝은 곳(반사광)만 넓게 번진다. 빛 지도에는 찍지 않는다(빛나는 것만 HDR) ---
+  function bloomPass() {
+    const hw = Math.ceil(W / 2), hh = Math.ceil(H / 2), b = new Float32Array(hw * hh * 3), t = new Float32Array(hw * hh * 3);
+    let any = false;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const j = (y * W + x) * 4, a = out[j + 3]; if (a <= 0) continue;
+      const r = out[j], g = out[j + 1], bb = out[j + 2], L = 0.2126 * r + 0.7152 * g + 0.0722 * bb;
+      const k = Math.max(0, L - 1.8 * a) / Math.max(L, 1e-4); if (k <= 0) continue; any = true;
+      const q = ((y >> 1) * hw + (x >> 1)) * 3; b[q] += r * k * 0.25; b[q + 1] += g * k * 0.25; b[q + 2] += bb * k * 0.25;
+    }
+    bloomOut.fill(0); if (!any) return;
+    const box = (s, d, rad, horiz) => { const L = horiz ? hw : hh, M2 = horiz ? hh : hw, inv = 1 / (2 * rad + 1);
+      for (let m = 0; m < M2; m++) { let ar = 0, ag = 0, ab = 0;
+        const at = l => (horiz ? m * hw + l : l * hw + m) * 3;
+        for (let l = -rad; l <= rad; l++) { const c = at(Math.min(L - 1, Math.max(0, l))); ar += s[c]; ag += s[c + 1]; ab += s[c + 2]; }
+        for (let l = 0; l < L; l++) { const c = at(l); d[c] = ar * inv; d[c + 1] = ag * inv; d[c + 2] = ab * inv;
+          const c0 = at(Math.max(0, l - rad)), c1 = at(Math.min(L - 1, l + rad + 1)); ar += s[c1] - s[c0]; ag += s[c1 + 1] - s[c0 + 1]; ab += s[c1 + 2] - s[c0 + 2]; } } };
+    for (const rad of [4, 6, 9]) { box(b, t, rad, true); box(t, b, rad, false); }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = ((y >> 1) * hw + (x >> 1)) * 3, o = (y * W + x) * 3;
+      bloomOut[o] = b[q] * 0.35; bloomOut[o + 1] = b[q + 1] * 0.35; bloomOut[o + 2] = b[q + 2] * 0.35; }
+  }
+  // --- AgX 톤매핑(Wrensch 근사) + 약한 punchy 룩 ---
+  const agxC = x => { const x2 = x * x, x4 = x2 * x2; return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232; };
+  const AGX_EXPO = 1.25, AGX_MIN = -12.47393, AGX_MAX = 4.026069;
+  const enc = v => { const c = v < 0 ? 0 : v > 1 ? 1 : v; return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
+  const AGXO = new Float64Array(3);
+  function agx(r, g, b) {
+    r *= AGX_EXPO; g *= AGX_EXPO; b *= AGX_EXPO;
+    const ir = 0.842479062253094 * r + 0.0784335999999992 * g + 0.0792237451477643 * b;
+    const ig = 0.0423282422610123 * r + 0.878468636469772 * g + 0.0791661274605434 * b;
+    const ib = 0.0423756549057051 * r + 0.0784336 * g + 0.879142973793104 * b;
+    const lg = v => { const l = Math.log2(Math.max(v, 1e-10)); return (Math.min(AGX_MAX, Math.max(AGX_MIN, l)) - AGX_MIN) / (AGX_MAX - AGX_MIN); };
+    let cr = agxC(lg(ir)), cg = agxC(lg(ig)), cb = agxC(lg(ib));
+    // 룩: power 1.15, saturation 1.25
+    cr = Math.pow(Math.max(cr, 0), 1.15); cg = Math.pow(Math.max(cg, 0), 1.15); cb = Math.pow(Math.max(cb, 0), 1.15);
+    const lum = 0.2126 * cr + 0.7152 * cg + 0.0722 * cb, S = 1.6;
+    cr = lum + (cr - lum) * S; cg = lum + (cg - lum) * S; cb = lum + (cb - lum) * S;
+    const orr = 1.19687900512017 * cr - 0.0980208811401368 * cg - 0.0990297440797205 * cb;
+    const og = -0.0528968517574562 * cr + 1.15190312990417 * cg - 0.0989611768448433 * cb;
+    const ob = -0.0529716355144438 * cr - 0.0980434501171241 * cg + 1.15107367264116 * cb;
+    AGXO[0] = enc(Math.pow(Math.max(orr, 0), 2.2)); AGXO[1] = enc(Math.pow(Math.max(og, 0), 2.2)); AGXO[2] = enc(Math.pow(Math.max(ob, 0), 2.2));
+    return AGXO;
+  }
+  const lin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  function compositeHQ(px, {out, glow, bloom}, alpha = 1) {
+    for (let i = 0, j = 0, q = 0; i < W * H; i++, j += 4, q += 3) {
+      const a = out[j + 3] * alpha, gr = (glow[q] + bloom[q]) * alpha, gg = (glow[q + 1] + bloom[q + 1]) * alpha, gb = (glow[q + 2] + bloom[q + 2]) * alpha;
+      if (a < 0.0005 && gr + gg + gb < 0.0005) continue;
+      const ia = out[j + 3] > 0 ? 1 / out[j + 3] : 0;
+      let r = 0, g = 0, b = 0;
+      if (a > 0) { const t = agx(out[j] * ia, out[j + 1] * ia, out[j + 2] * ia); r = t[0]; g = t[1]; b = t[2]; }
+      let fr = px[j] / 255 * (1 - a) + r * a, fg = px[j + 1] / 255 * (1 - a) + g * a, fb = px[j + 2] / 255 * (1 - a) + b * a;
+      if (gr + gg + gb > 0) { fr = enc(lin(fr) + gr); fg = enc(lin(fg) + gg); fb = enc(lin(fb) + gb); }
+      px[j] = fr * 255 + 0.5; px[j + 1] = fg * 255 + 0.5; px[j + 2] = fb * 255 + 0.5;
+    }
   }
 
   function matInfo(m) {
@@ -217,6 +464,7 @@ export function createRenderer(W, H, ss = 2) {
       } else opaque.push({o, M, mi});
     });
     for (const {o, M, mi} of opaque) drawMesh(o, M, mi, 0, VP, cam);
+    if (HQ) { buildShadow(opaque); computeAO(VP, cam); }
     // shade gbuffer: one shade per output pixel when its ss×ss samples share a material, else per sample
     const c = new Float64Array(3), m = ss * ss;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -229,11 +477,13 @@ export function createRenderer(W, H, ss = 2) {
         for (let sy = 0; sy < ss; sy++) for (let sx = 0; sx < ss; sx++) { const k = (base + sy * w + sx) * 3;
           a0 += P[k]; a1 += P[k + 1]; a2 += P[k + 2]; a3 += N[k]; a4 += N[k + 1]; a5 += N[k + 2]; a6 += A[k]; a7 += A[k + 1]; a8 += A[k + 2]; }
         const im = 1 / m;
-        shadeInto(a0 * im, a1 * im, a2 * im, a3, a4, a5, a6 * im, a7 * im, a8 * im, mats[m0], cam, c);
+        if (HQ) shadeHQ(a0 * im, a1 * im, a2 * im, a3, a4, a5, a6 * im, a7 * im, a8 * im, mats[m0], cam, c, aoBuf[y * W + x]);
+        else shadeInto(a0 * im, a1 * im, a2 * im, a3, a4, a5, a6 * im, a7 * im, a8 * im, mats[m0], cam, c);
         for (let sy = 0; sy < ss; sy++) for (let sx = 0; sx < ss; sx++) { const i = base + sy * w + sx, k = i * 3; col[k] = c[0]; col[k + 1] = c[1]; col[k + 2] = c[2]; cov[i] = 1; }
       } else {
         for (let sy = 0; sy < ss; sy++) for (let sx = 0; sx < ss; sx++) { const i = base + sy * w + sx, mi = mat[i]; if (mi < 0) continue; const k = i * 3;
-          shadeInto(P[k], P[k + 1], P[k + 2], N[k], N[k + 1], N[k + 2], A[k], A[k + 1], A[k + 2], mats[mi], cam, c);
+          if (HQ) shadeHQ(P[k], P[k + 1], P[k + 2], N[k], N[k + 1], N[k + 2], A[k], A[k + 1], A[k + 2], mats[mi], cam, c, aoBuf[y * W + x]);
+          else shadeInto(P[k], P[k + 1], P[k + 2], N[k], N[k + 1], N[k + 2], A[k], A[k + 1], A[k + 2], mats[mi], cam, c);
           col[k] = c[0]; col[k + 1] = c[1]; col[k + 2] = c[2]; cov[i] = 1; }
       }
     }
@@ -249,7 +499,8 @@ export function createRenderer(W, H, ss = 2) {
       out[o] = r * inv; out[o + 1] = g * inv; out[o + 2] = b * inv; out[o + 3] = a * inv;
       glowOut[og] = gr * inv; glowOut[og + 1] = gg * inv; glowOut[og + 2] = gb * inv;
     }
-    return {out, glow: glowOut, W, H};
+    if (HQ) { depthOfField(camera, cam); bloomPass(); }
+    return {out, glow: glowOut, bloom: HQ ? bloomOut : null, W, H};
   }
 
   // composite onto an sRGB RGBA buffer (Uint8ClampedArray from getImageData), in place
@@ -258,7 +509,9 @@ export function createRenderer(W, H, ss = 2) {
     const a = x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14); const v = a < 0 ? 0 : a > 1 ? 1 : a;
     return v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
   };
-  function composite(px, {out, glow}, alpha = 1) {
+  function composite(px, res, alpha = 1) {
+    if (HQ) return compositeHQ(px, res, alpha);
+    const {out, glow} = res;
     for (let i = 0, j = 0, q = 0; i < W * H; i++, j += 4, q += 3) {
       const a = out[j + 3] * alpha, gr = glow[q] * alpha, gg = glow[q + 1] * alpha, gb = glow[q + 2] * alpha;
       if (a < 0.0005 && gr + gg + gb < 0.0005) continue;
