@@ -14,6 +14,8 @@
 |---|---|
 | `plan.mjs` | 같은 시계 하나 — 낱말 시각과 '자르기 한 번'의 모양. 장면과 소리가 모두 이것을 읽습니다 |
 | `make_sound.mjs` | `plan.mjs` 로 `sound.json` 을 만듭니다. `sound.json` 은 손으로 고치지 않습니다 |
+| `world3d.mjs` | 3D 무대 — 이중나선·안내 RNA·단백질·두 날·본보기 가닥·세균·바이러스·크리스퍼 구간·햇수 막대·글자 칸·적혈구 |
+| `tools/still.mjs` | 원하는 시각의 스틸만 뽑습니다(`node episodes/gene-scissors/tools/still.mjs <폴더> 0 12 45 …`) |
 
 `brief.md`는 기획·단순화·검증 메모, `render.mjs`와 `run.sh`는 보통 고치지 않습니다.
 
@@ -25,7 +27,11 @@ SCISHORT_ROOT=$PWD node episodes/gene-scissors/render.mjs --stills --safe   # �
 
 HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `lit(stage, c => …)` 안에서 그립니다. `hdr` 단계가 `outputs/gene-scissors/final/hdr/gene-scissors.hdr.mp4` 를 만듭니다. 규칙은 [docs/HDR.md](../../docs/HDR.md).
 
-3D 층(2026-12-14): 이중나선·단백질·두 날은 `pipeline/render/three3d.mjs` 로 세웁니다. 조명은 그 층이 스스로 넣으므로 장면에서 더하지 않고, 빛나는 것(신호·맞은 글자·끊긴 틈)만 `glowMat()` 로 그려 빛 지도에 찍습니다. 글자와 이름표는 3D 를 그린 뒤 2D 로 얹습니다.
+3D 무대(2026-12-17): 열 장면의 무대를 모두 `world3d.mjs` 안의 three.js 메시로 세웁니다(AGENTS.md '무대는 반드시 three.js 3D 로 짓는다'). 2D 로 남는 것은 글(머리말·자막·이름표·숫자)과 계기 막대뿐입니다. 조명은 `pipeline/render/three3d.mjs` 가 스스로 넣으므로 장면에서 더하지 않고, 빛나는 것(신호·맞은 글자·끊긴 틈·햇수 점)만 `glowMat()` 로 그려 빛 지도에 찍습니다.
+
+`world3d.mjs` 의 자: 1 단위 = 100 px, `zoom` 1 이면 화면 너비가 10.8 단위입니다(나선 전체가 10.4 단위). `focus(mx, my, zoom, {pitch, dy})` 가 모형의 한 점을 y 420~1260 띠 가운데로 끌어오고, `atModel(mx, my)` 가 그 점의 화면 자리를 돌려주어 이름표를 붙입니다. `show('dna' | 'origin' | 'history' | 'cell')` 로 무대를 바꿉니다.
+
+실제 목소리가 나오기 전에 스틸을 보려면 미리 보기 시각표를 만들어 `TL` 로 넘깁니다(음절당 고른 길이라 밤 렌더의 시각과는 다릅니다).
 
 제작 차례(narrate 뒤에 소리부터 만듭니다):
 

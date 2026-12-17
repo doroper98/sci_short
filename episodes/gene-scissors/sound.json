@@ -1,7 +1,618 @@
 {
  "version": 1,
- "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음. 이 파일은 아직 시안이라 비어 있다: 제작 때 narrate 뒤에 `node episodes/gene-scissors/make_sound.mjs` 를 먼저 돌려 채운 다음 sfx 단계로 간다.",
- "ambient": {"enabled": false},
- "music": {"enabled": false},
- "events": []
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_snip1",
+   "at": 0.004,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -14
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "h_snip2",
+   "at": 0.03,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -16
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "h_part",
+   "at": 1.2,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.4000000000000001,
+    "glide_to": 110,
+    "gain_db": -28
+   },
+   "means": "끊긴 두 끝이 벌어진다"
+  },
+  {
+   "id": "h_zoom",
+   "at": 3.4,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.1999999999999997,
+    "glide_to": 98,
+    "gain_db": -30
+   },
+   "means": "멀리서 본 긴 가닥으로 물러난다"
+  },
+  {
+   "id": "o_virus",
+   "at": 9.775,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 520,
+    "f_end": 140,
+    "q": 1.6,
+    "gain_db": -26
+   },
+   "means": "바이러스가 세균에 들어온다"
+  },
+  {
+   "id": "o_block",
+   "at": 10.593,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "세균이 막아 낸다"
+  },
+  {
+   "id": "o_keep",
+   "at": 17.869,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "조각을 구간에 끼워 둔다"
+  },
+  {
+   "id": "i_year",
+   "at": 20.241,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.5,
+    "glide_to": 220,
+    "gain_db": -28
+   },
+   "means": "2007년 요구르트 세균 실험"
+  },
+  {
+   "id": "i_two",
+   "at": 29.152,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.09,
+    "gain_db": -27
+   },
+   "means": "따로 있던 두 개의 RNA"
+  },
+  {
+   "id": "i_one",
+   "at": 30.787,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.55,
+    "glide_to": 392,
+    "gain_db": -26
+   },
+   "means": "하나로 이어 붙인다"
+  },
+  {
+   "id": "i_nobel",
+   "at": 38.554,
+   "kind": "swell",
+   "params": {
+    "dur": 1,
+    "freqs": [
+     196,
+     294
+    ],
+    "attack": 0.4,
+    "cutoff": 650,
+    "gain_db": -30
+   },
+   "means": "2020년 노벨 화학상"
+  },
+  {
+   "id": "e_guide",
+   "at": 43.224,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -27
+   },
+   "means": "안내 RNA — 자리를 정한다"
+  },
+  {
+   "id": "e_cut",
+   "at": 46.657,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "click": 0.6,
+    "gain_db": -22
+   },
+   "means": "단백질 — 그 자리를 끊는다"
+  },
+  {
+   "id": "f_slide",
+   "at": 53.362,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0.3
+     ],
+     [
+      5.277999999999999,
+      0.12
+     ]
+    ],
+    "low": 140,
+    "high": 420,
+    "gain_db": -32
+   },
+   "means": "가위가 DNA 를 따라 미끄러진다"
+  },
+  {
+   "id": "f_stop",
+   "at": 58.64,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.04,
+    "click": 0.7,
+    "gain_db": -16
+   },
+   "means": "가위가 신호에 멈춘다"
+  },
+  {
+   "id": "f_pam",
+   "at": 59.785,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "세 글자짜리 신호"
+  },
+  {
+   "id": "f_pass",
+   "at": 63.137,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 1.7990000000000066,
+    "glide_to": 98,
+    "gain_db": -31
+   },
+   "means": "신호가 없는 자리 — 붙지 못하고 지나친다"
+  },
+  {
+   "id": "r_open",
+   "at": 71.568,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0.55
+     ],
+     [
+      0.95,
+      0.2
+     ]
+    ],
+    "low": 160,
+    "high": 620,
+    "gain_db": -26
+   },
+   "means": "신호 옆에서 두 가닥이 벌어진다"
+  },
+  {
+   "id": "r_match0",
+   "at": 75.001,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 1번이 맞는다"
+  },
+  {
+   "id": "r_match1",
+   "at": 75.268,
+   "kind": "tick",
+   "params": {
+    "freq": 363,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 2번이 맞는다"
+  },
+  {
+   "id": "r_match2",
+   "at": 75.534,
+   "kind": "tick",
+   "params": {
+    "freq": 397,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 3번이 맞는다"
+  },
+  {
+   "id": "r_match3",
+   "at": 75.801,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 4번이 맞는다"
+  },
+  {
+   "id": "r_match4",
+   "at": 76.068,
+   "kind": "tick",
+   "params": {
+    "freq": 463,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 5번이 맞는다"
+  },
+  {
+   "id": "r_match5",
+   "at": 76.334,
+   "kind": "tick",
+   "params": {
+    "freq": 497,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -30
+   },
+   "means": "글자 6번이 맞는다"
+  },
+  {
+   "id": "r_mis",
+   "at": 78,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.12,
+    "click": 0.5,
+    "gain_db": -24
+   },
+   "means": "신호 쪽 글자가 어긋난다"
+  },
+  {
+   "id": "r_fall",
+   "at": 81.297,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.7,
+    "glide_to": 98,
+    "gain_db": -28
+   },
+   "means": "가위가 떨어져 나간다"
+  },
+  {
+   "id": "c_open",
+   "at": 84.059,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0.55
+     ],
+     [
+      0.8500000000000001,
+      0.2
+     ]
+    ],
+    "low": 160,
+    "high": 620,
+    "gain_db": -28
+   },
+   "means": "신호 옆에서 두 가닥이 벌어진다"
+  },
+  {
+   "id": "c_match0",
+   "at": 84.259,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -31
+   },
+   "means": "글자 1번이 맞는다"
+  },
+  {
+   "id": "c_match1",
+   "at": 84.459,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -31
+   },
+   "means": "글자 2번이 맞는다"
+  },
+  {
+   "id": "c_match2",
+   "at": 84.659,
+   "kind": "tick",
+   "params": {
+    "freq": 430,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -31
+   },
+   "means": "글자 3번이 맞는다"
+  },
+  {
+   "id": "c_match3",
+   "at": 84.859,
+   "kind": "tick",
+   "params": {
+    "freq": 480,
+    "decay": 0.03,
+    "click": 0.2,
+    "gain_db": -31
+   },
+   "means": "글자 4번이 맞는다"
+  },
+  {
+   "id": "c_snip1",
+   "at": 87.929,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -14
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "c_snip2",
+   "at": 87.954,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -16
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "c_blunt",
+   "at": 91.445,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.6,
+    "glide_to": 110,
+    "gain_db": -29
+   },
+   "means": "끊긴 두 끝은 뭉툭하다"
+  },
+  {
+   "id": "c_warn",
+   "at": 95.615,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.14,
+    "gain_db": -27
+   },
+   "means": "먼 쪽 몇 글자가 달라도 잘릴 수 있다"
+  },
+  {
+   "id": "p_glue",
+   "at": 104.699,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.8,
+      0.15
+     ]
+    ],
+    "low": 150,
+    "high": 560,
+    "gain_db": -27
+   },
+   "means": "세포가 끊긴 자리를 급히 붙인다"
+  },
+  {
+   "id": "p_indel",
+   "at": 106.498,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.08,
+    "gain_db": -26
+   },
+   "means": "글자가 빠지거나 더해진다"
+  },
+  {
+   "id": "p_off",
+   "at": 112.957,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 0.8,
+    "glide_to": 110,
+    "gain_db": -27
+   },
+   "means": "설계도가 어긋나 유전자가 꺼진다"
+  },
+  {
+   "id": "p_tmpl",
+   "at": 115.001,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.6,
+    "glide_to": 330,
+    "gain_db": -27
+   },
+   "means": "본보기 DNA 가 들어온다"
+  },
+  {
+   "id": "p_swap",
+   "at": 119.416,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -24
+   },
+   "means": "원하는 글자로 바꿔 넣는다"
+  },
+  {
+   "id": "a_ok",
+   "at": 131.362,
+   "kind": "swell",
+   "params": {
+    "dur": 0.9,
+    "freqs": [
+     262,
+     392
+    ],
+    "attack": 0.35,
+    "cutoff": 650,
+    "gain_db": -30
+   },
+   "means": "첫 치료제가 허가를 받는다"
+  },
+  {
+   "id": "a_stop",
+   "at": 138.475,
+   "kind": "tick",
+   "params": {
+    "freq": 520,
+    "decay": 0.04,
+    "click": 0.7,
+    "gain_db": -19
+   },
+   "means": "가위가 신호에 멈춘다"
+  },
+  {
+   "id": "a_snip1",
+   "at": 139.456,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -16
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "a_snip2",
+   "at": 139.481,
+   "kind": "tick",
+   "params": {
+    "freq": 660,
+    "decay": 0.025,
+    "click": 0.85,
+    "gain_db": -18
+   },
+   "means": "날 하나가 한 가닥을 끊는다"
+  },
+  {
+   "id": "a_hb",
+   "at": 142.809,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2.7890000000000157,
+    "glide_to": 294,
+    "gain_db": -28
+   },
+   "means": "태아 헤모글로빈이 다시 차오른다"
+  },
+  {
+   "id": "z_close",
+   "at": 147.715,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.8,
+    "glide_to": 392,
+    "gain_db": -29
+   },
+   "means": "맺음 — 자리를 정하고, 끊는다"
+  }
+ ]
 }
