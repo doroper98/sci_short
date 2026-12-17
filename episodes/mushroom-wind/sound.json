@@ -1,0 +1,645 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_air",
+   "at": 0,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.72,
+      0.5
+     ],
+     [
+      1.68,
+      0.5
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "low": 110,
+    "high": 380,
+    "gain_db": -25
+   },
+   "means": "갓 밑에서 찬 공기가 퍼짐"
+  },
+  {
+   "id": "h_rise",
+   "at": 0.15,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.9,
+    "glide_to": 494,
+    "gain_db": -24
+   },
+   "means": "포자가 떠오름(오르는 음)"
+  },
+  {
+   "id": "h_puff",
+   "at": 0.3,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26,
+    "repeat": 8,
+    "interval": 0.08
+   },
+   "means": "포자가 하나씩 떠남(가벼운 여러 음)"
+  },
+  {
+   "id": "o_year",
+   "at": {
+    "sentence": "s02",
+    "word": "천구백구년",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "연도 표시"
+  },
+  {
+   "id": "o_book",
+   "at": {
+    "sentence": "s02",
+    "word": "책에",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.12,
+    "low": 150,
+    "high": 500,
+    "attack": 0.004,
+    "release": 0.08,
+    "gain_db": -27
+   },
+   "means": "책장을 넘김"
+  },
+  {
+   "id": "o_shot",
+   "at": {
+    "sentence": "s02",
+    "word": "튀어",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.04,
+    "gain_db": -27
+   },
+   "means": "포자가 튀어 나감"
+  },
+  {
+   "id": "o_mm",
+   "at": {
+    "sentence": "s03",
+    "word": "영 쩜 일",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "0.1 mm 눈금"
+  },
+  {
+   "id": "o_year2",
+   "at": {
+    "sentence": "s04",
+    "word": "이천십삼년",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "연도 표시"
+  },
+  {
+   "id": "o_self",
+   "at": {
+    "sentence": "s04",
+    "word": "스스로",
+    "offset": -0.2
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.72,
+      0.5
+     ],
+     [
+      1.68,
+      0.5
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "low": 110,
+    "high": 380,
+    "gain_db": -30
+   },
+   "means": "바람 없는 곳에서 버섯이 만든 작은 바람"
+  },
+  {
+   "id": "e_vapor",
+   "at": {
+    "sentence": "s05",
+    "word": "증발시켜",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 160,
+    "f_end": 380,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "갓에서 물이 증발함"
+  },
+  {
+   "id": "e_cool",
+   "at": {
+    "sentence": "s05",
+    "word": "식히고",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.8,
+    "glide_to": 262,
+    "gain_db": -28
+   },
+   "means": "공기가 식음(내려가는 음)"
+  },
+  {
+   "id": "e_carry",
+   "at": {
+    "sentence": "s05",
+    "word": "실어",
+    "offset": -0.3
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.4,
+    "glide_to": 494,
+    "gain_db": -27
+   },
+   "means": "흐름이 포자를 실어 올림"
+  },
+  {
+   "id": "g_gills",
+   "at": {
+    "sentence": "s06",
+    "word": "얇은",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 6,
+    "interval": 0.08
+   },
+   "means": "주름이 차례로 보임"
+  },
+  {
+   "id": "g_drop",
+   "at": {
+    "sentence": "s07",
+    "word": "작은 물빵울",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "밑동 물방울이 맺힘"
+  },
+  {
+   "id": "g_merge",
+   "at": {
+    "sentence": "s07",
+    "word": "합쳐지는",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.18,
+    "glide_to": 523,
+    "gain_db": -26
+   },
+   "means": "두 물이 합쳐짐(짧게 오르는 음)"
+  },
+  {
+   "id": "g_fly",
+   "at": {
+    "sentence": "s07",
+    "word": "튕겨",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.03,
+    "gain_db": -25
+   },
+   "means": "포자가 튕겨 나감"
+  },
+  {
+   "id": "g_stop",
+   "at": {
+    "sentence": "s08",
+    "word": "멈춥니다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "포자가 멈춤"
+  },
+  {
+   "id": "g_fall",
+   "at": {
+    "sentence": "s09",
+    "word": "아래로",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 1.2,
+    "glide_to": 196,
+    "gain_db": -29
+   },
+   "means": "포자가 아래로 떨어짐(내려가는 음)"
+  },
+  {
+   "id": "p_cm",
+   "at": {
+    "sentence": "s10",
+    "word": "일 센티미터",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "1 cm 틈 눈금"
+  },
+  {
+   "id": "p_settle",
+   "at": {
+    "sentence": "s11",
+    "word": "내려앉기",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.9,
+    "glide_to": 175,
+    "gain_db": -29
+   },
+   "means": "포자가 바닥에 내려앉음"
+  },
+  {
+   "id": "c_evap",
+   "at": {
+    "sentence": "s12",
+    "word": "계속 증발하고",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3,
+    "f_start": 150,
+    "f_end": 360,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "수증기가 갓에서 올라감"
+  },
+  {
+   "id": "c_heat",
+   "at": {
+    "sentence": "s12",
+    "word": "열을",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "열을 가져감"
+  },
+  {
+   "id": "c_cold",
+   "at": {
+    "sentence": "s13",
+    "word": "차가워지고",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.9,
+    "glide_to": 262,
+    "gain_db": -28
+   },
+   "means": "온도계가 내려감"
+  },
+  {
+   "id": "c_flow",
+   "at": {
+    "sentence": "s13",
+    "word": "흐르기",
+    "offset": -0.2
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.72,
+      0.5
+     ],
+     [
+      1.68,
+      0.5
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "low": 110,
+    "high": 380,
+    "gain_db": -30
+   },
+   "means": "찬 공기가 흐르기 시작함"
+  },
+  {
+   "id": "f_out",
+   "at": {
+    "sentence": "s14",
+    "word": "바깥으로",
+    "offset": -0.3
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.96,
+      0.5
+     ],
+     [
+      2.2399999999999998,
+      0.5
+     ],
+     [
+      3.2,
+      0
+     ]
+    ],
+    "low": 110,
+    "high": 380,
+    "gain_db": -29
+   },
+   "means": "갓 밑에서 바깥으로 퍼지는 흐름"
+  },
+  {
+   "id": "f_carry",
+   "at": {
+    "sentence": "s14",
+    "word": "틈 밖으로",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 7,
+    "interval": 0.08
+   },
+   "means": "포자가 틈 밖으로 실려 나감"
+  },
+  {
+   "id": "f_up",
+   "at": {
+    "sentence": "s15",
+    "word": "십 센티미터",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.8,
+    "glide_to": 494,
+    "gain_db": -27
+   },
+   "means": "포자가 10 cm 넘게 떠오름"
+  },
+  {
+   "id": "f_ruler",
+   "at": {
+    "sentence": "s15",
+    "word": "십 센티미터",
+    "offset": 0.4
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "10 cm 눈금"
+  },
+  {
+   "id": "x_drops",
+   "at": {
+    "sentence": "s17",
+    "word": "많은 물을",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.06,
+    "gain_db": -29,
+    "repeat": 5,
+    "interval": 0.1
+   },
+   "means": "버섯 속 물방울"
+  },
+  {
+   "id": "x_many",
+   "at": {
+    "sentence": "s18",
+    "word": "여럿",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28,
+    "repeat": 5,
+    "interval": 0.12
+   },
+   "means": "버섯이 하나씩 돋음"
+  },
+  {
+   "id": "x_help",
+   "at": {
+    "sentence": "s18",
+    "word": "도울",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.6,
+    "glide_to": 494,
+    "gain_db": -27
+   },
+   "means": "함께 만든 흐름이 포자를 띄움"
+  },
+  {
+   "id": "m_drop",
+   "at": {
+    "sentence": "s19",
+    "word": "그냥",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.8,
+    "glide_to": 196,
+    "gain_db": -29
+   },
+   "means": "포자가 그냥 떨어짐(내려가는 음)"
+  },
+  {
+   "id": "m_self",
+   "at": {
+    "sentence": "s19",
+    "word": "스스로",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.4,
+    "glide_to": 494,
+    "gain_db": -27
+   },
+   "means": "버섯이 스스로 띄움"
+  },
+  {
+   "id": "m_wind",
+   "at": {
+    "sentence": "s20",
+    "word": "바깥빠람을",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6,
+    "f_start": 380,
+    "f_end": 170,
+    "q": 1,
+    "gain_db": -28
+   },
+   "means": "높은 곳의 바깥바람"
+  },
+  {
+   "id": "z_vapor",
+   "at": {
+    "sentence": "s21",
+    "word": "증발시켜",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1,
+    "f_start": 160,
+    "f_end": 360,
+    "q": 1.1,
+    "gain_db": -29
+   },
+   "means": "갓에서 물이 증발함"
+  },
+  {
+   "id": "z_carry",
+   "at": {
+    "sentence": "s21",
+    "word": "실어",
+    "offset": -0.3
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.5,
+    "glide_to": 494,
+    "gain_db": -27
+   },
+   "means": "흐름이 포자를 실어 올림"
+  }
+ ]
+}
