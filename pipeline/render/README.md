@@ -23,7 +23,7 @@ npm test                                   # node --test tests/test_*.mjs
 | `hdr.mjs` | `lit(stage, c => …, {gain})` — 빛나는 것을 화면에 그리면서 빛 지도에 흰색으로 찍는다(HDR 판에서 그곳만 흰색보다 밝아진다). `ensureGain`, `clearGain`, `whiteContext`, `cssAlpha`. 규칙은 [docs/HDR.md](../../docs/HDR.md) |
 | `look.mjs` | 질감 층(2026-11-22): `loadLook`, `filmBackground(stage)`(숯색 방사형 바탕, 디더), `filmLook(stage, t)`(프레임 맨 마지막: `lit()` 둘레 은은한 번짐 → 약한 비네트 → 종이 같은 고정 질감(흑백 그레인, 무늬는 영상 내내 같음), 결정적), `grainParams`. 설정 `config/look.json`, 기준 [docs/ANIMATION_QUALITY.md](../../docs/ANIMATION_QUALITY.md) 2026-11-22 절 |
 | `three3d.mjs` | 3D 층(2026-12-14): `THREE`, `drawThree(stage, scene, camera, {alpha, gain, ss, rect})` → `{project}`, 재질 `mat`(무광)·`glowMat`(빛나는 것, 빛 지도에 찍힘)·`flatMat`. 브라우저·WebGL 없이 `soft3d.mjs` 가 그린다. 아래 '3D 층'. `index.mjs` 는 내보내지 않는다(따로 import) |
-| `soft3d.mjs` | three.js 장면용 소프트웨어 래스터라이저(z-버퍼, 2배 초표본, 지연 음영, 스튜디오 조명). 편은 직접 쓰지 않는다 |
+| `soft3d.mjs` | three.js 장면용 소프트웨어 래스터라이저(z-버퍼, 2배 초표본, 지연 음영, 스튜디오 조명). 고급 경로(`createRenderer(w,h,ss,{hq:true})`, 2026-12-18 기본): GGX 반사·환경광·주광 그림자맵·AO·피사계 심도·하이라이트 블룸·AgX 톤매핑. 편은 직접 쓰지 않는다 |
 | `fetch_fonts.py` | 글꼴 내려받기·변환, `assets/fonts/fonts-manifest.json`에 sha256 기록 |
 
 `index.mjs`가 전부 다시 내보냅니다: `import {createStage, …} from '../../pipeline/render/index.mjs'`.
@@ -53,6 +53,7 @@ export const scenes = {
 - `drawThree` 는 화면 픽셀을 직접 합성한다: `stage.ctx` 의 변환·clip·globalAlpha 를 따르지 않는다. 투명도는 `{alpha}`, 그릴 띠는 `{rect}`.
 - 장면 함수에서 매 프레임 같은 Scene·Mesh 를 다시 쓰고 위치·회전·재질만 바꾼다(프레임마다 기하를 새로 만들면 느리고 메모리가 샌다). 기하를 바꿔야 하면 `geometry.attributes.position` 을 고치고 `needsUpdate`·`computeVertexNormals()`.
 - 속도(4코어 클라우드 상자): 1080×1920 전체 한 프레임 약 0.45초, `rect` 로 띠만 그리면 그 넓이만큼 준다. 155초 편 전체를 3D 로 그리면 렌더가 30~40분 늘어난다 — 3D 가 화면 일부면 `rect`, 거친 미리 보기는 `{ss: 1}`.
+- 품질(2026-12-18 사용자: "개선한 렌더 방식을 채택할께"): 기본이 고급 경로(그림자·AO·피사계 심도·AgX)다. 옛 경로보다 렌더가 약 1.6배(구름처럼 덩어리가 많은 장면은 약 1.8배) 걸린다. 옛 경로는 `{quality: 'base'}` 또는 `SCI3D_QUALITY=base`, 더 매끈하게는 `SCI3D_SS=3`(약 2.5~2.8배). 전후 비교: 눈송이 편 시험(sci-short/quality-compare).
 - 그림자(shadow map)·텍스처·선(Line)·점(Points)은 그리지 않는다(메시만). 선은 가는 원기둥(`CylinderGeometry`)이나 2D 로 그린다.
 - 시험: `tests/test_three3d.mjs`(바탕 보존, 빛 지도, rect, 결정성).
 - 64 기상 레이더·시냅스 편의 헤드리스 Chromium 3D 는 그 편들에만 남긴다. 새 편은 이 길을 쓴다.
