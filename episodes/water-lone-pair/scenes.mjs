@@ -151,10 +151,13 @@ function lone(stage, t, _p, ctx) {
   const sq = prog(t, pl.l8Near - 0.3, pl.l8Wide + 0.6), gA = fadeA(t, pl.l8Near - 0.2, 0.4) * (1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
   const shp = W.mixShape(W.SHAPE.bond, W.SHAPE.lone, sq);
   // 비공유 쌍 하나를 화면 위로 세운다(분자를 x 축으로 −58.5° 기울임). 처음 모습은 공유 쌍과 같은 모양 → 산소 가까이, 옆으로 넓게.
-  // 공유 쌍 모양 잔상(하늘색)을 같은 자리에 겹쳐 비교한다.
+  // 공유 쌍 모양(하늘색 점선 윤곽)을 같은 자리에 겹쳐 비교한다.
   const D = mol(stage, {cx: 540, cy: 960, pxPerPm: 4.2, spin: 0, tilt: -W.LAM_WIDE, beta: REAL, lam: W.LAM_WIDE, bond: W.SHAPE.bond, lone: shp,
     lobeA: [0.15, 0.15, 1, 0.12], col: [PAL.cool, PAL.cool, PAL.warm, PAL.warm],
-    ghost: {k: 2, shape: W.SHAPE.bond, color: PAL.coolHi, alpha: gA * 0.7}}, [0, 2, [540, 860], 1], a);
+  }, [0, 2, [540, 860], 1], a);
+  // 공유 쌍 모양 잔상 = 같은 자리의 점선 윤곽(하늘색)
+  if (gA * a > 0.01) { const gp = W.lobeOutline(D, 2, W.SHAPE.bond);
+    withAlpha(c, gA * a, () => { c.setLineDash([12, 9]); line(c, gp, 'rgba(8,8,10,0.8)', 8); line(c, gp, PAL.coolHi, 4); c.setLineDash([]); }); }
   const o = px(V3(0, 0, 0)), m = px(along(D[2], shp.d)), far = px(along(D[2], W.R_OH));
   const aPull = win(t, pl.l7One - 0.2, ctx.scene.end - 0.4) * a;
   const [m1, o1] = shrink(m, o, 20, 56); arw(c, m1, o1, PAL.line, 6, aPull);
@@ -165,7 +168,7 @@ function lone(stage, t, _p, ctx) {
   // 폭 비교: 같은 높이에서 잰 옆 폭(가로 막대)
   const wA = win(t, pl.l8Wide - 0.2, ctx.scene.end - 0.4) * a;
   if (wA > 0.01) {
-    const bar = (shape, col, dy) => { const ctr = along(D[2], shape.d), e = new W.THREE_V(1, 0, 0).multiplyScalar(shape.sT * 2.0);
+    const bar = (shape, col, dy) => { const ctr = along(D[2], shape.d), e = new W.THREE_V(1, 0, 0).multiplyScalar(shape.sT * W.SIG * 2);
       const p0 = px(ctr.clone().sub(e)), p1 = px(ctr.clone().add(e)); p0[1] += dy; p1[1] += dy;
       withAlpha(c, wA, () => { line(c, [p0, p1], 'rgba(8,8,10,0.8)', 9); line(c, [p0, p1], col, 4);
         for (const q of [p0, p1]) { line(c, [[q[0], q[1] - 14], [q[0], q[1] + 14]], 'rgba(8,8,10,0.8)', 8); line(c, [[q[0], q[1] - 14], [q[0], q[1] + 14]], col, 4); } });
@@ -175,7 +178,7 @@ function lone(stage, t, _p, ctx) {
     K.tagBox(stage, '비공유 쌍 폭', l[0][0] - 120, l[0][1], {alpha: wA, color: PAL.warm, size: 26});
   }
   K.tagBox(stage, '산소 가까이 · 옆으로 넓게', 540, 1150, {alpha: win(t, pl.l8Wide, ctx.scene.end - 0.3) * a, color: PAL.warm, size: 32});
-  bottomNote(stage, '하늘색 = 공유 쌍 모양(비교용) · 모양은 그림용', win(t, pl.l8Near, ctx.scene.end - 0.3) * a);
+  bottomNote(stage, '하늘색 점선 = 공유 쌍 모양(비교용) · 모양은 그림용', win(t, pl.l8Near, ctx.scene.end - 0.3) * a);
 }
 
 // ---------------------------------------------------------------------------------------------------

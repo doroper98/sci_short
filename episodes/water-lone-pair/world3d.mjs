@@ -49,7 +49,8 @@ const sph = new THREE.SphereGeometry(1, 28, 18);
 export const rnd = i => { const a = Math.sin(i * 127.1 + 31.7) * 43758.5453; return a - Math.floor(a); };
 const gauss = i => { const u = Math.max(1e-6, rnd(i * 2 + 1)), v = rnd(i * 2 + 2); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const tg = i => { let g = gauss(i), k = 1; while (Math.abs(g) > 2.4) g = gauss(i + 7919 * k++); return g; };
-const N_LOBE = 260, N_GHOST = 150, SIG = 0.8;
+const N_LOBE = 380, N_GHOST = 150;
+export const SIG = 0.8;   // 표본 σ = 모양 폭 × SIG. 구름 가장자리(2σ) = 폭 × 1.6
 const mkSet = (n, seed) => Array.from({length: n}, (_, j) => { const i = seed * 10007 + j * 13;
   return {gL: tg(i), gA: tg(i + 3), gB: tg(i + 5), ph: rnd(i + 9) * 6.283, w: 0.6 + rnd(i + 11) * 0.9, r: rnd(i + 17), hi: rnd(i + 19),
     // 하나로 이어진 구름(model 장면) 쪽 자리: 산소 둘레 큰 구름 또는 수소 쪽 작은 구름
@@ -90,7 +91,7 @@ export function drawPts(stage, which, alpha = 1) {
     w.copy(p.v); mol.localToWorld(w); q.copy(w).applyMatrix4(inv);
     const back = q.z < zO; if ((which === 'back') !== back) continue;
     const persp = DIST / Math.max(0.5, -q.z);   // 카메라 거리로 크기 보정
-    w.project(c); list.push({x: (w.x * 0.5 + 0.5) * 1080, y: (1 - (w.y * 0.5 + 0.5)) * 1920, z: q.z, r: Math.max(1.3, Math.min(6, 1.05 * pxPm * persp * p.s)), col: p.col, a: p.a});
+    w.project(c); list.push({x: (w.x * 0.5 + 0.5) * 1080, y: (1 - (w.y * 0.5 + 0.5)) * 1920, z: q.z, r: Math.max(1.2, Math.min(5.5, 0.85 * pxPm * persp * p.s)), col: p.col, a: p.a});
   }
   list.sort((a, b) => a.z - b.z);
   ctx.save();
@@ -121,10 +122,16 @@ export function setMol(S) {
   const col = S.col ?? [PAL.cool, PAL.cool, PAL.warm, PAL.warm], la = S.lobeA ?? [1, 1, 1, 1], cq = S.cloud ?? 0;
   PTS.length = 0;
   SETS.forEach((set, k) => pushSet(set, {dir: D[k], ...shp[k], color: col[k], alpha: la[k]}, D, cq));
-  const gh = S.ghost; if (gh && gh.alpha > 0.01) pushSet(GSET, {dir: D[gh.k], ...gh.shape, color: gh.color, alpha: gh.alpha}, D, 0, 0.75);
   dots.forEach((m, i) => { const p = S.dots?.[i]; m.visible = !!p; if (p) m.position.copy(p); });
   mol.updateMatrixWorld(true);
   return D;
+}
+/** 구름 가장자리(2σ) 윤곽: 쌍 방향 D[k] 와 분자 x 축이 이루는 면 위의 타원 → 화면 점들(잔상 비교용 점선). */
+export function lobeOutline(D, k, {d, sL, sT}, n = 56) {
+  basis(D[k]); const out = [];
+  for (let i = 0; i <= n; i++) { const th = i / n * Math.PI * 2;
+    out.push(molPx(D[k].clone().multiplyScalar(d).addScaledVector(_y, Math.cos(th) * sL * SIG * 2).addScaledVector(_x, Math.sin(th) * sT * SIG * 2))); }
+  return out;
 }
 /** 분자 좌표(pm) 한 점 → 화면 px. setMol 과 aim 뒤에 쓴다. */
 export const molPx = v => project(mol.localToWorld(v.clone()));
