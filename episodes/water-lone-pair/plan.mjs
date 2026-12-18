@@ -27,7 +27,7 @@ export function plan(tl) {
     // angle
     a11: S('s11').start, a11Same: w('a11Same', 's11', '똑같다면'), a11Tet: w('a11Tet', 's11', '백구 쩜 오'), a11In: w('a11In', 's11', '안쪽으로'), a11Real: w('a11Real', 's11', '백사 쩜 오'), a11End: S('s11').end,
     // model
-    m12: S('s12').start, m12Lump: w('m12Lump', 's12', '덩어리로'), m12Model: w('m12Model', 's12', '모형이고'), m12Real: w('m12Real', 's12', '실제로'), m12End: S('s12').end,
+    m12: S('s12').start, m12Lump: w('m12Lump', 's12', '쌍으로'), m12Model: w('m12Model', 's12', '모형이고'), m12Real: w('m12Real', 's12', '실제로'), m12End: S('s12').end,
     // ending
     z13: S('s13').start, z13One: w('z13One', 's13', '하나에만'), z13Wide: w('z13Wide', 's13', '널께'), z13Push: w('z13Push', 's13', '세게'), end: tl.duration,
   };
@@ -70,7 +70,7 @@ export function sounds(p) {
   push('a_in', ref('a11In'), -27, '두 결합이 안쪽으로 밀림');
   tick('a_real', ref('a11Real'), 440, -26, '104.5도 표시');
   // model
-  add('m_merge', ref('m12Lump'), 'whoosh', {dur: 1.0, f_start: 170, f_end: 330, q: 1.0, gain_db: -29}, '덩어리가 하나의 구름으로 이어짐');
+  add('m_merge', ref('m12Lump'), 'whoosh', {dur: 1.0, f_start: 170, f_end: 330, q: 1.0, gain_db: -29}, '네 쌍이 하나의 구름으로 이어짐');
   tick('m_real', ref('m12Real'), 440, -27, '실측값 표시');
   // ending
   swell('z_wide', ref('z13Wide', -0.2), 0.9, -28);

@@ -1,7 +1,7 @@
 // 답글 릴스 · 비공유 전자쌍 — 장면. 시각은 모두 plan.mjs(같은 시계)에서 온다 — 소리(make_sound.mjs)도 같은 시각표를 쓴다.
 // 사슬: 공유 쌍은 두 핵이 양쪽에서 당겨 결합 축을 따라 가늘게 → 비공유 쌍은 산소 핵 하나만 당겨 산소 가까이에서 옆으로 넓게
-// → 이웃 쌍에 더 가까이 → 가까울수록 세게 밀어냄(반발 순서는 결과) → 109.5° 가 104.5° 로 → 덩어리는 모형, 104.5° 는 실측.
-// 무대는 모두 three.js(world3d.mjs). 2D 는 글·이름표·화살표·각도 호·숫자만. 전자쌍 덩어리의 모양은 그림용(차이를 과장, brief.md).
+// → 이웃 쌍에 더 가까이 → 가까울수록 세게 밀어냄(반발 순서는 결과) → 109.5° 가 104.5° 로 → 쌍으로 나누기는 모형, 104.5° 는 실측.
+// 무대는 모두 three.js(world3d.mjs). 2D 는 글·이름표·화살표·각도 호·숫자만. 전자쌍은 점 구름(전자 밀도), 모양은 그림용(차이를 과장, brief.md).
 import * as K from './kit.mjs';
 import * as W from './world3d.mjs';
 import {plan} from './plan.mjs';
@@ -28,7 +28,7 @@ const mixCol = (a, b, q) => '#' + W.C(a).lerp(W.C(b), clamp(q)).getHexString();
 /** 분자를 그린다. S = setMol 값, cam = [yaw, pitch, pivot, zoom]. 돌려주는 값: 네 방향(분자 좌표). */
 function mol(stage, S, cam, alpha = 1) {
   const D = W.setMol(S); W.aim(...cam);
-  if (alpha > 0.01) W.draw(stage, {alpha});
+  if (alpha > 0.01) { W.drawPts(stage, 'back', alpha); W.draw(stage, {alpha}); W.drawPts(stage, 'front', alpha); }
   return D;
 }
 const px = v => W.molPx(v);
@@ -65,6 +65,7 @@ const fmtDeg = v => `${v.toFixed(1)}°`;
 // s02: 반발력은 원인이 아니라 결과 — '넓게 퍼짐 → 반발 커짐'
 // ---------------------------------------------------------------------------------------------------
 function hook(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx;
   const k1 = prog(t, pl.hWide[0], pl.hWide[1]), k2 = prog(t, pl.hClose[0], pl.hClose[1]);
   const back = prog(t, pl.morph[0], pl.morph[1] + 0.6);
@@ -100,6 +101,7 @@ function hook(stage, t, _p, ctx) {
 const SCAT = Array.from({length: 8}, (_, i) => { const a = W.rnd(i + 3) * Math.PI * 2, b = Math.acos(2 * W.rnd(i + 11) - 1), r = 78 + 18 * W.rnd(i + 17);
   return V3(r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)); });
 function pairs(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx, a = sceneA(t, ctx);
   K.headList(stage, t, [[ctx.scene.start, '물 분자 · 산소 둘레의 전자 8개', '네 쌍으로 짝짓기'], [pl.p4, '네 쌍 가운데', '두 쌍은 공유, 두 쌍은 비공유']]);
   const gq = prog(t, pl.p3Four - 0.5, pl.p3Four + 0.6), bloom = prog(t, pl.p3Four + 0.2, pl.p3Four + 1.0);
@@ -121,6 +123,7 @@ function pairs(stage, t, _p, ctx) {
 // bond — 공유 쌍: 산소 핵과 수소 핵이 양쪽에서 당김 → 두 핵 사이로, 결합 방향을 따라 가늘고 길게
 // ---------------------------------------------------------------------------------------------------
 function bond(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx, a = sceneA(t, ctx);
   K.headList(stage, t, [[ctx.scene.start, '공유 전자쌍', '두 핵이 양쪽에서 당김'], [pl.b6, '공유 전자쌍', '결합 방향으로 가늘고 길게']]);
   const sq = prog(t, pl.b6Between - 0.2, pl.b6Thin + 0.7);
@@ -135,13 +138,14 @@ function bond(stage, t, _p, ctx) {
   K.tagBox(stage, '수소 핵', h[0] + 10, h[1] + 120, {alpha: aH, color: PAL.nucH});
   K.tagBox(stage, '양쪽에서 당김', 540, 1150, {alpha: win(t, pl.b5Both, pl.b6Between) * a, color: PAL.cool, size: 32});
   K.tagBox(stage, '가늘고 길게', 540, 1150, {alpha: win(t, pl.b6Thin, ctx.scene.end - 0.3) * a, color: PAL.cool, size: 32});
-  bottomNote(stage, '덩어리 모양은 그림용 · 차이를 과장', win(t, pl.b6Between, ctx.scene.end - 0.3) * a);
+  bottomNote(stage, '구름 모양은 그림용 · 차이를 과장', win(t, pl.b6Between, ctx.scene.end - 0.3) * a);
 }
 
 // ---------------------------------------------------------------------------------------------------
 // lone — 비공유 쌍: 붙잡는 핵은 산소 하나 → 반대쪽에 당겨 줄 핵이 없음 → 산소 가까이, 옆으로 뭉툭하게(공유 쌍 모양 잔상과 비교)
 // ---------------------------------------------------------------------------------------------------
 function lone(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx, a = sceneA(t, ctx);
   K.headList(stage, t, [[ctx.scene.start, '비공유 전자쌍', '당기는 핵은 산소 하나'], [pl.l8, '비공유 전자쌍', '산소 가까이, 옆으로 넓게']]);
   const sq = prog(t, pl.l8Near - 0.3, pl.l8Wide + 0.6), gA = fadeA(t, pl.l8Near - 0.2, 0.4) * (1 - smooth((t - (ctx.scene.end - 0.35)) / 0.35));
@@ -178,6 +182,7 @@ function lone(stage, t, _p, ctx) {
 // push — 넓게 퍼진 구름이 이웃 쌍에 더 가까이 → 가까울수록 세게 밀어냄 → 비공유 쌍이 낀 쪽 반발이 더 큼
 // ---------------------------------------------------------------------------------------------------
 function push(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx, a = sceneA(t, ctx);
   K.headList(stage, t, [[ctx.scene.start, '넓게 퍼진 구름', '이웃 쌍에 더 가까이'], [pl.q10, '가까울수록', '더 세게 밀어냄']]);
   const D = mol(stage, {cx: 540, cy: 790, pxPerPm: 3.3, spin: 35 + 5 * Math.sin(t * 0.3), tilt: 16}, [-4, 6, [540, 790], 1], a);
@@ -200,6 +205,7 @@ function push(stage, t, _p, ctx) {
 // angle — 네 쌍이 똑같다면 109.5° → 비공유 쌍이 두 결합을 안쪽으로 밀어 104.5°
 // ---------------------------------------------------------------------------------------------------
 function angle(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), c = stage.ctx, a = sceneA(t, ctx);
   K.headList(stage, t, [[ctx.scene.start, '네 쌍이 똑같다면', '정사면체 109.5°'], [pl.a11In - 0.2, '비공유 쌍이 밀면', '물의 결합각 104.5°']]);
   const q = prog(t, pl.a11In - 0.2, pl.a11Real + 0.3);
@@ -216,14 +222,15 @@ function angle(stage, t, _p, ctx) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// model — 덩어리로 나눠 보는 것은 모형(이어진 하나의 구름) · 104.5° 는 실제로 잰 값
+// model — 전자 구름을 네 쌍으로 나눠 보는 것은 모형(실제는 이어진 하나의 구름) · 104.5° 는 실제로 잰 값
 // ---------------------------------------------------------------------------------------------------
 function model(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx), a = sceneA(t, ctx);
-  K.headList(stage, t, [[ctx.scene.start, '모형과 실측', '덩어리는 생각을 돕는 그림']]);
+  K.headList(stage, t, [[ctx.scene.start, '모형과 실측', '쌍으로 나누기는 생각을 돕는 그림']]);
   const mq = prog(t, pl.m12Lump - 0.2, pl.m12Model + 0.6);
-  const D = mol(stage, {cx: 540, cy: 820, pxPerPm: 3.2, spin: 30 + t * 4, tilt: 8, lobeA: Array(4).fill(1 - 0.75 * mq), cloud: mq}, [-4, 6, [540, 830], 1], a);
-  K.tagBox(stage, '모형: 덩어리로 나눠 본 그림', 540, 1090, {alpha: win(t, pl.m12Model - 0.2, ctx.scene.end - 0.3) * a, color: PAL.grey, size: 28});
+  const D = mol(stage, {cx: 540, cy: 820, pxPerPm: 3.2, spin: 30 + t * 4, tilt: 8, cloud: mq}, [-4, 6, [540, 830], 1], a);
+  K.tagBox(stage, '모형: 네 쌍으로 나눠 본 그림', 540, 1090, {alpha: win(t, pl.m12Model - 0.2, ctx.scene.end - 0.3) * a, color: PAL.grey, size: 28});
   K.tagBox(stage, '104.5° = 실제로 잰 값', 540, 1150, {alpha: win(t, pl.m12Real - 0.1, ctx.scene.end - 0.3) * a, color: PAL.warm, size: 32});
   bottomNote(stage, '실제 전자는 이어진 하나의 구름 · 104.5°는 기체 물 분자 측정값', win(t, pl.m12Lump, ctx.scene.end - 0.3) * a);
 }
@@ -232,6 +239,7 @@ function model(stage, t, _p, ctx) {
 // ending — 결론 두 줄 + 끝 한 줄
 // ---------------------------------------------------------------------------------------------------
 function ending(stage, t, _p, ctx) {
+  W.setT(t);
   const pl = P(ctx);
   mol(stage, {cx: 540, cy: 900, pxPerPm: 3.2, spin: 40 + (t - pl.z13) * 6, tilt: 8}, [-4, 6, [540, 900], 1], fadeA(t, ctx.scene.start, 0.35));
   K.closing(stage, fadeA(t, pl.z13 + 0.2, 0.5), fadeA(t, pl.z13Push, 0.5));
