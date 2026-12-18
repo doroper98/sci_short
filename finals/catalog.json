@@ -1357,14 +1357,14 @@
       "duration_sec": 159.8,
       "width": 1080,
       "height": 1920,
-      "bytes": 22502698,
-      "sha256": "01f69a6cfb9bc267c4204b739d19b1269a1ce5525e525581be64f75336c0cb40",
+      "bytes": 22805861,
+      "sha256": "0a910e5059cb6516fc3d58083a9d77640b1c0019d0baa2ba8f67277faa310985",
       "video_date": "uncommitted",
       "episode_code": "episodes/rocket-spiral",
       "upload_info": "finals/113-rocket-spiral/upload.md",
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"2시간 전 쏜 로켓은 / 이 나선을 어떻게 그렸을까?\", 그 아래 가장 큰 주황 주제어 \"로켓 나선\". 뒤에는 새벽하늘에 크게 번진 파란 나선. 답은 쓰지 않음)",
       "hdr": "finals/113-rocket-spiral/hdr/rocket-spiral.hdr.mp4",
-      "hdr_bytes": 17332541
+      "hdr_bytes": 17319651
     }
   ],
   "legacy": [

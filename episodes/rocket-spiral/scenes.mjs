@@ -370,12 +370,20 @@ function essence(stage, t, p, ctx) {
 const SP9 = {C: [540, 800], v: 70, a0: NOZ * 40, dt: 0.2};
 const thSpin = (t, pl) => (SPIN.phase0_deg * D2R) + TAU * SPIN.rev_per_s * (t - pl.k9);
 const CLUMP = (() => { const R = rng(9), o = []; for (let i = 0; i < 14; i++) o.push([R.g() * 0.05, R.g() * 4, R.g() * 4, 0.7 + 0.5 * R.u()]); return o; })();
+function spinPuff(j, t, pl) {   // 번호 j 의 퍼프 하나(거리로 거르지 않음). 아직 나오지 않았으면 null
+  const te = Math.min(t, pl.freeze), tau = pl.k9 - 0.4 + j * SP9.dt; if (tau > te) return null;
+  const age = te - tau, th = thSpin(tau, pl), r = SP9.a0 + SP9.v * age;
+  return {j, tau, th, r, x: SP9.C[0] + Math.cos(th) * r, y: SP9.C[1] - Math.sin(th) * r, age};
+}
 function spinPuffs(t, pl) {   // 지금(멈춘 때는 멈춘 시각) 하늘에 있는 퍼프들
-  const te = Math.min(t, pl.freeze), out = [];
-  for (let j = 0; ; j++) { const tau = pl.k9 - 0.4 + j * SP9.dt; if (tau > te) break; const age = te - tau, th = thSpin(tau, pl), r = SP9.a0 + SP9.v * age;
-    if (r > 520) continue; out.push({j, tau, th, r, x: SP9.C[0] + Math.cos(th) * r, y: SP9.C[1] - Math.sin(th) * r, age}); }
+  const out = [];
+  for (let j = 0; ; j++) { const q = spinPuff(j, t, pl); if (!q) break; if (q.r > 520) continue; out.push(q); }
   return out;
 }
+// s10 에서 길을 그리는 퍼프 셋 — 번호를 한 번 정해 끝까지 같은 퍼프(프레임마다 다시 고르지 않음).
+// 0.6초 간격으로 셋: 둘은 k10Push 전에 나왔고 하나는 창 안에서 노즐에서 나온다. 창(k10Push ~ k11First) 동안 셋 모두 r 520 안이고,
+// 방향이 왼쪽 위 · 왼쪽 · 왼쪽 아래라 위쪽 머리글과 아래 이름표를 피한다(곧장 위로 가는 퍼프는 머리글을 지나므로 고르지 않음).
+const spinPicks = pl => { const jLast = Math.floor((pl.k10Push - 0.1 - (pl.k9 - 0.4)) / SP9.dt); return [jLast - 4, jLast - 1, jLast + 2]; };
 function spin(stage, t, p, ctx) {
   const pl = P(ctx), c = stage.ctx, te = Math.min(t, pl.freeze);
   K.headList(stage, t, [[0, '2단의 몸통이 돈다', '내보내는 쪽이 계속 바뀜'], [pl.k10 - 0.2, '나온 알갱이는', '처음 받은 방향으로 곧게'], [pl.k11 - 0.2, '한 순간을 멈춰 보면', '먼저 나온 것은 멀리, 나중은 가까이']]);
@@ -400,16 +408,16 @@ function spin(stage, t, p, ctx) {
     arrow(c, [cx + Math.cos(th) * 48, cy - Math.sin(th) * 48], [cx + Math.cos(th) * (R0 - 6), cy - Math.sin(th) * (R0 - 6)], PAL.warm, 5);
   });
   K.tagBox(stage, '내보내는 쪽', 540, 1150, {alpha: win(t, pl.k9Out, pl.k10 - 0.1), color: PAL.warm});
-  // s10: 퍼프 셋을 골라 곧은 길(점선) — 밀어 주는 것이 없으니 곧게
-  const a10 = win(t, pl.k10Push, pl.k11First - 0.1);
+  // s10: 퍼프 셋을 골라 곧은 길(점선) — 밀어 주는 것이 없으니 곧게. 소리 k_push 순간에 다 켜져 있게 0.4초 앞서 켠다
+  const a10 = win(t, pl.k10Push - 0.4, pl.k11First - 0.1);
   if (a10 > 0.01) {
-    const pick = pf.filter(q => q.age > 1.5 && q.age < 5.5 && q.j % 6 === 0).slice(-3);
+    const pick = spinPicks(pl).map(j => spinPuff(j, t, pl)).filter(Boolean);
     for (const q of pick) {
-      const P0 = [SP9.C[0] + Math.cos(q.th) * SP9.a0, SP9.C[1] - Math.sin(q.th) * SP9.a0], ahead = Math.min(520, q.r + 160), P2 = [SP9.C[0] + Math.cos(q.th) * ahead, SP9.C[1] - Math.sin(q.th) * ahead];
-      withAlpha(c, a10, () => { line(c, [P0, [q.x, q.y]], PAL.warmHi, 3, {dash: [10, 8]}); if (t > pl.k10Straight - 0.2) arrow(c, [q.x, q.y], P2, rgba(PAL.warmHi, 0.75), 3, {dash: [10, 8]}); });
+      const P0 = [SP9.C[0] + Math.cos(q.th) * SP9.a0, SP9.C[1] - Math.sin(q.th) * SP9.a0], ahead = Math.max(q.r, Math.min(470, q.r + 160)), P2 = [SP9.C[0] + Math.cos(q.th) * ahead, SP9.C[1] - Math.sin(q.th) * ahead];
+      withAlpha(c, a10, () => { line(c, [P0, [q.x, q.y]], PAL.warmHi, 3, {dash: [10, 8]}); if (t >= pl.k10Straight) arrow(c, [q.x, q.y], P2, rgba(PAL.warmHi, 0.75), 3, {dash: [10, 8]}); });
       K.tracer(c, q.x, q.y, 15, a10);
     }
-    K.tagBox(stage, '더 밀어 주는 것이 없다 → 곧게', 540, 1150, {alpha: a10 * fadeA(t, pl.k10Push + 0.2), color: PAL.warm});
+    K.tagBox(stage, '더 밀어 주는 것이 없다 → 곧게', 660, 1150, {alpha: a10 * fadeA(t, pl.k10Push + 0.2), color: PAL.warm});
   }
   // s11: 번호 표시(먼저 = 1, 멀리) … 이으면 나선
   const a11 = fadeA(t, pl.freeze, 0.3);
@@ -436,12 +444,16 @@ function spin(stage, t, p, ctx) {
 //             s13 켁 천문대: 점무늬 = 돌며 뿜었다 멈추기를 되풀이한 자국(정면 2단, 뿜을 때마다 톡)
 // ---------------------------------------------------------------------------------------------------
 const SPR = {C: [540, 820], scale: 4.1, rev: 0.22, v: 0.42, r0: 0.29, dt: 0.045, h: 0.13};
+function sprDrop(j, t, t0) {   // 번호 j 의 물방울 하나(잔디 밖으로 나가도 거르지 않음). 아직 나오지 않았으면 null
+  const om = TAU * SPR.rev, tau = t0 + j * SPR.dt; if (tau > t) return null;
+  const age = t - tau, ph = om * (tau - t0);
+  const ex = Math.cos(ph), ez = Math.sin(ph), vx = SPR.v * ex - om * SPR.r0 * ez, vz = SPR.v * ez + om * SPR.r0 * ex;
+  const x = SPR.r0 * ex + vx * age, z = SPR.r0 * ez + vz * age;
+  return {j, tau, x, z, r: Math.hypot(x, z), x0: SPR.r0 * ex, z0: SPR.r0 * ez, vx, vz, age};
+}
 function sprDrops(t, t0) {
-  const om = TAU * SPR.rev, out = [];
-  for (let j = 0; ; j++) { const tau = t0 + j * SPR.dt; if (tau > t) break; const age = t - tau, ph = om * (tau - t0);
-    const ex = Math.cos(ph), ez = Math.sin(ph), vx = SPR.v * ex - om * SPR.r0 * ez, vz = SPR.v * ez + om * SPR.r0 * ex;
-    const x = SPR.r0 * ex + vx * age, z = SPR.r0 * ez + vz * age; if (Math.hypot(x, z) > 0.97) continue;
-    out.push({j, tau, x, z, x0: SPR.r0 * ex, z0: SPR.r0 * ez, vx, vz, age}); }
+  const out = [];
+  for (let j = 0; ; j++) { const d = sprDrop(j, t, t0); if (!d) break; if (d.r > 0.97) continue; out.push(d); }
   return out;
 }
 function sprinklerScene(stage, t, p, ctx) {
@@ -460,12 +472,22 @@ function sprinklerScene(stage, t, p, ctx) {
     const aS = win(t, pl.p12Stream - 0.1, pl.p12Drop + 0.2) * a12;
     if (aS > 0.01) { const pts = drops.filter(d => d.age < 2.0).map(d => toS(d.x, d.z)).map(q => [q[0], q[1]]); dashed(c, pts, PAL.coolHi, 4, aS, [12, 8]); K.tagBox(stage, '물줄기는 휘어 보여도', 540, 1150, {alpha: aS * fadeA(t, pl.p12Curve - 0.2), color: PAL.cool}); }
     // 물방울 하나(곧게): 하나를 골라 그 길(나온 자리 → 지금 → 앞으로)
-    const aD = win(t, pl.p12Drop - 0.1, pl.p12End + 0.6) * a12;
+    const aD = win(t, pl.p12Drop - 0.45, pl.p12End + 0.6) * a12;   // 소리 p_drop(물방울) 순간에 다 켜져 있게(물방울은 0.15초 전에 노즐에서 나옴)
     if (aD > 0.01) {
-      const pickT = pl.p12Drop - 1.1, d = drops.reduce((b, q) => Math.abs(q.tau - pickT) < Math.abs((b?.tau ?? 1e9) - pickT) ? q : b, null);
-      if (d) { const a = toS(d.x0, d.z0), b = toS(d.x, d.z), e = toS(d.x0 + d.vx * 2.2, d.z0 + d.vz * 2.2);
-        withAlpha(c, aD, () => { line(c, [[a[0], a[1]], [b[0], b[1]]], PAL.warmHi, 3, {dash: [10, 8]}); arrow(c, [b[0], b[1]], [lerp(b[0], e[0], 0.5), lerp(b[1], e[1], 0.5)], rgba(PAL.warmHi, 0.75), 3, {dash: [10, 8]}); });
-        K.tracer(c, b[0], b[1], 14, aD); }
+      // 번호를 한 번 정한 물방울 하나만 따라간다(프레임마다 다시 고르지 않음 — 고른 물방울이 잔디 밖으로 나가도 다른 물방울로 바꾸지 않는다).
+      // '물방울'(소리 p_drop) 바로 앞에 나온 것: 소리 순간에 노즐 가까이 있고, 잔디 끝(r = RE)에 닿으면 그 자리에서 0.5초 동안 흐려진다.
+      // 표시는 잔디 끝을 넘어가지 않는다 — 점선(나온 자리 → 지금)·앞 화살표·표시가 함께 흐려진다.
+      const jPick = Math.round((pl.p12Drop - 0.15 - t0) / SPR.dt), d = sprDrop(jPick, t, t0);
+      if (d) {
+        const RE = 0.97, FADE = 0.5, vv = d.vx * d.vx + d.vz * d.vz, pv = d.x0 * d.vx + d.z0 * d.vz, p2 = d.x0 * d.x0 + d.z0 * d.z0;
+        const ageE = (-pv + Math.sqrt(pv * pv + vv * (RE * RE - p2))) / vv, ag = Math.min(d.age, ageE);   // 잔디 끝에 닿는 나이
+        const aT = aD * (1 - smooth((d.age - ageE) / FADE));
+        if (aT > 0.01) {
+          const a = toS(d.x0, d.z0), b = toS(d.x0 + d.vx * ag, d.z0 + d.vz * ag), e = toS(d.x0 + d.vx * (ag + 1.1), d.z0 + d.vz * (ag + 1.1));
+          withAlpha(c, aT, () => { line(c, [[a[0], a[1]], [b[0], b[1]]], PAL.warmHi, 3, {dash: [10, 8]}); arrow(c, [b[0], b[1]], [lerp(b[0], e[0], 0.5), lerp(b[1], e[1], 0.5)], rgba(PAL.warmHi, 0.75), 3, {dash: [10, 8]}); });
+          K.tracer(c, b[0], b[1], 14, aT);
+        }
+      }
       K.tagBox(stage, '물방울 하나하나는 곧게', 540, 1150, {alpha: aD * fadeA(t, pl.p12Straight - 0.3), color: PAL.warm});
     }
     K.tagBox(stage, '비유', 900, 470, {alpha: a12, size: 26});
