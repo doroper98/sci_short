@@ -1,4 +1,4 @@
-# 답글 릴스(대기열 밖) 내레이션만 만든다 — 이 분기에서만 돈다. 올리기·main 과 상관없음. 결과는 artifact(narration 폴더).
+# 답글 릴스(대기열 밖) 내레이션만 만든다 — 이 분기에서만 돈다. 올리기·main 과 상관없음. 결과는 artifact(narration 폴더)와 이 분기의 episodes/water-lone-pair/narration-ci/ 커밋(작업 상자가 artifact 저장소에 닿지 못해서).
 # 2026-12-18 YK: "물분자 영상에 대해 그림과 같은 질문을 받았어. 설명영상을 만들어. 릴스로 답할꺼야"
 # 클라우드 작업 상자는 huggingface.co·dl.fbaipublicfiles.com·download.pytorch.org 가 막혀 표준 음성(F1 + MMS 정렬)을 못 만든다.
 name: reply-reel-narrate
@@ -8,7 +8,7 @@ on:
     paths: ["episodes/water-lone-pair/script.json", ".github/workflows/reply-reel-narrate.yml"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   narrate:
     runs-on: ubuntu-latest
@@ -42,3 +42,12 @@ jobs:
           name: narration-water-lone-pair
           path: outputs/water-lone-pair/narration
           retention-days: 7
+      - name: 내레이션을 이 분기에 커밋(이 분기만)
+        run: |
+          d=episodes/$SLUG/narration-ci; mkdir -p $d
+          cp outputs/$SLUG/narration/timeline.json outputs/$SLUG/narration/captions.srt outputs/$SLUG/narration/narration.wav $d/
+          cp outputs/$SLUG/narration/*.json $d/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $d
+          git commit -m "reply reel: 표준 내레이션(Actions 합성) — 이 분기 전용"
+          git push origin HEAD:${GITHUB_REF_NAME}
