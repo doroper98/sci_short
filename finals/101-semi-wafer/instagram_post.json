@@ -1,0 +1,28 @@
+{
+ "media_id": "18131465911945965",
+ "permalink": "https://www.instagram.com/reel/DhENQrGgpoC/",
+ "posted_at": "2026-12-17T22:04:58+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "semi-wafer.mp4",
+ "video_bytes": 29886415,
+ "video_md5": "fc390bcce39bf2946736d7e563707c69",
+ "caption_chars": 506,
+ "hashtags": [
+  "#반도체",
+  "#웨이퍼",
+  "#반도체공정",
+  "#실리콘",
+  "#과학"
+ ],
+ "container_id": "17993007290923112",
+ "shortcode": "DhENQrGgpoC",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 101,
+ "slug": "semi-wafer",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
