@@ -1,0 +1,44 @@
+# 답글 릴스(대기열 밖) 내레이션만 만든다 — 이 분기에서만 돈다. 올리기·main 과 상관없음. 결과는 artifact(narration 폴더).
+# 2026-12-18 YK: "물분자 영상에 대해 그림과 같은 질문을 받았어. 설명영상을 만들어. 릴스로 답할꺼야"
+# 클라우드 작업 상자는 huggingface.co·dl.fbaipublicfiles.com·download.pytorch.org 가 막혀 표준 음성(F1 + MMS 정렬)을 못 만든다.
+name: reply-reel-narrate
+on:
+  push:
+    branches: [reply/water-lone-pair]
+    paths: ["episodes/water-lone-pair/script.json", ".github/workflows/reply-reel-narrate.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SLUG: water-lone-pair
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pipeline
+            config
+            episodes/water-lone-pair
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: narration-models-v1
+      - run: |
+          python -m venv ~/.venv-scishort
+          ~/.venv-scishort/bin/pip install -q -r pipeline/narration/requirements.txt
+      - run: ~/.venv-scishort/bin/python pipeline/narration/fetch_assets.py --all
+      - run: ~/.venv-scishort/bin/python pipeline/narration/narrate.py --script episodes/$SLUG/script.json --out outputs/$SLUG/narration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-water-lone-pair
+          path: outputs/water-lone-pair/narration
+          retention-days: 7
