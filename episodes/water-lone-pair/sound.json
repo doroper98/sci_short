@@ -288,7 +288,7 @@
    "id": "m_merge",
    "at": {
     "sentence": "s12",
-    "word": "덩어리로",
+    "word": "쌍으로",
     "offset": 0
    },
    "kind": "whoosh",
@@ -299,7 +299,7 @@
     "q": 1,
     "gain_db": -29
    },
-   "means": "덩어리가 하나의 구름으로 이어짐"
+   "means": "네 쌍이 하나의 구름으로 이어짐"
   },
   {
    "id": "m_real",

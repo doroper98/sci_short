@@ -69,10 +69,10 @@ function hook(stage, t, _p, ctx) {
   const pl = P(ctx), c = stage.ctx;
   const k1 = prog(t, pl.hWide[0], pl.hWide[1]), k2 = prog(t, pl.hClose[0], pl.hClose[1]);
   const back = prog(t, pl.morph[0], pl.morph[1] + 0.6);
-  const zoom = lerp(1 + 0.6 * k1 + 0.5 * k2, 1, back), spin = lerp(18 + 85 * smooth(t / 2.2), 40, back);
+  const zoom = lerp(1 + 0.6 * k1 + 0.65 * k2, 1, back), spin = lerp(18 + 120 * smooth(t / 2.2), 40, back);
   const col = [mixCol(PAL.neutral, PAL.cool, k1), mixCol(PAL.neutral, PAL.cool, k1), mixCol(PAL.neutral, PAL.warm, k1), mixCol(PAL.neutral, PAL.warm, k1)];
   const D = mol(stage, {cx: 540, cy: lerp(860, 800, prog(t, pl.h2 - 0.6, pl.h2Cause)), pxPerPm: 3.2, spin, tilt: 8, beta: lerp(TET, REAL, k2), lam: lerp(W.LAM_TET, W.LAM_WIDE, k1),
-    bond: W.mixShape(ROUND, W.SHAPE.bond, k1), lone: W.mixShape(ROUND, W.SHAPE.lone, k1), col}, [-6, 6, [540, 860], zoom]);
+    bond: W.mixShape(ROUND, W.SHAPE.bond, k1), lone: W.mixShape(ROUND, W.SHAPE.lone, k1), col, spread: lerp(0.3, 1, prog(t, 0.05, 1.3)), dotScale: lerp(1.45, 1, back)}, [-6, 6, [540, 860], zoom]);
   // 결과를 먼저: 각도 호와 숫자(1~2초)
   const aArc = win(t, 1.0, pl.morph[0], 0.3);
   if (aArc > 0.01) {

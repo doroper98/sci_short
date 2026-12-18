@@ -50,7 +50,8 @@ export const rnd = i => { const a = Math.sin(i * 127.1 + 31.7) * 43758.5453; ret
 const gauss = i => { const u = Math.max(1e-6, rnd(i * 2 + 1)), v = rnd(i * 2 + 2); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const tg = i => { let g = gauss(i), k = 1; while (Math.abs(g) > 2.4) g = gauss(i + 7919 * k++); return g; };
 const N_LOBE = 380, N_GHOST = 150;
-export const SIG = 0.8;   // 표본 σ = 모양 폭 × SIG. 구름 가장자리(2σ) = 폭 × 1.6
+export const SIG = 0.8;
+const HAZE_R = 4.4, HAZE_A = 0.11;   // 표본 σ = 모양 폭 × SIG. 구름 가장자리(2σ) = 폭 × 1.6
 const mkSet = (n, seed) => Array.from({length: n}, (_, j) => { const i = seed * 10007 + j * 13;
   return {gL: tg(i), gA: tg(i + 3), gB: tg(i + 5), ph: rnd(i + 9) * 6.283, w: 0.6 + rnd(i + 11) * 0.9, r: rnd(i + 17), hi: rnd(i + 19),
     // 하나로 이어진 구름(model 장면) 쪽 자리: 산소 둘레 큰 구름 또는 수소 쪽 작은 구름
@@ -95,6 +96,12 @@ export function drawPts(stage, which, alpha = 1) {
   }
   list.sort((a, b) => a.z - b.z);
   ctx.save();
+  // 옅은 안개: 점마다 큰 원을 아주 옅게 겹쳐, 점이 빽빽한 곳(전자가 있을 확률이 큰 곳)이 은은하게 밝아진다
+  for (const o of list) {
+    if (o.y < RECT[1] - 60 || o.y > RECT[1] + RECT[3] + 60) continue;
+    ctx.globalAlpha = Math.min(1, o.a * alpha * HAZE_A); ctx.fillStyle = o.col;
+    ctx.beginPath(); ctx.arc(o.x, o.y, o.r * HAZE_R, 0, Math.PI * 2); ctx.fill();
+  }
   for (const o of list) {
     if (o.y < RECT[1] - 40 || o.y > RECT[1] + RECT[3] + 40) continue;
     ctx.globalAlpha = Math.min(1, o.a * alpha); ctx.fillStyle = o.col;
@@ -121,7 +128,8 @@ export function setMol(S) {
   const shp = [S.bond ?? SHAPE.bond, S.bond2 ?? S.bond ?? SHAPE.bond, S.lone ?? SHAPE.lone, S.lone ?? SHAPE.lone];
   const col = S.col ?? [PAL.cool, PAL.cool, PAL.warm, PAL.warm], la = S.lobeA ?? [1, 1, 1, 1], cq = S.cloud ?? 0;
   PTS.length = 0;
-  SETS.forEach((set, k) => pushSet(set, {dir: D[k], ...shp[k], color: col[k], alpha: la[k]}, D, cq));
+  const sp = S.spread ?? 1;   // 구름 퍼짐 배수(hook 첫 순간: 산소 곁에 뭉쳐 있다가 퍼짐)
+  SETS.forEach((set, k) => pushSet(set, {dir: D[k], d: shp[k].d * (0.6 + 0.4 * sp), sL: shp[k].sL * sp, sT: shp[k].sT * sp, color: col[k], alpha: la[k]}, D, cq, S.dotScale ?? 1));
   dots.forEach((m, i) => { const p = S.dots?.[i]; m.visible = !!p; if (p) m.position.copy(p); });
   mol.updateMatrixWorld(true);
   return D;
