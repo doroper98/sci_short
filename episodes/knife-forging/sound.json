@@ -1,0 +1,798 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_fire",
+   "at": 0,
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.6
+     ],
+     [
+      0.5,
+      0.6
+     ],
+     [
+      0.9,
+      0
+     ]
+    ],
+    "low": 60,
+    "high": 300,
+    "gain_db": -24
+   },
+   "means": "쇠가 불에 달궈짐"
+  },
+  {
+   "id": "h_hit1",
+   "at": 0.75,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -20
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "h_hit2",
+   "at": 1.05,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -21
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "h_fold",
+   "at": 1.3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 150,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "쇠를 반으로 접음"
+  },
+  {
+   "id": "h_dip",
+   "at": 2.2,
+   "kind": "noise",
+   "params": {
+    "dur": 1.3,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 1.04,
+    "gain_db": -22
+   },
+   "means": "달군 칼을 물에 담금"
+  },
+  {
+   "id": "h_done",
+   "at": 3.6,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "칼이 완성됨"
+  },
+  {
+   "id": "o_coal",
+   "at": {
+    "sentence": "s02",
+    "word": "숯불",
+    "offset": 0
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.6
+     ],
+     [
+      1.2000000000000002,
+      0.6
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "low": 60,
+    "high": 300,
+    "gain_db": -29
+   },
+   "means": "숯불 가마"
+  },
+  {
+   "id": "o_lump",
+   "at": {
+    "sentence": "s02",
+    "word": "쇳덩이를",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "쇳덩이"
+  },
+  {
+   "id": "o_slag",
+   "at": {
+    "sentence": "s03",
+    "word": "슬래그도",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "슬래그"
+  },
+  {
+   "id": "o_heat",
+   "at": {
+    "sentence": "s04",
+    "word": "달구고",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.5,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "달굼"
+  },
+  {
+   "id": "o_hit",
+   "at": {
+    "sentence": "s04",
+    "word": "두들기고",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -24
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "o_fold",
+   "at": {
+    "sentence": "s04",
+    "word": "접고",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 150,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "접힘(스침)"
+  },
+  {
+   "id": "o_dip",
+   "at": {
+    "sentence": "s04",
+    "word": "담그는",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 0.7200000000000001,
+    "gain_db": -27
+   },
+   "means": "뜨거운 쇠가 물에 닿아 김이 남(쉿)"
+  },
+  {
+   "id": "e_heat",
+   "at": {
+    "sentence": "s05",
+    "word": "달궈",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "달굼"
+  },
+  {
+   "id": "e_hit",
+   "at": {
+    "sentence": "s05",
+    "word": "두들겨",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -24
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "e_cool",
+   "at": {
+    "sentence": "s05",
+    "word": "식혀",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 1,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 0.8,
+    "gain_db": -26
+   },
+   "means": "빨리 식힘"
+  },
+  {
+   "id": "e_trap",
+   "at": {
+    "sentence": "s05",
+    "word": "가둬",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "탄소가 갇힘"
+  },
+  {
+   "id": "h_deg",
+   "at": {
+    "sentence": "s06",
+    "word": "천 도",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 392,
+    "gain_db": -27
+   },
+   "means": "천 도로 달궈짐"
+  },
+  {
+   "id": "h_slip",
+   "at": {
+    "sentence": "s06",
+    "word": "미끄러져",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "glide_to": 330,
+    "gain_db": -28
+   },
+   "means": "원자 층이 미끄러짐"
+  },
+  {
+   "id": "h_cold",
+   "at": {
+    "sentence": "s07",
+    "word": "딱딱해지다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -24
+   },
+   "means": "차가운 쇠를 침"
+  },
+  {
+   "id": "h_crack",
+   "at": {
+    "sentence": "s07",
+    "word": "갈라지지만",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.25,
+    "low": 300,
+    "high": 690,
+    "attack": 0.002,
+    "release": 0.2,
+    "gain_db": -24
+   },
+   "means": "갈라짐·깨짐"
+  },
+  {
+   "id": "h_hot",
+   "at": {
+    "sentence": "s07",
+    "word": "뜨거운",
+    "offset": 0.3
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -25
+   },
+   "means": "뜨거운 쇠를 침(갈라지지 않음)"
+  },
+  {
+   "id": "m_hit1",
+   "at": {
+    "sentence": "s08",
+    "word": "망치질은",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -22
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "m_hit2",
+   "at": {
+    "sentence": "s08",
+    "word": "빈틈을",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "m_hit3",
+   "at": {
+    "sentence": "s08",
+    "word": "메웁니다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "망치가 쇠를 침(낮은 땅)"
+  },
+  {
+   "id": "m_grain",
+   "at": {
+    "sentence": "s09",
+    "word": "알갱이로",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 8,
+    "interval": 0.07
+   },
+   "means": "알갱이가 잘게 다시 짜임"
+  },
+  {
+   "id": "f_fold",
+   "at": {
+    "sentence": "s10",
+    "word": "접어",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 150,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "반으로 접음"
+  },
+  {
+   "id": "f_join",
+   "at": {
+    "sentence": "s10",
+    "word": "붙이면",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "두들겨 붙임"
+  },
+  {
+   "id": "f_slag",
+   "at": {
+    "sentence": "s11",
+    "word": "밀려나고",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -27,
+    "repeat": 4,
+    "interval": 0.12
+   },
+   "means": "슬래그가 밀려남"
+  },
+  {
+   "id": "f_double",
+   "at": {
+    "sentence": "s11",
+    "word": "두 배씩",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "층이 두 배씩 늘어남"
+  },
+  {
+   "id": "f_many",
+   "at": {
+    "sentence": "s12",
+    "word": "삼만",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "3만 층"
+  },
+  {
+   "id": "f_twenty",
+   "at": {
+    "sentence": "s12",
+    "word": "스무",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.8,
+    "glide_to": 196,
+    "gain_db": -28
+   },
+   "means": "더 접어도 나아지지 않음"
+  },
+  {
+   "id": "q_red",
+   "at": {
+    "sentence": "s13",
+    "word": "벌겋게",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.7,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "벌겋게 달군 쇠"
+  },
+  {
+   "id": "q_water",
+   "at": {
+    "sentence": "s14",
+    "word": "물에",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 1.5,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 1.2000000000000002,
+    "gain_db": -23
+   },
+   "means": "물에 담금"
+  },
+  {
+   "id": "q_trap",
+   "at": {
+    "sentence": "s14",
+    "word": "갇힙니다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "탄소가 갇힘"
+  },
+  {
+   "id": "q_twist",
+   "at": {
+    "sentence": "s15",
+    "word": "비틀어",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.8,
+    "glide_to": 247,
+    "gain_db": -27
+   },
+   "means": "짜임이 비틀림"
+  },
+  {
+   "id": "q_fast",
+   "at": {
+    "sentence": "s16",
+    "word": "물은",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.8,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 0.6400000000000001,
+    "gain_db": -25
+   },
+   "means": "물: 빨리 식음"
+  },
+  {
+   "id": "q_crack",
+   "at": {
+    "sentence": "s16",
+    "word": "잔금이",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.25,
+    "low": 300,
+    "high": 690,
+    "attack": 0.002,
+    "release": 0.2,
+    "gain_db": -26
+   },
+   "means": "잔금"
+  },
+  {
+   "id": "q_oil",
+   "at": {
+    "sentence": "s17",
+    "word": "기름은",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 1.6,
+    "low": 120,
+    "high": 400,
+    "attack": 0.05,
+    "release": 1.2,
+    "gain_db": -28
+   },
+   "means": "기름: 천천히 식음(낮은 지글거림)"
+  },
+  {
+   "id": "c_edge",
+   "at": {
+    "sentence": "s18",
+    "word": "날에는",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "날: 얇은 진흙"
+  },
+  {
+   "id": "c_back",
+   "at": {
+    "sentence": "s18",
+    "word": "등에는",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "등: 두꺼운 진흙"
+  },
+  {
+   "id": "c_dip",
+   "at": {
+    "sentence": "s18",
+    "word": "빨리",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 1,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 0.8,
+    "gain_db": -25
+   },
+   "means": "날만 빨리 식음"
+  },
+  {
+   "id": "c_curve",
+   "at": {
+    "sentence": "s19",
+    "word": "부푼",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.2,
+    "glide_to": 330,
+    "gain_db": -27
+   },
+   "means": "칼이 휨"
+  },
+  {
+   "id": "t_break",
+   "at": {
+    "sentence": "s20",
+    "word": "깨지기",
+    "offset": -0.1
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.25,
+    "low": 300,
+    "high": 690,
+    "attack": 0.002,
+    "release": 0.2,
+    "gain_db": -22
+   },
+   "means": "유리처럼 깨짐"
+  },
+  {
+   "id": "t_warm",
+   "at": {
+    "sentence": "s21",
+    "word": "데워",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "200도쯤으로 다시 데움"
+  },
+  {
+   "id": "t_tough",
+   "at": {
+    "sentence": "s21",
+    "word": "질긴",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "질겨짐"
+  },
+  {
+   "id": "z_heat",
+   "at": {
+    "sentence": "s22",
+    "word": "달궈",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -29
+   },
+   "means": "달굼"
+  },
+  {
+   "id": "z_cool",
+   "at": {
+    "sentence": "s22",
+    "word": "식혀",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 250,
+    "high": 680,
+    "attack": 0.01,
+    "release": 0.7200000000000001,
+    "gain_db": -28
+   },
+   "means": "빨리 식힘"
+  }
+ ]
+}

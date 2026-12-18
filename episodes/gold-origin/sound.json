@@ -1,0 +1,631 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_break",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 160,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반지가 금 알갱이로 흩어짐"
+  },
+  {
+   "id": "h_spiral",
+   "at": 0.12,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.78,
+    "glide_to": 440,
+    "gain_db": -26
+   },
+   "means": "두 중성자별이 돌며 다가감(오르는 음)"
+  },
+  {
+   "id": "h_bang",
+   "at": 0.9,
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -20
+   },
+   "means": "두 중성자별이 부딪힘"
+  },
+  {
+   "id": "h_gather",
+   "at": 2.5,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 10,
+    "interval": 0.08
+   },
+   "means": "금 알갱이가 다시 모여 반지가 됨"
+  },
+  {
+   "id": "o_year",
+   "at": {
+    "sentence": "s02",
+    "word": "이천십칠년",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "연도 표시"
+  },
+  {
+   "id": "o_wave",
+   "at": {
+    "sentence": "s02",
+    "word": "떨림을",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 70,
+    "dur": 1.2,
+    "glide_to": 260,
+    "gain_db": -24
+   },
+   "means": "중력파 떨림(높아지는 신호음)"
+  },
+  {
+   "id": "o_hit",
+   "at": {
+    "sentence": "s03",
+    "word": "부딪힌",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -24
+   },
+   "means": "두 중성자별이 부딪힘"
+  },
+  {
+   "id": "o_scope",
+   "at": {
+    "sentence": "s03",
+    "word": "망원경들이",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "망원경"
+  },
+  {
+   "id": "o_shift",
+   "at": {
+    "sentence": "s04",
+    "word": "변하는",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 1.4,
+    "glide_to": 262,
+    "gain_db": -27
+   },
+   "means": "빛의 색이 파랑에서 빨강으로(내려가는 음)"
+  },
+  {
+   "id": "e_hit",
+   "at": {
+    "sentence": "s05",
+    "word": "중성자별이",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -25
+   },
+   "means": "두 중성자별이 부딪힘"
+  },
+  {
+   "id": "e_swallow",
+   "at": {
+    "sentence": "s05",
+    "word": "삼켜",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 8,
+    "interval": 0.08
+   },
+   "means": "원자핵이 중성자를 삼킴"
+  },
+  {
+   "id": "s_join",
+   "at": {
+    "sentence": "s06",
+    "word": "합쳐",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "가벼운 원자핵 둘이 합쳐짐"
+  },
+  {
+   "id": "s_layers",
+   "at": {
+    "sentence": "s06",
+    "word": "에너지로",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.2,
+    "glide_to": 440,
+    "gain_db": -28
+   },
+   "means": "별 속 층이 차례로 쌓임"
+  },
+  {
+   "id": "s_iron",
+   "at": {
+    "sentence": "s07",
+    "word": "철까지",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "철 — 핵융합이 멈춤(낮은 톡)"
+  },
+  {
+   "id": "s_stop",
+   "at": {
+    "sentence": "s07",
+    "word": "멈춥니다",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.9,
+    "glide_to": 196,
+    "gain_db": -27
+   },
+   "means": "핵융합이 멈춤"
+  },
+  {
+   "id": "n_p",
+   "at": {
+    "sentence": "s09",
+    "word": "양성자",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "양성자"
+  },
+  {
+   "id": "n_n",
+   "at": {
+    "sentence": "s09",
+    "word": "중성자",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "중성자"
+  },
+  {
+   "id": "n_push",
+   "at": {
+    "sentence": "s10",
+    "word": "밀려나지",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -27,
+    "repeat": 2,
+    "interval": 0.14
+   },
+   "means": "양성자가 밀려남"
+  },
+  {
+   "id": "n_stick",
+   "at": {
+    "sentence": "s10",
+    "word": "달라붙습니다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "중성자가 달라붙음"
+  },
+  {
+   "id": "n_flip",
+   "at": {
+    "sentence": "s11",
+    "word": "양성자로",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.7,
+    "glide_to": 440,
+    "gain_db": -27
+   },
+   "means": "중성자가 양성자로 바뀜"
+  },
+  {
+   "id": "n_next",
+   "at": {
+    "sentence": "s11",
+    "word": "다음",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "주기율표 다음 칸"
+  },
+  {
+   "id": "n_many",
+   "at": {
+    "sentence": "s12",
+    "word": "수없이",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 12,
+    "interval": 0.08
+   },
+   "means": "중성자가 수없이 붙음"
+  },
+  {
+   "id": "m_orbit",
+   "at": {
+    "sentence": "s14",
+    "word": "돌다",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.3,
+    "glide_to": 440,
+    "gain_db": -27
+   },
+   "means": "두 별이 돌며 다가감"
+  },
+  {
+   "id": "m_hit",
+   "at": {
+    "sentence": "s14",
+    "word": "부딪히면",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -22
+   },
+   "means": "두 중성자별이 부딪힘"
+  },
+  {
+   "id": "m_spray",
+   "at": {
+    "sentence": "s14",
+    "word": "뿜어져",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 160,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "물질이 뿜어져 나옴"
+  },
+  {
+   "id": "m_grow",
+   "at": {
+    "sentence": "s15",
+    "word": "삼키며",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 10,
+    "interval": 0.08
+   },
+   "means": "원자핵이 중성자를 삼키며 무거워짐"
+  },
+  {
+   "id": "m_times",
+   "at": {
+    "sentence": "s16",
+    "word": "이백배쯤",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "지구 질량의 200배쯤"
+  },
+  {
+   "id": "t_gas",
+   "at": {
+    "sentence": "s17",
+    "word": "가스",
+    "offset": 0
+   },
+   "kind": "env_noise",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.8,
+      0.5
+     ],
+     [
+      2.2,
+      0.5
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "low": 100,
+    "high": 380,
+    "gain_db": -31
+   },
+   "means": "가스 구름이 뭉침(낮은 바람 소리)"
+  },
+  {
+   "id": "t_sun",
+   "at": {
+    "sentence": "s17",
+    "word": "태양과",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.9,
+    "glide_to": 440,
+    "gain_db": -27
+   },
+   "means": "태양과 지구가 생김"
+  },
+  {
+   "id": "t_sink",
+   "at": {
+    "sentence": "s18",
+    "word": "가라앉았습니다",
+    "offset": -0.4
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 1.3,
+    "glide_to": 196,
+    "gain_db": -27
+   },
+   "means": "금이 중심으로 가라앉음"
+  },
+  {
+   "id": "r_years",
+   "at": {
+    "sentence": "s19",
+    "word": "이억",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "2억 년"
+  },
+  {
+   "id": "r_fall",
+   "at": {
+    "sentence": "s19",
+    "word": "쏟아진",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 420,
+    "f_end": 150,
+    "q": 1,
+    "gain_db": -27
+   },
+   "means": "운석이 떨어짐"
+  },
+  {
+   "id": "r_hit",
+   "at": {
+    "sentence": "s19",
+    "word": "실어",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -26
+   },
+   "means": "운석이 땅에 부딪힘"
+  },
+  {
+   "id": "y_sn",
+   "at": {
+    "sentence": "s20",
+    "word": "초신성 폭발에서",
+    "offset": 0
+   },
+   "kind": "noise",
+   "params": {
+    "dur": 0.9,
+    "low": 40,
+    "high": 220,
+    "attack": 0.005,
+    "release": 0.8,
+    "gain_db": -24
+   },
+   "means": "초신성 폭발"
+  },
+  {
+   "id": "y_lack",
+   "at": {
+    "sentence": "s20",
+    "word": "모자라",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.8,
+    "glide_to": 196,
+    "gain_db": -28
+   },
+   "means": "중성자가 모자람"
+  },
+  {
+   "id": "y_spin",
+   "at": {
+    "sentence": "s21",
+    "word": "빠르게",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "빠르게 도는 별(오르는 음)"
+  },
+  {
+   "id": "y_debate",
+   "at": {
+    "sentence": "s21",
+    "word": "따지고",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "아직 연구 중"
+  },
+  {
+   "id": "z_swallow",
+   "at": {
+    "sentence": "s22",
+    "word": "삼켜",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -28,
+    "repeat": 8,
+    "interval": 0.08
+   },
+   "means": "원자핵이 중성자를 삼켜 금이 됨"
+  }
+ ]
+}
