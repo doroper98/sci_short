@@ -24,7 +24,7 @@ export const G = {
   face_deg: 35,         // 회전면이 관측자 시선과 이루는 기울기(0 = 정면, 90 = 옆면). 방향은 확인한 자료 없음 — 모형
   pitch_deg: 42, vfov_deg: 62,
   flux: 4.0, dref_km: 300,
-  inset: {x: 640, y: 470, size: 380, from: 5.2, to: 10},
+  inset: null,          // 2026-12-18 사용자: "2단을 따라가며 보면 이라는 동그란 부분은 없어도 될거 같고" → 끔. 켜려면 {x, y, size, from, to}
 };
 const smooth = q => { q = Math.min(1, Math.max(0, q)); return q * q * (3 - 2 * q); };
 
@@ -56,7 +56,7 @@ if (isMain) {
   cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const f = (H / 2) / Math.tan(G.vfov_deg / 2 * Math.PI / 180);
   const main = new Splat(W, H, createCanvas);
-  const IS = G.inset.size, ins = new Splat(IS, IS, createCanvas);
+  const IS = G.inset ? G.inset.size : 2, ins = new Splat(IS, IS, createCanvas);
   const v3 = new THREE.Vector3();
 
   function drawMain(t) {
@@ -101,7 +101,7 @@ if (isMain) {
     ctx.restore();
     ridge(ctx, W, H);
     // 인셋
-    const a = smooth((t - G.inset.from) / 0.5) * (1 - smooth((t - G.inset.to + 0.3) / 0.3));
+    const a = G.inset ? smooth((t - G.inset.from) / 0.5) * (1 - smooth((t - G.inset.to + 0.3) / 0.3)) : 0;
     if (a > 0) {
       const {x, y, size} = G.inset, cx = x + size / 2, cy = y + size / 2;
       ctx.save(); ctx.globalAlpha = a;

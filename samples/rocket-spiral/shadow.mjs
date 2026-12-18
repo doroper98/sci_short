@@ -16,7 +16,9 @@ import {P, particles, localPos, Splat} from './spiral.mjs';
 
 export const S = {EX: 6, alt_km: 240, earth_km: 6371, dep_deg: 13, px_per_unit: 1300, left: -0.12, tangent_y_px: 900, duration: 10,
   // 단면도 속 나선(2026-12-18 사용자: "F에도 나선 애니메이션이 있으면 좋겠어"). 크기는 더 크게 과장한 그림이다.
-  spiral: {from: 3.8, tp0: 2.2, rate: 0.85, px_per_unit: 14, squash: 0.42, roll_deg: -12, box: [270, 140]}};
+  // 같은 날: "shadow spiral에 나선이 너무 누워있는 느낌이고 이동하는게 없긴 해" → 덜 눕히고(squash), 2단의 궤도(고도 240 km 의 원)를 따라 이동.
+  // 지나간 방향은 확인한 자료가 없다 — 모형(왼쪽 → 관측자 머리 위 쪽).
+  spiral: {from: 3.6, tp0: 2.2, rate: 0.85, px_per_unit: 13, squash: 0.74, roll_deg: -8, box: [300, 240], phi0_deg: 12, phi1_deg: 27}};
 export function geometry(s = S) {
   const dep = s.dep_deg * Math.PI / 180, need = s.EX * (1 / Math.cos(dep) - 1);
   const depX = Math.acos(1 / (1 + need)), alt = s.EX * s.alt_km / s.earth_km;
@@ -80,7 +82,15 @@ if (isMain) {
       if (r.tan) r.m.material.opacity = 0.9 * cl(t, 2.2, 2.6);
     }
     drawThree(stage, scene, cam, {quality: 'base'});
-    const o = [sx(g.obs[0]), sy(g.obs[1])], c = [sx(g.cld[0]), sy(g.cld[1])];
+    const o = [sx(g.obs[0]), sy(g.obs[1])];
+    const phi = (SP.phi0_deg + (SP.phi1_deg - SP.phi0_deg) * cl(t, SP.from, S.duration)) * Math.PI / 180, ra = 1 + g.alt;
+    const c = [sx(ra * Math.sin(phi)), sy(ra * Math.cos(phi))];
+    // 2단이 지나는 길(궤도의 한 토막, 점선) + 진행 방향 화살표
+    const ap = cl(t, SP.from - 0.4, SP.from + 0.2);
+    if (ap > 0) { ctx.save(); ctx.globalAlpha = 0.55 * ap; ctx.strokeStyle = '#BFE0FF'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 10]); ctx.beginPath();
+      for (let d = 6; d <= 33; d += 0.5) { const f = d * Math.PI / 180, X = sx(ra * Math.sin(f)), Y = sy(ra * Math.cos(f)); d === 6 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+      ctx.stroke(); ctx.setLineDash([]); const f2 = 33 * Math.PI / 180, ex = sx(ra * Math.sin(f2)), ey = sy(ra * Math.cos(f2)), ang = Math.atan2(Math.sin(f2), Math.cos(f2));
+      ctx.translate(ex, ey); ctx.rotate(ang); ctx.fillStyle = '#BFE0FF'; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-6, -9); ctx.lineTo(-6, 9); ctx.closePath(); ctx.fill(); ctx.restore(); }
     const sa = sm(cl(t, SP.from, SP.from + 0.5));
     if (sa > 0) { const L = spiralLayer(t); ctx.save(); ctx.globalCompositeOperation = 'lighter';
       kit.lit(stage, k2 => { k2.save(); k2.globalAlpha = sa; k2.drawImage(L, c[0] - BW / 2, c[1] - BH / 2); k2.restore(); }, {gain: 0.6}); ctx.restore(); }
@@ -93,8 +103,8 @@ if (isMain) {
     txt('햇빛 →', 60, sy(1) - 330, cl(t, 0.6, 1.2), {color: '#FFD9A0'});
     txt('햇빛이 닿는 마지막 선', 60, sy(1) - 22, cl(t, 2.6, 3.1), {size: 30, color: '#FFE2B0'});
     txt('지구 그림자', sx(0.30), sy(1) + 62, cl(t, 3.0, 3.6), {size: 28, color: '#8FA0B8'});
-    txt('나선 · 고도 약 240 km', c[0] - 430, c[1] - 174, cl(t, 4.4, 4.9), {size: 34, color: '#BFE0FF'});
-    txt('알갱이는 아직 햇빛 속', c[0] - 430, c[1] - 129, cl(t, 4.4, 4.9), {size: 30, color: '#BFE0FF'});
+    txt('나선 · 고도 약 240 km', 60, sy(1) - 145, cl(t, 4.4, 4.9), {size: 34, color: '#BFE0FF'});
+    txt('2단과 함께 이동 · 햇빛 속', 60, sy(1) - 104, cl(t, 4.4, 4.9), {size: 30, color: '#BFE0FF'});
     txt('하와이 · 새벽 6시 조금 전', o[0] - 470, o[1] + 64, cl(t, 3.6, 4.1), {size: 30});
     txt('땅은 아직 그림자 속', o[0] - 470, o[1] + 104, cl(t, 3.6, 4.1), {size: 30, color: '#9FB0C8'});
     stage.text('새벽에만 보이는 까닭', 60, 300, {size: 40, weight: 700, color: '#E8EEF8'});
