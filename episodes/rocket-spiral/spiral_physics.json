@@ -1,0 +1,15 @@
+{
+  "_note": "두 샘플(three.js 파티클, Blender 볼류메트릭)이 같은 물리를 쓴다. 단위는 화면용 설명 모형(실제 km·초 아님, 시간 압축).",
+  "duration": 8.0,
+  "omega_rev_per_s": 0.62,
+  "speed": 1.0,
+  "rate_per_s": 3200,
+  "spread_deg": 3.5,
+  "out_of_plane_deg": 2.0,
+  "speed_jitter": 0.06,
+  "diffusion": 0.05,
+  "fade_s": 7.0,
+  "pulse_depth": 0.45,
+  "plane_tilt_deg": 38,
+  "seed": 113
+}
