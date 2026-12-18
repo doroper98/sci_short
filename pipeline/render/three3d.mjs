@@ -18,7 +18,7 @@
 //  - drawThree 는 화면 픽셀을 직접 합성하므로 stage.ctx 의 변환(translate·scale)·clip·globalAlpha 를 따르지 않는다.
 //    투명도는 {alpha} 로 준다. 글자·자막·계기는 3D 뒤에 2D 로 그린다(3D 안에 글자를 만들지 않는다).
 //  - 결정적이다: 같은 장면·카메라면 같은 픽셀(Math.random 을 장면 함수에서 쓰지 않는다 — 시드 rng 는 draw.mjs).
-//  - 속도: 1080×1920 2배 초표본에서 한 프레임 수백 ms. 3D 가 화면 일부면 {rect:[x,y,w,h]} 로 그 띠만 그린다.
+//  - 속도: 1080×1920 2배 초표본에서 한 프레임 수백 ms(고급 경로 기본, 옛 경로보다 약 1.6배). 3D 가 화면 일부면 {rect:[x,y,w,h]} 로 그 띠만 그린다.
 import * as THREE from 'three';
 import {createRenderer} from './soft3d.mjs';
 import {ensureGain} from './hdr.mjs';
@@ -50,9 +50,9 @@ export function flatMat(color, o = {}) {
   return m;
 }
 
-function rendererFor(stage, w, h, ss) {
-  const cache = (stage._three ||= new Map()), key = `${w}x${h}x${ss}`;
-  if (!cache.has(key)) cache.set(key, createRenderer(w, h, ss));
+function rendererFor(stage, w, h, ss, hq) {
+  const cache = (stage._three ||= new Map()), key = `${w}x${h}x${ss}${hq ? 'hq' : ''}`;
+  if (!cache.has(key)) cache.set(key, createRenderer(w, h, ss, {hq}));
   return cache.get(key);
 }
 
@@ -63,7 +63,10 @@ function rendererFor(stage, w, h, ss) {
  * 돌려주는 값: {project(vec3) → {x, y, z, ok}}  — 화면 px(전체 화면 기준).
  */
 export function drawThree(stage, scene, camera, o = {}) {
-  const ss = o.ss ?? 2, alpha = clamp01(o.alpha ?? 1);
+  // 품질(2026-12-18 사용자: "개선한 렌더 방식을 채택할께"): 기본은 고급 경로(soft3d hq: GGX·그림자·AO·DoF·AgX) 2배 초표본.
+  // 옛 경로는 o.quality 'base' 또는 SCI3D_QUALITY=base. 초표본은 o.ss 또는 SCI3D_SS(3 이면 더 매끈, 렌더 약 1.6배 더).
+  const hq = (o.quality ?? process.env.SCI3D_QUALITY ?? 'hi') !== 'base';
+  const ss = o.ss ?? (+process.env.SCI3D_SS || 2), alpha = clamp01(o.alpha ?? 1);
   const [rx, ry, rw, rh] = (o.rect || [0, 0, stage.W, stage.H]).map(Math.round);
   if (camera.isPerspectiveCamera) {
     camera.aspect = stage.W / stage.H;
@@ -75,7 +78,7 @@ export function drawThree(stage, scene, camera, o = {}) {
     return {x: (v.x * 0.5 + 0.5) * stage.W, y: (1 - (v.y * 0.5 + 0.5)) * stage.H, z: v.z, ok: v.z > -1 && v.z < 1};
   };
   if (alpha <= 0) return {project};
-  const R = rendererFor(stage, rw, rh, ss), res = R.render(scene, camera);
+  const R = rendererFor(stage, rw, rh, ss, hq), res = R.render(scene, camera);
   const ctx = stage.ctx, img = ctx.getImageData(rx, ry, rw, rh);
   R.composite(img.data, res, alpha);
   ctx.putImageData(img, rx, ry);
