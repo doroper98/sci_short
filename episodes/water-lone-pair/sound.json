@@ -1,0 +1,353 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_wide",
+   "at": 0.1,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 294,
+    "gain_db": -24
+   },
+   "means": "비공유 전자쌍이 넓게 퍼짐"
+  },
+  {
+   "id": "h_push",
+   "at": 1,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 380,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -25
+   },
+   "means": "두 결합이 안쪽으로 밀림"
+  },
+  {
+   "id": "h_cause",
+   "at": {
+    "sentence": "s02",
+    "word": "원인이라기보다",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "원인 자리"
+  },
+  {
+   "id": "h_result",
+   "at": {
+    "sentence": "s02",
+    "word": "결과에",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "결과 표시"
+  },
+  {
+   "id": "p_pair",
+   "at": {
+    "sentence": "s03",
+    "word": "네 쌍으로",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.06,
+    "gain_db": -28,
+    "repeat": 4,
+    "interval": 0.12
+   },
+   "means": "전자가 네 쌍으로 짝지음"
+  },
+  {
+   "id": "p_bond",
+   "at": {
+    "sentence": "s04",
+    "word": "공유 전자쌍이고",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "공유 전자쌍 표시"
+  },
+  {
+   "id": "p_lone",
+   "at": {
+    "sentence": "s04",
+    "word": "비공유",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "비공유 전자쌍 표시"
+  },
+  {
+   "id": "b_o",
+   "at": {
+    "sentence": "s05",
+    "word": "산소 핵과",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.5,
+    "glide_to": 247,
+    "gain_db": -28
+   },
+   "means": "핵이 전자쌍을 끌어당김"
+  },
+  {
+   "id": "b_h",
+   "at": {
+    "sentence": "s05",
+    "word": "수소 핵",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.5,
+    "glide_to": 247,
+    "gain_db": -28
+   },
+   "means": "핵이 전자쌍을 끌어당김"
+  },
+  {
+   "id": "b_thin",
+   "at": {
+    "sentence": "s06",
+    "word": "가늘고",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.7,
+    "glide_to": 392,
+    "gain_db": -28
+   },
+   "means": "구름이 결합 방향으로 가늘게 늘어남"
+  },
+  {
+   "id": "l_one",
+   "at": {
+    "sentence": "s07",
+    "word": "하나뿐입니다",
+    "offset": 0
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.5,
+    "glide_to": 247,
+    "gain_db": -27
+   },
+   "means": "산소 핵 하나만 당김"
+  },
+  {
+   "id": "l_none",
+   "at": {
+    "sentence": "s08",
+    "word": "반대쪽에서",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.12,
+    "gain_db": -29
+   },
+   "means": "반대쪽에 핵이 없음"
+  },
+  {
+   "id": "l_wide",
+   "at": {
+    "sentence": "s08",
+    "word": "뭉툭하게",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 294,
+    "gain_db": -27
+   },
+   "means": "전자쌍 구름이 넓게 퍼짐"
+  },
+  {
+   "id": "q_near",
+   "at": {
+    "sentence": "s09",
+    "word": "바짝",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "이웃 쌍과의 거리"
+  },
+  {
+   "id": "q_push",
+   "at": {
+    "sentence": "s10",
+    "word": "세게",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 380,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "전자쌍끼리 밀어냄"
+  },
+  {
+   "id": "a_tet",
+   "at": {
+    "sentence": "s11",
+    "word": "백구 쩜 오",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "109.5도 표시"
+  },
+  {
+   "id": "a_in",
+   "at": {
+    "sentence": "s11",
+    "word": "안쪽으로",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 380,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "두 결합이 안쪽으로 밀림"
+  },
+  {
+   "id": "a_real",
+   "at": {
+    "sentence": "s11",
+    "word": "백사 쩜 오",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "104.5도 표시"
+  },
+  {
+   "id": "m_merge",
+   "at": {
+    "sentence": "s12",
+    "word": "덩어리로",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 170,
+    "f_end": 330,
+    "q": 1,
+    "gain_db": -29
+   },
+   "means": "덩어리가 하나의 구름으로 이어짐"
+  },
+  {
+   "id": "m_real",
+   "at": {
+    "sentence": "s12",
+    "word": "실제로",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "실측값 표시"
+  },
+  {
+   "id": "z_wide",
+   "at": {
+    "sentence": "s13",
+    "word": "널께",
+    "offset": -0.2
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.9,
+    "glide_to": 294,
+    "gain_db": -28
+   },
+   "means": "전자쌍 구름이 넓게 퍼짐"
+  },
+  {
+   "id": "z_push",
+   "at": {
+    "sentence": "s13",
+    "word": "세게",
+    "offset": 0
+   },
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 380,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "전자쌍끼리 밀어냄"
+  }
+ ]
+}
