@@ -1,0 +1,531 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/water-lone-pair/script.json",
+ "script_sha256": "7c3ee18650224805a16787da80c64e1a68d22a9e64ed4af9f7c5b239910d572d",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 535.09,
+  "align_sec": 35.36,
+  "prosody_trim_sec": 22.13,
+  "total": 595.67
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "학교에선 반발력 차이라고 배우는데, 비공유 전자쌍은 왜 공유 전자쌍보다 널께 퍼질까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "33b9241650ec9bec2dad6656a0df827605a6d0c3e8dafefe12a0627be9ab497a",
+   "seed": 14245624824873373253,
+   "chunks": [
+    "학교에선 반발력 차이라고 배우는데, 비공유 전자쌍은 왜 공유 전자쌍보다 널께 퍼질까요?"
+   ],
+   "raw_mp3_sha256": "afb00bb4190ae0015714a55d0a899f588dbe686ddce31516dc4dfe471bc81223",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8841,
+    "elapsed_ms": 9584,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "74bb5f1e2639aba78b3cbaf19dbcf4c10d3885dba33b94669d0ee24d68ab6941",
+   "npy_sha256": "9ee5bf88c0e17b06feb81640754d6d9232e368bc1c6c20b6863cd7f96083383f",
+   "trim_offset": 0.5461451247165533,
+   "duration": 6.050408163265306
+  },
+  {
+   "id": "s02",
+   "tts": "반발력이 더 센 것은 틀린 말이 아니지만, 그것은 원인이라기보다 널께 퍼져서 생긴 결과에 가깝습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "75096d6120e52f43e2e242feff8f4c85bfffb7fb352d9681182719a6f1d4171e",
+   "seed": 3272184288570751850,
+   "chunks": [
+    "반발력이 더 센 것은 틀린 말이 아니지만, 그것은 원인이라기보다 널께 퍼져서 생긴 결과에 가깝습니다."
+   ],
+   "raw_mp3_sha256": "0532073b34aaca118d90d6ba2f29e4e1c24641bc6095b3ac1a37fa92a051e5bc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9525,
+    "elapsed_ms": 2732,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.72,
+     7.495
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 159.46,
+    "f0_end_hz": 120.13,
+    "octave_fixed_n": 16
+   },
+   "processing_fingerprint": "5160ed5a16046d069458c730d71298b7e6a31eacfda5088fd4a3de79025b062e",
+   "npy_sha256": "f6d7e87bb259897d163715a85a8bf4245d196c75730c85058a322c82ef9a287f",
+   "trim_offset": 0.6159410430839002,
+   "duration": 6.736893424036281
+  },
+  {
+   "id": "s03",
+   "tts": "물 분자에서 산소 바깥쪽의 전자들은, 네 쌍으로 짝을 짓습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "2d41a7d63d8bb4450c2b1bfbcaef7372f6867cc34267fb4a67ee9dcb390cba22",
+   "seed": 18344329035344860075,
+   "chunks": [
+    "물 분자에서 산소 바깥쪽의 전자들은, 네 쌍으로 짝을 짓습니다."
+   ],
+   "raw_mp3_sha256": "005ed6323ed00a056d6420f9746e09e5d4a838c009b17c19b57ddbc8ec663a98",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9491,
+    "elapsed_ms": 1886,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.22,
+     4.735
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 207.63,
+    "f0_end_hz": 117.78,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "3836058379542c57103bda6b9799bd9a0a9657a77e6dd62955c40c9c225776e5",
+   "npy_sha256": "05373c44d04ce68d6e81f26c51e63f427176c871fc140e071540c4ab146c7a35",
+   "trim_offset": 0.5294104308390023,
+   "duration": 4.307437641723356
+  },
+  {
+   "id": "s04",
+   "tts": "두 쌍은 산소와 수소가 나눠 가진 공유 전자쌍이고, 두 쌍은 산소에만 붙은 비공유 전자쌍입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7645d4743cb98d6fcc2535a00d25589da08509e8715049627ae52c2a6b8596e9",
+   "seed": 12463287753680677895,
+   "chunks": [
+    "두 쌍은 산소와 수소가 나눠 가진 공유 전자쌍이고, 두 쌍은 산소에만 붙은 비공유 전자쌍입니다."
+   ],
+   "raw_mp3_sha256": "41ab707a2c1c555d0f8bee122b469872c23142fbc9bb77e9b5bd12c6eb425523",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9584,
+    "elapsed_ms": 2520,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.395,
+     7.045
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 158.6,
+    "f0_end_hz": 135.36,
+    "octave_fixed_n": 32
+   },
+   "processing_fingerprint": "69685f457860384374654cd548942d4d0c54432f8c1d307a94cc0c1111cd6217",
+   "npy_sha256": "3a31b535a09fb13548758f7fc4f7e3e5bd8b2e2efed5832035a1935caa8f1467",
+   "trim_offset": 0.4363718820861678,
+   "duration": 6.488367346938776
+  },
+  {
+   "id": "s05",
+   "tts": "공유 전자쌍은 산소 핵과 수소 핵, 두 핵이 양쪽에서 끌어당깁니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "569f6387dc9a4d6028cc7e6fe40407c49b06f6c4624e1c7851d2f79e5debad3f",
+   "seed": 684141412191809284,
+   "chunks": [
+    "공유 전자쌍은 산소 핵과 수소 핵, 두 핵이 양쪽에서 끌어당깁니다."
+   ],
+   "raw_mp3_sha256": "8d47b4719a087f5291d07218a9e972539f7a3a6c3452c2a9aa79001af2c82877",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.921,
+    "elapsed_ms": 1748,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.13,
+     4.66
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 196.18,
+    "f0_end_hz": 124.52,
+    "octave_fixed_n": 19
+   },
+   "processing_fingerprint": "e5b4adf656a473514bfc9c351c11879d727f41fbc7f3941891da52b63c11c552",
+   "npy_sha256": "3de7ab8d92305cc74ef61add3d14fba89a13736d5922b1a7441a23622436eb61",
+   "trim_offset": 0.553968253968254,
+   "duration": 4.066439909297052
+  },
+  {
+   "id": "s06",
+   "tts": "그래서 두 핵 사이로 당겨져, 결합 방향을 따라 가늘고 길게 모입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "8dbd50812c89e4b7ba8d788ba0284a82b163eb5ffcdd7eecfea0b0dcb8925d77",
+   "seed": 6492293015237498390,
+   "chunks": [
+    "그래서 두 핵 사이로 당겨져, 결합 방향을 따라 가늘고 길게 모입니다."
+   ],
+   "raw_mp3_sha256": "45abcf5245b945c66d27de030661e02d92f091233e86508358492d5bfe969030",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9658,
+    "elapsed_ms": 1633,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.025,
+     4.71
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 192.04,
+    "f0_end_hz": 128.81,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "3a1e34a950f15ba2a08aaa60d955b76d251ef77ec3cc5795c3463fdce53f950d",
+   "npy_sha256": "8d767751e0933b284f46d162a0a9a8675281a2042313eb4c7985d0a319f84d0b",
+   "trim_offset": 0.5757369614512472,
+   "duration": 3.991111111111111
+  },
+  {
+   "id": "s07",
+   "tts": "비공유 전자쌍을 붙잡는 핵은 산소 하나뿐입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "c81fd7140e70d38371d65f875e9cb62fc27b851913cf1c596a1c525eb07589fd",
+   "seed": 12162277587451268050,
+   "chunks": [
+    "비공유 전자쌍을 붙잡는 핵은 산소 하나뿐입니다."
+   ],
+   "raw_mp3_sha256": "9ea17528582341ac9a3249daf637907d93ff42dcac946809889b87e04183e27e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9269,
+    "elapsed_ms": 1323,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.875,
+     3.545
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 184.3,
+    "f0_end_hz": 130.28,
+    "octave_fixed_n": 46
+   },
+   "processing_fingerprint": "efa4195de6951f2c103f95570b5f47a0469875199a81597680d3a973aeaa7970",
+   "npy_sha256": "5346247272856f1444824f7c8a87fb14d37a055e692a620f799eba4c18899503",
+   "trim_offset": 0.5131292517006802,
+   "duration": 2.876190476190476
+  },
+  {
+   "id": "s08",
+   "tts": "반대쪽에서 당겨 주는 핵이 없으니, 산소 가까이에 머물며 옆으로 뭉툭하게 퍼집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "1ba8bd075e15aa18e8df26fad75b0bfcbe58cded72360564c279dd3b106e6c37",
+   "seed": 8745821941290334664,
+   "chunks": [
+    "반대쪽에서 당겨 주는 핵이 없으니, 산소 가까이에 머물며 옆으로 뭉툭하게 퍼집니다."
+   ],
+   "raw_mp3_sha256": "168de4eeedb5579a77dfa7aa017e09dc44a63ce394858a84bc01f20800cfce0e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9621,
+    "elapsed_ms": 2170,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.43,
+     6.12
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 243.42,
+    "f0_end_hz": 134.89,
+    "octave_fixed_n": 22
+   },
+   "processing_fingerprint": "7a24c4553a64920d28e1b420af603e1d3de43bd7407e32ba6227f953ece35012",
+   "npy_sha256": "96553e8ceabb5b56e5955f3252e139565f73b57e339db02d782afe82dec9e9b3",
+   "trim_offset": 0.528140589569161,
+   "duration": 5.458140589569161
+  },
+  {
+   "id": "s09",
+   "tts": "산소 가까이에서 널께 퍼진 구름은, 이웃한 전자쌍에 더 바짝 다가갑니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "16b0fdb0ef68705ee8c4c4579798e283412e74b8ffebd509d95c467d05703a03",
+   "seed": 11717797506915766041,
+   "chunks": [
+    "산소 가까이에서 널께 퍼진 구름은, 이웃한 전자쌍에 더 바짝 다가갑니다."
+   ],
+   "raw_mp3_sha256": "a9090b795aad5e285ead759bde136c8ef089c1466f80e47eb18be549eb7e554c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9433,
+    "elapsed_ms": 2074,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.875,
+     5.645
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.94,
+    "f0_end_hz": 134.1,
+    "octave_fixed_n": 22
+   },
+   "processing_fingerprint": "589a60037cf8b28308f4d91ed8529ff68ba10acd0f9010bb7202bbd9eed51785",
+   "npy_sha256": "09bf1d646f8221fec91806682c3a3f10b64535f1f31c9ba92e8c995765faf16c",
+   "trim_offset": 0.4663038548752835,
+   "duration": 5.0646485260770975
+  },
+  {
+   "id": "s10",
+   "tts": "전자쌍끼리는 가까울쑤록 세게 밀어내서, 비공유 쌍이 낀 쪽의 반발이 더 커집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "589f2ed8f942b41341225fce0859d82d4ae08aed6c8fc36ea8a7f8517d346df8",
+   "seed": 3054465885586915265,
+   "chunks": [
+    "전자쌍끼리는 가까울쑤록 세게 밀어내서, 비공유 쌍이 낀 쪽의 반발이 더 커집니다."
+   ],
+   "raw_mp3_sha256": "68fa460e1fa584287d642b2f12e709a1407a6f7e87b58d24c1ceb4cc2b08c22f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9165,
+    "elapsed_ms": 2188,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.435,
+     6.22
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 119.55,
+    "f0_end_hz": 130.21,
+    "octave_fixed_n": 34
+   },
+   "processing_fingerprint": "49c072a18d7cb5221baea0d1a9b9d0a53337724a43823cdce0275d62f6bf9077",
+   "npy_sha256": "96d90a41eda793f01f038ed6cd9dc4d8b61aafbb3d50821e577c38588b1a2bfa",
+   "trim_offset": 0.5407709750566894,
+   "duration": 5.538299319727892
+  },
+  {
+   "id": "s11",
+   "tts": "네 쌍이 똑같다면 백구 쩜 오 도씩 벌어지지만, 비공유 쌍이 두 결합을 안쪽으로 밀어 물의 결합깍은 백사 쩜 오 도가 됩니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "3acfd5ff58a4f67063de7faa57f36438fb95aa5c7923968144d0f7c95e1b3363",
+   "seed": 4852130241434231641,
+   "chunks": [
+    "네 쌍이 똑같다면 백구 쩜 오 도씩 벌어지지만, 비공유 쌍이 두 결합을 안쪽으로 밀어 물의 결합깍은 백사 쩜 오 도가 됩니다."
+   ],
+   "raw_mp3_sha256": "15fe4328ab66d0b6569e7ba58332d035f72058328ac717a001307d3b06429b02",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9127,
+    "elapsed_ms": 3256,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.49,
+     9.29
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 183.75,
+    "f0_end_hz": 129.15,
+    "octave_fixed_n": 59
+   },
+   "processing_fingerprint": "300d5e74fcd840cf7cf9e1b2147fd31c9d4522228c582ccf7ff4541ddb40c58a",
+   "npy_sha256": "27dd7aaf903ae261defb730ed0e130ce510458b46d1c39095083ac7e5e80720c",
+   "trim_offset": 0.6428571428571429,
+   "duration": 8.475056689342404
+  },
+  {
+   "id": "s12",
+   "tts": "전자쌍을 덩어리로 나눠 보는 것은 생각을 돕는 모형이고, 백사 쩜 오 도는 실제로 잰 값입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a2bdfe521104f8b1e6c090b5fe96ac1f1878873981e7bc110537b6ceeb00a55e",
+   "seed": 6720618951266958870,
+   "chunks": [
+    "전자쌍을 덩어리로 나눠 보는 것은 생각을 돕는 모형이고, 백사 쩜 오 도는 실제로 잰 값입니다."
+   ],
+   "raw_mp3_sha256": "a508aac7bf45c9d89cd52d4c76edd259e4799199717865debec130ae71f385a9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9247,
+    "elapsed_ms": 2422,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.295,
+     6.99
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.52,
+    "f0_end_hz": 131.77,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "b73fe62b68fce7bed887eb3232ecca3d0df8f844b897b7f60c53298b043810b6",
+   "npy_sha256": "c00f94b55db3744821aeb831ce24783ef23594f4ab4ffe46f3c9aa796afc869a",
+   "trim_offset": 0.5308843537414966,
+   "duration": 6.294988662131519
+  },
+  {
+   "id": "s13",
+   "tts": "핵 하나에만 붙잡힌 전자쌍이 더 널께 퍼지고, 그래서 더 세게 밀어냅니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4ccce15930f0497df3f737dfd6bec9d55deb45b15ee76a00337b020becda1919",
+   "seed": 6628872065102936779,
+   "chunks": [
+    "핵 하나에만 붙잡힌 전자쌍이 더 널께 퍼지고, 그래서 더 세게 밀어냅니다."
+   ],
+   "raw_mp3_sha256": "505bc1e64fd5f2c128ea893204610fca1dc1a0ca5d84c73422eaedbeb2e3c0ac",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9295,
+    "elapsed_ms": 1814,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.775,
+     5.385
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.51,
+    "f0_end_hz": 136.84,
+    "octave_fixed_n": 12
+   },
+   "processing_fingerprint": "4c173fc9eb185a4c9088719726df1c6f39eb04729379cce6c4c7641ab35f41f0",
+   "npy_sha256": "4741df66a2b5008ca7d7b35abe86560cbae758ea50c8a8665b5bddfe21c87707",
+   "trim_offset": 0.4396371882086168,
+   "duration": 4.877777777777778
+  }
+ ],
+ "mix": {
+  "peak_before": 0.47522,
+  "gain": 1.683432,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "6a177df1c7d94362974a8a914b8edca4203c2ab5caed686af75313b36d17c924"
+ }
+}
