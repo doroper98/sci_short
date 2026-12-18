@@ -1,0 +1,29 @@
+{
+  "file": "rocket-spiral.hdr.mp4",
+  "bytes": 17319651,
+  "sha256": "f02381ddd7d0f6029e48474a026a0c39c05b816425cc3ac24d7a392b186c4f55",
+  "created": "2026-12-18T04:55:40+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 159.834,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4795,
+  "lit_frames": 3622,
+  "sdr_white_code": 573,
+  "peak_code": 738,
+  "peak_nits_estimate": 1175,
+  "encode_seconds": 186.2,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

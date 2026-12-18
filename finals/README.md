@@ -44,6 +44,7 @@
 | 102 | 왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8) | 164.3초 | [102-semi-oxidation/](102-semi-oxidation/) | [upload.md](102-semi-oxidation/upload.md) | uncommitted |
 | 11 | 에딩턴 한계 — 빛이 별을 밀어낸다 | 171.5초 | [11-eddington-limit/](11-eddington-limit/) | [upload.md](11-eddington-limit/upload.md) | 2026-11-27 |
 | 110 | 다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리 | 148.6초 | [110-immortal-jellyfish/](110-immortal-jellyfish/) | [upload.md](110-immortal-jellyfish/upload.md) | uncommitted |
+| 113 | 하늘의 파란 나선은 무엇일까 — 로켓이 그린 나선 | 159.8초 | [113-rocket-spiral/](113-rocket-spiral/) | [upload.md](113-rocket-spiral/upload.md) | uncommitted |
 | 12 | 퀘이사 — 별처럼 보인 블랙홀 | 174.3초 | [12-quasar/](12-quasar/) | [upload.md](12-quasar/upload.md) | 2026-11-27 |
 | 13 | 감마선 폭발 — 우주에서 가장 밝은 섬광 | 175.5초 | [13-gamma-ray-burst/](13-gamma-ray-burst/) | [upload.md](13-gamma-ray-burst/upload.md) | 2026-11-27 |
 | 14 | 감기 주사는 왜 없을까 — 범인이 200가지 | 172.1초 | [14-cold-vaccine/](14-cold-vaccine/) | [upload.md](14-cold-vaccine/upload.md) | 2026-11-27 |
@@ -105,7 +106,7 @@
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 
-합계 74편, 202.7분, 1756 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 76편, 207.8분, 1802 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
