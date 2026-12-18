@@ -11,8 +11,12 @@ import fs from 'node:fs'; import path from 'node:path'; import {pathToFileURL} f
 const ROOT = process.env.SCISHORT_ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const kit = await import(pathToFileURL(path.join(ROOT, 'pipeline/render/index.mjs')));
 const {THREE, drawThree, glowMat} = await import(pathToFileURL(path.join(ROOT, 'pipeline/render/three3d.mjs')));
+const {createCanvas} = await import(pathToFileURL(path.join(ROOT, 'pipeline/render/node_modules/@napi-rs/canvas/index.js')));
+import {P, particles, localPos, Splat} from './spiral.mjs';
 
-export const S = {EX: 6, alt_km: 240, earth_km: 6371, dep_deg: 13, px_per_unit: 1300, left: -0.12, tangent_y_px: 900, duration: 8};
+export const S = {EX: 6, alt_km: 240, earth_km: 6371, dep_deg: 13, px_per_unit: 1300, left: -0.12, tangent_y_px: 900, duration: 10,
+  // 단면도 속 나선(2026-12-18 사용자: "F에도 나선 애니메이션이 있으면 좋겠어"). 크기는 더 크게 과장한 그림이다.
+  spiral: {from: 3.8, tp0: 2.2, rate: 0.85, px_per_unit: 14, squash: 0.42, roll_deg: -12, box: [270, 140]}};
 export function geometry(s = S) {
   const dep = s.dep_deg * Math.PI / 180, need = s.EX * (1 / Math.cos(dep) - 1);
   const depX = Math.acos(1 / (1 + need)), alt = s.EX * s.alt_km / s.earth_km;
@@ -47,8 +51,20 @@ if (isMain) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.0028), glowMat('#FFD9A0', 0.6, {opacity: 0.35})); rays.push({m, y, tan: false}); scene.add(m);
   }
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.0045), glowMat('#FFE2B0', 2.0, {opacity: 0})); rays.push({m, y: 1, tan: true}); scene.add(m); }
-  const cloud = new THREE.Mesh(new THREE.SphereGeometry(0.012, 24, 12), glowMat('#9FD0FF', 3, {opacity: 0})); cloud.position.set(g.cld[0], g.cld[1], 0.02); scene.add(cloud);
-  const halo = new THREE.Mesh(new THREE.CircleGeometry(0.04, 48), glowMat('#6FB0FF', 0.8, {opacity: 0})); halo.position.set(g.cld[0], g.cld[1], 0.01); scene.add(halo);
+  const SP = S.spiral, {list} = particles({...P, duration: SP.tp0 + SP.rate * (S.duration - SP.from) + 0.5});
+  const [BW, BH] = SP.box, spl = new Splat(BW, BH, createCanvas), rl = SP.roll_deg * Math.PI / 180;
+  // 단면도 속 나선: 2단 틀의 회전면을 비스듬히 본 모습(세로로 눌러 납작하게). 알갱이는 땅 시점과 같은 물리.
+  function spiralLayer(t) {
+    spl.clear();
+    const tp = SP.tp0 + SP.rate * (t - SP.from), k = SP.px_per_unit;
+    for (const pt of list) {
+      const q = localPos(pt, tp); if (!q) { if (pt.tau > tp) break; continue; }
+      const x = q.l[0] * k, y = -q.l[1] * k * SP.squash;
+      spl.add(BW / 2 + x * Math.cos(rl) - y * Math.sin(rl), BH / 2 + x * Math.sin(rl) + y * Math.cos(rl), Math.max(0.8, q.size * k * 0.5), q.b * 0.9);
+    }
+    spl.add(BW / 2, BH / 2, 1.6, 6);     // 햇빛을 받은 2단(점)
+    return spl.toLayer();
+  }
   const xR = S.left + VW;
 
   function frame(t) {
@@ -63,25 +79,27 @@ if (isMain) {
       r.m.scale.set(Math.max(L, 1e-4), 1, 1); r.m.position.set(S.left + L / 2, r.y, 0);
       if (r.tan) r.m.material.opacity = 0.9 * cl(t, 2.2, 2.6);
     }
-    const lit = sm(cl(t, 4.4, 5.0)); cloud.material.opacity = lit; halo.material.opacity = 0.5 * lit;
     drawThree(stage, scene, cam, {quality: 'base'});
     const o = [sx(g.obs[0]), sy(g.obs[1])], c = [sx(g.cld[0]), sy(g.cld[1])];
+    const sa = sm(cl(t, SP.from, SP.from + 0.5));
+    if (sa > 0) { const L = spiralLayer(t); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      kit.lit(stage, k2 => { k2.save(); k2.globalAlpha = sa; k2.drawImage(L, c[0] - BW / 2, c[1] - BH / 2); k2.restore(); }, {gain: 0.6}); ctx.restore(); }
     const txt = (s, x, y, a, o2 = {}) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; stage.text(s, x, y, {size: 34, weight: 600, color: '#E8EEF8', ...o2}); ctx.restore(); };
     const a1 = cl(t, 3.6, 4.0);
     if (a1 > 0) { ctx.save(); ctx.globalAlpha = a1; ctx.fillStyle = '#E8EEF8'; ctx.beginPath(); ctx.arc(o[0], o[1], 10, 0, 7); ctx.fill(); ctx.restore(); }
-    const a2 = cl(t, 5.6, 6.4);
+    const a2 = cl(t, 5.4, 6.2);
     if (a2 > 0) { ctx.save(); ctx.globalAlpha = a2; ctx.strokeStyle = 'rgba(232,238,248,0.8)'; ctx.setLineDash([10, 8]); ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); ctx.restore(); }
     txt('햇빛 →', 60, sy(1) - 330, cl(t, 0.6, 1.2), {color: '#FFD9A0'});
     txt('햇빛이 닿는 마지막 선', 60, sy(1) - 22, cl(t, 2.6, 3.1), {size: 30, color: '#FFE2B0'});
     txt('지구 그림자', sx(0.30), sy(1) + 62, cl(t, 3.0, 3.6), {size: 28, color: '#8FA0B8'});
-    txt('나선 · 고도 약 240 km', c[0] - 430, c[1] - 174, cl(t, 4.8, 5.3), {size: 34, color: '#BFE0FF'});
-    txt('알갱이는 아직 햇빛 속', c[0] - 430, c[1] - 129, cl(t, 4.8, 5.3), {size: 30, color: '#BFE0FF'});
+    txt('나선 · 고도 약 240 km', c[0] - 430, c[1] - 174, cl(t, 4.4, 4.9), {size: 34, color: '#BFE0FF'});
+    txt('알갱이는 아직 햇빛 속', c[0] - 430, c[1] - 129, cl(t, 4.4, 4.9), {size: 30, color: '#BFE0FF'});
     txt('하와이 · 새벽 6시 조금 전', o[0] - 470, o[1] + 64, cl(t, 3.6, 4.1), {size: 30});
     txt('땅은 아직 그림자 속', o[0] - 470, o[1] + 104, cl(t, 3.6, 4.1), {size: 30, color: '#9FB0C8'});
     stage.text('새벽에만 보이는 까닭', 60, 300, {size: 40, weight: 700, color: '#E8EEF8'});
     stage.text('땅은 지구 그림자 속, 높은 곳만 아직 햇빛 속', 60, 356, {size: 28, weight: 500, color: '#9FB0C8'});
-    stage.text('높이 과장(약 6배) · 실제 240 km 는 지구 반지름의 4%', 60, 1236, {size: 24, weight: 500, color: '#7F90A8'});
+    stage.text('높이 약 6배·나선 크기 과장 · 실제 240 km 는 지구 반지름의 4%', 60, 1236, {size: 24, weight: 500, color: '#7F90A8'});
     kit.filmLook(stage, t, kit.loadLook({}));
   }
 
