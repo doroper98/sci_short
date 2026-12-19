@@ -16,6 +16,7 @@
 | `make_sound.mjs` | `plan.mjs` 로 `sound.json` 을 만듭니다. `sound.json` 은 손으로 고치지 않습니다 |
 | `world3d.mjs` | 3D 무대 — 이중나선·안내 RNA·단백질·두 날·본보기 가닥·세균·바이러스·크리스퍼 구간·햇수 막대·글자 칸·적혈구 |
 | `tools/still.mjs` | 원하는 시각의 스틸만 뽑습니다(`node episodes/gene-scissors/tools/still.mjs <폴더> 0 12 45 …`) |
+| `tools/render_part.mjs`·`tools/join_parts.sh` | 영상의 한 구간만 렌더하고(3D 소프트웨어 렌더가 느려 네 구간을 나란히), 다시 인코딩 없이 이어 붙입니다(113 로켓 나선과 같은 도구) |
 
 `brief.md`는 기획·단순화·검증 메모, `render.mjs`와 `run.sh`는 보통 고치지 않습니다.
 
@@ -37,8 +38,11 @@ HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `li
 
 ```bash
 episodes/gene-scissors/run.sh narrate
-node episodes/gene-scissors/make_sound.mjs            # sound.json 을 시각표에서 만든다
-episodes/gene-scissors/run.sh stills render sfx mix finish hdr validate
+episodes/gene-scissors/run.sh stills                  # stills·render·sfx 는 시작할 때 make_sound.mjs 로 sound.json 을 다시 만든다
+# 렌더는 네 구간을 나란히(2026-12-19 완성본: 4,484 프레임을 1,121 프레임씩)
+for i in 0 1 2 3; do node episodes/gene-scissors/tools/render_part.mjs --a $((i*1121)) --n 1121 --out outputs/gene-scissors/parts/p$i & done; wait
+episodes/gene-scissors/tools/join_parts.sh
+SKIP_NARRATE=1 episodes/gene-scissors/run.sh sfx mix finish hdr validate
 ```
 
 `scenes.mjs`의 장면 id는 `script.json`의 `scene` 값과 같아야 합니다(hook · origin · history · essence · find · pair · cut · repair · case · close).
