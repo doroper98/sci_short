@@ -1,0 +1,28 @@
+{
+ "media_id": "18174384247466866",
+ "permalink": "https://www.instagram.com/reel/DhJW2UsM_xM/",
+ "posted_at": "2026-12-19T22:04:49+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "semi-oxidation.mp4",
+ "video_bytes": 20911712,
+ "video_md5": "a0bd7c2b898cff5d7d263232542b991b",
+ "caption_chars": 486,
+ "hashtags": [
+  "#반도체",
+  "#산화막",
+  "#반도체공정",
+  "#웨이퍼",
+  "#과학"
+ ],
+ "container_id": "17993411855923112",
+ "shortcode": "DhJW2UsM_xM",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 102,
+ "slug": "semi-oxidation",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
