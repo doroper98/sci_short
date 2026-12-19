@@ -21,7 +21,17 @@ for q in pj: assert q['a'] == a, (q, a); a += q['n']
 assert a == pj[0]['total'], (a, pj[0]['total'])
 gain = {**g[0], 'frames': sum(x['frames'] for x in g), 'lit_frames': sum(x['lit_frames'] for x in g)}
 json.dump(gain, open(os.path.join(OUT, 'gain.json'), 'w'), indent=1); open(os.path.join(OUT, 'gain.json'), 'a').write('\n')
-lay = {**L[0], 'frames': sum(x['frames'] for x in L), 'top_zone_text': [h for x in L for h in x['top_zone_text']]}
+# 위쪽 영역 글자: 구간 경계를 넘는 같은 글자는 한 항목으로 합친다(프레임 수를 더하고 초를 다시 셈, 가장 이른 시각·가장 위 자리).
+# 구간별 항목을 그대로 이으면 0.3 s + 0.3 s 가 0.6 s 문턱을 피해 가므로(Codex 지적), 나누지 않고 렌더한 것과 같은 보고가 되게 한다.
+fps = L[0]['fps']; tz = {}
+for x in L:
+  for h in x['top_zone_text']:
+    m = tz.get(h['text'])
+    if m is None: tz[h['text']] = dict(h); continue
+    m['frames'] += h['frames']; m['first_t'] = min(m['first_t'], h['first_t'])
+    m['top'] = min(m['top'], h['top']); m['size'] = max(m.get('size') or 0, h.get('size') or 0)
+for m in tz.values(): m['seconds'] = round(m['frames'] / fps, 2)
+lay = {**L[0], 'frames': sum(x['frames'] for x in L), 'top_zone_text': sorted(tz.values(), key=lambda h: h['first_t'])}
 json.dump(lay, open(os.path.join(OUT, 'layout.json'), 'w'), indent=1, ensure_ascii=False); open(os.path.join(OUT, 'layout.json'), 'a').write('\n')
 print(f"joined {len(parts)} parts: {a} frames, lit {gain['lit_frames']}, top-zone text {len(lay['top_zone_text'])}")
 PY
