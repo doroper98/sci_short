@@ -110,10 +110,27 @@ const bladeA = add(G.box, M.blade, rig), bladeB = add(G.box, M.blade, rig);
 const gapGlow = [add(G.ball, M.gap, rig), add(G.ball, M.gap, rig)];
 const letters = []; for (let i = 0; i < 11; i++) letters.push(add(G.box, M.bar, rig));
 
+// 긴 실(hook 에서만): 26쌍 모형의 양 끝에서 이어지는 DNA 의 나머지 — 멀리서 보면 접힌 실 한 가닥이다.
+// 가운데 줄(y 0)의 |x| < 5.1 자리가 이중나선 모형이고, 실은 그 양 끝에서 나와 위아래로 세 줄씩 지그재그로 접힌다(그림용 — 실제 접힘 아님).
+const THREAD_R = 0.65, ROW = 2.8, XE = 13;   // 굵기는 이중나선 모형의 지름(약 1.3)과 같게
+function threadPath(side) {     // side +1: 위쪽 반(오른쪽 끝에서 나감), −1: 아래쪽 반(왼쪽 끝에서 나감)
+  const pts = [], wig = (x, k) => 0.3 * Math.sin(x * 1.1 + k * 1.7);
+  const run = (x0, x1, y, k) => { const n = 40; for (let j = 0; j <= n; j++) { const x = x0 + (x1 - x0) * j / n; pts.push(new THREE.Vector3(x, y + wig(x, k), -0.2)); } };
+  const turn = (x, y0, y1) => { const r = (y1 - y0) / 2, cy = (y0 + y1) / 2, sx = Math.sign(x); for (let j = 1; j < 8; j++) { const a = -Math.PI / 2 + Math.PI * j / 8; pts.push(new THREE.Vector3(x + sx * Math.cos(a) * Math.abs(r), cy + Math.sin(a) * r, -0.2)); } };
+  let x = side * 5.1, dir = side;
+  run(x, side * XE, 0, 0); x = side * XE;
+  for (let k = 1; k <= 3; k++) { const y0 = side * (k - 1) * ROW, y1 = side * k * ROW; turn(x, y0, y1); run(x, -x, y1, k); x = -x; }
+  pts[0].z = 0;
+  return new THREE.CatmullRomCurve3(pts);
+}
+const threadMesh = [1, -1].map(sd => add(new THREE.TubeGeometry(threadPath(sd), 360, THREAD_R, 10, false), M.bbA, rig));
+/** 긴 실을 보인다(hook). k = 0 이면 숨김. */
+export function thread(k = 1) { threadMesh.forEach(m => { m.visible = k > 0.01; }); }
+
 function hideDna() {
   const off = m => { m.visible = false; };
   Object.values(D).forEach(a => a.forEach(off));
-  gapGlow.forEach(off); letters.forEach(off);
+  gapGlow.forEach(off); letters.forEach(off); threadMesh.forEach(off);
   bladeA.visible = false; bladeB.visible = false; protein.visible = false;
 }
 
@@ -128,7 +145,8 @@ export function dna(s = {}) {
   hideDna();
   const open = clamp(s.open ?? 0), m = Math.round(clamp(s.match ?? 0) * MATCH_N), part = clamp(s.part ?? 0);
   const spin = s.spin ?? 0, mis = s.mis ?? -1, cut = part > 0.001, gShow = clamp(s.guide ?? 0), tShow = clamp(s.tmpl ?? 0);
-  const shift = i => (cut ? (i > CUT_I ? 1 : -1) * part * 0.42 : 0);
+  const sep = cut ? (s.sep ?? 0) : 0, fresh = clamp(s.fresh ?? 0);   // sep: 끊긴 두 토막을 더 벌림(단위) · fresh: 본보기를 보고 새로 넣은 두 글자
+  const shift = i => (cut ? (i > CUT_I ? 1 : -1) * (part * 0.42 + sep) : 0);
   const openAt = i => open * (isSpacer(i) ? clamp(smooth((SPACER[1] + 1 - i) / 2.2) + 0.25) : 0);
   const pos = (i, strand) => {
     const a = ang(i) + spin + (strand === 'B' ? Math.PI : 0), o = openAt(i);
@@ -148,11 +166,13 @@ export function dna(s = {}) {
       if (!across) { bar(D.linkA[i], A[i], A[i + 1], 0.075); bar(D.linkB[i], B[i], B[i + 1], 0.075); }
     }
     const broken = cut && (i === CUT_I || i === CUT_I + 1);
-    if (openAt(i) < 0.35 && !broken) { D.base[i].material = isPam(i) ? M.base : M.baseDim; bar(D.base[i], A[i], B[i], 0.062); }
+    const isFresh = fresh > 0.5 && (i === CUT_I || i === CUT_I + 1);
+    if (openAt(i) < 0.35 && !broken) { D.base[i].material = isFresh ? M.tmpl : isPam(i) ? M.base : M.baseDim; bar(D.base[i], A[i], B[i], isFresh ? 0.085 : 0.062); }
     if (isPam(i)) ball(D.pamGlow[i], A[i], 0.19 * clamp(s.pam ?? 1));
     if (gShow > 0.01 && isSpacer(i)) {
-      ball(D.guide[i], Gp[i], 0.1 * gShow);
-      if (i < SPACER[1]) bar(D.guideLink[i], Gp[i], gPos(i + 1), 0.055 * gShow);
+      D.guide[i].material = i === mis ? M.cool : M.guide;          // 어긋난 글자는 한색으로 — 빛나지 않는다
+      ball(D.guide[i], Gp[i], (i === mis ? 0.15 : 0.1) * gShow);
+      if (i < SPACER[1] && !(cut && i === CUT_I)) bar(D.guideLink[i], Gp[i], gPos(i + 1), 0.055 * gShow);
       if (isMatched(i, m) && i !== mis) ball(D.matchGlow[i], Gp[i].clone().lerp(A[i], 0.5), 0.085 * gShow);
     }
     if (tShow > 0.01 && i >= CUT_I - 5 && i <= CUT_I + 6) {
@@ -162,11 +182,13 @@ export function dna(s = {}) {
     }
   }
   if (cut) {
-    const k = 0.22 * Math.min(1, part * 2.2) * clamp(s.snip ?? 1);   // 끊긴 두 끝의 빛 — 눈이 먼저 가는 곳
+    const k = 0.15 * Math.min(1, part * 2.2) * clamp(s.snip ?? 1);   // 끊긴 두 끝의 빛 — 눈이 먼저 가는 곳
     ball(gapGlow[0], A[CUT_I].clone().lerp(A[CUT_I + 1], 0.5), k);
     ball(gapGlow[1], B[CUT_I].clone().lerp(B[CUT_I + 1], 0.5), k);
   }
-  return {xCut: xOf(CUT_I) + RISE / 2, xPam: xOf(PAM[0] + 1)};
+  // 끊는 자리(두 가닥 각각의 16·17번 사이) — 날 두 개가 이 두 점으로 들어온다
+  const cutPts = {a: A[CUT_I].clone().lerp(A[CUT_I + 1], 0.5), b: B[CUT_I].clone().lerp(B[CUT_I + 1], 0.5)};
+  return {xCut: xOf(CUT_I) + RISE / 2, xPam: xOf(PAM[0] + 1), cut: cutPts};
 }
 
 /** 가위(카스나인): 단백질 덩어리를 DNA 의 x 자리에 놓는다. away 가 0 이면 붙어 있고, 클수록 떨어져 있다. */
@@ -176,15 +198,17 @@ export function scissors(x, o = {}) {
   protein.rotation.set(0, 0, o.tilt ?? 0);
   protein.scale.setScalar(o.scale ?? 1);
 }
-/** 두 날(HNH · RuvC): 각각 한 가닥 쪽으로 들어온다. k = 0(멀리) ~ 1(닿음). */
-export function blades(xCut, k, o = {}) {
-  const kk = clamp(k), r = o.size ?? 0.58;
-  bladeA.scale.set(r * 0.34, r * 0.20, r * 1.15); bladeB.scale.set(r * 0.34, r * 0.20, r * 1.15);
-  bladeA.position.set(xCut, lerp(1.25, 0.3, kk), lerp(0.9, 0.12, kk));
-  bladeB.position.set(xCut, lerp(-1.25, -0.3, kk), lerp(-0.9, -0.12, kk));
-  bladeA.rotation.set(lerp(-0.6, -0.1, kk), 0, 0);
-  bladeB.rotation.set(lerp(0.6, 0.1, kk), 0, 0);
-  bladeA.visible = kk > 0.02; bladeB.visible = kk > 0.02;
+/** 두 날(HNH · RuvC): 날 하나가 한 가닥의 끊는 자리(dna() 가 돌려준 cut.a · cut.b)로 바깥에서 들어온다.
+ *  k = 0(멀리) ~ 1(날 끝이 가닥에 닿음). 위쪽 가닥에는 위에서, 아래쪽 가닥에는 아래에서. */
+export function blades(cut, k) {
+  const kk = clamp(k), mid = cut.a.clone().lerp(cut.b, 0.5);
+  const place = (m, p) => {
+    const sgn = p.y >= mid.y ? 1 : -1, off = lerp(1.35, 0.36, kk);
+    m.position.set(p.x, p.y + sgn * off, p.z + lerp(0.6, 0.05, kk));
+    m.scale.set(0.3, 0.5, 0.1); m.rotation.set(0, 0, 0);          // 날의 넓은 면이 카메라를 본다
+    m.visible = kk > 0.02;
+  };
+  place(bladeA, cut.b); place(bladeB, cut.a);
 }
 /** 글자 칸 한 줄(수선 장면) — 끊긴 자리 아래에서 글자가 빠지고 더해진 것을 보인다. mark 는 난색으로 칠할 칸. */
 export function letterRow(n, o = {}) {
@@ -192,6 +216,7 @@ export function letterRow(n, o = {}) {
   for (let i = 0; i < n; i++) {
     const m = letters[i]; if (!m) break;
     m.material = mark.includes(i) ? M.warm : M.bar;
+    if ((o.skip || []).includes(i)) { m.visible = false; continue; }   // 빠진 글자 — 빈 칸
     m.position.set(x0 + (i - (n - 1) / 2) * (w + gap), y, 0.15);
     m.scale.set(w, 0.38, 0.16);
     m.visible = true;
@@ -227,8 +252,10 @@ for (let i = 0; i < 4; i++) spacerBlk.push(add(G.box, M.warm, originG));
 export function originStage(s = {}) {
   const cell = clamp(s.cell ?? 0), vir = clamp(s.virus ?? 0), blk = clamp(s.block ?? 0), arr = clamp(s.array ?? 0);
   const a = 1 - arr * 0.86;                                     // 크리스퍼 구간이 나오면 세균은 작아져 위로 물러난다
-  const cy = lerp(V(540, 860).y, V(540, 560).y, arr), half = 2.0 * a + 0.4;
+  const cy = lerp(V(540, 860).y, V(540, 560).y, arr);
+  let half = 2.0 * a + 0.4;
   const r = 1.0 * cell * a;
+  half *= Math.max(cell, 1e-3);                                  // 몸 전체가 함께 커진다(길이만 남은 선이 되지 않게)
   bactBody.visible = cell > 0.02 && r > 0.02;
   if (bactBody.visible) {
     bactBody.position.set(0, cy, 0); bactBody.scale.set(r, half * 2, r);
@@ -282,8 +309,46 @@ const stopPost = [], stopBall = [], stopGlow = [];
 for (let i = 0; i < 3; i++) { stopPost.push(add(G.cyl, M.grey, histG)); stopBall.push(add(G.ball, M.cool, histG)); stopGlow.push(add(G.ball, M.spark, histG)); }
 const rnaA = add(G.cyl, M.guide, histG), rnaB = add(G.cyl, M.guide, histG), rnaJoin = add(G.ball, M.spark, histG);
 
-/** s = {on[3] 0~1, two 0~1, one 0~1} */
+// 2007년 실험(s04): 같은 바이러스 조각을 크리스퍼 구간에 지닌 세균(왼쪽)과 지니지 않은 세균(오른쪽)에 바이러스가 내려앉는다.
+//   닿는 순간(hit = 1, '면역' 소리) 왼쪽은 막아 내 바이러스가 튕겨 나가고, 오른쪽은 바이러스가 세균 안으로 들어간다.
+const expCell = [], expCapL = [], expCapR = [], expVirus = [], expSpike = [];
+for (let k = 0; k < 2; k++) {
+  expCell.push(add(G.cyl, M.cell, histG)); expCapL.push(add(G.ball, M.cell, histG)); expCapR.push(add(G.ball, M.cell, histG));
+  expVirus.push(add(G.ball, M.warm, histG)); const sp = []; for (let i = 0; i < 5; i++) sp.push(add(G.cyl, M.warm, histG)); expSpike.push(sp);
+}
+const expSpacer = add(G.box, M.warm, histG), expShield = [add(G.cyl, M.cool, histG), add(G.cyl, M.cool, histG)];
+/** e = {show 0~1, hit 0~1(내려앉음), after 0~1(닿은 뒤)} — 모두 0~1. 화면 x: 왼쪽 세균 −2.2, 오른쪽 +2.2. */
+function experiment(e = {}) {
+  const a = clamp(e.show ?? 0), hit = smooth(e.hit ?? 0), af = smooth(e.after ?? 0), y = V(540, 1010).y;
+  const vis = a > 0.02;
+  for (let k = 0; k < 2; k++) {
+    const x = (k ? 1 : -1) * 2.2, r = 0.42 * a, half = 1.0 * a;
+    expCell[k].visible = vis;
+    if (vis) { expCell[k].position.set(x, y, 0); expCell[k].scale.set(r, half * 2, r); expCell[k].rotation.set(0, 0, Math.PI / 2); }
+    ball(expCapL[k], new THREE.Vector3(x - half, y, 0), vis ? r : 0); ball(expCapR[k], new THREE.Vector3(x + half, y, 0), vis ? r : 0);
+    // 바이러스: 위에서 내려와 hit = 1 에 세균 겉에 닿는다. 왼쪽은 그 뒤 튕겨 올라가고, 오른쪽은 세균 안으로 들어간다.
+    const vy = y + lerp(2.3, 0.72, hit) + (k ? -0.55 * af : 0.9 * af), vr = 0.26 * a * (k ? 1 - 0.5 * af : 1);
+    const vp = new THREE.Vector3(x + (k ? 0 : -0.5 * af), vy, 0.3);
+    ball(expVirus[k], vp, vis && hit > 0.001 ? vr : 0);
+    expSpike[k].forEach((m, i) => {
+      const th = i / 5 * Math.PI * 2 + 0.3;
+      if (vis && hit > 0.001) bar(m, vp, vp.clone().add(new THREE.Vector3(Math.cos(th) * vr * 1.7, Math.sin(th) * vr * 1.7, 0)), 0.04 * a); else m.visible = false;
+    });
+  }
+  // 왼쪽 세균만 지닌 바이러스 조각(난색 칸)
+  expSpacer.visible = vis; if (vis) { expSpacer.position.set(-2.2, y, 0.42 * a); expSpacer.scale.set(0.5 * a, 0.26 * a, 0.12 * a); }
+  // 막아 낸 표: 닿는 순간부터 왼쪽 세균 위에 엇갈린 두 막대
+  const bp = new THREE.Vector3(-2.2, y + 0.72, 0.5);
+  expShield.forEach((m, k) => {
+    if (!(vis && af > 0.02)) { m.visible = false; return; }
+    const d = new THREE.Vector3(Math.cos(Math.PI / 4 + k * Math.PI / 2) * 0.42, Math.sin(Math.PI / 4 + k * Math.PI / 2) * 0.42, 0);
+    bar(m, bp.clone().sub(d), bp.clone().add(d), 0.06 * Math.min(1, af * 3));
+  });
+}
+
+/** s = {on[3] 0~1, two 0~1, one 0~1, exp {show, hit, after}} */
 export function historyStage(s = {}) {
+  experiment(s.exp || {});
   const on = s.on || [0, 0, 0], y = V(540, 700).y;
   rail.visible = true; rail.position.set(0, y, 0); rail.scale.set(8.2, 0.07, 0.3);
   for (let i = 0; i < 3; i++) {

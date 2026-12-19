@@ -1329,6 +1329,25 @@
       "hdr_bytes": 17791780
     },
     {
+      "number": 109,
+      "slug": "gene-scissors",
+      "title": "유전자 가위는 DNA 30억 글자에서 어떻게 한 자리만 자를까 — 유전자 가위",
+      "status": "final",
+      "folder": "finals/109-gene-scissors",
+      "video": "finals/109-gene-scissors/gene-scissors.mp4",
+      "duration_sec": 149.5,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 16076252,
+      "sha256": "da4bca23e8ff166d63085348165377558b7ae631bb11a44c26b43c378eb03431",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/gene-scissors",
+      "upload_info": "finals/109-gene-scissors/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"사람의 DNA 30억 글자에서 / 어떻게 한 자리만 자를까?\", 그 아래 가장 큰 주황 주제어 \"유전자 가위\". 뒤에는 단백질 덩어리(가위)가 물린 이중나선과, 두 날이 방금 끊은 자리의 빛나는 틈. 답은 쓰지 않음)",
+      "hdr": "finals/109-gene-scissors/hdr/gene-scissors.hdr.mp4",
+      "hdr_bytes": 12347505
+    },
+    {
       "number": 110,
       "slug": "immortal-jellyfish",
       "title": "다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리",

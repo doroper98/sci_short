@@ -12,9 +12,10 @@ export function plan(tl) {
   // 자르기 한 번의 시각: 멈춤(stop) → 벌어짐(open) → 맞춰 봄(match 0 → 1) → 끊음(snip) → 떨어짐(part)
   const cut = (stop, open, m0, m1, snip, part) => ({stop, open, m0, m1, snip, part});
   const p = {
-    // hook — 결과 먼저: 0초에 이미 끊긴 자리(두 날 사이의 틈이 빛남 = 썸네일), 0.5초에 가위가 떨어져 나가고
-    //   1.2초에 끊긴 두 끝이 조금 벌어지며, 2.6초까지 그대로 보이다가 3.4초에 멀리서 본 긴 가닥(30억 글자 중 한 자리)으로 물러난다
-    hCut: 0.0, hPart: 0.5, hGap: [1.2, 2.6], hZoom: [3.4, 4.6],
+    // hook — 결과 먼저: 0초 = 두 날이 막 끊은 순간(끊긴 틈이 빛남, 가위가 물려 있음 = 썸네일).
+    //   0.1초부터 끊긴 두 토막이 양쪽으로 벌어지고(hPart) 가위가 뒤로 물러나며, 카메라가 두 토막이 다 보이게 물러난다.
+    //   물음이 끝날 무렵(hBack) 두 토막이 다시 다가와 이어져 성한 이중나선(처음 상태)으로 돌아가 설명을 시작한다.
+    hCut: 0.0, hAway: [0.1, 1.3], hPart: [0.1, 1.9], hBack: [S('s01').end - 0.2, S('s01').end + 0.9],
     morph: [S('s01').end - 0.3, S('s01').end + 0.6],
     // origin — 세균이 바이러스를 막던 장치
     o2: S('s02').start, o2Virus: w('s02', '바이러스'), o2Block: w('s02', '막던'),
@@ -46,7 +47,7 @@ export function plan(tl) {
     a21: S('s21').start, a21Blood: w('s21', '피를'), a21Switch: w('s21', '스위치'), a21Snip: w('s21', '끊습니다'),
     a22: S('s22').start, a22Hb: w('s22', '헤모글로빈을'), a22Less: w('s22', '줄어듭니다'),
     // close
-    z23: S('s23').start, end: tl.duration,
+    z23: S('s23').start, z23Place: w('s23', '정하고'), z23Cut: w('s23', '끊는다는'), end: tl.duration,
   };
   // find: '미끄러집니다'까지 미끄러지다 '팸이라'에서 신호를 만나 멈춘다(자르기는 아직). 멈춤만 쓰는 자르기.
   p.slide = [p.f8Hold + 0.2, p.f9Pam];
@@ -85,6 +86,15 @@ export function cutState(t, c) {
   return {open, match, snip, part, matched: Math.round(match * MATCH_N), docked: t >= c.stop ? 1 : 0};
 }
 
+/** n 번째 글자(1~20)가 맞아 켜지는 시각 — match = (t − m0)/(m1 − m0) 이고 켜진 글자 수 = round(match × 20) 이므로 match = (n − 0.5)/20. */
+export const letterAt = (m0, m1, n) => m0 + (m1 - m0) * (n - 0.5) / MATCH_N;
+/** 소리를 내는 글자(20번을 다 울리지 않는다 — 귀가 세지 않게). 소리마다 그 글자가 같은 프레임에 켜진다. */
+export const PAIR_TICKS = [1, 5, 9, 12, 16, 20], CUT_TICKS = [1, 7, 14, 20];
+/** 날이 닫히는 정도: '날이'에 다가와 0.7 에서 머물다, 끊는 순간(snip) 바로 앞 0.15초 동안 닫혀 끊는 소리 순간에 닿는다. */
+export const bladeClose = (t, show, snip) => {
+  const st = x => Math.min(1, Math.max(0, x)), sm = x => { const q = st(x); return q * q * (3 - 2 * q); };
+  return 0.7 * sm((t - show) / 0.4) + 0.3 * sm((t - (snip - 0.15)) / 0.15);
+};
 /** 소리 사건(설명용 합성음 — 녹음 아님, 기본음·잡음 대역 모두 700 Hz 아래). 장면과 같은 시각에서 만든다. */
 export function sounds(p) {
   const ev = [];
@@ -96,13 +106,14 @@ export function sounds(p) {
   const matchSnd = (id, at, k, n, gain = -30) => add(id, at, 'tick', {freq: 330 + Math.round(k / n * 200), decay: 0.03, click: 0.2, gain_db: gain}, `글자 ${k + 1}번이 맞는다`);
   // hook — 0초에 이미 끊긴 자리. 두 번의 싹둑은 거의 같은 프레임(두 날이 함께 끊는다)
   snipSnd('h_snip1', 0.004, -14); snipSnd('h_snip2', 0.03, -16);
-  add('h_part', p.hGap[0], 'tone', {freq: 147, dur: p.hGap[1] - p.hGap[0], glide_to: 110, gain_db: -28}, '끊긴 두 끝이 벌어진다');
-  add('h_zoom', p.hZoom[0], 'tone', {freq: 196, dur: p.hZoom[1] - p.hZoom[0], glide_to: 98, gain_db: -30}, '멀리서 본 긴 가닥으로 물러난다');
+  add('h_part', p.hPart[0], 'tone', {freq: 147, dur: p.hPart[1] - p.hPart[0], glide_to: 110, gain_db: -28}, '끊긴 두 토막이 벌어진다');
+  add('h_back', p.hBack[0], 'tone', {freq: 110, dur: p.hBack[1] - p.hBack[0], glide_to: 165, gain_db: -30}, '두 토막이 다시 이어져 처음 상태로');
   // origin · history
   add('o_virus', p.o2Virus, 'whoosh', {dur: 0.5, f_start: 520, f_end: 140, q: 1.6, gain_db: -26}, '바이러스가 세균에 들어온다');
   add('o_block', p.o2Block, 'tick', {freq: 294, decay: 0.09, gain_db: -24}, '세균이 막아 낸다');
   add('o_keep', p.o3Piece, 'tick', {freq: 392, decay: 0.1, gain_db: -26}, '조각을 구간에 끼워 둔다');
   add('i_year', p.h4Year, 'tone', {freq: 165, dur: 0.5, glide_to: 220, gain_db: -28}, '2007년 요구르트 세균 실험');
+  add('i_block', p.h4Immune, 'tick', {freq: 294, decay: 0.09, gain_db: -25}, '조각이 있는 세균은 바이러스를 막고, 없는 세균은 감염된다');
   add('i_two', p.h5Two, 'tick', {freq: 262, decay: 0.09, gain_db: -27}, '따로 있던 두 개의 RNA');
   add('i_one', p.h5One, 'tone', {freq: 262, dur: 0.55, glide_to: 392, gain_db: -26}, '하나로 이어 붙인다');
   add('i_nobel', p.h6Nobel, 'swell', {dur: 1.0, freqs: [196, 294], attack: 0.4, cutoff: 650, gain_db: -30}, '2020년 노벨 화학상');
@@ -116,12 +127,13 @@ export function sounds(p) {
   add('f_pass', p.pass[0], 'tone', {freq: 110, dur: Math.max(0.4, p.pass[1] - p.pass[0]), glide_to: 98, gain_db: -31}, '신호가 없는 자리 — 붙지 못하고 지나친다');
   // pair — 맞춰 보는 소리는 20번이 아니라 여섯 번만(귀가 세지 않게)
   openSnd('r_open', p.pairOpen, OPEN_SEC + 0.5);
-  for (let k = 0; k < 6; k++) matchSnd('r_match' + k, p.pairMatch[0] + (p.pairMatch[1] - p.pairMatch[0]) * k / 6, k, 6);
+  // 톡 하나 = 글자 하나가 맞아 빛나는 바로 그 프레임(n 번째 글자가 켜지는 시각 = m0 + 구간 × (n − 0.5)/20, dna() 의 반올림과 같은 식)
+  PAIR_TICKS.forEach((n, k) => matchSnd('r_match' + k, letterAt(p.pairMatch[0], p.pairMatch[1], n), k, PAIR_TICKS.length));
   add('r_mis', p.mis.at, 'tick', {freq: 175, decay: 0.12, click: 0.5, gain_db: -24}, '신호 쪽 글자가 어긋난다');
   add('r_fall', p.mis.off, 'tone', {freq: 147, dur: 0.7, glide_to: 98, gain_db: -28}, '가위가 떨어져 나간다');
   // cut
   openSnd('c_open', p.cut.open, OPEN_SEC + 0.4, -28);
-  for (let k = 0; k < 4; k++) matchSnd('c_match' + k, p.cut.m0 + (p.cut.m1 - p.cut.m0) * k / 4, k, 4, -31);
+  CUT_TICKS.forEach((n, k) => matchSnd('c_match' + k, letterAt(p.cut.m0, p.cut.m1, n), k, CUT_TICKS.length, -31));
   snipSnd('c_snip1', p.cut.snip, -14); snipSnd('c_snip2', p.cut.snip + 0.025, -16);
   add('c_blunt', p.blunt[0], 'tone', {freq: 131, dur: 0.6, glide_to: 110, gain_db: -29}, '끊긴 두 끝은 뭉툭하다');
   add('c_warn', p.offTarget[0], 'tick', {freq: 220, decay: 0.14, gain_db: -27}, '먼 쪽 몇 글자가 달라도 잘릴 수 있다');
@@ -137,6 +149,7 @@ export function sounds(p) {
   snipSnd('a_snip1', p.caseCut.snip, -16); snipSnd('a_snip2', p.caseCut.snip + 0.025, -18);
   add('a_hb', p.hbFill[0], 'tone', {freq: 196, dur: p.hbFill[1] - p.hbFill[0], glide_to: 294, gain_db: -28}, '태아 헤모글로빈이 다시 차오른다');
   // close
-  add('z_close', p.z23 + 0.4, 'tone', {freq: 294, dur: 0.8, glide_to: 392, gain_db: -29}, '맺음 — 자리를 정하고, 끊는다');
+  add('z_close', p.z23 + 0.4, 'tone', {freq: 294, dur: 0.8, glide_to: 392, gain_db: -29}, '맺음 — 안내 RNA 가 자리를 정한다');
+  snipSnd('z_snip1', p.z23Cut, -17); snipSnd('z_snip2', p.z23Cut + 0.025, -19);
   return ev;
 }
