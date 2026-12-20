@@ -8,6 +8,7 @@
 // 실제 눈 결정은 투명한 얼음이라 색이 없다 — 색은 그림용이다(scenes 의 origin 에 '색은 그림용' 쪽지).
 // 빛나는 것: 위에서 비치는 부드러운 햇빛 줄기와 사진기 플래시(glowMat) — 빛 에너지만. 결정·물방울은 스스로 빛나지 않는다.
 import {THREE, drawThree, mat, glowMat, flatMat} from '../../pipeline/render/three3d.mjs';
+import {ensureGain} from '../../pipeline/render/hdr.mjs';
 import {PAL} from './kit.mjs';
 
 const U = 0.01, D2R = Math.PI / 180;
@@ -35,9 +36,27 @@ const groups = {};
 export function group(name) { const g = new THREE.Group(); g.visible = false; scene.add(g); groups[name] = g; return g; }
 /** 이번 프레임에 보일 묶음만 켠다. */
 export function show(...names) { for (const [k, g] of Object.entries(groups)) g.visible = names.includes(k); }
-export const RECT = [0, 420, 1080, 900];
-/** 3D 층을 그린다(바탕 위, 글자 아래). rect 는 화면 띠 [x, y, w, h]. */
-export function draw(stage, o = {}) { return drawThree(stage, scene, cam, {rect: o.rect ?? RECT, ...o}); }
+export const RECT = [0, 380, 1080, 1000];
+const FEATHER = [120, 100];   // 띠의 위·아래 끝에서 3D 층을 바탕으로 서서히 녹인다(px) — 띠 밖으로 나간 구름·햇빛 줄기가 곧은 선으로 잘려 보이지 않게
+/** 3D 층을 그린다(바탕 위, 글자 아래). rect 는 화면 띠 [x, y, w, h]. 위·아래 끝 FEATHER px 은 그리기 전 화면과 섞어 경계를 지운다(빛 지도도 같이). */
+export function draw(stage, o = {}) {
+  const rect = o.rect ?? RECT, [rx, ry, rw, rh] = rect, ctx = stage.ctx, [ft, fb] = FEATHER;
+  const g = ensureGain(stage), gs = g.scale;
+  const strips = [[ry, ft, 1], [ry + rh - fb, fb, -1]].map(([y, h, dir]) => ({y, h, dir, img: ctx.getImageData(rx, y, rw, h),
+    gy: Math.floor(y * gs), gh: Math.ceil(h * gs), gimg: g.ctx.getImageData(Math.floor(rx * gs), Math.floor(y * gs), Math.ceil(rw * gs), Math.ceil(h * gs))}));
+  const r = drawThree(stage, scene, cam, {...o, rect});
+  for (const S of strips) {
+    const now = ctx.getImageData(rx, S.y, rw, S.h), a = S.img.data, b = now.data;
+    for (let y = 0; y < S.h; y++) { const q = S.dir > 0 ? y / S.h : 1 - y / S.h, w = q * q * (3 - 2 * q);   // 0 = 그리기 전 화면, 1 = 3D
+      for (let i = y * rw * 4, e = i + rw * 4; i < e; i++) b[i] = a[i] + (b[i] - a[i]) * w; }
+    ctx.putImageData(now, rx, S.y);
+    const gw = S.gimg.width, gnow = g.ctx.getImageData(Math.floor(rx * gs), S.gy, gw, S.gimg.height), ga = S.gimg.data, gb = gnow.data;
+    for (let y = 0; y < S.gimg.height; y++) { const q = S.dir > 0 ? y / S.gimg.height : 1 - y / S.gimg.height, w = q * q * (3 - 2 * q);
+      for (let i = y * gw * 4, e = i + gw * 4; i < e; i++) gb[i] = ga[i] + (gb[i] - ga[i]) * w; }
+    g.ctx.putImageData(gnow, Math.floor(rx * gs), S.gy);
+  }
+  return r;
+}
 /** 3D 점 → 화면 px. aim() 뒤에 쓴다(같은 카메라). */
 export function project(v) {
   const c = cam.clone(); c.clearViewOffset(); c.aspect = 1080 / 1920; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
@@ -223,7 +242,7 @@ export const lattice = (() => {
     const A = pts.get(a), B = pts.get(b); const pa = new THREE.Vector3(A.x, A.y, A.z), pb = new THREE.Vector3(B.x, B.y, B.z);
     const rodm = new THREE.Mesh(unitCyl, bm); placeRod(rodm, pa, pb, 0.09); g.add(rodm);
     const h = new THREE.Mesh(unitSph, hm); h.position.lerpVectors(pa, pb, 0.3); h.scale.setScalar(0.2); g.add(h);
-    bonds.push({rodm, h, ring: Math.min(A.ring, B.ring), mid: pa.clone().lerp(pb, 0.5)}); }));
+    bonds.push({rodm, h, ring: Math.max(A.ring, B.ring), mid: pa.clone().lerp(pb, 0.5)}); }));
   return {g, atoms, bonds, set(st) { const q = st.q ?? 1;   // q: 고리가 하나씩 쌓이는 정도(0..1, 7 고리)
     g.position.copy(st.pos); g.scale.setScalar((st.size ?? 60) * U); g.rotation.set((st.tiltX ?? 0) * D2R, (st.tiltY ?? 0) * D2R, (st.spin ?? 0) * D2R);
     const shown = r => smooth((q * 7.4 - r) / 0.8);
@@ -240,7 +259,8 @@ export const nakaya = (() => {
   const bar = new THREE.Mesh(barG, mat('#FFFFFF', {roughness: 0.6, vertexColors: true})); NAKAYA.add(bar);
   const knobs = [0, 1, 2].map(() => { const m = new THREE.Mesh(unitSph, mat(PAL.cream, {roughness: 0.6})); NAKAYA.add(m); return m; });
   const plate = makeCrystal(NAKAYA), col = makeColumn(NAKAYA), star = makeCrystal(NAKAYA), simple = makeCrystal(NAKAYA);
-  return {bar, knobs, plate, col, star, simple};
+  const probe = {knob: new THREE.Mesh(unitSph, mat(PAL.peach, {roughness: 0.6}))}; NAKAYA.add(probe.knob);   // s14 온도 손잡이(0 → 영하 20도로 미끄러짐)
+  return {bar, knobs, plate, col, star, simple, probe};
 })();
 // 공기층 여행(journey): 투명한 판 넷(따뜻한 층 · 차가운 층 번갈아) + 결정 둘
 const JOURNEY = group('journey');

@@ -1,0 +1,29 @@
+{
+  "file": "snowflake-growth.hdr.mp4",
+  "bytes": 19260683,
+  "sha256": "7f05ec21f1c0ecb31de5a988c348c8182ec921ecd3cb898c7ce22295b8c5dbb5",
+  "created": "2026-12-20T12:34:02+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 146.203,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4386,
+  "lit_frames": 4310,
+  "sdr_white_code": 573,
+  "peak_code": 723,
+  "peak_nits_estimate": 1004,
+  "encode_seconds": 237.1,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

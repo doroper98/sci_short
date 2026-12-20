@@ -216,7 +216,7 @@
    "id": "s_cloud",
    "at": {
     "sentence": "s06",
-    "word": "물방울은",
+    "word": "물빵울은",
     "offset": -0.3
    },
    "kind": "env_noise",
@@ -289,10 +289,10 @@
     "freq": 440,
     "decay": 0.05,
     "gain_db": -28,
-    "repeat": 7,
+    "repeat": 6,
     "interval": 0.1
    },
-   "means": "물 분자 고리가 하나씩 쌓임"
+   "means": "둘레의 물 분자 고리 여섯이 하나씩 쌓임"
   },
   {
    "id": "s_hex",
@@ -443,8 +443,8 @@
    "id": "n_temp",
    "at": {
     "sentence": "s14",
-    "word": "온도에",
-    "offset": 0
+    "word": "이렇게",
+    "offset": 0.4
    },
    "kind": "tick",
    "params": {
@@ -452,7 +452,23 @@
     "decay": 0.12,
     "gain_db": -27
    },
-   "means": "온도 막대"
+   "means": "온도 손잡이가 움직이기 시작"
+  },
+  {
+   "id": "n_sweep",
+   "at": {
+    "sentence": "s14",
+    "word": "이렇게",
+    "offset": 0.4
+   },
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 4.42,
+    "glide_to": 220,
+    "gain_db": -31
+   },
+   "means": "온도 손잡이가 0도에서 영하 20도로 내려감(내려가는 음)"
   },
   {
    "id": "n_plate",
@@ -535,11 +551,26 @@
    "means": "결정이 떨어짐"
   },
   {
-   "id": "j_layer",
+   "id": "j_layer0",
    "at": {
     "sentence": "s18",
-    "word": "그때마다",
-    "offset": 0
+    "word": "떨어지는",
+    "offset": 0.755
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "공기층 1을 지남 — 판이 넓어짐"
+  },
+  {
+   "id": "j_layer1",
+   "at": {
+    "sentence": "s18",
+    "word": "떨어지는",
+    "offset": 2.63
    },
    "kind": "tick",
    "params": {
@@ -547,7 +578,37 @@
     "decay": 0.12,
     "gain_db": -28
    },
-   "means": "다른 공기층에서 모양이 바뀜"
+   "means": "공기층 2을 지남 — 가지가 뻗음"
+  },
+  {
+   "id": "j_layer2",
+   "at": {
+    "sentence": "s18",
+    "word": "떨어지는",
+    "offset": 4.505
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "공기층 3을 지남 — 곁가지가 돋음"
+  },
+  {
+   "id": "j_layer3",
+   "at": {
+    "sentence": "s18",
+    "word": "떨어지는",
+    "offset": 6.38
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "공기층 4을 지남 — 가지 끝이 판으로"
   },
   {
    "id": "j_same",
