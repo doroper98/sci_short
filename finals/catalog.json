@@ -1367,6 +1367,25 @@
       "hdr_bytes": 22795995
     },
     {
+      "number": 111,
+      "slug": "snowflake-growth",
+      "title": "작은 얼음 알갱이는 어떻게 여섯 갈래 눈송이로 자랄까 — 눈송이",
+      "status": "final",
+      "folder": "finals/111-snowflake-growth",
+      "video": "finals/111-snowflake-growth/snowflake-growth.mp4",
+      "duration_sec": 146.2,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 25357095,
+      "sha256": "e382df5a49fed207b2fb7ab9bbe2ab5d57c16d83bd145bac554edbb766b3f94f",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/snowflake-growth",
+      "upload_info": "finals/111-snowflake-growth/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"작은 얼음 알갱이가 / 어떻게 여섯 갈래로 자랄까?\", 그 아래 가장 큰 살구색 주제어 \"눈송이\". 뒤에는 화면 가운데 다 자란 여섯 갈래 눈 결정(연보라·하늘색, 곁가지와 끝의 작은 판)과 흐린 빛망울, 떨어지는 작은 눈 알갱이. 답은 쓰지 않음)",
+      "hdr": "finals/111-snowflake-growth/hdr/snowflake-growth.hdr.mp4",
+      "hdr_bytes": 19260683
+    },
+    {
       "number": 113,
       "slug": "rocket-spiral",
       "title": "하늘의 파란 나선은 무엇일까 — 로켓이 그린 나선",
