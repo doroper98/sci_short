@@ -55,6 +55,10 @@ export function plan(tl) {
   const a = p.r22Again, b = Math.max(a + 2.0, p.r22End - 0.2), per = (b - a) / 8;
   for (let j = 0; j < 8; j++) cyc.push({t: a + j * per, k: j % 4, c: 1 + Math.floor(j / 4)});
   p.cycle = cyc;
+  // euv s21: 빛이 광원 → 거울 1 → 반사형 마스크 → 거울 3 → 거울 4 → 웨이퍼 다섯 구간을 '얇은' 부터 '모읍니다'+0.3 까지 같은 빠르기로 간다.
+  // 구간 경계 시각 하나(u21Seg)를 화면(euv 의 광로)과 소리(u_mir1..4 — 빛이 거울에 닿는 순간)가 함께 쓴다.
+  p.u21Seg = Array.from({length: 6}, (_, i) => p.u21Mir + i / 5 * (p.u21Gather + 0.3 - p.u21Mir));
+  p.u21MirHit = p.u21Seg.slice(1, 5);
   CACHE = {tl, p};
   return p;
 }
@@ -125,7 +129,7 @@ export function sounds(p) {
   add('u_air', p.u20Air, 'tone', {freq: 196, dur: 0.7, glide_to: 110, gain_db: -31}, '공기에 흡수돼 사라짐');
   add('u_glass', p.u20Glass, 'tone', {freq: 165, dur: 0.7, glide_to: 98, gain_db: -31}, '유리에 흡수돼 사라짐');
   add('u_vac', p.u21Vac, 'whoosh', {dur: 1.2, f_start: 420, f_end: 150, q: 1.1, gain_db: -32}, '공기를 빼 진공으로');
-  [0, 1, 2, 3].forEach(i => add(`u_mir${i + 1}`, p.u21Mir + 0.1 + i * 0.45, 'tick', {freq: 294 + i * 30, decay: 0.07, gain_db: -29}, `거울 ${i + 1} 에서 반사`));
+  [0, 1, 2, 3].forEach(i => add(`u_mir${i + 1}`, p.u21MirHit[i], 'tick', {freq: 294 + i * 30, decay: 0.07, gain_db: -29}, `거울 ${i + 1} 에서 반사`));
   // repeat
   const names = ['증착', '포토', '식각', '이온 주입'];
   p.cycle.forEach((c, i) => add(`r_step${i + 1}`, c.t, 'tick', {freq: [196, 262, 330, 392][c.k], decay: 0.06, gain_db: c.c ? -31 : -28}, `되풀이 ${c.c + 1} 바퀴 — ${names[c.k]}`));

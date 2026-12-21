@@ -377,9 +377,11 @@ function expose(stage, t, p, ctx) {
   // 마스크: 석영 판 + 크롬 줄(칩 무늬, 4배)
   W.box(Xm - EX.MW / 2, EX.MY - 7, EX.MW, 14, 250, PAL.quartz, 0.5, {bias: 2, rough: 0.3});
   const nL = 8, mp = EX.ML / nL;
-  for (let k = 0; k < nL; k++) {
-    const show = clamp(crA * nL - k);
-    if (show > 0.01) W.box(Xm - EX.ML / 2 + k * mp + mp * 0.3, EX.MY - 12, mp * 0.4, 5, 200, PAL.cr, show, {rough: 0.5, metal: 0.4, bias: 2});
+  // 크롬(빛을 막음)은 틈 사이: 틈 k(빛이 지나는 곳)는 [k·mp + 0.3mp, k·mp + 0.7mp] — 맺힌 빛줄·잠상은 이 틈의 상이다.
+  // 크롬 조각 j = 0..nL: [j·mp − 0.3mp, j·mp + 0.3mp] 를 마스크 무늬 폭 [0, ML] 안으로 자른 것(양 끝은 0.3mp 폭).
+  for (let j = 0; j <= nL; j++) {
+    const show = clamp(crA * (nL + 1) - j), x0 = Math.max(0, j * mp - mp * 0.3), x1 = Math.min(EX.ML, j * mp + mp * 0.3);
+    if (show > 0.01) W.box(Xm - EX.ML / 2 + x0, EX.MY - 12, x1 - x0, 5, 200, PAL.cr, show, {rough: 0.5, metal: 0.4, bias: 2});
   }
   // 렌즈 묶음(통 + 렌즈 넉 장)
   W.tube(W.V(540, (EX.LY0 + EX.LY1) / 2, 0), 150, EX.LY1 - EX.LY0, '#8A8F99', 0.22);
@@ -410,9 +412,11 @@ function expose(stage, t, p, ctx) {
   const wide = 1 - slit, k = light;
   if (k > 0.01) {
     const band = lerp(EX.ML / 2, 14, slit);              // 마스크 위 빛 띠의 반폭
-    for (const f of [-1, -0.5, 0, 0.5, 1]) {
+    // 광로는 마스크의 틈(크롬 사이) 자리로 그린다: 틈 0·2·5·7 의 가운데 = 마스크 가운데에서 ±224·±96 px(= ±0.875·±0.375 × 반폭 256).
+    // 훑기에서는 띠가 좁아져(반폭 14) 광로가 띠 안으로 모인다.
+    for (const f of [-0.875, -0.375, 0.375, 0.875]) {
       const xm = 540 + f * band, xw = 540 - (xm - 540) / 4;
-      beam(W.V(xm, 470, 0), W.V(xm, EX.MY - 8, 0), 6, PAL.light, k * (f === 0 || wide > 0.5 ? 1 : 0.8), t);
+      beam(W.V(xm, 470, 0), W.V(xm, EX.MY - 8, 0), 6, PAL.light, k * (wide > 0.5 ? 1 : 0.85), t);
       beam(W.V(xm, EX.MY + 12, 0), W.V(540 + (xm - 540) * 0.75, EX.LY0 + 30, 0), 6, PAL.light, k, t);
       beam(W.V(540 + (xm - 540) * 0.75, EX.LY0 + 30, 0), W.V(xw, EX.WY - 4, 0), 6, PAL.light, k, t);
     }
@@ -593,7 +597,9 @@ function euv(stage, t, p, ctx) {
       W.disc(W.V(x, y, 0), i === 2 ? 110 : 90, 16, i === 2 ? PAL.cr : PAL.mirror, mir, [0, 0, n], {rough: 0.45, metal: 0.4});
     });
     W.gball(W.V(...pts[0], 0), 22 + 2 * Math.sin(t * 17), PAL.euv, 1.1 * fa(t, pl.u21, 0.3));
-    const go = lin(t, pl.u21Mir, pl.u21Gather + 0.3) * 5;
+    // 광로의 진행(구간 수 0..5): 구간 경계 시각은 plan 의 u21Seg — 거울에 닿는 순간(u21MirHit)에 소리 u_mir 가 난다.
+    const Sg = pl.u21Seg; let go = 0;
+    for (let s = 0; s < 5; s++) go += lin(t, Sg[s], Sg[s + 1]);
     let k = 1;
     for (let s = 0; s < 5; s++) {
       const u = clamp(go - s); if (u <= 0) break;
