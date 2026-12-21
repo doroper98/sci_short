@@ -20,3 +20,16 @@ HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `li
 
 `scenes.mjs`의 장면 id는 `script.json`의 `scene` 값과 같아야 합니다. 예시는 "얼음은 왜 물에 뜰까"이며 내용은 바꿉니다.
 자세한 순서와 API는 [pipeline/README.md](../../pipeline/README.md).
+
+## 103 포토 공정 — 이 폴더에서 더한 것
+
+- `plan.mjs` — 낱말 시각에서 뽑은 한 시계(화면·소리 공유), `make_sound.mjs` 가 `sound.json` 을 다시 만든다(손으로 고치지 않는다).
+- `kit.mjs`(글·계기·포스터·맺음), `world3d.mjs`(three.js 무대 — `pipeline/render/three3d.mjs` 의 `drawThree`). 열 장면 모두 3D 무대.
+- 3D 소프트웨어 렌더가 느려 네 구간을 나란히 렌더해 잇는다:
+
+```bash
+for i in 0 1 2 3; do a=$((i*1243)); n=1243; [ $i = 3 ] && n=$((4969-a))
+  SCISHORT_ROOT=$PWD node episodes/semi-photo/tools/render_part.mjs --a $a --n $n --out outputs/semi-photo/parts/p$i & done; wait
+episodes/semi-photo/tools/join_parts.sh
+SKIP_NARRATE=1 episodes/semi-photo/run.sh stills sfx mix finish hdr validate
+```
