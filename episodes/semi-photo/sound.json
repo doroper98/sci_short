@@ -1,0 +1,952 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_coat",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -29
+   },
+   "means": "훅 — 감광액이 가운데에서 웨이퍼 전체로 퍼짐(빨리 감기)"
+  },
+  {
+   "id": "h_scan",
+   "at": 0.45,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.9000000000000001,
+    "glide_to": 196,
+    "attack": 0.03,
+    "release": 0.2,
+    "gain_db": -29
+   },
+   "means": "훅 — 노광 빛 띠가 지나가는 동안"
+  },
+  {
+   "id": "h_row1",
+   "at": 0.542,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 1 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row2",
+   "at": 0.655,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 2 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row3",
+   "at": 0.768,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 3 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row4",
+   "at": 0.88,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 4 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row5",
+   "at": 0.993,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 5 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row6",
+   "at": 1.105,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 6 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_row7",
+   "at": 1.218,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 7 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_dev",
+   "at": 1.3,
+   "kind": "noise",
+   "params": {
+    "dur": 0.95,
+    "low": 200,
+    "high": 600,
+    "attack": 0.05,
+    "release": 0.3,
+    "gain_db": -30
+   },
+   "means": "현상액이 웨이퍼에 퍼짐 — 빛 받은 자리가 녹아 무늬가 드러남"
+  },
+  {
+   "id": "h_row8",
+   "at": 1.33,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.04,
+    "gain_db": -31
+   },
+   "means": "훅 — 노광 띠가 웨이퍼의 줄 8 을 다 훑음(빨리 감기)"
+  },
+  {
+   "id": "h_lam",
+   "at": 1.584,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "이름표 — 빛 193 nm"
+  },
+  {
+   "id": "h_line",
+   "at": 4.226,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "이름표 — 선 40 nm"
+  },
+  {
+   "id": "h_rewind",
+   "at": 6.114,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 500,
+    "f_end": 180,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "되감기 — 무늬 없는 산화막 웨이퍼로"
+  },
+  {
+   "id": "o_photo",
+   "at": 14.728,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "낱말 — 포토(빛)"
+  },
+  {
+   "id": "o_stone",
+   "at": 15.229,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "낱말 — 리소(돌)"
+  },
+  {
+   "id": "o_write",
+   "at": 15.469,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "낱말 — 그래피(쓰기)"
+  },
+  {
+   "id": "o_1822",
+   "at": 19.443,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1822"
+  },
+  {
+   "id": "o_coat",
+   "at": 24.099,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.9,
+    "glide_to": 165,
+    "gain_db": -32
+   },
+   "means": "판에 아스팔트를 바름"
+  },
+  {
+   "id": "o_cover",
+   "at": 25.219,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "그림을 덮음"
+  },
+  {
+   "id": "o_sun",
+   "at": 25.56,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.6,
+    "attack": 0.3,
+    "gain_db": -32
+   },
+   "means": "햇빛 — 빛 받은 아스팔트가 굳음"
+  },
+  {
+   "id": "o_oil",
+   "at": 27.707,
+   "kind": "noise",
+   "params": {
+    "dur": 1.4,
+    "low": 200,
+    "high": 520,
+    "attack": 0.1,
+    "release": 0.5,
+    "gain_db": -31
+   },
+   "means": "기름으로 씻음"
+  },
+  {
+   "id": "o_left",
+   "at": 32.073,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.8,
+    "glide_to": 294,
+    "gain_db": -31
+   },
+   "means": "무늬가 판 위에 남음"
+  },
+  {
+   "id": "o_1950",
+   "at": 33.783,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1950년대"
+  },
+  {
+   "id": "o_move",
+   "at": 36.905,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 200,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -32
+   },
+   "means": "판이 규소 웨이퍼로 바뀜"
+  },
+  {
+   "id": "e_wave",
+   "at": 40.059,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.2,
+    "gain_db": -32,
+    "attack": 0.2
+   },
+   "means": "빛(파동)이 틈으로 들어감"
+  },
+  {
+   "id": "e_bend",
+   "at": 41.805,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "빛이 틈에서 꺾여 퍼짐"
+  },
+  {
+   "id": "e_narrow",
+   "at": 43.25,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 330,
+    "gain_db": -32
+   },
+   "means": "틈이 좁아지며 더 크게 퍼짐(렌즈 밖으로)"
+  },
+  {
+   "id": "e_catch",
+   "at": 47.603,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.9,
+    "glide_to": 220,
+    "gain_db": -31
+   },
+   "means": "렌즈가 퍼진 빛을 받음"
+  },
+  {
+   "id": "e_form",
+   "at": 50.526,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294
+    ],
+    "dur": 1.2,
+    "attack": 0.15,
+    "gain_db": -32
+   },
+   "means": "가느다란 무늬가 맺힘"
+  },
+  {
+   "id": "e_lam",
+   "at": 53.982,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "파장이 짧아짐 — 퍼짐이 줄어듦"
+  },
+  {
+   "id": "e_ang",
+   "at": 56.349,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "렌즈가 넓어짐"
+  },
+  {
+   "id": "c_spin",
+   "at": 60.923,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 4.287000000000004,
+    "glide_to": 165,
+    "attack": 0.4,
+    "release": 0.6,
+    "gain_db": -31
+   },
+   "means": "웨이퍼가 빠르게 돎"
+  },
+  {
+   "id": "c_drop",
+   "at": 62.627,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "감광액이 가운데 떨어짐"
+  },
+  {
+   "id": "c_fly",
+   "at": 64.05,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 250,
+    "f_end": 500,
+    "q": 1.2,
+    "gain_db": -33
+   },
+   "means": "남는 감광액이 가장자리로 날아감"
+  },
+  {
+   "id": "x_mask",
+   "at": 66.046,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "마스크가 자리에 들어옴"
+  },
+  {
+   "id": "x_four",
+   "at": 70.494,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28,
+    "repeat": 2,
+    "interval": 0.2
+   },
+   "means": "자 — 네 배"
+  },
+  {
+   "id": "x_light",
+   "at": 72.677,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.2,
+    "glide_to": 196,
+    "gain_db": -32,
+    "attack": 0.2
+   },
+   "means": "빛이 마스크를 지남"
+  },
+  {
+   "id": "x_shrink",
+   "at": 75.501,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.9,
+    "glide_to": 196,
+    "gain_db": -31
+   },
+   "means": "무늬가 1/4 로 줄어 맺힘"
+  },
+  {
+   "id": "x_scan1",
+   "at": 79.531,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 2.2560000000000002,
+    "glide_to": 147,
+    "attack": 0.08,
+    "release": 0.1,
+    "gain_db": -32
+   },
+   "means": "빛 띠가 칸 1 을 훑음(마스크·웨이퍼가 반대로)"
+  },
+  {
+   "id": "x_done1",
+   "at": 81.787,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "칸 1 노광 끝 — 다음 칸으로"
+  },
+  {
+   "id": "x_scan2",
+   "at": 82.137,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 2.2560000000000002,
+    "glide_to": 147,
+    "attack": 0.08,
+    "release": 0.1,
+    "gain_db": -32
+   },
+   "means": "빛 띠가 칸 2 을 훑음(마스크·웨이퍼가 반대로)"
+  },
+  {
+   "id": "x_done2",
+   "at": 84.393,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "칸 2 노광 끝 — 다음 칸으로"
+  },
+  {
+   "id": "x_scan3",
+   "at": 84.743,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 2.2560000000000002,
+    "glide_to": 147,
+    "attack": 0.08,
+    "release": 0.1,
+    "gain_db": -32
+   },
+   "means": "빛 띠가 칸 3 을 훑음(마스크·웨이퍼가 반대로)"
+  },
+  {
+   "id": "x_done3",
+   "at": 86.999,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -29
+   },
+   "means": "칸 3 노광 끝 — 다음 칸으로"
+  },
+  {
+   "id": "d_mol",
+   "at": 91.245,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.05,
+    "gain_db": -30,
+    "repeat": 4,
+    "interval": 0.14
+   },
+   "means": "빛 받은 곳의 분자가 바뀜"
+  },
+  {
+   "id": "d_pour",
+   "at": 95.991,
+   "kind": "noise",
+   "params": {
+    "dur": 1.6,
+    "low": 180,
+    "high": 480,
+    "attack": 0.1,
+    "release": 0.5,
+    "gain_db": -31
+   },
+   "means": "현상액이 덮음"
+  },
+  {
+   "id": "d_out",
+   "at": 97.254,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "glide_to": 131,
+    "gain_db": -31
+   },
+   "means": "빛 받은 곳이 녹아 나감"
+  },
+  {
+   "id": "d_cut",
+   "at": 103.739,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "깎을 곳(열린 홈)"
+  },
+  {
+   "id": "d_keep",
+   "at": 104.482,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "남길 곳(감광액 아래)"
+  },
+  {
+   "id": "v_365",
+   "at": 111.024,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "파장 365 nm — 퍼짐이 렌즈 밖"
+  },
+  {
+   "id": "v_248",
+   "at": 113.409,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "파장 248 nm — 덜 퍼짐"
+  },
+  {
+   "id": "v_193",
+   "at": 116.538,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "파장 193 nm"
+  },
+  {
+   "id": "v_water",
+   "at": 119.662,
+   "kind": "noise",
+   "params": {
+    "dur": 1.2,
+    "low": 150,
+    "high": 420,
+    "attack": 0.15,
+    "release": 0.4,
+    "gain_db": -31
+   },
+   "means": "렌즈와 웨이퍼 사이를 물로 채움"
+  },
+  {
+   "id": "v_reach",
+   "at": 124.008,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.8,
+    "glide_to": 294,
+    "gain_db": -31
+   },
+   "means": "되튕기던 빛이 웨이퍼에 닿음"
+  },
+  {
+   "id": "v_tilt",
+   "at": 126.719,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.9,
+    "glide_to": 247,
+    "gain_db": -31
+   },
+   "means": "마스크를 비스듬히 비춤"
+  },
+  {
+   "id": "v_fix",
+   "at": 128.581,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "마스크 무늬를 미리 고침"
+  },
+  {
+   "id": "v_40",
+   "at": 131.265,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     220,
+     330
+    ],
+    "dur": 1.3,
+    "attack": 0.15,
+    "gain_db": -31
+   },
+   "means": "40 nm 선이 맺힘"
+  },
+  {
+   "id": "u_src",
+   "at": 137.563,
+   "kind": "tone",
+   "params": {
+    "freq": 123,
+    "dur": 1.2,
+    "glide_to": 165,
+    "gain_db": -31,
+    "attack": 0.1
+   },
+   "means": "극자외선 광원"
+  },
+  {
+   "id": "u_air",
+   "at": 139.127,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.7,
+    "glide_to": 110,
+    "gain_db": -31
+   },
+   "means": "공기에 흡수돼 사라짐"
+  },
+  {
+   "id": "u_glass",
+   "at": 139.568,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.7,
+    "glide_to": 98,
+    "gain_db": -31
+   },
+   "means": "유리에 흡수돼 사라짐"
+  },
+  {
+   "id": "u_vac",
+   "at": 143.407,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 420,
+    "f_end": 150,
+    "q": 1.1,
+    "gain_db": -32
+   },
+   "means": "공기를 빼 진공으로"
+  },
+  {
+   "id": "u_mir1",
+   "at": 145.959,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "거울 1 에서 반사"
+  },
+  {
+   "id": "u_mir2",
+   "at": 146.447,
+   "kind": "tick",
+   "params": {
+    "freq": 324,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "거울 2 에서 반사"
+  },
+  {
+   "id": "u_mir3",
+   "at": 146.936,
+   "kind": "tick",
+   "params": {
+    "freq": 354,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "거울 3 에서 반사"
+  },
+  {
+   "id": "u_mir4",
+   "at": 147.424,
+   "kind": "tick",
+   "params": {
+    "freq": 384,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "거울 4 에서 반사"
+  },
+  {
+   "id": "r_step1",
+   "at": 150.654,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 증착"
+  },
+  {
+   "id": "r_step2",
+   "at": 151.256,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 포토"
+  },
+  {
+   "id": "r_step3",
+   "at": 151.878,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 식각"
+  },
+  {
+   "id": "r_step4",
+   "at": 152.64,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 이온 주입"
+  },
+  {
+   "id": "r_step5",
+   "at": 153.784,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 증착"
+  },
+  {
+   "id": "r_step6",
+   "at": 154.082,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 포토"
+  },
+  {
+   "id": "r_step7",
+   "at": 154.38,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 식각"
+  },
+  {
+   "id": "r_step8",
+   "at": 154.678,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 이온 주입"
+  },
+  {
+   "id": "r_step9",
+   "at": 154.976,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 증착"
+  },
+  {
+   "id": "r_step10",
+   "at": 155.273,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 포토"
+  },
+  {
+   "id": "r_step11",
+   "at": 155.571,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 식각"
+  },
+  {
+   "id": "r_step12",
+   "at": 155.869,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 이온 주입"
+  },
+  {
+   "id": "z_end",
+   "at": 158.167,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
+}
