@@ -188,7 +188,7 @@ function origin(stage, t, p, ctx) {
         K.uText(stage, k, x, 596, {size: 32, weight: 700, color: PAL.muted, align: 'center', ...K.so});
       });
     });
-    K.note(stage, '그리스어 — 빛 · 돌 · 쓰기', 540, 660, {alpha: a1 * fa(t, pl.o3Write + 0.3), size: 26});
+    K.note(stage, '그리스어 — 빛 · 돌 · 쓰기', 540, NOTE_Y, {alpha: a1 * fa(t, pl.o3Write + 0.3), size: 26});
     K.tagBox(stage, '돌판 인쇄술 · 1796', 540, 1110, {size: 28, alpha: a1 * fa(t, pl.o3Print), color: PAL.stone});
   }
   if (a2 > 0.01) {
@@ -548,7 +548,7 @@ function wave(stage, t, p, ctx) {
 // euv — ① 광원(주석 플라스마)에서 나온 13.5 nm 빛이 공기 상자를 지나며 곧 사라지고, 유리 덩어리에서도 사라진다(흡수)
 //       ② 통의 공기를 빼고(진공) 다층막 거울 넉 장으로 반사해 웨이퍼에 모은다 — 거울마다 약 70% 만 반사(빛 세기 계기)
 // ---------------------------------------------------------------------------------------------------
-const UV = {src: [170, 1060], path: [[170, 1060], [330, 560], [790, 660], [380, 900], [800, 1000], [560, 1170]]};
+const UV = {src: [150, 860], path: [[150, 860], [330, 560], [790, 660], [380, 900], [800, 1000], [560, 1170]]};
 function euv(stage, t, p, ctx) {
   const pl = P(ctx), sw = pl.u21 - 0.3;
   K.headList(stage, t, [[pl.u20 - 0.2, '극자외선 13.5 nm', '공기도 유리도 흡수한다'], [pl.u21 - 0.2, '극자외선 13.5 nm', '진공 속, 거울로 모은다']]);

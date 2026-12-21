@@ -1,0 +1,29 @@
+{
+  "file": "semi-photo.hdr.mp4",
+  "bytes": 15392312,
+  "sha256": "f33eb2fe127d318a98673bd95646c95381f2e5b7eb601bb7ac99a48f1cd74e82",
+  "created": "2026-12-21T13:07:11+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 165.633,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4969,
+  "lit_frames": 2326,
+  "sdr_white_code": 573,
+  "peak_code": 770,
+  "peak_nits_estimate": 1642,
+  "encode_seconds": 231.8,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
