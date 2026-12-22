@@ -6,9 +6,14 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/outputs/$(basename "$HERE")}"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; P="$OUT/parts"
-ls -d "$P"/p*/ | sort -V > /dev/null
-: > "$P/v.txt"; : > "$P/g.txt"
-for d in $(ls -d "$P"/p*/ | sort -V); do echo "file '${d}visual.mp4'" >> "$P/v.txt"; echo "file '${d}gain.mp4'" >> "$P/g.txt"; done
+# 이어 붙이는 순서는 폴더 이름이 아니라 part.json 의 시작 프레임(a) 순서다 — 아래 이어짐 점검과 같은 순서(Codex 지적).
+python3 - "$P" <<'PY'
+import json, sys, glob, os
+P = sys.argv[1]
+parts = sorted(glob.glob(os.path.join(P, 'p*/')), key=lambda d: json.load(open(d + 'part.json'))['a'])
+with open(os.path.join(P, 'v.txt'), 'w') as v, open(os.path.join(P, 'g.txt'), 'w') as g:
+  for d in parts: v.write(f"file '{d}visual.mp4'\n"); g.write(f"file '{d}gain.mp4'\n")
+PY
 ffmpeg -loglevel error -y -f concat -safe 0 -i "$P/v.txt" -c copy -movflags +faststart "$OUT/visual.mp4"
 ffmpeg -loglevel error -y -f concat -safe 0 -i "$P/g.txt" -c copy "$OUT/gain.mp4"
 python3 - "$P" "$OUT" <<'PY'
