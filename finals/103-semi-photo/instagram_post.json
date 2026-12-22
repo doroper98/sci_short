@@ -1,0 +1,28 @@
+{
+ "media_id": "18136287853685533",
+ "permalink": "https://www.instagram.com/reel/DhRFqtnvtGI/",
+ "posted_at": "2026-12-22T22:08:21+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "semi-photo.mp4",
+ "video_bytes": 19267348,
+ "video_md5": "1767041b9a00d884d246eae3d4900e78",
+ "caption_chars": 499,
+ "hashtags": [
+  "#반도체",
+  "#포토공정",
+  "#반도체공정",
+  "#리소그래피",
+  "#과학"
+ ],
+ "container_id": "17994040859923112",
+ "shortcode": "DhRFqtnvtGI",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 103,
+ "slug": "semi-photo",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}
