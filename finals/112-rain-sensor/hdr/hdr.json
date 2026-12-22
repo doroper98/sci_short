@@ -1,0 +1,29 @@
+{
+  "file": "rain-sensor.hdr.mp4",
+  "bytes": 14461732,
+  "sha256": "aa25568b711798c5b71c861ff710fdd0b4e267678e87e628e0197c4023b8655e",
+  "created": "2026-12-22T13:27:13+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 148.279,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4448,
+  "lit_frames": 3953,
+  "sdr_white_code": 573,
+  "peak_code": 729,
+  "peak_nits_estimate": 1069,
+  "encode_seconds": 215.3,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
