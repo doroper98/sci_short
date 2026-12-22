@@ -1,0 +1,278 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/voice/ratio-explainer/5/script.json",
+ "script_sha256": "69f87be9e786686c6c5fa0d01b92e006a7f51d27bb8f6a60cdfee936c09b13f4",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 420.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 86.32,
+  "align_sec": 10.19,
+  "prosody_trim_sec": 0.22,
+  "total": 99.16
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "q1",
+   "tts": "이제 직접 풀어 볼까요? 물 백팔십 그램에 소금 이십 그램을 녹였어요. 여기에 소금 오십 그램을 더 넣으면, 소금은 소금물의 몇 퍼센트일까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "6ecac038c521af4ccefed65ad1bf87a76c72f5927843956564652f320becbae4",
+   "seed": 7702564828873026971,
+   "chunks": [
+    "이제 직접 풀어 볼까요? 물 백팔십 그램에 소금 이십 그램을 녹였어요. 여기에 소금 오십 그램을 더 넣으면, 소금은 소금물의 몇 퍼센트일까요?"
+   ],
+   "raw_mp3_sha256": "86c47855882991f443d5500c21efa467fb8126194956c096f382a504024786bb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7977,
+    "elapsed_ms": 6486,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "e22dfdae7c6c3e432e17df83006cf110a316f1c88ff4ccfdd153991c661e4c71",
+   "npy_sha256": "b880424e5885ab79609c670bab3feaee53a370d7cbd7214431ff914f2f7f0b15",
+   "trim_offset": 0.39712018140589567,
+   "duration": 9.672312925170068
+  },
+  {
+   "id": "q2",
+   "tts": "영상을 멈추고 풀어 보세요.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b047d4dae8909a3d752d7d5445e289cc9f22c4e7d921b9b6466f05374b92db58",
+   "seed": 3573007798773961994,
+   "chunks": [
+    "영상을 멈추고 풀어 보세요."
+   ],
+   "raw_mp3_sha256": "183d440120f8b6f7e85510b651f9d79013a317aae01edc8a63cb98021d45668e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.955,
+    "elapsed_ms": 404,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "5fb543814554169e54e6e14152bc4bb3ed191c4084aabf426147a5be817ec67c",
+   "npy_sha256": "92ff0e36661c9153da1cf2c111d04e9de675a8add2b4b3b882f9c3167ba71aa7",
+   "trim_offset": 0.39909297052154197,
+   "duration": 1.4041950113378685
+  },
+  {
+   "id": "q3",
+   "tts": "소금은 이십 그램에 오십 그램을 더해서, 칠십 그램이에요.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "069b5b29eb2fe8d777b0f8a908484b6629ede43d8d2cb7c0775a4e3c11590461",
+   "seed": 16744848087328590898,
+   "chunks": [
+    "소금은 이십 그램에 오십 그램을 더해서, 칠십 그램이에요."
+   ],
+   "raw_mp3_sha256": "658db8ca611fedc3d8a1ae3c77cb9b504708115d0816741280664fffcebd3395",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7032,
+    "elapsed_ms": 652,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "b32457f55f115e44cc0987fd4dbdabe875e69dfdaf532ed190edf3d63ccea9b5",
+   "npy_sha256": "cc7be18a3a05e5e95f1f0e4c029f5b6c761d2081ef1475abcb68758be0be8843",
+   "trim_offset": 0.5743990929705215,
+   "duration": 3.288843537414966
+  },
+  {
+   "id": "q4",
+   "tts": "소금물은 물 백팔십 그램에 소금 이십 그램, 그리고 오십 그램을 더해서, 이백오십 그램이에요.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "244e38699c0fbf137db80ef095b53788ed0558538a6e4e0cad4e4f357f071997",
+   "seed": 7829416980149913293,
+   "chunks": [
+    "소금물은 물 백팔십 그램에 소금 이십 그램, 그리고 오십 그램을 더해서, 이백오십 그램이에요."
+   ],
+   "raw_mp3_sha256": "e16b8d728c489a75f568d892a9aa5563fe372f5c2077176d5382612898a46646",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.6728,
+    "elapsed_ms": 967,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "c74110dfc20ccf659c3aae9fcf765792ca77ae660c042a8ca64007c11b3de1e3",
+   "npy_sha256": "c2eafe84a68ae90e1cabf02c60171e5863c9a2270b2428da3616baf3514e8c26",
+   "trim_offset": 0.562063492063492,
+   "duration": 5.796689342403628
+  },
+  {
+   "id": "q5",
+   "tts": "칠십을 이백오십으로 나누고 백을 곱하면, 정답은 이십팔 퍼센트예요.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "f279f28516051d090530e9e367838bf2cf58617620b6b704155ab23adb5692c6",
+   "seed": 7691266378222403900,
+   "chunks": [
+    "칠십을 이백오십으로 나누고 백을 곱하면, 정답은 이십팔 퍼센트예요."
+   ],
+   "raw_mp3_sha256": "c8fc7ce75978afcea238cbe8cf20b611df7e527c5a35ca683fa0408426d70e4e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7173,
+    "elapsed_ms": 723,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "ce476d04a567a5c2c480b7e7943d77bcb70e074a283bf4356375abe3a94f5dfb",
+   "npy_sha256": "4af71133ac9cdf539870b17913c55eebdd91e00a3c0f2f00f5ad49bcce923801",
+   "trim_offset": 0.5021315192743764,
+   "duration": 4.1880272108843535
+  },
+  {
+   "id": "e1",
+   "tts": "소금은 위에, 소금물 전체는 아래에. 저울만 기억하면, 비슷한 문제도 풀 수 있어요.",
+   "tts_source": "auto",
+   "synth_fingerprint": "2772704dea3783d1da856d24cecdfdf031c9d5c54480cf45f64f0b6dd6818638",
+   "seed": 17923547371972157767,
+   "chunks": [
+    "소금은 위에, 소금물 전체는 아래에. 저울만 기억하면, 비슷한 문제도 풀 수 있어요."
+   ],
+   "raw_mp3_sha256": "c865d909d9eb11d27f3cf7b1131d55566f54c21c84a7323f306238779e1cfaa0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9217,
+    "elapsed_ms": 957,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "b97084dd5e5fb487dae95f4e89766caab1fdff036cfdd40aa7dc3fc6f647d693",
+   "npy_sha256": "04fb75ad063816c1a23b1c262dd8f4f97b0e8716df7df34bb31616ac0cc10d61",
+   "trim_offset": 0.505328798185941,
+   "duration": 5.483015873015873
+  }
+ ],
+ "mix": {
+  "peak_before": 0.371582,
+  "gain": 2.152957,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "cf86f50b10ba985f63e3c0d7ddd87bea67543b4dcb24a781b462d6184bd36abd"
+ }
+}
