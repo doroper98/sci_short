@@ -6,7 +6,7 @@
   "commit": "131db0097a547a3fd0742488540eedc229017073"
  },
  "script": "/home/runner/work/sci_short/sci_short/voice/ratio-explainer/1/script.json",
- "script_sha256": "083b74c0fef172a1bef89eb21293a600bdce979533215d8f7374b3e41d660244",
+ "script_sha256": "2d829dc205050ca91f6849ce97f51dbfb5007244cb013f73d4cbd9d719ab1071",
  "voice_reference": {
   "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
   "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
@@ -74,10 +74,10 @@
   "uroman": "1.3.1.1"
  },
  "timings_sec": {
-  "synth_sec": 143.93,
-  "align_sec": 13.05,
+  "synth_sec": 144.55,
+  "align_sec": 13.27,
   "prosody_trim_sec": 0.42,
-  "total": 159.83
+  "total": 160.69
  },
  "caption_warnings": [],
  "sentences": [
@@ -95,7 +95,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8813,
-    "elapsed_ms": 5750,
+    "elapsed_ms": 5771,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -126,7 +126,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9474,
-    "elapsed_ms": 753,
+    "elapsed_ms": 778,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -157,7 +157,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8729,
-    "elapsed_ms": 470,
+    "elapsed_ms": 489,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -188,7 +188,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8962,
-    "elapsed_ms": 645,
+    "elapsed_ms": 605,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -219,7 +219,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8884,
-    "elapsed_ms": 504,
+    "elapsed_ms": 525,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -250,7 +250,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8398,
-    "elapsed_ms": 612,
+    "elapsed_ms": 619,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -281,7 +281,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9588,
-    "elapsed_ms": 643,
+    "elapsed_ms": 654,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -300,19 +300,19 @@
   },
   {
    "id": "p3",
-   "tts": "소금은 오 그램에 이십오 그램을 더해서, 삼십 그램이에요.",
+   "tts": "처음 소금 오 그램에, 새로 넣은 이십오 그램을 더하면 삼십 그램이에요.",
    "tts_source": "explicit",
-   "synth_fingerprint": "acb2874753c3e93f039d0fc489c212ca4d80725b10b7f69fe392aaa5e743953e",
-   "seed": 16173896932478602822,
+   "synth_fingerprint": "8df14dafc82e51e8e998e603e20bc0276bc264cd0796ed27cb786acbe5b7931a",
+   "seed": 4439263588812793323,
    "chunks": [
-    "소금은 오 그램에 이십오 그램을 더해서, 삼십 그램이에요."
+    "처음 소금 오 그램에, 새로 넣은 이십오 그램을 더하면 삼십 그램이에요."
    ],
-   "raw_mp3_sha256": "e516cd5353c0ade63547ed165b483dae06b0fc5c3b4a4090e1605908d63a4b42",
+   "raw_mp3_sha256": "baaa81bdbfb56e945aa7754fb3a7c52dd96ec73e0296ee025054b7a1718d17b0",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.6828,
-    "elapsed_ms": 607,
+    "score_mean": 0.7685,
+    "elapsed_ms": 773,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -324,10 +324,10 @@
     "f0_end_hz": null,
     "octave_fixed_n": null
    },
-   "processing_fingerprint": "97cc4308237b4e690ba31160c5627fc43e4dca45388753219f5907cee2fb723b",
-   "npy_sha256": "0857eb9f27e3fba1e8066c2fe7bb73d08429a5489bf1ddd4cd2b77907d34d813",
-   "trim_offset": 0.5736734693877551,
-   "duration": 3.284920634920635
+   "processing_fingerprint": "c36cddfbe0ba603e37d2e51fd436785f942125bfc75eb048a47c2f0abd067e1d",
+   "npy_sha256": "3132b3353cf9c4d583c0fd9f3433e68dfee4089d69d3aab79113284704f03d61",
+   "trim_offset": 0.5758049886621315,
+   "duration": 4.264943310657596
   },
   {
    "id": "p4",
@@ -343,7 +343,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.7372,
-    "elapsed_ms": 690,
+    "elapsed_ms": 687,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -374,7 +374,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9169,
-    "elapsed_ms": 802,
+    "elapsed_ms": 798,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -405,7 +405,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8277,
-    "elapsed_ms": 727,
+    "elapsed_ms": 751,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -436,7 +436,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.7359,
-    "elapsed_ms": 837,
+    "elapsed_ms": 817,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -459,6 +459,6 @@
   "gain": 2.03892,
   "target_peak": 0.8,
   "subtype": "PCM_24",
-  "narration_wav_sha256": "442d390d522987b0fcf2f331fc3f7371769e60c24ddcfbf7559b6806124f47aa"
+  "narration_wav_sha256": "1c5aa1b3d480f01e20b4ca9a8fc57e9d542b8b7167ecc265de68a3bcf52270ff"
  }
 }
