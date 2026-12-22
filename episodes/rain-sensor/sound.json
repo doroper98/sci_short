@@ -366,11 +366,24 @@
    "means": "광 다이오드에 닿는 빛이 줄어듦"
   },
   {
+   "id": "m_wipe0",
+   "at": 96.216,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5,
+    "f_start": 150,
+    "f_end": 300,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "와이퍼가 느리게 한 번"
+  },
+  {
    "id": "m_rain",
    "at": {
     "sentence": "s15",
     "word": "많을쑤록",
-    "offset": -0.3
+    "offset": 0
    },
    "kind": "env_noise",
    "params": {
@@ -384,11 +397,11 @@
       0.6
      ],
      [
-      3.8000000000000003,
+      6.453000000000008,
       0.6
      ],
      [
-      4.2,
+      6.853000000000009,
       0
      ]
     ],
@@ -399,72 +412,69 @@
    "means": "빗소리(설명용 잡음)"
   },
   {
-   "id": "m_wipe0",
-   "at": {
-    "sentence": "s15",
-    "word": "와이퍼가",
-    "offset": 0.1
-   },
-   "kind": "whoosh",
-   "params": {
-    "dur": 0.8,
-    "f_start": 150,
-    "f_end": 360,
-    "q": 1.2,
-    "gain_db": -26
-   },
-   "means": "와이퍼가 유리를 쓸고 지나감"
-  },
-  {
    "id": "m_wipe1",
-   "at": {
-    "sentence": "s15",
-    "word": "와이퍼가",
-    "offset": 1
-   },
+   "at": 98.616,
    "kind": "whoosh",
    "params": {
-    "dur": 0.8,
+    "dur": 0.85,
     "f_start": 150,
-    "f_end": 360,
+    "f_end": 420,
     "q": 1.2,
-    "gain_db": -26
+    "gain_db": -24
    },
-   "means": "와이퍼가 유리를 쓸고 지나감"
+   "means": "와이퍼가 빠르게 한 번(신호가 낮음)"
   },
   {
    "id": "m_wipe2",
-   "at": {
-    "sentence": "s15",
-    "word": "와이퍼가",
-    "offset": 1.9
-   },
+   "at": 99.816,
    "kind": "whoosh",
    "params": {
-    "dur": 0.8,
+    "dur": 0.85,
     "f_start": 150,
-    "f_end": 360,
+    "f_end": 420,
     "q": 1.2,
-    "gain_db": -26
+    "gain_db": -24
    },
-   "means": "와이퍼가 유리를 쓸고 지나감"
+   "means": "와이퍼가 빠르게 한 번(신호가 낮음)"
   },
   {
    "id": "m_wipe3",
-   "at": {
-    "sentence": "s15",
-    "word": "와이퍼가",
-    "offset": 2.8
-   },
+   "at": 101.016,
    "kind": "whoosh",
    "params": {
-    "dur": 0.8,
+    "dur": 0.85,
     "f_start": 150,
-    "f_end": 360,
+    "f_end": 420,
     "q": 1.2,
-    "gain_db": -26
+    "gain_db": -24
    },
-   "means": "와이퍼가 유리를 쓸고 지나감"
+   "means": "와이퍼가 빠르게 한 번(신호가 낮음)"
+  },
+  {
+   "id": "m_wipe4",
+   "at": 102.216,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.85,
+    "f_start": 150,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -24
+   },
+   "means": "와이퍼가 빠르게 한 번(신호가 낮음)"
+  },
+  {
+   "id": "m_wipe5",
+   "at": 103.416,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5,
+    "f_start": 150,
+    "f_end": 300,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "와이퍼가 느리게 한 번"
   },
   {
    "id": "m_up",
@@ -611,7 +621,7 @@
    "id": "z_drop",
    "at": {
     "sentence": "s22",
-    "word": "빗방울",
+    "word": "빗방울을",
     "offset": 0
    },
    "kind": "tick",

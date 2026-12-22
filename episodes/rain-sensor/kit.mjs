@@ -124,15 +124,15 @@ export function posterTitle(stage, q, hold = 1) {
 // ---------------------------------------------------------------------------------------------------
 // 맺음: 결론 두 줄 + 끝 한 줄(머리글 자리, y 280 아래)
 // ---------------------------------------------------------------------------------------------------
-export const CLOSING = ['되튀어 오는 빛이 빗방울 때문에', '줄어드는 것을 잰다'];
+export const CLOSING = ['빗방울을 보지 않고,', '되돌아오는 적외선이 줄어든 만큼을 잰다'];
 export const END_LINE = '다음 원리도 이어서 — 과학쑛츠';
-export function closing(stage, a, aLine = a, y0 = 262) {
+export function closing(stage, a, aLine = a, y0 = 276) {
   if (a <= 0.01) return;
   const c = stage.ctx, h = 250;
   unlitRect(stage, 0, y0, W, h, 1);
   withAlpha(c, a, () => {
     midBand(c, y0, y0 + h, 0.8);
-    CLOSING.forEach((s, i) => stage.text(s, 540, y0 + 66 + i * 76, {role: 'display', weight: 700, size: 56, color: i >= 1 ? PAL.warmHi : PAL.ink, align: 'center', maxWidth: 1000, ...so}));
+    CLOSING.forEach((s, i) => stage.text(s, 540, y0 + 66 + i * 74, {role: 'display', weight: 700, size: i ? 48 : 56, color: i >= 1 ? PAL.warmHi : PAL.ink, align: 'center', maxWidth: 1000, ...so}));
     stage.text(END_LINE, 540, y0 + 212, {size: 32, weight: 500, color: PAL.muted, align: 'center', alpha: aLine});
   });
 }

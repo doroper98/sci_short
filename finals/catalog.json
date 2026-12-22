@@ -1405,6 +1405,25 @@
       "hdr_bytes": 19260683
     },
     {
+      "number": 112,
+      "slug": "rain-sensor",
+      "title": "레인센서는 보이지 않는 빛으로 어떻게 비를 알아챌까 — 레인센서",
+      "status": "final",
+      "folder": "finals/112-rain-sensor",
+      "video": "finals/112-rain-sensor/rain-sensor.mp4",
+      "duration_sec": 148.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 19125513,
+      "sha256": "a8d00d77a37d9e34fa52122455889fe0089a68dcc5e776873556bc497d0a355a",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/rain-sensor",
+      "upload_info": "finals/112-rain-sensor/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"보이지 않는 빛으로 / 어떻게 비를 알아챌까?\", 그 아래 가장 큰 살구색 주제어 \"레인센서\". 뒤에는 비 오는 밤의 둥근 차 앞모습 — 빗방울이 앉은 앞유리, 와이퍼, 룸미러 뒤 센서 상자. 답은 쓰지 않음)",
+      "hdr": "finals/112-rain-sensor/hdr/rain-sensor.hdr.mp4",
+      "hdr_bytes": 14461732
+    },
+    {
       "number": 113,
       "slug": "rocket-spiral",
       "title": "하늘의 파란 나선은 무엇일까 — 로켓이 그린 나선",
