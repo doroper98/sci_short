@@ -1,0 +1,51 @@
+# 내레이션 음성만 만든다. 이 분기에서만 돌고 올리기·main 과 상관없다.
+name: ratio-narrate
+on:
+  push:
+    branches: [narrate/ratio-explainer]
+    paths: ["voice/ratio-explainer/script.json", ".github/workflows/ratio-narrate.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SLUG: ratio-explainer
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pipeline
+            config
+            voice/ratio-explainer
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: narration-models-v1
+      - run: |
+          python -m venv ~/.venv-scishort
+          ~/.venv-scishort/bin/pip install -q -r pipeline/narration/requirements.txt
+      - run: ~/.venv-scishort/bin/python pipeline/narration/fetch_assets.py --all
+      - run: ~/.venv-scishort/bin/python pipeline/narration/narrate.py --script voice/$SLUG/script.json --out outputs/$SLUG/narration --max-sec 420
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-ratio-explainer
+          path: outputs/ratio-explainer/narration
+          retention-days: 7
+      - name: 내레이션을 이 분기에 커밋(이 분기만)
+        run: |
+          d=voice/$SLUG/narration-ci; mkdir -p $d
+          cp outputs/$SLUG/narration/timeline.json outputs/$SLUG/narration/captions.srt outputs/$SLUG/narration/narration.wav $d/
+          cp outputs/$SLUG/narration/*.json $d/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $d
+          git commit -m "narration output"
+          git push origin HEAD:${GITHUB_REF_NAME}
