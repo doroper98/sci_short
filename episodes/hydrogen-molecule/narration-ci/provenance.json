@@ -1,0 +1,769 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/hydrogen-molecule/script.json",
+ "script_sha256": "0b430558474a63613d5c119d2d3dc5f1f4b7b09ff17afca587f6a910d18f4c20",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 230.38,
+  "align_sec": 30.87,
+  "prosody_trim_sec": 21.71,
+  "total": 285.73
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "전기적으로 중성인 수소 원자 둘은, 왜 서로 달라붙어 수소 분자가 될까요?",
+   "tts_source": "auto",
+   "synth_fingerprint": "1dacf9307a39fe9015cab109bacdcba27427158bca2d9c5e6481f23e17bf64b0",
+   "seed": 17833541309407493510,
+   "chunks": [
+    "전기적으로 중성인 수소 원자 둘은, 왜 서로 달라붙어 수소 분자가 될까요?"
+   ],
+   "raw_mp3_sha256": "e24cf41293ea9eb1c488066af9c600b19781b271a94a7e7579409c689330cee7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9187,
+    "elapsed_ms": 5375,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "4be1a3353505ac80ab7e4b981e79a6398cccefd8a94d8d3152e488ff53139325",
+   "npy_sha256": "2945222f65cb9b9ff2ef749b0f1d81de20bb3bfb361518f56f6148cbf3dff7d2",
+   "trim_offset": 0.5969614512471655,
+   "duration": 4.59124716553288
+  },
+  {
+   "id": "s02",
+   "tts": "수소라는 이름은, 태우면 물이 생기기 때문에 물의 바탕이라는 뜻으로 붙었습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "88db586634e770c1ad01d53219e5a97f02fc70885016895064dafa161b5c09bf",
+   "seed": 5620446307484659742,
+   "chunks": [
+    "수소라는 이름은, 태우면 물이 생기기 때문에 물의 바탕이라는 뜻으로 붙었습니다."
+   ],
+   "raw_mp3_sha256": "c11dc358565f1935b13c9ba75e11b98146cb20c4ca70327bb7fd8d0584dcb237",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.93,
+    "elapsed_ms": 1291,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.75,
+     5.455
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.95,
+    "f0_end_hz": 127.44,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "f732b8fe7bdbacfa44c901477fc2308e88712b1a4fc668d523ee63cff5be6969",
+   "npy_sha256": "245fe6fbe616f0494284e132e9e5ef6450b74b00a971f70e7209d1bfbfdc10cc",
+   "trim_offset": 0.3798185941043084,
+   "duration": 4.907868480725623
+  },
+  {
+   "id": "s03",
+   "tts": "십구세기 화학자들은 수소 기체가 원자 둘씩 짝지어 다닌다는 것을 알아냈지만, 까닭은 몰랐습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "03c0852fcdda2112c6e64beaedc46b5ee1366e1ae01ad8f78fed7613e54da684",
+   "seed": 7169321543351533521,
+   "chunks": [
+    "십구세기 화학자들은 수소 기체가 원자 둘씩 짝지어 다닌다는 것을 알아냈지만, 까닭은 몰랐습니다."
+   ],
+   "raw_mp3_sha256": "35cd414281b3549553edf1c4d44e202264562c9c1fd8f699eea02fa99755a7ba",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9484,
+    "elapsed_ms": 1473,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.28,
+     6.985
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.66,
+    "f0_end_hz": 120.86,
+    "octave_fixed_n": 31
+   },
+   "processing_fingerprint": "d843dd41e8fbcb1ff558ccc73d54eb9191ffbaaeebac897e435c141acf5ef2fc",
+   "npy_sha256": "384f0957dd7b7c30908028972169a79ab877fada96e38984e2d9ef592f79bd37",
+   "trim_offset": 0.5951700680272108,
+   "duration": 6.250634920634921
+  },
+  {
+   "id": "s04",
+   "tts": "천구백이십칠련 하이틀러와 런던이, 전자를 파동으로 다루는 양자역학으로 그 까닭을 계산했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "6bdffa7d2f412189110ee1a8eb5f89794edce60e6bbee6b0fcfcca0d70c53cae",
+   "seed": 11059374721425420818,
+   "chunks": [
+    "천구백이십칠련 하이틀러와 런던이, 전자를 파동으로 다루는 양자역학으로 그 까닭을 계산했습니다."
+   ],
+   "raw_mp3_sha256": "e7ff3a88ce9367b83b9746772e58df28d55a4101525a196880836d48cec4118b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9126,
+    "elapsed_ms": 1526,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.205,
+     6.75
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 198.82,
+    "f0_end_hz": 127.84,
+    "octave_fixed_n": 22
+   },
+   "processing_fingerprint": "8993048c5ca25a8b5a27b193235170a4d77b9ca1d6b04eccbe364e8a60bc7efe",
+   "npy_sha256": "932d48d84dcf9a55ab67b01bb931d5ab88baee9adee86247214946e85e9e7517",
+   "trim_offset": 0.39662131519274374,
+   "duration": 6.2956689342403624
+  },
+  {
+   "id": "s05",
+   "tts": "핵심은, 전자의 파동이 두 핵에 걸쳐 퍼지면 에너지가 낮아진다는 것입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "920778c27788099d113c17e40dd2b295bfecca7581d91e20322365dc42f249ce",
+   "seed": 1117973661630817468,
+   "chunks": [
+    "핵심은, 전자의 파동이 두 핵에 걸쳐 퍼지면 에너지가 낮아진다는 것입니다."
+   ],
+   "raw_mp3_sha256": "e34d0c403777041466262634dd915a48d9ce7302099c47e89c570808a1045d66",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9637,
+    "elapsed_ms": 1150,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.595,
+     5.29
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 172.6,
+    "f0_end_hz": 131.31,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "cb47fd6b9652888ddeecb261c380692abc02937d58b7271b32ac5dbb60a7b27e",
+   "npy_sha256": "258ac474a2d530012fcfd3218edf15243b2fce769d70bbb3f781ad8c135269df",
+   "trim_offset": 0.5772562358276644,
+   "duration": 4.565056689342404
+  },
+  {
+   "id": "s06",
+   "tts": "수소 원자는, 양성자 하나와 그 둘레에 구름처럼 퍼진 전자 하나로 되어 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "8fe9fad4242818ddfcfc4317ec71a12019fad73f870c771919f70f79699132fe",
+   "seed": 8371496951968601031,
+   "chunks": [
+    "수소 원자는, 양성자 하나와 그 둘레에 구름처럼 퍼진 전자 하나로 되어 있습니다."
+   ],
+   "raw_mp3_sha256": "75996ca55dcc322c7690097c3900aba7fb727ae7c767da799c59d2487a1b107e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9687,
+    "elapsed_ms": 1261,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.03,
+     5.45
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 185.33,
+    "f0_end_hz": 116.03,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "3539b821cea17793463ea88d46082d1a14c30a278fd428b8c5df96c995f7557c",
+   "npy_sha256": "da3d3614f028b655a60e0aaf225d5283fb7f9d760953de719ba8b26021e36278",
+   "trim_offset": 0.3820408163265306,
+   "duration": 5.180861678004535
+  },
+  {
+   "id": "s07",
+   "tts": "떨어져 있을 때는 두 원자의 끌림과 밀어냄이 거의 비겨서, 서로를 느끼지 못합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "52b23dbdcc1f091b92dce383856dee138399d573ab69811691cf4c1f34f83554",
+   "seed": 6812970964916728685,
+   "chunks": [
+    "떨어져 있을 때는 두 원자의 끌림과 밀어냄이 거의 비겨서, 서로를 느끼지 못합니다."
+   ],
+   "raw_mp3_sha256": "1ca9a663c2c00d94c3089df46fee8a23c9f99a7022e8621320188ae4a29a72aa",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9304,
+    "elapsed_ms": 1239,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.25,
+     5.745
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 158.57,
+    "f0_end_hz": 122.15,
+    "octave_fixed_n": 9
+   },
+   "processing_fingerprint": "fcbba25cf8c6e07dcdc4501518686448b2988dff5838a045604ecb455bd21a26",
+   "npy_sha256": "80de625d009b87e0ccc2b6e55379f1785c9d72faa5463e3fc24d25fd23a73db6",
+   "trim_offset": 0.49206349206349204,
+   "duration": 5.349795918367347
+  },
+  {
+   "id": "s08",
+   "tts": "가까이 다가가 구름이 겹치면, 두 전자는 어느 한쪽이 아니라 두 핵 모두에 걸쳐 퍼집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "566ad794bc36abd0c0ee521715325d28ac73a81b9b1ed1eb3994491b101471f5",
+   "seed": 2022801323140685956,
+   "chunks": [
+    "가까이 다가가 구름이 겹치면, 두 전자는 어느 한쪽이 아니라 두 핵 모두에 걸쳐 퍼집니다."
+   ],
+   "raw_mp3_sha256": "cd29b0e825d669499ae1cb6ae6cf7d7935a98d2a0d8f3ac48e57aea01329f1e7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9676,
+    "elapsed_ms": 1419,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.58,
+     6.335
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 218.45,
+    "f0_end_hz": 135.46,
+    "octave_fixed_n": 43
+   },
+   "processing_fingerprint": "bbd4e022e488769408a1d187f52c1ce3a1205c1e3a90c6142fb9d7601857dbdd",
+   "npy_sha256": "1d00066ac1c34f284289b58a6c2ef61a8ad3dece0e4905f3ebb9c872e4d411c5",
+   "trim_offset": 0.599047619047619,
+   "duration": 5.594240362811791
+  },
+  {
+   "id": "s09",
+   "tts": "양자역학에서 파동은 널께 퍼질쑤록 느슨해져서, 움직이는 에너지가 낮아집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ed72333eb20f7e15e673c20d7a78cce5769d17ef21de7b4582fa5829300d3bf7",
+   "seed": 4810949321344031130,
+   "chunks": [
+    "양자역학에서 파동은 널께 퍼질쑤록 느슨해져서, 움직이는 에너지가 낮아집니다."
+   ],
+   "raw_mp3_sha256": "5dd521635be8f450f2fe527e867c6cf2ae9450ae452fbc536a6c09abc9f59436",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9621,
+    "elapsed_ms": 1361,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.195,
+     5.865
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.62,
+    "f0_end_hz": 126.61,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "5d5a5e25a32c1aa3e05f0deaa99a6402f7dd860e9668ad71a7d00669ec08b80c",
+   "npy_sha256": "eec934037b9d7a7344dff975316c90c228a82e71495c67416161e89b2198326c",
+   "trim_offset": 0.499297052154195,
+   "duration": 5.335487528344671
+  },
+  {
+   "id": "s10",
+   "tts": "또 겹친 두 파동은 서로 더해져, 두 핵 사이에서 전자가 발견될 확률이 높아집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f3e959e3d4915f8e605e24ba91991be695e3d02125ab21e877153d347fbcd83c",
+   "seed": 8429939950830023339,
+   "chunks": [
+    "또 겹친 두 파동은 서로 더해져, 두 핵 사이에서 전자가 발견될 확률이 높아집니다."
+   ],
+   "raw_mp3_sha256": "f27ef499f71df97bfe5828d71ee9f2563a31be7994bb7faa99ed338cf36e4461",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9554,
+    "elapsed_ms": 1266,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.12,
+     5.81
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 195.78,
+    "f0_end_hz": 105.47,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "6ad874171d862598664aa04c56c6f2031399b6f8524cb4edb90e97f3c3c766a6",
+   "npy_sha256": "dfc2d747e00890e96f9f2d79b427cb7a1214cb0f3b6272077f1b4cadf733605f",
+   "trim_offset": 0.4715192743764172,
+   "duration": 5.2811791383219955
+  },
+  {
+   "id": "s11",
+   "tts": "사이에 모인 전자가 양쪽 핵을 함께 끌어당겨, 두 원자를 묶어 둡니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "624fb5ed9313622cab9058173a4e3f19817b8548735e0c4cf2a0aaeb59e79a66",
+   "seed": 18314585700663033952,
+   "chunks": [
+    "사이에 모인 전자가 양쪽 핵을 함께 끌어당겨, 두 원자를 묶어 둡니다."
+   ],
+   "raw_mp3_sha256": "efd85ec5f667b61ab05dc1d298a7c636ccb2ee571be3f753db018ccd995eae3a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9436,
+    "elapsed_ms": 1245,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.365,
+     5.095
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 169.42,
+    "f0_end_hz": 134.4,
+    "octave_fixed_n": 43
+   },
+   "processing_fingerprint": "4de15a04204b18844aa49417c6d67fa53236b23cff2694d9521758be38983fb0",
+   "npy_sha256": "d39b7a0d2712185cfc2c2dcb703564ed862e3aa666e5f61d0493c1961ddac4e4",
+   "trim_offset": 0.4384353741496599,
+   "duration": 4.486621315192743
+  },
+  {
+   "id": "s12",
+   "tts": "두 원자가 다가갈쑤록, 에너지는 골짜기를 내려가듯 낮아집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "1998a71ace63b624c99d59ee57a2b4faed969aa67dbb66727d4f48f5714e5780",
+   "seed": 1617486205080534212,
+   "chunks": [
+    "두 원자가 다가갈쑤록, 에너지는 골짜기를 내려가듯 낮아집니다."
+   ],
+   "raw_mp3_sha256": "a154063f71d5ea1974e893da4f4990ae07129b58531942b563130c38ec8352c0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9539,
+    "elapsed_ms": 1059,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.97,
+     4.665
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.57,
+    "f0_end_hz": 125.71,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "3269bf4ccab44373e7ea6fce3f350e0ae66959b04ba4ddca6b9b34a4d09b3156",
+   "npy_sha256": "e2189741dfef0cfd5fdd5fd3069ed3deefb3e0f15a403c2469b7b6bb0fe418e4",
+   "trim_offset": 0.5757369614512472,
+   "duration": 4.0213378684807255
+  },
+  {
+   "id": "s13",
+   "tts": "그러나 너무 가까워지면 양전하를 띤 두 핵이 서로 밀어내, 에너지가 다시 치솟습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "9db142868412a8b1f5a62c4a48f346286c9ce6637b2febb05f0e1f81bbc9d319",
+   "seed": 487624226775411161,
+   "chunks": [
+    "그러나 너무 가까워지면 양전하를 띤 두 핵이 서로 밀어내, 에너지가 다시 치솟습니다."
+   ],
+   "raw_mp3_sha256": "58fc946a60ef54455e875437d42cb74de8fd6d568de5ca8bbce7b29be7dd0483",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9516,
+    "elapsed_ms": 1280,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.105,
+     5.605
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 153.01,
+    "f0_end_hz": 119.56,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "b0eb8c1c936e99593f9d75ec4d247dbaa0cf870068af79c5233cdfbab8155291",
+   "npy_sha256": "3c7f85d3a3a3c26be510eb1d6d29d6a3788c9626d60afe8aa6a5163ec5f10285",
+   "trim_offset": 0.3800907029478458,
+   "duration": 5.337414965986395
+  },
+  {
+   "id": "s14",
+   "tts": "골짜기 바닥은 두 핵이 약 영 쩜 영칠사 나노미터 떨어진 자리이고, 수소 분자는 이 거리에 머뭅니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "27a28b13d06460071f71667334b2a0acd1da961354796a86921ab47e1e4da261",
+   "seed": 17855082490124362119,
+   "chunks": [
+    "골짜기 바닥은 두 핵이 약 영 쩜 영칠사 나노미터 떨어진 자리이고, 수소 분자는 이 거리에 머뭅니다."
+   ],
+   "raw_mp3_sha256": "dd9291f8987ef6b7f03762afe8ac5d86dc6fa29d08c7ec70b8c876745e3281ba",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9388,
+    "elapsed_ms": 1551,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.4,
+     7.085
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 165.61,
+    "f0_end_hz": 123.02,
+    "octave_fixed_n": 47
+   },
+   "processing_fingerprint": "2165f02cc5a95c3e0d28f910b28890b2c3a78efbc3762895c6979bc87cb76054",
+   "npy_sha256": "a8ac556d0d0641f152a9dd2a880250bf2415577c682d5f2463c0ad66557f4537",
+   "trim_offset": 0.47419501133786846,
+   "duration": 6.484920634920635
+  },
+  {
+   "id": "s15",
+   "tts": "다시 떼어 놓으려면, 골짜기 깊이만큼의 에너지를 밖에서 넣어 주어야 합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "745d0b00701aea0ee63fdb3d37f9884a864843468cc50fdeb0f6ee73284729da",
+   "seed": 1947791097236239979,
+   "chunks": [
+    "다시 떼어 놓으려면, 골짜기 깊이만큼의 에너지를 밖에서 넣어 주어야 합니다."
+   ],
+   "raw_mp3_sha256": "10155976eb112dbe883a7144934fef305cf8b1731fe3d590fe6a4cb3f0a52b48",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9011,
+    "elapsed_ms": 1280,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.91,
+     5.53
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.16,
+    "f0_end_hz": 125.82,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "60b2ac366dffaea317af75e418fb6aa0ed3fa9350b4c3f17ea97f43ed427e528",
+   "npy_sha256": "43538b6c8b13f06a1067dbe57cb0f9aa38aabbaee224af7295ea43ade5d519b3",
+   "trim_offset": 0.6105668934240362,
+   "duration": 4.906802721088435
+  },
+  {
+   "id": "s16",
+   "tts": "그런데 전자가 들어가는 에너지 자리 하나에는, 스핀이라는 성질이 서로 반대인 둘까지만 들어갑니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b74f74191132500843c08f18edbe5dd3658c4df3291b435739c29b230afdff3e",
+   "seed": 1989558459408017112,
+   "chunks": [
+    "그런데 전자가 들어가는 에너지 자리 하나에는, 스핀이라는 성질이 서로 반대인 둘까지만 들어갑니다."
+   ],
+   "raw_mp3_sha256": "261fdcee4c5d006293cd0049b60dbde2d8383714d20aa555daed68baccae53af",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9613,
+    "elapsed_ms": 1513,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.09,
+     6.775
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.98,
+    "f0_end_hz": 128.39,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "98e44a84057c7314fdee53d9740ce8fdc0cf668f651628fbed4c176935a8863c",
+   "npy_sha256": "16d964116d46c8ef8317388625a8ffb98b13cf645d1ee343ad5a3ff6b68e0539",
+   "trim_offset": 0.4846938775510204,
+   "duration": 6.146303854875283
+  },
+  {
+   "id": "s17",
+   "tts": "헬륨 원자는 전자가 둘이라, 헬륨 원자 둘이 만나면 전자는 모두 넷이 됩니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f6d92ac48c369d64ef555e88384933f1ea811bc722819b6504c964408c73435d",
+   "seed": 14376372478008365438,
+   "chunks": [
+    "헬륨 원자는 전자가 둘이라, 헬륨 원자 둘이 만나면 전자는 모두 넷이 됩니다."
+   ],
+   "raw_mp3_sha256": "e1400f486e17e2d0f4428ffa36a75e1976427cc4ea02d03c30b9108d46bc0d95",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9597,
+    "elapsed_ms": 1232,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.905,
+     5.485
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.32,
+    "f0_end_hz": 120.17,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "b8bae186b97d2ab1ff7d7907d18fb259bcf7c4daa9723fb396ba945f60a00dcb",
+   "npy_sha256": "ed392f6d3c9366b8b7b61205775edb6699bde269bc70637b3f3317bbea1c41b1",
+   "trim_offset": 0.485578231292517,
+   "duration": 5.027437641723356
+  },
+  {
+   "id": "s18",
+   "tts": "둘은 낮은 자리에 들어가지만, 남은 둘은 높은 자리로 밀려나, 앞의 둘이 얻은 이득을 지워 버립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "495d27e3336697f8b34ceb5b99fed0e6185133021ff26b7371a9f16c0d5ce8e8",
+   "seed": 15428924166880481298,
+   "chunks": [
+    "둘은 낮은 자리에 들어가지만, 남은 둘은 높은 자리로 밀려나, 앞의 둘이 얻은 이득을 지워 버립니다."
+   ],
+   "raw_mp3_sha256": "f86e850aa1ccc35359c481074054937da013e2ca1fba790e7d7280a5501d75a4",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9195,
+    "elapsed_ms": 1541,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.445,
+     7.135
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.07,
+    "f0_end_hz": 134.38,
+    "octave_fixed_n": 35
+   },
+   "processing_fingerprint": "52c9ccc48c28d316bd9c8f0ad6992d5d97d0a0fe848b0bb19135bc916564f316",
+   "npy_sha256": "86efcfd7ecf7355798535c8cced95a88060025290dae45ba1a901b2c54cfa8b6",
+   "trim_offset": 0.36435374149659866,
+   "duration": 6.6184353741496595
+  },
+  {
+   "id": "s19",
+   "tts": "그래서 수소는 둘씩 짝지어 날아다니고, 풍선 속 헬륨은 하나씩 혼자 날아다닙니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "528591da81f810f716ab9db8434a78c7c78c185b68848213dfbd804cc04dda6f",
+   "seed": 17765895108317588008,
+   "chunks": [
+    "그래서 수소는 둘씩 짝지어 날아다니고, 풍선 속 헬륨은 하나씩 혼자 날아다닙니다."
+   ],
+   "raw_mp3_sha256": "d8d4ace704302fe7ead12349bdbb0e611cfd504fafee2e5ae719815fee75c7cd",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9331,
+    "elapsed_ms": 1228,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.395,
+     6.145
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.42,
+    "f0_end_hz": 134.69,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "c430fb85f56a034356f93c2a309e704e7c84074f88ba3de34cee7b9ffa4ce20d",
+   "npy_sha256": "855d1b28d375a58b271300b21a201268a747c9c83d6a688071fba9f61a6d34e4",
+   "trim_offset": 0.5983673469387755,
+   "duration": 5.390680272108844
+  },
+  {
+   "id": "s20",
+   "tts": "수소 원자 둘이 붙는 까닭은, 전자의 파동이 두 핵에 걸쳐 퍼질 때 에너지가 더 낮아지기 때문입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "faef80aef4527cee5301486ed7c3ec2b0f85a2018beebdebf43964e203923aee",
+   "seed": 11379728125485581451,
+   "chunks": [
+    "수소 원자 둘이 붙는 까닭은, 전자의 파동이 두 핵에 걸쳐 퍼질 때 에너지가 더 낮아지기 때문입니다."
+   ],
+   "raw_mp3_sha256": "9d0a531b387181610375f4225438ffa7772afe985ce9d217aa8f0806bed871db",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9468,
+    "elapsed_ms": 1572,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.33,
+     6.885
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 156.26,
+    "f0_end_hz": 133.65,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "7af8f18dda8479ff4675b7a3b3bcc1e00b9f4dc4619430c5cd90d42f2c614eb9",
+   "npy_sha256": "5ae9be1858c2030166baf9b5f47b8c570ee9fd00ca040773dddeb9a6a034600c",
+   "trim_offset": 0.39405895691609977,
+   "duration": 6.452766439909297
+  }
+ ],
+ "mix": {
+  "peak_before": 0.465454,
+  "gain": 1.718752,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "1889e3903bf4121f80d541efae262ed4afb0e2d32e10c903d5d2a3e8e00d9e4d"
+ }
+}
