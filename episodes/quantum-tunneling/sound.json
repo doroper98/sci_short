@@ -1,0 +1,1046 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_move",
+   "at": 0,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.8,
+    "gain_db": -25,
+    "attack": 0.02,
+    "release": 0.2
+   },
+   "means": "파동 묶음이 벽으로 다가간다(첫 소리)"
+  },
+  {
+   "id": "h_hit",
+   "at": 0.75,
+   "kind": "noise",
+   "params": {
+    "dur": 0.25,
+    "low": 100,
+    "high": 480,
+    "attack": 0.005,
+    "release": 0.2,
+    "gain_db": -20
+   },
+   "means": "벽에 부딪힘"
+  },
+  {
+   "id": "h_thru",
+   "at": 0.95,
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 1.2,
+    "gain_db": -31,
+    "attack": 0.05,
+    "release": 0.6
+   },
+   "means": "가는 파동이 벽 너머로"
+  },
+  {
+   "id": "h_back",
+   "at": 3.4,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "처음으로 되감음"
+  },
+  {
+   "id": "u_proton",
+   "at": 9.65,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "양성자들"
+  },
+  {
+   "id": "u_fuse",
+   "at": 10.562,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.7,
+    "glide_to": 523,
+    "gain_db": -26
+   },
+   "means": "둘이 합쳐지며 빛"
+  },
+  {
+   "id": "u_push",
+   "at": 16.044,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 147,
+    "gain_db": -26
+   },
+   "means": "서로 밀어냄"
+  },
+  {
+   "id": "u_wall",
+   "at": 18.368,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "glide_to": 392,
+    "gain_db": -26
+   },
+   "means": "에너지의 벽이 솟음"
+  },
+  {
+   "id": "u_frac",
+   "at": 26.045,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "벽의 수백분의 1"
+  },
+  {
+   "id": "u_turn",
+   "at": 31.264,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.7,
+    "glide_to": 196,
+    "gain_db": -25
+   },
+   "means": "먼 곳에서 되밀려남"
+  },
+  {
+   "id": "v_wave",
+   "at": 36.466,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.4,
+    "gain_db": -30,
+    "attack": 0.2,
+    "release": 0.5
+   },
+   "means": "물결"
+  },
+  {
+   "id": "v_helix",
+   "at": 38.792,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8,
+    "f_start": 170,
+    "f_end": 520,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "카메라가 돌아 나선이 드러남"
+  },
+  {
+   "id": "v_shadow",
+   "at": 42.25,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "나선의 그림자"
+  },
+  {
+   "id": "v_thick",
+   "at": 45.702,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "굵은 곳"
+  },
+  {
+   "id": "b_hit",
+   "at": 52.461,
+   "kind": "noise",
+   "params": {
+    "dur": 0.3,
+    "low": 100,
+    "high": 480,
+    "attack": 0.005,
+    "release": 0.25,
+    "gain_db": -20
+   },
+   "means": "벽에 닿음"
+  },
+  {
+   "id": "b_back",
+   "at": 53.662,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.8,
+    "glide_to": 262,
+    "gain_db": -27
+   },
+   "means": "대부분 되돌아감"
+  },
+  {
+   "id": "b_thin",
+   "at": 60.973,
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 1.4,
+    "glide_to": 165,
+    "gain_db": -26
+   },
+   "means": "벽 안에서 굵기가 줄어듦(내려가는 음)"
+  },
+  {
+   "id": "b_out",
+   "at": 66.019,
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 1.2,
+    "gain_db": -32,
+    "attack": 0.1,
+    "release": 0.6
+   },
+   "means": "벽 너머의 가는 나선"
+  },
+  {
+   "id": "e_all",
+   "at": 73.197,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 1.4,
+    "glide_to": 262,
+    "gain_db": -29
+   },
+   "means": "줄어들 뿐"
+  },
+  {
+   "id": "c_l0",
+   "at": 79.934,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l1",
+   "at": 80.103,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l2",
+   "at": 80.18,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l3",
+   "at": 80.243,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l4",
+   "at": 80.297,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l5",
+   "at": 80.347,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l6",
+   "at": 80.393,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l7",
+   "at": 80.437,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l8",
+   "at": 80.478,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l9",
+   "at": 80.517,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l10",
+   "at": 80.556,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l11",
+   "at": 80.592,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l12",
+   "at": 80.628,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l16",
+   "at": 80.763,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l20",
+   "at": 80.888,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r0",
+   "at": 80.897,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_l24",
+   "at": 81.006,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l28",
+   "at": 81.119,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l32",
+   "at": 81.227,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l36",
+   "at": 81.332,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r1",
+   "at": 81.4,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_l40",
+   "at": 81.434,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l44",
+   "at": 81.533,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l48",
+   "at": 81.63,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l52",
+   "at": 81.726,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r2",
+   "at": 81.806,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_l56",
+   "at": 81.82,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l64",
+   "at": 82.003,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l68",
+   "at": 82.093,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r3",
+   "at": 82.112,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_l72",
+   "at": 82.181,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l76",
+   "at": 82.269,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l80",
+   "at": 82.355,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l84",
+   "at": 82.441,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r4",
+   "at": 82.512,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_l88",
+   "at": 82.526,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l92",
+   "at": 82.61,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_l96",
+   "at": 82.694,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.03,
+    "gain_db": -33
+   },
+   "means": "되돌아온 전자 하나"
+  },
+  {
+   "id": "c_r5",
+   "at": 82.831,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.18,
+    "gain_db": -23
+   },
+   "means": "벽 너머에서 발견된 전자 하나"
+  },
+  {
+   "id": "c_whole",
+   "at": 88.176,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "온전한 하나"
+  },
+  {
+   "id": "c_thick",
+   "at": 90.963,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 0.8,
+    "glide_to": 110,
+    "gain_db": -25
+   },
+   "means": "벽이 두 배로 두꺼워짐"
+  },
+  {
+   "id": "c_many",
+   "at": 91.424,
+   "kind": "noise",
+   "params": {
+    "dur": 2.7620000000000147,
+    "low": 150,
+    "high": 420,
+    "attack": 0.2,
+    "release": 0.2,
+    "gain_db": -36
+   },
+   "means": "1,000번을 빠르게"
+  },
+  {
+   "id": "c_one",
+   "at": 93.338,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.25,
+    "gain_db": -22
+   },
+   "means": "단 한 번"
+  },
+  {
+   "id": "y_gap",
+   "at": 99.679,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "꼬임 간격"
+  },
+  {
+   "id": "y_same",
+   "at": 102.301,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.22
+   },
+   "means": "벽 너머도 같은 간격"
+  },
+  {
+   "id": "f_rep",
+   "at": 108.898,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.6,
+    "glide_to": 196,
+    "gain_db": -29
+   },
+   "means": "여럿이 되밀려남"
+  },
+  {
+   "id": "f_fuse",
+   "at": 111.869,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 1,
+    "glide_to": 587,
+    "gain_db": -23
+   },
+   "means": "하나가 벽을 지나 합쳐지며 빛"
+  },
+  {
+   "id": "f_neut",
+   "at": 115.396,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "양성자 하나가 중성자로"
+  },
+  {
+   "id": "f_years",
+   "at": 118.88,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "수십억 년"
+  },
+  {
+   "id": "f_ton",
+   "at": 124.357,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "매초 6억 톤"
+  },
+  {
+   "id": "f_he",
+   "at": 125.438,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "헬륨"
+  },
+  {
+   "id": "n_in",
+   "at": 131.489,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -27,
+    "repeat": 4,
+    "interval": 0.45
+   },
+   "means": "알파 입자가 벽 안쪽에 부딪힘"
+  },
+  {
+   "id": "n_out",
+   "at": 134.331,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.2,
+    "glide_to": 523,
+    "gain_db": -25
+   },
+   "means": "알파 입자가 빠져나옴"
+  },
+  {
+   "id": "m_n",
+   "at": 140.953,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "질소"
+  },
+  {
+   "id": "m_h",
+   "at": 142.056,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -27,
+    "repeat": 3,
+    "interval": 0.12
+   },
+   "means": "수소 셋"
+  },
+  {
+   "id": "m_f0",
+   "at": 143.49,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f1",
+   "at": 146.709,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f2",
+   "at": 147.483,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f3",
+   "at": 148.149,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f4",
+   "at": 148.721,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f5",
+   "at": 149.213,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f6",
+   "at": 149.637,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f7",
+   "at": 150.057,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f8",
+   "at": 150.477,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f9",
+   "at": 150.897,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f10",
+   "at": 151.317,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f11",
+   "at": 151.737,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "m_f12",
+   "at": 152.157,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "면을 지나 반대편으로"
+  },
+  {
+   "id": "g_fast",
+   "at": 154.822,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.6,
+    "glide_to": 131,
+    "gain_db": -26
+   },
+   "means": "무거울수록 빨리 줄어듦"
+  },
+  {
+   "id": "g_man",
+   "at": 157.666,
+   "kind": "noise",
+   "params": {
+    "dur": 0.15,
+    "low": 80,
+    "high": 300,
+    "attack": 0.003,
+    "release": 0.12,
+    "gain_db": -24
+   },
+   "means": "사람은 벽에서 멈춤"
+  },
+  {
+   "id": "z_end",
+   "at": 160.283,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 3,
+    "gain_db": -32,
+    "attack": 0.6,
+    "release": 1.2
+   },
+   "means": "맺음"
+  }
+ ]
+}

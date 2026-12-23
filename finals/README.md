@@ -97,6 +97,7 @@
 | 63 | 셋을 섞으면 빛은 흰색, 물감은 왜 검은색일까 — 삼원색 | 142.0초 | [63-primary-colors/](63-primary-colors/) | [upload.md](63-primary-colors/upload.md) | 2026-12-08 |
 | 64 | 기상 레이더는 비구름을 어떻게 볼까 — 구름을 찍지 않는다. 전파를 쏘고, 빗방울이 돌려보낸 메아리의 시간과 세기를 잰다 | 164.8초 | [64-weather-radar/](64-weather-radar/) | [upload.md](64-weather-radar/upload.md) | 2026-11-27 |
 | 66 | 꼬리날개 — 멀리 있는 작은 날개가 비행기를 되돌린다 | 169.1초 | [66-tail-stability/](66-tail-stability/) | [upload.md](66-tail-stability/upload.md) | 2026-11-27 |
+| 69 | 에너지가 벽의 수백분의 1뿐인 양성자는 어떻게 벽을 지날까 — 양자 터널링 | 166.9초 | [69-quantum-tunneling/](69-quantum-tunneling/) | [upload.md](69-quantum-tunneling/upload.md) | uncommitted |
 | 76 | 소금은 어떻게 녹고, 물 100 g에 왜 36 g까지만 녹을까 — 용해 | 160.3초 | [76-salt-dissolving/](76-salt-dissolving/) | [upload.md](76-salt-dissolving/upload.md) | uncommitted |
 | 78 | 물 분자는 실제로 어떻게 생겼을까 — 공과 막대가 아니라 전자 구름 | 176.8초 | [78-water-molecule/](78-water-molecule/) | [upload.md](78-water-molecule/upload.md) | 2026-12-02 |
 | 79 | 뇌의 기억 용량은 얼마나 될까 — 시냅스의 수와 세기 | 132.7초 | [79-brain-synapse/](79-brain-synapse/) | [upload.md](79-brain-synapse/upload.md) | 2026-12-06 |
@@ -110,7 +111,7 @@
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 
-합계 80편, 217.9분, 1891 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 81편, 220.7분, 1914 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
