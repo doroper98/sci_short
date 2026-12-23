@@ -1,0 +1,766 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/atom-empty-space/script.json",
+ "script_sha256": "1725a317fcb10b703582adce4b01abe39f6dcd9bd38afedcd4b74a998fb08b86",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 234.67,
+  "align_sec": 32.24,
+  "prosody_trim_sec": 20.9,
+  "total": 289.91
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "원자의 빈 공간은 구십구 쩜 구퍼센트가 넘는다는데, 손은 왜 책상을 통과하지 못할까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "c4e7fb053ee96ed1131b6a0765d5c6e89ad561da37cb1591d95b3b6be03fb31d",
+   "seed": 115100809461995699,
+   "chunks": [
+    "원자의 빈 공간은 구십구 쩜 구퍼센트가 넘는다는데, 손은 왜 책상을 통과하지 못할까요?"
+   ],
+   "raw_mp3_sha256": "c8fe4eb4f73a2aa0ba61fbb85189b0d43efcc52317d2386310ef5de1140aa408",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8539,
+    "elapsed_ms": 5901,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "861d25637d327dd649c70512c3b4fd5c65a5f429972219ed30745d7a116c8d83",
+   "npy_sha256": "7baf89be739b492a7a479e4c111bbdbaf59ca051dca1b694be474a1e43e82e50",
+   "trim_offset": 0.43909297052154195,
+   "duration": 6.086530612244898
+  },
+  {
+   "id": "s02",
+   "tts": "원자의 질량은 거의 모두, 한가운데의 아주 작은 핵에 모여 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "60e317cf481eb2a6314625b2b70e9b7ac1167e3e5d3ce4914a2bf25a6ba9e9c8",
+   "seed": 13418609438045935984,
+   "chunks": [
+    "원자의 질량은 거의 모두, 한가운데의 아주 작은 핵에 모여 있습니다."
+   ],
+   "raw_mp3_sha256": "0a77a3129b63205afb1b921f7b2bb99276208c3fc41fe442e0498ceba7550aea",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9514,
+    "elapsed_ms": 1098,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.15,
+     4.89
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 183.78,
+    "f0_end_hz": 134.85,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "17009f2ce60252274b8e5a6bdf2688a87e673031e7d6db29dd5642a69653377c",
+   "npy_sha256": "ebba72e5d1eea5d2c2cd88ecb1d6b3a0919d6baaa498656d550eaacf59d94156",
+   "trim_offset": 0.5174829931972789,
+   "duration": 4.187097505668934
+  },
+  {
+   "id": "s03",
+   "tts": "원자를 야구장만 하게 키워도 핵은 콩 한 알쯤이라, 부피로는 거의 전부가 핵 바깥입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "9ae3a98e1e11e6db234165526f99a07466e3a423a375855439055256fe03a9ca",
+   "seed": 10904345632041980920,
+   "chunks": [
+    "원자를 야구장만 하게 키워도 핵은 콩 한 알쯤이라, 부피로는 거의 전부가 핵 바깥입니다."
+   ],
+   "raw_mp3_sha256": "aa9003a4f1c543e5da5b6517885315a34a0c8a67e4ca2ce21859bcf251277684",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.96,
+    "elapsed_ms": 1505,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.93,
+     6.66
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 179.46,
+    "f0_end_hz": 141.18,
+    "octave_fixed_n": 44
+   },
+   "processing_fingerprint": "d42b51549bb5b2d9221eb08fe76e2d3aa8a2fc8eeab183ea9b87e74f74ade965",
+   "npy_sha256": "a5424341f3bc402f4c2cb7d391a3b0db4799bd136cd36ce036dcfc2ae0467933",
+   "trim_offset": 0.518639455782313,
+   "duration": 5.990453514739229
+  },
+  {
+   "id": "s04",
+   "tts": "핵 둘레의 널븐 공간은 텅 비어 있지 않고, 전자가 구름처럼 퍼져 있습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ef6d38a8833e8eeeb00719f6564a0433131618537e2ed501dd99be27606c4949",
+   "seed": 4779907770568864848,
+   "chunks": [
+    "핵 둘레의 널븐 공간은 텅 비어 있지 않고, 전자가 구름처럼 퍼져 있습니다."
+   ],
+   "raw_mp3_sha256": "99c22e2fe8295e7095b7c7aa107be8e5dfff1f77b04a19521525e0a3a266a32c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9531,
+    "elapsed_ms": 1173,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.58,
+     5.22
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.26,
+    "f0_end_hz": 126.13,
+    "octave_fixed_n": 42
+   },
+   "processing_fingerprint": "9f508335c3e320c9f3e836fffaefd221c7b24a4a9092c8b29243961f16ad9f33",
+   "npy_sha256": "0fc74cfe58418226fb1c6fa9845d57dadd1dc755dbc889e8453622a673256267",
+   "trim_offset": 0.4790702947845805,
+   "duration": 4.599886621315193
+  },
+  {
+   "id": "s05",
+   "tts": "그래도 구름이라면, 손의 구름과 책상의 구름이 서로 스며들어 겹칠 쑤 있지 않을까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4737ba1306817977ac3c12bb67367ee579b062fabc3dcba6350b81e37a711ee2",
+   "seed": 14858360322321838282,
+   "chunks": [
+    "그래도 구름이라면, 손의 구름과 책상의 구름이 서로 스며들어 겹칠 쑤 있지 않을까요?"
+   ],
+   "raw_mp3_sha256": "6e8905c908b30ebd6146622cc06640b6f151b9b7e9970760dabbcf60b9c007ef",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9076,
+    "elapsed_ms": 1442,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "39738a8ef2688f80a9a68a5682e2405b08bbfa6d968e658b18eaa71cadd47f34",
+   "npy_sha256": "1adbfc7a068ab7f82bddfd78b3a097d7af981e96c40e54261b438f66597a7b4a",
+   "trim_offset": 0.46931972789115645,
+   "duration": 5.3362585034013605
+  },
+  {
+   "id": "s06",
+   "tts": "흔히 전자끼리 전기로 밀어내기 때문이라고 하지만, 그것만으로는 다 설명되지 않습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f9b28bf54195ca230b10b4ead56e632a3c8a845c4aa97a79c7242ef20cd2002e",
+   "seed": 17476711275720864073,
+   "chunks": [
+    "흔히 전자끼리 전기로 밀어내기 때문이라고 하지만, 그것만으로는 다 설명되지 않습니다."
+   ],
+   "raw_mp3_sha256": "54d50cfe555fa69b7b5d54b78a833ddccc80354c2bf05e846d4dcd35ac7b8015",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9425,
+    "elapsed_ms": 1360,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.27,
+     6.0
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.77,
+    "f0_end_hz": 128.69,
+    "octave_fixed_n": 35
+   },
+   "processing_fingerprint": "d21cd1769e764b4bcbf61c62d0bcdd47682d1db2c879a1404b03a631c2dc1cdb",
+   "npy_sha256": "74fc705fde43de67a885e8006d2051b5626c39e6fccc07bfe15fea42fb5913eb",
+   "trim_offset": 0.5251020408163265,
+   "duration": 5.341632653061224
+  },
+  {
+   "id": "s07",
+   "tts": "원자에는 같은 크기의 양전하도 있어서, 밀어내는 힘과 끌어당기는 힘이 함께 작용하기 때문입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "df8544d81e98b69a83a6c522198e10ab5607f87027be0e4dcd4e1e5c5d2fb1fe",
+   "seed": 6618409964239157643,
+   "chunks": [
+    "원자에는 같은 크기의 양전하도 있어서, 밀어내는 힘과 끌어당기는 힘이 함께 작용하기 때문입니다."
+   ],
+   "raw_mp3_sha256": "611cd26820806e47935f52e086f496ed33b395289331a6acb593e5ef9f38afd2",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9512,
+    "elapsed_ms": 1588,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.455,
+     7.12
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.9,
+    "f0_end_hz": 133.69,
+    "octave_fixed_n": 39
+   },
+   "processing_fingerprint": "237460ee622f21fac713583c20716a4c7a4589b8f3e0f7a0f356d77f961dfa86",
+   "npy_sha256": "17c2f9dfff4f853c2c69e308a4945d5d72c62f6ac9207181cce37a1a078489d1",
+   "trim_offset": 0.5575056689342404,
+   "duration": 6.4208616780045356
+  },
+  {
+   "id": "s08",
+   "tts": "열쐬는 파울리 배타 원리, 두 전자는 똑같은 상태에 함께 있을 쑤 없다는 규칙입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "fb39efbc611a9950ec00d825413dc1c71880dcbce3093e3548fc76f01c60ef52",
+   "seed": 1859369205013964570,
+   "chunks": [
+    "열쐬는 파울리 배타 원리, 두 전자는 똑같은 상태에 함께 있을 쑤 없다는 규칙입니다."
+   ],
+   "raw_mp3_sha256": "4a39de0b7351b0a64691e95e9f650722d93409fe69f7e6763640569f5ad66e9d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9215,
+    "elapsed_ms": 1385,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.47,
+     6.165
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 185.89,
+    "f0_end_hz": 128.79,
+    "octave_fixed_n": 32
+   },
+   "processing_fingerprint": "bb3900c66211c7e559a34875f207b6609d81d0894db8b516a2782afcc9062dbd",
+   "npy_sha256": "fe50c5e2d3a50e7693aea71e184d9d379760d21617ed1849c62bceb3c276b55c",
+   "trim_offset": 0.5461678004535148,
+   "duration": 5.484172335600907
+  },
+  {
+   "id": "s09",
+   "tts": "배타는 남을 밀어낸다는 뜻이고, 천구백이시보년 볼프강 파울리가 이 규칙을 알아냈습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "d331c21d0200a98844f4b05be79099cac5f859be2d030750b0019508f6156775",
+   "seed": 1225366547167095857,
+   "chunks": [
+    "배타는 남을 밀어낸다는 뜻이고, 천구백이시보년 볼프강 파울리가 이 규칙을 알아냈습니다."
+   ],
+   "raw_mp3_sha256": "2d42d8c81672e7a4d991729ec847332100052c4ec3f31befe268023ada606a14",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8913,
+    "elapsed_ms": 1476,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.65,
+     6.36
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.09,
+    "f0_end_hz": 125.7,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "9c62de2e01f2ae941c840ba2370f951803ac5cdcab9c0037e7dbe450f2810806",
+   "npy_sha256": "59f8d3cc89f003eaf0548d4bf85d5db37cf7fd7519a59fc72ddf4e259a2e5b14",
+   "trim_offset": 0.47113378684807256,
+   "duration": 5.718095238095238
+  },
+  {
+   "id": "s10",
+   "tts": "전자의 에너지를 계단으로 그리면, 한 칸에는 스핀이라는 성질이 서로 반대인 전자 둘까지만 들어갑니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "5662da7b95256fb5e6ba6e7b0928e780c3e357d7c51b1a2fd187ecc0d2b544fa",
+   "seed": 18012663626815901381,
+   "chunks": [
+    "전자의 에너지를 계단으로 그리면, 한 칸에는 스핀이라는 성질이 서로 반대인 전자 둘까지만 들어갑니다."
+   ],
+   "raw_mp3_sha256": "03d400b14d9ad96ee5fa50dbf7923d19ad2b6a04f86425e71c7611ef2cbd2ad3",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9668,
+    "elapsed_ms": 1673,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.68,
+     7.385
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 159.85,
+    "f0_end_hz": 131.07,
+    "octave_fixed_n": 34
+   },
+   "processing_fingerprint": "eb283f8846413e249376a7838f59fdfae826aaed8a9a7008d183bc443280e0da",
+   "npy_sha256": "fc6bcccbc43a2c02d2d63b88dd14eac14e3d8350bb05acc0e874097146d76ff9",
+   "trim_offset": 0.30378684807256234,
+   "duration": 6.891201814058957
+  },
+  {
+   "id": "s11",
+   "tts": "손과 책상을 이루는 원자들은, 낮은 칸이 이미 전자로 차 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f4711ac8934a4ff57e936bff7cb518487f42df4a39f7224737cecc3e2925cf9e",
+   "seed": 1102224044833286111,
+   "chunks": [
+    "손과 책상을 이루는 원자들은, 낮은 칸이 이미 전자로 차 있습니다."
+   ],
+   "raw_mp3_sha256": "0780445c23c133daadffd6a18908be0fa9f7deca04e52d1b9b6a19c8dc1b333c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.976,
+    "elapsed_ms": 1190,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.195,
+     4.845
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.03,
+    "f0_end_hz": 132.89,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "177ac632068f86687b779daf2e9e81b63fd33af6e85a2cf865c70b996e51541f",
+   "npy_sha256": "ab821f800380471832c9ad6637c2e6038bd19ad99ba0fe0ee870118a5765c866",
+   "trim_offset": 0.5381632653061225,
+   "duration": 4.183287981859411
+  },
+  {
+   "id": "s12",
+   "tts": "손을 눌러 두 구름이 겹치기 시작하면, 같은 공간에 전자가 더 몰립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "307d0b9dd0d4c854262fde2b86f8d09556ce34f1c312abc1ad4527943b23bf9c",
+   "seed": 8322252352358018323,
+   "chunks": [
+    "손을 눌러 두 구름이 겹치기 시작하면, 같은 공간에 전자가 더 몰립니다."
+   ],
+   "raw_mp3_sha256": "bc75c36a318ab13ecd1f80b45374aa9833d0834b1097d816ff38012e36a5f1a1",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9704,
+    "elapsed_ms": 1233,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.34,
+     5.105
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.47,
+    "f0_end_hz": 136.11,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "902b42afd200b331ff3586491fe9cea4cbfd48c5e8f8bfc8a80e57058ef001d4",
+   "npy_sha256": "6a38d5bc6f3e0f1d8fa6157687650d544591de7e1edb7c11fd09618a37f5fdcf",
+   "trim_offset": 0.5313151927437642,
+   "duration": 4.430884353741496
+  },
+  {
+   "id": "s13",
+   "tts": "낮은 칸에는 빈자리가 없으니, 일부 전자는 더 높은 칸으로 올라가야 합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "fd842e8e5ec8b434e5ba9008cc3563b9842c33eedf2243c6203bd3084120b972",
+   "seed": 12077166303028821586,
+   "chunks": [
+    "낮은 칸에는 빈자리가 없으니, 일부 전자는 더 높은 칸으로 올라가야 합니다."
+   ],
+   "raw_mp3_sha256": "77d97d01068579b6b352cb516222286a49e140f5c5e8e4731287bd1e8fe473be",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9709,
+    "elapsed_ms": 1198,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.65,
+     5.315
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.2,
+    "f0_end_hz": 127.05,
+    "octave_fixed_n": 38
+   },
+   "processing_fingerprint": "27231f0c85ab05bb9428ae945a68a30d9367f05e0837f477beb4222a4e5e9b09",
+   "npy_sha256": "4e3f533474f52e9a0c3bd9bda55fc7ee8c37e254cd1464b6924b8b08dcad08bc",
+   "trim_offset": 0.5805442176870749,
+   "duration": 4.619319727891156
+  },
+  {
+   "id": "s14",
+   "tts": "그만큼 에너지가 가파르게 치솟고, 이 오르막이 손을 밀어내는 힘이 됩니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7968609eccd12831191ae85ffe31458b082a829a6ed14b608e241ba1dffb59d2",
+   "seed": 6544378132026497047,
+   "chunks": [
+    "그만큼 에너지가 가파르게 치솟고, 이 오르막이 손을 밀어내는 힘이 됩니다."
+   ],
+   "raw_mp3_sha256": "a8fca61e815721e9211f072c1740e3af4f2298d835184ebc1ef1c0d78f6996cb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9599,
+    "elapsed_ms": 1209,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.47,
+     5.24
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 197.57,
+    "f0_end_hz": 125.99,
+    "octave_fixed_n": 49
+   },
+   "processing_fingerprint": "2a5c92a528fc3365fbd9663942fe6c55aa2d071f66d2d1dbd253b966974bc783",
+   "npy_sha256": "979f0a7f36ce1bcd225a43606ab44ec979aea046e3b3dfdc60b1f7bab8039025",
+   "trim_offset": 0.46058956916099775,
+   "duration": 4.62281179138322
+  },
+  {
+   "id": "s15",
+   "tts": "구름이 조금만 더 겹쳐도 힘이 몇 배로 커져서, 손은 책상 위에서 멈춥니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "4312a0df9544a387a79629b3836e050560b7137dab95b842269c5fad619fda6a",
+   "seed": 3570508310515364542,
+   "chunks": [
+    "구름이 조금만 더 겹쳐도 힘이 몇 배로 커져서, 손은 책상 위에서 멈춥니다."
+   ],
+   "raw_mp3_sha256": "fe19ee1a5951e4c59ef1867a1c52cd5f5a63ea93a5da19ec557ab8a9078469d3",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9455,
+    "elapsed_ms": 1255,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.845,
+     5.67
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 179.45,
+    "f0_end_hz": 136.36,
+    "octave_fixed_n": 40
+   },
+   "processing_fingerprint": "144a701dee221f12d8f60342e1f00c0f472626ce350ea21321a4f5d3f81251bf",
+   "npy_sha256": "dc6508be84148418e74fccc6a842f8610da4eb72a84cf211494bc6b6e2f4baad",
+   "trim_offset": 0.5100226757369615,
+   "duration": 4.977573696145125
+  },
+  {
+   "id": "s16",
+   "tts": "이 규칙이 없다면 전자는 모두 가장 낮은 칸에 몰리고, 물찔은 지금의 부피를 지키지 못합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "38b853bed6b84e8ee2ac7ef38ff75d347f8d72500de40ca20fbe84ec9f9e7381",
+   "seed": 639375871457514204,
+   "chunks": [
+    "이 규칙이 없다면 전자는 모두 가장 낮은 칸에 몰리고, 물찔은 지금의 부피를 지키지 못합니다."
+   ],
+   "raw_mp3_sha256": "dfb756ec1b4db94aa4371097b1250c02afadda8e8f14b3c8c53c2c4d6102a345",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9594,
+    "elapsed_ms": 1462,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.095,
+     6.835
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 206.59,
+    "f0_end_hz": 142.97,
+    "octave_fixed_n": 45
+   },
+   "processing_fingerprint": "c5f4d23309ee9ba7346654d69e9dd7c87c4b03c0d7387887450becf5b52566ce",
+   "npy_sha256": "77714bdd905259e9354b35f9431a1b27ca3aadcb006519b396a49c284dee49b6",
+   "trim_offset": 0.5641723356009071,
+   "duration": 6.1276190476190475
+  },
+  {
+   "id": "s17",
+   "tts": "천구백육십칠련 다이슨과 레너드는, 이 규칙 덕분에 물찔이 무너지지 않는다는 것을 수학으로 증명했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4d061aa380480d414aa730eef8760c82554456fdb9e4129d965d2392eaa60d6a",
+   "seed": 3825477697396652613,
+   "chunks": [
+    "천구백육십칠련 다이슨과 레너드는, 이 규칙 덕분에 물찔이 무너지지 않는다는 것을 수학으로 증명했습니다."
+   ],
+   "raw_mp3_sha256": "f754834a377ec7501d30174990bcec8f5db04752f5aa15a927fe64f77b1b01b9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.878,
+    "elapsed_ms": 1609,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.84,
+     7.41
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 164.46,
+    "f0_end_hz": 121.85,
+    "octave_fixed_n": 12
+   },
+   "processing_fingerprint": "d4e61b6adbfbd1c65756ae111f8232534f41e03f1702ef4bff609c670de16407",
+   "npy_sha256": "faaba797fdbdb1400f9e276be30a1021599b59a0580b6ee1a4351a427b8e80dd",
+   "trim_offset": 0.3759863945578231,
+   "duration": 6.920566893424036
+  },
+  {
+   "id": "s18",
+   "tts": "같은 규칙이 별도 떠받쳐서, 지구만 한 크기로 눌린 백색왜성은 전자들이 버텨 더 무너지지 않습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "54ffdca2463d790bbb940e616dea72f7aee6278a8658b8bd157ea6734b9f45b2",
+   "seed": 8973815826693148801,
+   "chunks": [
+    "같은 규칙이 별도 떠받쳐서, 지구만 한 크기로 눌린 백색왜성은 전자들이 버텨 더 무너지지 않습니다."
+   ],
+   "raw_mp3_sha256": "a8bdd8c0e9b332058a0d48a386ab5ab0c0b8777fbd5eb90eb4f2808fed3d10f6",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9482,
+    "elapsed_ms": 1530,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.19,
+     6.905
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.36,
+    "f0_end_hz": 132.42,
+    "octave_fixed_n": 19
+   },
+   "processing_fingerprint": "cee916482096bc0ffa5bf26b0aafb34f6c6214510a493a09b1d1319ca8647f2c",
+   "npy_sha256": "d116c729075e8b81ed12d4a35e569120988b52123a34672fb4cdc583b797d5b6",
+   "trim_offset": 0.5849886621315192,
+   "duration": 6.2004761904761905
+  },
+  {
+   "id": "s19",
+   "tts": "반대로 전하가 없고 전자와 종류도 다른 중성미자는, 손과 책상을 거의 그대로 지나갑니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "0826f358235c081354bfbd2f6ca84e5f378459835285c9b54d1d8046e09d4b7f",
+   "seed": 16550817167755732481,
+   "chunks": [
+    "반대로 전하가 없고 전자와 종류도 다른 중성미자는, 손과 책상을 거의 그대로 지나갑니다."
+   ],
+   "raw_mp3_sha256": "0083b37bfdc23d8176479ec9b595ec992ef4e23b462c9352e0006126a9bf916d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9563,
+    "elapsed_ms": 1416,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.865,
+     6.62
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 182.76,
+    "f0_end_hz": 132.69,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "adab6d8179d7539399e318b5ed0f117e2c9de94f115ada59710a1a01abb826a6",
+   "npy_sha256": "7bd78fe82edd9aa6cb67379effee216fa42281d134558c7b2dd39e84de6119d2",
+   "trim_offset": 0.5556009070294785,
+   "duration": 5.9275283446712015
+  },
+  {
+   "id": "s20",
+   "tts": "손이 책상을 통과하지 못하는 까닭은, 전자들이 이미 찬 상태에 함께 들어갈 쑤 없기 때문입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e9a341500c95c165ce39adf6d9cda6e039b841e9e1c439bb7151ec820dc04697",
+   "seed": 11972085834855943668,
+   "chunks": [
+    "손이 책상을 통과하지 못하는 까닭은, 전자들이 이미 찬 상태에 함께 들어갈 쑤 없기 때문입니다."
+   ],
+   "raw_mp3_sha256": "2629ddb74193fe892daa66fd8ab7bf2c11af7911698e2e28430c71aea04f43fa",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.94,
+    "elapsed_ms": 1532,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.485,
+     7.135
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 160.62,
+    "f0_end_hz": 132.19,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "acb6f60634266a034fa63eb7e9888240c8c073384542948327e87c6ead6fbedf",
+   "npy_sha256": "64d149d2e8d78f58202ca33263abb6e5abe66deec6bcd4a17b9a982a13d37582",
+   "trim_offset": 0.5388435374149659,
+   "duration": 6.4596598639455785
+  }
+ ],
+ "mix": {
+  "peak_before": 0.53241,
+  "gain": 1.502602,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "56d4683164a5076713d87a97804e32b35f70c74d0a1a9a947f7315ec0fe5e87b"
+ }
+}
