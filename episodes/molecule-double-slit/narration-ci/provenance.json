@@ -1,0 +1,769 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/molecule-double-slit/script.json",
+ "script_sha256": "0368c64fa295ac245fe13e68ce9ed5f99b19163c83170e64ad189fa792252b23",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 236.42,
+  "align_sec": 32.1,
+  "prosody_trim_sec": 22.37,
+  "total": 293.76
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "한 번에 하나씩 날려 보낸 분자들이, 어떻게 이중 슬릿 뒤에 여러 줄의 무니를 그릴까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "0514d147dd4309aed6631a096917dd60354ee98169839a98163eece5996dbc2c",
+   "seed": 17792585717274956876,
+   "chunks": [
+    "한 번에 하나씩 날려 보낸 분자들이, 어떻게 이중 슬릿 뒤에 여러 줄의 무니를 그릴까요?"
+   ],
+   "raw_mp3_sha256": "8e99dacfb4e623956347a474b1c81e1a76afcd9f28b318c24203168af5e3e66d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.915,
+    "elapsed_ms": 5835,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "169d56e4cb0711abc673019a38ab5b1f06b4c024dc65c05413991f573525e94b",
+   "npy_sha256": "767aae1ca40b13a0915ebcdd5486b58e0d86963b7ad5959d49d26a23ad3cd2e3",
+   "trim_offset": 0.5717233560090703,
+   "duration": 5.245895691609977
+  },
+  {
+   "id": "s02",
+   "tts": "천팔백년대 초 토머스 영은, 슬릿이라는 좁은 틈 둘을 지난 빛이 줄무니를 만든다는 것을 보였습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "f7c938e2d681d87fd5731862e6c271b62a10bdae2777bc5f6e6d895b0c11873f",
+   "seed": 8151100572931169951,
+   "chunks": [
+    "천팔백년대 초 토머스 영은, 슬릿이라는 좁은 틈 둘을 지난 빛이 줄무니를 만든다는 것을 보였습니다."
+   ],
+   "raw_mp3_sha256": "e0b6a3266d02099910c9248700ba9cc076fd63f020efc8a4407fb42b9f0a26bd",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9187,
+    "elapsed_ms": 1637,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.33,
+     7.05
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 194.67,
+    "f0_end_hz": 129.38,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "884790a871b6117ccc6f538effaf707414ab94ca52d9729d57f85bd941db9a6d",
+   "npy_sha256": "3365a7c402b14e08c70e6d601113322a0c05407b1c5f5cc34f96e947ddca55db",
+   "trim_offset": 0.5127210884353741,
+   "duration": 6.3959410430839005
+  },
+  {
+   "id": "s03",
+   "tts": "두 틈에서 퍼진 파동이 만나, 마루끼리 겹치면 밝아지고 마루와 골이 겹치면 어두워집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "56d33544d4c25ca3e0719248263ee79275244615c1f6244f72b82eb9de53e933",
+   "seed": 5960578374580674390,
+   "chunks": [
+    "두 틈에서 퍼진 파동이 만나, 마루끼리 겹치면 밝아지고 마루와 골이 겹치면 어두워집니다."
+   ],
+   "raw_mp3_sha256": "b5660c4ff9dffb9307be913ccd7c950be3d931c56e8f93d6435a51542825cf3a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9497,
+    "elapsed_ms": 1463,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.79,
+     6.475
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.02,
+    "f0_end_hz": 126.21,
+    "octave_fixed_n": 13
+   },
+   "processing_fingerprint": "883d3827fbbb00d77ef91e7c2f27266be1d7f55e7cab43f373c5b70463271648",
+   "npy_sha256": "2ab437afbb82a6baea48f796021a82774a70e0b7d62ab57bbec42b7a0c48fa93",
+   "trim_offset": 0.46469387755102043,
+   "duration": 5.903764172335601
+  },
+  {
+   "id": "s04",
+   "tts": "천구백이십사년 드브로이는, 빛만이 아니라 알갱이도 파동의 성질을 지닌다고 했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "9f8a0849d8475168f76b1498f9a627c8f89634fa2fe179d7e09796bbb369e8ae",
+   "seed": 10543544108436909743,
+   "chunks": [
+    "천구백이십사년 드브로이는, 빛만이 아니라 알갱이도 파동의 성질을 지닌다고 했습니다."
+   ],
+   "raw_mp3_sha256": "2fb24f6e159f25f1bf8a2e99c2973b0b7e1c69c907985569e7249bbb34f24c9d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8672,
+    "elapsed_ms": 1380,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.54,
+     6.19
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 165.49,
+    "f0_end_hz": 130.1,
+    "octave_fixed_n": 35
+   },
+   "processing_fingerprint": "c123a49bbde78afcce98d9451124ddfa1caebb73a88593ae354fcf66838abada",
+   "npy_sha256": "3be902be46d57dcf7d64dd9a6b20233f6b9b74e0eb6643f1e2dabd38a483d0d9",
+   "trim_offset": 0.4015419501133787,
+   "duration": 5.663605442176871
+  },
+  {
+   "id": "s05",
+   "tts": "그 파장은 무겁고 빠를쑤록 짧아져서, 큰 분자의 파장은 분자 크기의 수백분의 일밖에 안 됩니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "8bf8b7e954433fb418222df4f93b6c98a39d2827b51849362d34861498f32762",
+   "seed": 14108569555504637610,
+   "chunks": [
+    "그 파장은 무겁고 빠를쑤록 짧아져서, 큰 분자의 파장은 분자 크기의 수백분의 일밖에 안 됩니다."
+   ],
+   "raw_mp3_sha256": "432fc9481ed0728a8a4c3af878503e0d695d8bfe18d1997eb1c676ec6e8fcfae",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9453,
+    "elapsed_ms": 1540,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.145,
+     6.925
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.78,
+    "f0_end_hz": 142.98,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "6ea0043fce82bd4e40f922eccb1b09b26c1c8b3072768a08da21f69ed88a4586",
+   "npy_sha256": "4c3ec94f63c3942434baf9621e558ca385bc708739f7764e4a99235791370f0a",
+   "trim_offset": 0.598843537414966,
+   "duration": 6.186598639455783
+  },
+  {
+   "id": "s06",
+   "tts": "이천십이년 빈 대학 연구진은, 원자 오십팔개로 된 색소 분자를 진공 속으로 날려 보냈습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "5260f6a0d396dc134338712c15ff29050f5dd56fa105d4a372e7eca531967583",
+   "seed": 15768322590394940711,
+   "chunks": [
+    "이천십이년 빈 대학 연구진은, 원자 오십팔개로 된 색소 분자를 진공 속으로 날려 보냈습니다."
+   ],
+   "raw_mp3_sha256": "74424e99df48887983b78252178749b97a25bfe6fb1f6c21bb37bba3f14bc067",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8753,
+    "elapsed_ms": 1456,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.83,
+     6.6
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.71,
+    "f0_end_hz": 128.88,
+    "octave_fixed_n": 57
+   },
+   "processing_fingerprint": "db308a85af371cc49f10869d4b628e1589daff9dc99c44f3adaa67b01cfb0816",
+   "npy_sha256": "4cd2354eb83602875c24a377673ad36249cae315273bee71a571459c2938d392",
+   "trim_offset": 0.4475056689342404,
+   "duration": 5.938163265306122
+  },
+  {
+   "id": "s07",
+   "tts": "분자가 지나는 아주 얄븐 판에는, 너비 오십나노미터의 틈이 나란히 나 있습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "48dbca6bd5cfe40754e0c0a8a2f42b927d444fc4dd3cec9caf8d73cf3d9498a2",
+   "seed": 8588870614130500526,
+   "chunks": [
+    "분자가 지나는 아주 얄븐 판에는, 너비 오십나노미터의 틈이 나란히 나 있습니다."
+   ],
+   "raw_mp3_sha256": "e4321db9d1af64a7d7de70fbeb0c8ce31bfbaaa6f603448afb16f1bb7d009d35",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9235,
+    "elapsed_ms": 1267,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.87,
+     5.555
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.63,
+    "f0_end_hz": 124.27,
+    "octave_fixed_n": 46
+   },
+   "processing_fingerprint": "396247955c451e91bd31d052fd9af1cf23462f5ad0b92f4fd5a00591f05de937",
+   "npy_sha256": "ec817a2b04ab7a7242fd09e929e9d102f8190dc675def88dd9b4fdd87bbe1a16",
+   "trim_offset": 0.5083219954648526,
+   "duration": 4.926394557823129
+  },
+  {
+   "id": "s08",
+   "tts": "실제 판의 틈은 여럿이지만, 무니가 생기는 원리는 틈이 둘일 때와 같습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "06e65d09a9cb7fdacba0d8f7b753815ad7ce194a822518f40d6fdf9d15621a46",
+   "seed": 17707997389607586745,
+   "chunks": [
+    "실제 판의 틈은 여럿이지만, 무니가 생기는 원리는 틈이 둘일 때와 같습니다."
+   ],
+   "raw_mp3_sha256": "493f11c8d973545b3b0ddf4d0d2214c27cedf005f1e803c67c19a9c4f2ea713a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9284,
+    "elapsed_ms": 1203,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.615,
+     5.345
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.99,
+    "f0_end_hz": 122.84,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "7f8a81bc2b68c16208bcc9cd680fd235066690412166a1c6d9aa6d3325a17e1a",
+   "npy_sha256": "9a384b03cfa224dc50f7cb9d546c92c543b485d5147076904c7d3d5ecff7c3c5",
+   "trim_offset": 0.5536734693877551,
+   "duration": 4.6240589569161
+  },
+  {
+   "id": "s09",
+   "tts": "지나온 분자는 유리창에 하나씩 달라붙고, 레이저를 비추면 점 하나로 빛납니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "ff164af5d19ca7515ab96fe5819b87acc82bd66e7950b2879e63ef87de60a6c7",
+   "seed": 11280512246876869996,
+   "chunks": [
+    "지나온 분자는 유리창에 하나씩 달라붙고, 레이저를 비추면 점 하나로 빛납니다."
+   ],
+   "raw_mp3_sha256": "e77baeda48408b224540acad1385ee7aed96672ae67092c404d74c3fb63499b8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9195,
+    "elapsed_ms": 1299,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.825,
+     5.415
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 207.04,
+    "f0_end_hz": 116.93,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "b37e835a83755c1fa1145eb00e9451e932c732d8414fa633a97ca635272adf60",
+   "npy_sha256": "75f0c9456ff61da7c27145cbe8b9647175c8f3a6236e80685d825e11aa295b3c",
+   "trim_offset": 0.5680952380952381,
+   "duration": 4.864013605442177
+  },
+  {
+   "id": "s10",
+   "tts": "처음 몇 분 동안은, 유리창에 찍힌 점들이 아무렇게나 흩어진 것처럼 보입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "2cc03368bf298dc6ea5cae19a83c427b0ceca0feed12e1c9a19cac77f1ead444",
+   "seed": 1121778303100887453,
+   "chunks": [
+    "처음 몇 분 동안은, 유리창에 찍힌 점들이 아무렇게나 흩어진 것처럼 보입니다."
+   ],
+   "raw_mp3_sha256": "c361b37965180d47d09c92aa6f16d46d9fd925826a8c9ae520be95dba7923ceb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.914,
+    "elapsed_ms": 1306,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.03,
+     5.82
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.7,
+    "f0_end_hz": 133.83,
+    "octave_fixed_n": 11
+   },
+   "processing_fingerprint": "9c0b2d5ab2feceddfc0db4e307540723c0b8c500d45a55a89c14781514e954f2",
+   "npy_sha256": "acf5828ca70998240f2d2ce063442de92728a7e8a6ea2ad7c86f20957876bad8",
+   "trim_offset": 0.5672108843537415,
+   "duration": 5.105578231292517
+  },
+  {
+   "id": "s11",
+   "tts": "그런데 구십분 동안 점이 쌓이자, 또렷한 줄무니가 나타났습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "aa42a395df1987c5fb9ca1520da46bd30eff713a5f463d10ad819b2fc8e58c17",
+   "seed": 8048730450450480916,
+   "chunks": [
+    "그런데 구십분 동안 점이 쌓이자, 또렷한 줄무니가 나타났습니다."
+   ],
+   "raw_mp3_sha256": "06ab98d30265bfbfeb0c1728b6ce9c825b875027b2652f569b5d41349bc7ef43",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9025,
+    "elapsed_ms": 1024,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.97,
+     4.555
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.73,
+    "f0_end_hz": 121.38,
+    "octave_fixed_n": 1
+   },
+   "processing_fingerprint": "3175b36c149cdf07e7f9acfa0ea70da00208d331214bea7cfaa4fce9550fb10a",
+   "npy_sha256": "e1d7c8e652c686cec8e08c1f8beb2816a09e682042a2d5d3823ba8580549d622",
+   "trim_offset": 0.5756916099773243,
+   "duration": 4.015034013605442
+  },
+  {
+   "id": "s12",
+   "tts": "분자들이 서로 부딪쳐서가 아니라, 분자 하나하나의 파동이 두 틈을 함께 지나서 생긴 무니입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4063e2e560dcd65cef3bc23b73fd777d69e8f347db500ba6a7712a7c9ddfe269",
+   "seed": 10706367793810319249,
+   "chunks": [
+    "분자들이 서로 부딪쳐서가 아니라, 분자 하나하나의 파동이 두 틈을 함께 지나서 생긴 무니입니다."
+   ],
+   "raw_mp3_sha256": "f7128db5fd099e7e1c599793603b4a5aa9b4448a77fd1ecd2c2489522fee393d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9776,
+    "elapsed_ms": 1582,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.15,
+     6.805
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 184.0,
+    "f0_end_hz": 133.2,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "92c37beb538857336d24cad91880c17edbabdc266fd73aeaab93b5fcd36cbc06",
+   "npy_sha256": "652df2571c966f868b0c01aff824837db7621d7f34f0ff0afd2df4ff869dd0b0",
+   "trim_offset": 0.5663492063492064,
+   "duration": 6.127414965986395
+  },
+  {
+   "id": "s13",
+   "tts": "두 길로 온 파동이 겹쳐서, 분자가 닿기 쉬운 자리와 거의 닿지 않는 자리를 정합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "65f4eaa03936a3153f92eec6ede0b42ab376547395a6228f628f29291b58c6cb",
+   "seed": 11164898988911398500,
+   "chunks": [
+    "두 길로 온 파동이 겹쳐서, 분자가 닿기 쉬운 자리와 거의 닿지 않는 자리를 정합니다."
+   ],
+   "raw_mp3_sha256": "9666a8802e56dc4ad12b7c76d5f3fd593e581edc9920035cdd339ddb5bdad41a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9129,
+    "elapsed_ms": 1291,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.15,
+     5.815
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 185.23,
+    "f0_end_hz": 137.18,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "819fc05ff39bd823790382be3022ea85f9716e3a6564706fe76bca89850f036d",
+   "npy_sha256": "29f59c340ce1080b613dff22ad961f5d520fe5c7eca8cf98e9ff76194876f11e",
+   "trim_offset": 0.4131746031746032,
+   "duration": 5.246734693877551
+  },
+  {
+   "id": "s14",
+   "tts": "그래서 분자는 언제나 한 점에서 발견되지만, 점이 모이면 파동의 무니가 드러납니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "df05c44ba422aea11201a17a0bcfec9e2e31b6d5272e93bba2ba524e9dedb2ce",
+   "seed": 8310249274265361414,
+   "chunks": [
+    "그래서 분자는 언제나 한 점에서 발견되지만, 점이 모이면 파동의 무니가 드러납니다."
+   ],
+   "raw_mp3_sha256": "34c1da4da702b39dd69fb996a4faaac5ac8e7aff9282aec2088151c679f9fbb0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9675,
+    "elapsed_ms": 1349,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.295,
+     5.99
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.96,
+    "f0_end_hz": 133.23,
+    "octave_fixed_n": 49
+   },
+   "processing_fingerprint": "d3e3c66c7eff20baa86b3b507d34b13620541c658c548237474ff2d4843f36c4",
+   "npy_sha256": "638ec768e5eeca3f50ebea434692b865874c5b76a03c8808c3b71391fc703608",
+   "trim_offset": 0.5292290249433107,
+   "duration": 5.323900226757369
+  },
+  {
+   "id": "s15",
+   "tts": "그런데 어느 틈으로 지났는지 알 쑤 있게 되면, 줄무니는 사라집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "da893acf0580080aa077107b461803605e8ed3138e71f72bcb1ac0987771b52a",
+   "seed": 17522072054503516042,
+   "chunks": [
+    "그런데 어느 틈으로 지났는지 알 쑤 있게 되면, 줄무니는 사라집니다."
+   ],
+   "raw_mp3_sha256": "d9a4b3c0cf309bc079775d08f7bd7f0362eb175155f9580a2e1139c3f1732822",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9458,
+    "elapsed_ms": 1047,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.85,
+     4.625
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 231.36,
+    "f0_end_hz": 126.05,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "1d330810f24f3c1a45cb720083b4890286167dc2ee01c75eb48c0b4b5774c79b",
+   "npy_sha256": "8483dab0f4b6e01a8267d4997a10eb7ac4121d8c80dc3ed1b0d236a468c85522",
+   "trim_offset": 0.4345124716553288,
+   "duration": 4.044126984126984
+  },
+  {
+   "id": "s16",
+   "tts": "이천사년 실험에서 탄소 원자 일흔개로 된 분자를 뜨겁게 달구자, 분자는 날아가면서 스스로 빛을 냈습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "c06547a4c8a2f096ae009e09794ff9d884223f0b30a00d75768b7799aa07b84d",
+   "seed": 1374465829940186875,
+   "chunks": [
+    "이천사년 실험에서 탄소 원자 일흔개로 된 분자를 뜨겁게 달구자, 분자는 날아가면서 스스로 빛을 냈습니다."
+   ],
+   "raw_mp3_sha256": "e075eb7c1987d7941d0c0a61cc51a2a0b707b8d84f929a7eb70d29419bf176cb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9034,
+    "elapsed_ms": 1740,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.805,
+     7.315
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 193.48,
+    "f0_end_hz": 107.22,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "6fe4eb5dd9a6e57388de66830f02eff742ffd2abd300053a7f9d4c6333997b5b",
+   "npy_sha256": "2f7a9c52036efd4daebf0bf5d5e823e45fb63d3a21aad1e8037c6fc9c0bea763",
+   "trim_offset": 0.6091156462585035,
+   "duration": 6.712789115646259
+  },
+  {
+   "id": "s17",
+   "tts": "그 빛에 지나온 길의 정보가 실려 나가자, 무니가 지워졌습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "bb44d9d77fb8c71db82b5e448e4087191098d33a39a3d344ef583517e5a0f8fe",
+   "seed": 12318244882966298163,
+   "chunks": [
+    "그 빛에 지나온 길의 정보가 실려 나가자, 무니가 지워졌습니다."
+   ],
+   "raw_mp3_sha256": "1b2c382ccf164a31b60561b9f8307a35236dce6a79e0740bb6f4fecb5dc55811",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.95,
+    "elapsed_ms": 1027,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.64,
+     4.365
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 207.46,
+    "f0_end_hz": 140.0,
+    "octave_fixed_n": 39
+   },
+   "processing_fingerprint": "68251c78b2904350419d08e836a3ffe41aa142899df9c1f31a108b03e3c92bf9",
+   "npy_sha256": "b6007a313d086cc301a2331aa08f0af132cd909c7e87297b288088f33ee986d7",
+   "trim_offset": 0.48045351473922904,
+   "duration": 3.7155555555555555
+  },
+  {
+   "id": "s18",
+   "tts": "이천이심늉년에는 나트륨 원자가 오천개 넘게 뭉친 덩어리도, 파동처럼 간섭한다는 결과가 나왔습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "d7d0de258b172b4880f49041bd4f7efab962275497b9ff1b62d61d89daad12f0",
+   "seed": 1957657677858191048,
+   "chunks": [
+    "이천이심늉년에는 나트륨 원자가 오천개 넘게 뭉친 덩어리도, 파동처럼 간섭한다는 결과가 나왔습니다."
+   ],
+   "raw_mp3_sha256": "f8b8e645be034e62ae6e35419dafca0c9cbec7baf4ac72f3100df0961d18a842",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9149,
+    "elapsed_ms": 1667,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.66,
+     7.32
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.86,
+    "f0_end_hz": 112.89,
+    "octave_fixed_n": 6
+   },
+   "processing_fingerprint": "52ff2c24105a914f1479ee4edbb8599112d3c70c6cf37ab4f905de225c3939d7",
+   "npy_sha256": "ea95fb703b1a4a3368ffaf462e9c94506fd8c06d134f99ddbbca46da2708c35d",
+   "trim_offset": 0.48392290249433106,
+   "duration": 6.812607709750567
+  },
+  {
+   "id": "s19",
+   "tts": "하지만 야구공은 파장이 너무나 짧고, 공기와 빛에 끊임없이 부딪혀서 무니를 볼 쑤 없습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "7ff6a91c22990fcf70e1faf280a82a3c47e537853cc732eb3311192ebc7461f8",
+   "seed": 16201475261153838781,
+   "chunks": [
+    "하지만 야구공은 파장이 너무나 짧고, 공기와 빛에 끊임없이 부딪혀서 무니를 볼 쑤 없습니다."
+   ],
+   "raw_mp3_sha256": "e8a34e3de864a5185d9767450d90a8d04ca3f5fce9b6fb43d0d2c20e601141dd",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9354,
+    "elapsed_ms": 1492,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.085,
+     6.775
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 196.59,
+    "f0_end_hz": 133.86,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "282ace865ada60f88534ef2977d323e915a73e325c617162e118a5def57e6a11",
+   "npy_sha256": "ac88f444e8a75c86f570a2834428c36c3370cac30711bc7b423c3f346dc1de28",
+   "trim_offset": 0.570702947845805,
+   "duration": 6.0553968253968256
+  },
+  {
+   "id": "s20",
+   "tts": "분자는 한 점씩 닿지만, 저마다의 파동이 두 틈을 함께 지나기 때문에 쌓이면 줄무니가 됩니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "662a31f17e80d1dc316abe468bdacb40bee7e95ebc6e38116aa4fabd5f2a410c",
+   "seed": 10299758299387035702,
+   "chunks": [
+    "분자는 한 점씩 닿지만, 저마다의 파동이 두 틈을 함께 지나기 때문에 쌓이면 줄무니가 됩니다."
+   ],
+   "raw_mp3_sha256": "56fc2c26aa3e2f376068092c2f6f5ef102b86147c2a3ee5b60a08959cdb45be6",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.949,
+    "elapsed_ms": 1490,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.03,
+     6.765
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 180.89,
+    "f0_end_hz": 132.58,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "c31754c813928fc51aeef5fb312c9e23f35e1c0a63549dada70ade68bcfc0cd4",
+   "npy_sha256": "ce15c9d24e4749ea791ba0c13c599885797b74b6252d90e4b7fc6391cc045086",
+   "trim_offset": 0.45961451247165536,
+   "duration": 6.159750566893424
+  }
+ ],
+ "mix": {
+  "peak_before": 0.554413,
+  "gain": 1.442968,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "5cd7a7443bbe3327e0c8bc9628c2586b4b085286d81a5ab6b4bce31700e65073"
+ }
+}
