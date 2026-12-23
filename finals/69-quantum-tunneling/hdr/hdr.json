@@ -1,0 +1,29 @@
+{
+  "file": "quantum-tunneling.hdr.mp4",
+  "bytes": 22914066,
+  "sha256": "c51fdf308cb4821298be8c2fd5dbe4c0a1b759e876aa841b5250506c99e7d226",
+  "created": "2026-12-23T01:49:37+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 166.9,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 5007,
+  "lit_frames": 2623,
+  "sdr_white_code": 573,
+  "peak_code": 731,
+  "peak_nits_estimate": 1092,
+  "encode_seconds": 325.4,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

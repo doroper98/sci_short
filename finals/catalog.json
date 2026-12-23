@@ -1063,6 +1063,25 @@
       "hdr_bytes": 30191279
     },
     {
+      "number": 69,
+      "slug": "quantum-tunneling",
+      "title": "에너지가 벽의 수백분의 1뿐인 양성자는 어떻게 벽을 지날까 — 양자 터널링",
+      "status": "final",
+      "folder": "finals/69-quantum-tunneling",
+      "video": "finals/69-quantum-tunneling/quantum-tunneling.mp4",
+      "duration_sec": 166.9,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 32059521,
+      "sha256": "4c729f4cb4eef5b6526d47e1e14d5683051fe918f84baeec49de4caa15cf406f",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/quantum-tunneling",
+      "upload_info": "finals/69-quantum-tunneling/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"에너지가 벽의 수백분의 1뿐인데 / 어떻게 벽을 지날까?\", 그 아래 가장 큰 주황 주제어 \"양자 터널링\". 뒤에는 벽 앞까지 온 파동 묶음과 뒷벽의 그림자)",
+      "hdr": "finals/69-quantum-tunneling/hdr/quantum-tunneling.hdr.mp4",
+      "hdr_bytes": 22914066
+    },
+    {
       "number": 76,
       "slug": "salt-dissolving",
       "title": "소금은 어떻게 녹고, 물 100 g에 왜 36 g까지만 녹을까 — 용해",
