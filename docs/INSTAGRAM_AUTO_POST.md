@@ -72,7 +72,7 @@
 | 전체 게시 사고 | 인스타에는 `--all` 이 없다. 수동 실행은 `instagram`(또는 `instagram_only`)을 켜고 episode 하나일 때만 |
 | 긴급 정지 | `config/instagram.json` 의 `enabled: false` 또는 `IG_ACCESS_TOKEN` 비밀값 삭제 |
 
-편별 예외는 `meta.json` 으로: `"instagram": false`(인스타에 안 올림), `"auto_publish": true`(옛 번호도 자동 대상).
+편별 예외는 `meta.json` 으로: `"instagram": false`(인스타에 안 올림), `"auto_publish": true`(옛 번호도 자동 대상), `"instagram_youtube_link": false`(그 편만 유튜브 링크 줄 없이 게시).
 
 ## 연결 준비 (사용자, 한 번)
 

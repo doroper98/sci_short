@@ -493,6 +493,20 @@ class PostFlowTest(unittest.TestCase):
             again = ig.process_episode(ep, _cfg(), dry_run=False, send=api, env={}, sleep=slept.append)
             self.assertEqual((again["status"], api.calls), ("skipped", []))   # 같은 영상은 다시 게시하지 않는다
 
+    def test_youtube_link_can_be_left_out_for_one_episode(self) -> None:
+        """2026-12-23 사용자(69 양자 터널링): "그 줄은 빼 줘" — meta.json instagram_youtube_link=false 인 편만."""
+        link = "Youtube : https://www.youtube.com/@Shortform_science"
+        sent = {}
+        for name, meta in (("22-usual", None), ("23-without", {"instagram_youtube_link": False})):
+            api = FakeGraph()
+            with tempfile.TemporaryDirectory() as d:
+                ep = _episode(Path(d), name=name, meta=meta)
+                res = ig.process_episode(ep, _cfg(youtube_link=link), dry_run=False, send=api, env=ENV, sleep=lambda s: None)
+                self.assertEqual(res["status"], "posted", res)
+            sent[name] = api.forms["container"]["caption"]
+        self.assertIn(link, sent["22-usual"])
+        self.assertEqual(sent["23-without"], ig.parse_instagram_caption(UPLOAD))
+
     def test_url_transfer_uses_github_raw(self) -> None:
         api = FakeGraph()
         env = dict(ENV, GITHUB_REPOSITORY="doroper98/sci_short", GITHUB_SHA="abc123")

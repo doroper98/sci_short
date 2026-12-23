@@ -86,7 +86,7 @@ CHUNK_UNIT = 256 * 1024        # 재개 가능 업로드 조각은 256 KiB 배�
 MB = 1024 * 1024
 RETRY_STATUS: frozenset[int] = frozenset({500, 502, 503, 504})
 META_KEYS: frozenset[str] = frozenset({"tags", "made_for_kids", "contains_synthetic_media", "category_id", "caption", "thumbnail", "video",
-                                       "video_hdr", "auto_publish", "instagram", "tiktok"})   # auto_publish·instagram·tiktok: 자동 대상 지정(publish/instagram.py·tiktok.py 와 공용)
+                                       "video_hdr", "auto_publish", "instagram", "instagram_youtube_link", "tiktok"})   # auto_publish·instagram·tiktok: 자동 대상 지정(publish/instagram.py·tiktok.py 와 공용)
 HDR_DIR_NAME = "hdr"           # HDR 판: finals/<NN>-<slug>/hdr/<slug>.hdr.mp4 (2026-11-15 사용자 "다음 편부터 hdr 적용해") — 유튜브에만 올린다
 HDR_SUFFIX = ".hdr.mp4"
 HDR_MAX_DURATION_DIFF_SEC = 0.5
@@ -241,7 +241,7 @@ def load_meta(dir_: Path) -> dict[str, Any]:
     unknown = set(meta) - META_KEYS
     if unknown:
         raise UploadError(f"{p}: 모르는 키 {', '.join(sorted(unknown))} — 허용: {', '.join(sorted(META_KEYS))}")
-    for key in ("made_for_kids", "contains_synthetic_media", "caption", "thumbnail", "auto_publish", "instagram"):
+    for key in ("made_for_kids", "contains_synthetic_media", "caption", "thumbnail", "auto_publish", "instagram", "instagram_youtube_link"):
         if key in meta and not isinstance(meta[key], bool):
             raise UploadError(f"{p}: {key} 는 true/false 여야 합니다")
     if "tags" in meta and not (isinstance(meta["tags"], list) and all(isinstance(t, str) for t in meta["tags"])):
