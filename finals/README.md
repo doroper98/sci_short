@@ -110,8 +110,9 @@
 | 97 | 궤도가 없다면, 양자 도약도 없을까 — 양자 도약 | 110.0초 | [97-quantum-jump/](97-quantum-jump/) | [upload.md](97-quantum-jump/upload.md) | uncommitted |
 | 98 | 별 3억 개가 찍힌 우주 사진, 눈으로 봐도 같은 색일까 — 우주 사진의 색 | 160.4초 | [98-space-photo-color/](98-space-photo-color/) | [upload.md](98-space-photo-color/upload.md) | uncommitted |
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
+| 120 | 하나씩 날려 보낸 분자가 어떻게 줄무늬를 그릴까 — 이중 슬릿 | 132.3초 | [120-molecule-double-slit/](120-molecule-double-slit/) | [upload.md](120-molecule-double-slit/upload.md) | uncommitted |
 
-합계 81편, 220.7분, 1914 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 82편, 222.9분, 1954 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

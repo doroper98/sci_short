@@ -1460,6 +1460,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"2시간 전 쏜 로켓은 / 이 나선을 어떻게 그렸을까?\", 그 아래 가장 큰 주황 주제어 \"로켓 나선\". 뒤에는 새벽하늘에 크게 번진 파란 나선. 답은 쓰지 않음)",
       "hdr": "finals/113-rocket-spiral/hdr/rocket-spiral.hdr.mp4",
       "hdr_bytes": 17319651
+    },
+    {
+      "number": 120,
+      "slug": "molecule-double-slit",
+      "title": "하나씩 날려 보낸 분자가 어떻게 줄무늬를 그릴까 — 이중 슬릿",
+      "status": "final",
+      "folder": "finals/120-molecule-double-slit",
+      "video": "finals/120-molecule-double-slit/molecule-double-slit.mp4",
+      "duration_sec": 132.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 30379927,
+      "sha256": "7ee06939be7d66b6dfcba80f30bdddb4ce812ced83d24d2409e8f9fc447b47c7",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/molecule-double-slit",
+      "upload_info": "finals/120-molecule-double-slit/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"하나씩 날려 보낸 분자가 / 어떻게 줄무늬를 그릴까?\", 그 아래 가장 큰 주황 주제어 \"이중 슬릿\". 뒤에는 점이 찍히기 시작한 큰 유리판과 두 틈 난 판, 날아가는 분자. 답은 쓰지 않음)",
+      "hdr": "finals/120-molecule-double-slit/hdr/molecule-double-slit.hdr.mp4",
+      "hdr_bytes": 23290042
     }
   ],
   "legacy": [
