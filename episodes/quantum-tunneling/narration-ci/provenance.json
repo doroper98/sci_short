@@ -1,0 +1,939 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/quantum-tunneling/script.json",
+ "script_sha256": "66dd28450e709cb7423c1d86f66a79c142bbfbc684ecbb9ba3987afc1b57049e",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 542.51,
+  "align_sec": 38.29,
+  "prosody_trim_sec": 43.71,
+  "total": 627.53
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "에너지가 벽 높이의 수백분의 일뿐인 양성자는, 양자 터널링으로 어떻게 벽을 지날까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "3e3b21802aeea6e387dfa544a303fe3668d1f1a5989a22673c99bec27b66790f",
+   "seed": 16396337208561292570,
+   "chunks": [
+    "에너지가 벽 높이의 수백분의 일뿐인 양성자는, 양자 터널링으로 어떻게 벽을 지날까요?"
+   ],
+   "raw_mp3_sha256": "e3ef754cdb262f6096de679acde363091e99756db5010bf89bf0f11906e6d425",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9381,
+    "elapsed_ms": 8328,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "643816e0528266c566779e693231840e982a0b0d7df61670d6f1de560729bf2d",
+   "npy_sha256": "93835a56070f8831a05e8d30fe4aba1e286ac09f16e7c18425cd6cfa44b01647",
+   "trim_offset": 0.5324263038548753,
+   "duration": 5.761360544217687
+  },
+  {
+   "id": "s02",
+   "tts": "태양은 중심에서 수소의 원자핵인 양성자들이 합쳐지며 내는 에너지로 빛납니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "cdcfd1a9e82b6330922e3bb7af95d8aff0f5e56bb9a87c739a1b9480bb01ac54",
+   "seed": 8761660793271570958,
+   "chunks": [
+    "태양은 중심에서 수소의 원자핵인 양성자들이 합쳐지며 내는 에너지로 빛납니다."
+   ],
+   "raw_mp3_sha256": "891ffa725f07e582abb89110260171d153dccdd370985326a122c56f801f5af8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9427,
+    "elapsed_ms": 1190,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.97,
+     5.605
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 197.61,
+    "f0_end_hz": 137.49,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "fb2d0ae634749d488088104059be3ca72ebd772ca2fc73a29e7259ac69c45596",
+   "npy_sha256": "27d0d73b14272df352bb69b17d0e5699fd34c04dfc6b4914d59dd90b47c4f5bb",
+   "trim_offset": 0.5411791383219955,
+   "duration": 5.048548752834467
+  },
+  {
+   "id": "s03",
+   "tts": "양성자는 모두 양전하라서 가까울쑤록 세게 밀어내고, 이 힘이 둘 사이에 높은 에너지의 벽을 세웁니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "6b7dd85d28161bab56d27d76005b36e9e65d4068625d7425ed08940f9b5736a8",
+   "seed": 3147198059963317914,
+   "chunks": [
+    "양성자는 모두 양전하라서 가까울쑤록 세게 밀어내고, 이 힘이 둘 사이에 높은 에너지의 벽을 세웁니다."
+   ],
+   "raw_mp3_sha256": "e7fd5288758cf62fcd6cd5817a8f48ee7ecb91015f077995d2202187116f5692",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9488,
+    "elapsed_ms": 1605,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.825,
+     7.6
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 215.23,
+    "f0_end_hz": 124.8,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "b528996dc19255f22e0c35eba793cc0e70d57b384833e8e99f30f10687b26a52",
+   "npy_sha256": "ac894c05af456c43e41264e15d049fff0c57e109f85971613893cb08b5217256",
+   "trim_offset": 0.5521995464852608,
+   "duration": 6.871360544217687
+  },
+  {
+   "id": "s04",
+   "tts": "천오백만 도인 태양 중심에서도, 양성자의 평균 에너지는 이 벽 높이의 수백분의 일뿐입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ef23569c28cfe03f224562379d276d3979436eab5cb039e3aff427142a0528e0",
+   "seed": 2177593245407545252,
+   "chunks": [
+    "천오백만 도인 태양 중심에서도, 양성자의 평균 에너지는 이 벽 높이의 수백분의 일뿐입니다."
+   ],
+   "raw_mp3_sha256": "490d46e959ef192df0253b4fce83be46eacd0028177b2bc689a49e29401098f5",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9455,
+    "elapsed_ms": 1417,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.335,
+     7.05
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 201.37,
+    "f0_end_hz": 133.4,
+    "octave_fixed_n": 31
+   },
+   "processing_fingerprint": "83197152176c4128f68ee0c5f5122e0dcaa566ccedc136ca80d18a6aee7d907b",
+   "npy_sha256": "cd8e58986161f59798dfc48196f7fcd12e2b8f55f9a3c8dc041230327770f146",
+   "trim_offset": 0.5060997732426303,
+   "duration": 6.386961451247165
+  },
+  {
+   "id": "s05",
+   "tts": "그 에너지로는, 합쳐질 꺼리보다 수백 배 먼 곳에서 되밀려납니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "237a616e11cab76d6e4d403920edc230b67de0d8706f4de63df80ebb0de0272f",
+   "seed": 11522666576169950514,
+   "chunks": [
+    "그 에너지로는, 합쳐질 꺼리보다 수백 배 먼 곳에서 되밀려납니다."
+   ],
+   "raw_mp3_sha256": "be366cf535b50134c1009112f5039b781819a8d78ef3e5cd16c735b4c83240c3",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9179,
+    "elapsed_ms": 943,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.88,
+     4.57
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.7,
+    "f0_end_hz": 135.17,
+    "octave_fixed_n": 28
+   },
+   "processing_fingerprint": "b495258e7b4237d5830c9a7c743a2cbb77f866b0281bc5f08b3a3787a4d7ebc7",
+   "npy_sha256": "769a60875893de60350c9ea7bf9932c45164d7bba51bd9bf43da5a3671a7b233",
+   "trim_offset": 0.6105442176870748,
+   "duration": 3.819954648526077
+  },
+  {
+   "id": "s06",
+   "tts": "양자역학에서는 입자가 어디서 발견될찌를, 파동으로 계산합니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "112dd6720406c28579f82620bee9556eee0f449b0027f8201f817090248ae68c",
+   "seed": 7963329171703227308,
+   "chunks": [
+    "양자역학에서는 입자가 어디서 발견될찌를, 파동으로 계산합니다."
+   ],
+   "raw_mp3_sha256": "de3b33a16fa8bd88ffaafc2812041fbebc425f14c47ddefdb81cad677e10183a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9753,
+    "elapsed_ms": 1019,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.165,
+     4.86
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.15,
+    "f0_end_hz": 134.64,
+    "octave_fixed_n": 47
+   },
+   "processing_fingerprint": "6698b8039eb61d6344a912472f38d2d2ae065dab61b1beba2d35b73d2c20e9af",
+   "npy_sha256": "55a99216b34bf6c898e032c0e803c0a5432706be99588118621352cc0444f04f",
+   "trim_offset": 0.5944444444444444,
+   "duration": 4.103968253968254
+  },
+  {
+   "id": "s07",
+   "tts": "그 파동을 그리면 이렇게 도는 나선이 되고, 뒷벽의 물껼은 이 나선의 그림자입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "9c484c8fcb1fdd0fa0f29fdbd1994d074192ec8a1cd7a6198b10d3896dc32718",
+   "seed": 2386139795862605394,
+   "chunks": [
+    "그 파동을 그리면 이렇게 도는 나선이 되고, 뒷벽의 물껼은 이 나선의 그림자입니다."
+   ],
+   "raw_mp3_sha256": "a16797313a5ceceb5625e86fac9d07f664393b861e87a4b1873d7625303d74ae",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9364,
+    "elapsed_ms": 1171,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.11,
+     5.615
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 182.96,
+    "f0_end_hz": 123.98,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "ce25db3a0f2457e04af1b817a8709f7e697a160d411b739bccac8f887952cd14",
+   "npy_sha256": "7f0bf763348772b8c18bb1da92a8e4ab351bf19375d73abd2954bd3817e09847",
+   "trim_offset": 0.6108843537414966,
+   "duration": 5.04140589569161
+  },
+  {
+   "id": "s08",
+   "tts": "나선이 굵은 곳일쑤록, 그 자리에서 입자가 발견될 확률이 높습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "09318f9d7075b3eedb22a178bbd2f808c55e9750b0000a0ad69ddabfe6ac97a5",
+   "seed": 13531259077360904440,
+   "chunks": [
+    "나선이 굵은 곳일쑤록, 그 자리에서 입자가 발견될 확률이 높습니다."
+   ],
+   "raw_mp3_sha256": "dfba4b8f47dc345c08b6a3b943790e194eec0708a7da10e880c4048f0179ca6b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9541,
+    "elapsed_ms": 1051,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.345,
+     5.135
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 214.28,
+    "f0_end_hz": 133.82,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "6f235bdcb354d202bf34a3a25e734cab876e4973758a3095cce9d2fd9e063278",
+   "npy_sha256": "2b29f8b0ab1107e1bcb765f5a8919b23cae14816a4ff7f82a7a479dc496c6571",
+   "trim_offset": 0.4945124716553288,
+   "duration": 4.5062131519274375
+  },
+  {
+   "id": "s09",
+   "tts": "에너지가 모자란 파동이 벽에 닿으면 대부분 되돌아가지만, 벽 앞에서 뚝 끊기지는 않습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f46e5f47f06978bbc62bbd1e6e71d1838b299aa56d5aaf8e5d782f7862319918",
+   "seed": 9175305434949238881,
+   "chunks": [
+    "에너지가 모자란 파동이 벽에 닿으면 대부분 되돌아가지만, 벽 앞에서 뚝 끊기지는 않습니다."
+   ],
+   "raw_mp3_sha256": "38b7bb16fc95d166ba436a28504d9809d4807fee56ba116567b6eb7cacbfcb9e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9311,
+    "elapsed_ms": 1294,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.57,
+     6.31
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.72,
+    "f0_end_hz": 136.96,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "7956785f533153690d13df4d0fbaafe572f7da9a03fd015051dd0f10fe531efc",
+   "npy_sha256": "d0602104d9472eb979be150210bfec2bd9b0515e9482a2e290bd2135241748cc",
+   "trim_offset": 0.5210204081632653,
+   "duration": 5.639705215419501
+  },
+  {
+   "id": "s10",
+   "tts": "벽 안에서는 나선의 꼬임이 거의 풀리고, 굵기가 깊이에 따라 빠르게 줄어듭니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "fd452eefb5ac64c290492e3b9c1a2dfadba9ae8b74a9e033eacd382899ef9023",
+   "seed": 14510988895341526606,
+   "chunks": [
+    "벽 안에서는 나선의 꼬임이 거의 풀리고, 굵기가 깊이에 따라 빠르게 줄어듭니다."
+   ],
+   "raw_mp3_sha256": "2da815e2a7b4a004f4d32014289e291500945b8ea5438d8601408bfc0a37ea46",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.938,
+    "elapsed_ms": 1152,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.985,
+     5.705
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 184.64,
+    "f0_end_hz": 126.22,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "c7c9537aba91a98594d765a62cf2c5826f9efa57ba0092fa303f2d65552c40c7",
+   "npy_sha256": "855aac432fb1c40e23c30b5d81206289b10e6d75b770b01e82f11e15f0526295",
+   "trim_offset": 0.45936507936507937,
+   "duration": 5.095736961451247
+  },
+  {
+   "id": "s11",
+   "tts": "벽이 끝나는 곳까지 남은 굵기는, 벽 너머에서 가느다란 나선으로 다시 이어집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "81ff251ad599f503d8c906bef991e740a8ceb1838bf48e395110e0b1abd39f90",
+   "seed": 4774508527235548584,
+   "chunks": [
+    "벽이 끝나는 곳까지 남은 굵기는, 벽 너머에서 가느다란 나선으로 다시 이어집니다."
+   ],
+   "raw_mp3_sha256": "504db71f447b3127a50e854d9761646028cfac4dd6f01bf9ecfb3af27df043c3",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9357,
+    "elapsed_ms": 1235,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.155,
+     5.855
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 190.5,
+    "f0_end_hz": 128.56,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "6020b45f3f20f15e89d4f89d6f67456748e9f4ce3f5848df634346cffdd52172",
+   "npy_sha256": "e944e1674100bd076ad71ddbf858cea6438fe324838ba38809afd69f282835af",
+   "trim_offset": 0.45979591836734696,
+   "duration": 5.307278911564626
+  },
+  {
+   "id": "s12",
+   "tts": "입자의 파동은 벽 안에서 끊기지 않고 줄어들 뿐이어서, 얇은 벽 너머에 조금 남습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "6949ddd4fca749ae6e34353e3e5de4bd891c4f5b77756b352b2428a8c4723515",
+   "seed": 11551652530415558245,
+   "chunks": [
+    "입자의 파동은 벽 안에서 끊기지 않고 줄어들 뿐이어서, 얇은 벽 너머에 조금 남습니다."
+   ],
+   "raw_mp3_sha256": "5e6de7551131144d28ce4589aa2a51bd48fd7db3541f1504fcbdad2410d9ce13",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9167,
+    "elapsed_ms": 1243,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.57,
+     6.365
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.38,
+    "f0_end_hz": 144.09,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "0e63c4afae64c7870c5f68b1a74c9e7c5e1b8c3e280cbfe226026d2ee542b631",
+   "npy_sha256": "59fabc0d4c511faa87cbc6de721be7fccc022704223f8545eebdcade6f2f17d2",
+   "trim_offset": 0.4097959183673469,
+   "duration": 5.817664399092971
+  },
+  {
+   "id": "s13",
+   "tts": "전자와 얇은 벽으로 계산해 보면, 전자를 백번 보낼 때 약 여섯번꼴로 벽 너머에서 발견됩니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "7cbfa134c30bc23d37e48e38a647d28af476928d54166095d1f861a51fecb5cc",
+   "seed": 2060508756691084193,
+   "chunks": [
+    "전자와 얇은 벽으로 계산해 보면, 전자를 백번 보낼 때 약 여섯번꼴로 벽 너머에서 발견됩니다."
+   ],
+   "raw_mp3_sha256": "61945e9cebd59735d6659a3c5ef870636ea2c30f9e8b50f41e4a462a87bd6e18",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9339,
+    "elapsed_ms": 1391,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.23,
+     6.835
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.18,
+    "f0_end_hz": 131.24,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "8f793b145def7cf6ffc6164b3a2dc12d6e2e627acd2fbf32d5a2eafb9d4b7faf",
+   "npy_sha256": "132e6302ade489cc8b8e62546ac0865a2f2c47d5a388857afe41334841c3588b",
+   "trim_offset": 0.45956916099773243,
+   "duration": 6.313832199546486
+  },
+  {
+   "id": "s14",
+   "tts": "발견된 전자는 쪼개진 조각이 아니라, 언제나 온전한 하나입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f03fb3c48912c30dc19fcf8b7d88004c197c43405f99e7daf421ae8f8551b8ae",
+   "seed": 4313860741620606582,
+   "chunks": [
+    "발견된 전자는 쪼개진 조각이 아니라, 언제나 온전한 하나입니다."
+   ],
+   "raw_mp3_sha256": "a03114ba4d06343b777bb6db4eda86677dce4f29921aeda65c0bcc31a859578f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9688,
+    "elapsed_ms": 976,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.155,
+     4.87
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 222.48,
+    "f0_end_hz": 132.41,
+    "octave_fixed_n": 40
+   },
+   "processing_fingerprint": "339ccfef01cdc5880dcbc87b32a3141adecadc0a0c644752a9316c97820c14c9",
+   "npy_sha256": "f5761689142c5329dcb7de9feebbc80bc7ed02f11320d84318a31ec97a466cc6",
+   "trim_offset": 0.6105442176870748,
+   "duration": 4.089183673469388
+  },
+  {
+   "id": "s15",
+   "tts": "벽을 두 배로 두껍게 하면, 벽 너머에서 발견되는 횟수는 천번에 한번꼴로 크게 줄어듭니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "530b3125b88764c40c925a2225919e4c083c45c5f718089b60ca06eb42576901",
+   "seed": 12419145263957827097,
+   "chunks": [
+    "벽을 두 배로 두껍게 하면, 벽 너머에서 발견되는 횟수는 천번에 한번꼴로 크게 줄어듭니다."
+   ],
+   "raw_mp3_sha256": "db32fa4993466aefa46237f72c1b98f9509af942466c4ab3c3d8437c8e280bf9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9573,
+    "elapsed_ms": 1276,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.675,
+     6.47
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.65,
+    "f0_end_hz": 130.99,
+    "octave_fixed_n": 42
+   },
+   "processing_fingerprint": "0c1bbfe453e60b7de1b531cbadda97572555389c5d492d5c37fea81474af5f4d",
+   "npy_sha256": "fb0728a752539ee9ad42367e77d46bad468d0e0ff252a27532709bd43f734a9f",
+   "trim_offset": 0.6009297052154196,
+   "duration": 5.71984126984127
+  },
+  {
+   "id": "s16",
+   "tts": "나선의 꼬임 간격은 입자의 에너지를 나타내는데, 벽 너머에서도 이 간격은 그대로입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "3bb9dfc65fd36f0e6a906f5b491d716f30ce119423e27e77915b5d1ebcf03638",
+   "seed": 17538761891028498271,
+   "chunks": [
+    "나선의 꼬임 간격은 입자의 에너지를 나타내는데, 벽 너머에서도 이 간격은 그대로입니다."
+   ],
+   "raw_mp3_sha256": "e57f0409a5a259c32f0477de640cf9508b2ac75c4a5c41b788d0ccefb3924b0e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9576,
+    "elapsed_ms": 1289,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.715,
+     6.305
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 160.71,
+    "f0_end_hz": 123.92,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "31bc374c446c0a87e2ef2d26ebc692101755ce97685e4120c3e04224976e8294",
+   "npy_sha256": "25af123c08c55ef636b7572c31338f21b3ecc471824d19dbc4141e174c7c0977",
+   "trim_offset": 0.40750566893424034,
+   "duration": 5.786122448979592
+  },
+  {
+   "id": "s17",
+   "tts": "입자는 에너지를 잃지도, 어디서 빌리지도 않았습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "3bb92e5f18ccd61de0b0252d2d1e9e3a891d6fcc6621ac07019df58e1a934378",
+   "seed": 6845160708976985279,
+   "chunks": [
+    "입자는 에너지를 잃지도, 어디서 빌리지도 않았습니다."
+   ],
+   "raw_mp3_sha256": "afbdbd5e6add92e267ccda84f7b96d8f465b9ac51cd153a5f172660a442a815c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9411,
+    "elapsed_ms": 750,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.86,
+     3.51
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 181.8,
+    "f0_end_hz": 127.54,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "5f25c9f0e993a5ba378afb48def4b21e3576031b34a6ef20e481c24a188d77a7",
+   "npy_sha256": "2979dfe2b7d3f9d5de8d43de4a8d980a432983212e2793d00f3d63c7f03432fd",
+   "trim_offset": 0.4846031746031746,
+   "duration": 2.8892743764172337
+  },
+  {
+   "id": "s18",
+   "tts": "태양의 양성자도 이렇게, 밀어내는 벽을 아주 드물게 지나 합쳐집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "39489b3c203831936645616a8ccdc2103df0fb8d1bd8caafe907e228479a176b",
+   "seed": 14344138765177094381,
+   "chunks": [
+    "태양의 양성자도 이렇게, 밀어내는 벽을 아주 드물게 지나 합쳐집니다."
+   ],
+   "raw_mp3_sha256": "9ec4399fb91927cedd88cb07a9a7bf34d6b889e22034914b78a4ca7492f8ee83",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9582,
+    "elapsed_ms": 1000,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.315,
+     5.06
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 210.62,
+    "f0_end_hz": 136.1,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "bd6d683b5561793ddbd8b566a09bb61ced3cec1722b5bdd3ccac2cd11021227d",
+   "npy_sha256": "23870df282f9d5b573dfcb8c45c0d06af5de7f307ffae8d77941ace2490b25ed",
+   "trim_offset": 0.5500907029478458,
+   "duration": 4.341814058956916
+  },
+  {
+   "id": "s19",
+   "tts": "벽을 지나는 것 말고도 드문 일이 하나 더 겹쳐야 해서, 양성자 하나가 합쳐지기까지는 평균 수십억 년이 걸립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "62b77b2bcb1e4b280aa481d31a75d2fda60f60ee2682c06e8e15ab96c68c9f6c",
+   "seed": 10437008388109332151,
+   "chunks": [
+    "벽을 지나는 것 말고도 드문 일이 하나 더 겹쳐야 해서, 양성자 하나가 합쳐지기까지는 평균 수십억 년이 걸립니다."
+   ],
+   "raw_mp3_sha256": "dae95b2d43a37610690fa1f6c31c743ad801ba4b3259efc5edeb76b49e33615f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9252,
+    "elapsed_ms": 1637,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.09,
+     7.78
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.96,
+    "f0_end_hz": 130.87,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "3a91483ed5fe5af7d76e7b9cf51f077128e4a20e04b14e6de03f22ab92277fd5",
+   "npy_sha256": "d8d67b69b6c283e55e9801107343eef5b5496fdc98000386df9386133e6ebd50",
+   "trim_offset": 0.5665759637188209,
+   "duration": 7.111065759637188
+  },
+  {
+   "id": "s20",
+   "tts": "그래도 수가 워낙 많아, 태양은 매초 약 육억 톤의 수소를 헬륨으로 바꿉니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "f0bd11c375711cd412d48c27ac6a8c15ea2afbca3cfc0ced27d92b9f4c54e6f7",
+   "seed": 643400266373402257,
+   "chunks": [
+    "그래도 수가 워낙 많아, 태양은 매초 약 육억 톤의 수소를 헬륨으로 바꿉니다."
+   ],
+   "raw_mp3_sha256": "2d001ed3862109a112f206cc766d9fcc8386bd542db2593f5747094fa36975ed",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.94,
+    "elapsed_ms": 1073,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.88,
+     5.6
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.74,
+    "f0_end_hz": 129.57,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "e42f705f0fd09bc0fc9a6f6e4d522a4efc7ebcf3ee6f2ee75d9e3a609efdc2d0",
+   "npy_sha256": "c35313076fe01a84eadebe4c81603e1392d96563137b81f1caaf42c357a125a8",
+   "trim_offset": 0.438140589569161,
+   "duration": 5.073061224489796
+  },
+  {
+   "id": "s21",
+   "tts": "천구백이십팔년 가모프는, 무거운 원자핵에서 알파 입자라는 작은 덩어리가 모자란 에너지로 빠져나오는 까닭을 이 원리로 설명했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "0aeecf49ffeff197bbcec5f4dcffe2c33cf6395572bae4c2de41001b33cc0671",
+   "seed": 7353477562964058578,
+   "chunks": [
+    "천구백이십팔년 가모프는, 무거운 원자핵에서 알파 입자라는 작은 덩어리가 모자란 에너지로 빠져나오는 까닭을 이 원리로 설명했습니다."
+   ],
+   "raw_mp3_sha256": "0fcd063a099b0bf267d66debcd545b18f0098cf879b934bbb13d091beb58ef1e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9248,
+    "elapsed_ms": 2002,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     9.1,
+     9.715
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.21,
+    "f0_end_hz": 140.44,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "2004e8814f8170f37c12394cc7d98d503b43be6c222f90e851775c26bbfcdbfc",
+   "npy_sha256": "68e332c49de72132ff2a32285fa1dee71673143e57c8a9157c4d54f6fece0d47",
+   "trim_offset": 0.45764172335600906,
+   "duration": 9.139909297052155
+  },
+  {
+   "id": "s22",
+   "tts": "분자도 마찬가지여서, 암모니아의 질쏘 원자는 수소 원자 셋이 이룬 면을 지나 반대편으로 넘어갑니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e0219f8f00667559478b626946950fc60bccdd4d3a9daacbeb4e89853ae773c8",
+   "seed": 9155784137289665478,
+   "chunks": [
+    "분자도 마찬가지여서, 암모니아의 질쏘 원자는 수소 원자 셋이 이룬 면을 지나 반대편으로 넘어갑니다."
+   ],
+   "raw_mp3_sha256": "7e2cecc53526fae79746a27f883aeecbb4aa6b2d56d41343136d832be26108a0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9625,
+    "elapsed_ms": 1527,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.8,
+     7.49
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.96,
+    "f0_end_hz": 124.22,
+    "octave_fixed_n": 26
+   },
+   "processing_fingerprint": "2fd612014824568a498c3399b70fd6b36bd4e84f46257527293946840fb9266b",
+   "npy_sha256": "4db3156816d02cc71ed90f0505cc1d470c80bada9784d3ca0942f2879de4de43",
+   "trim_offset": 0.45954648526077096,
+   "duration": 6.894353741496599
+  },
+  {
+   "id": "s23",
+   "tts": "넘어갈 에너지가 모자라도, 이 질쏘 원자는 일초에 약 이백사십억 번 오갑니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "adc19943c55d1ed46c0e489b61cb9eb359288c27c1785cef5e098f6390344760",
+   "seed": 14203616023450979464,
+   "chunks": [
+    "넘어갈 에너지가 모자라도, 이 질쏘 원자는 일초에 약 이백사십억 번 오갑니다."
+   ],
+   "raw_mp3_sha256": "8c8ef07679d81c8a4d4630f31d186dff1cf5ea5a41af2486eaa4413ae23c387d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8895,
+    "elapsed_ms": 1146,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.995,
+     5.835
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.29,
+    "f0_end_hz": 129.55,
+    "octave_fixed_n": 34
+   },
+   "processing_fingerprint": "77bcfc0194a8d340052e32b644c74dfca828171f29aaf7a02eb3f677bb05e887",
+   "npy_sha256": "4560e3e5eb8102390a387e4512b339b876c7eed9bb39afad82f203305ba41630",
+   "trim_offset": 0.506938775510204,
+   "duration": 5.153605442176871
+  },
+  {
+   "id": "s24",
+   "tts": "무거울쑤록 파동은 벽 안에서 더 빨리 줄어서, 사람이 벽을 지나는 일은 사실쌍 없습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "09830507e4a9c1c22ef2df4f747f4296164be57aebe1d1cefe77101081283112",
+   "seed": 256090525592564596,
+   "chunks": [
+    "무거울쑤록 파동은 벽 안에서 더 빨리 줄어서, 사람이 벽을 지나는 일은 사실쌍 없습니다."
+   ],
+   "raw_mp3_sha256": "feaf8544d3fcffa48937aaa739f4664322214ac82d5ea130e43071902300b301",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9592,
+    "elapsed_ms": 1322,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.835,
+     6.305
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.4,
+    "f0_end_hz": 123.53,
+    "octave_fixed_n": 1
+   },
+   "processing_fingerprint": "f9f0a03941169cb5e26b0ec12bb3dd59a53281185183199a4e01ddd3c20594f2",
+   "npy_sha256": "4f361b3a3a6d5d81fd9a41c8bb5aaab5ebd35150fb16908d8e7f4a6f223233e1",
+   "trim_offset": 0.45387755102040817,
+   "duration": 5.97047619047619
+  },
+  {
+   "id": "s25",
+   "tts": "입자의 파동은 벽 안에서 끊기지 않고 줄어들 뿐이어서, 얇은 벽 너머에 조금 남습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "6949ddd4fca749ae6e34353e3e5de4bd891c4f5b77756b352b2428a8c4723515",
+   "seed": 11551652530415558245,
+   "chunks": [
+    "입자의 파동은 벽 안에서 끊기지 않고 줄어들 뿐이어서, 얇은 벽 너머에 조금 남습니다."
+   ],
+   "raw_mp3_sha256": "5e6de7551131144d28ce4589aa2a51bd48fd7db3541f1504fcbdad2410d9ce13",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9167,
+    "elapsed_ms": 1246,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.57,
+     6.365
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.38,
+    "f0_end_hz": 144.09,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "0e63c4afae64c7870c5f68b1a74c9e7c5e1b8c3e280cbfe226026d2ee542b631",
+   "npy_sha256": "59fabc0d4c511faa87cbc6de721be7fccc022704223f8545eebdcade6f2f17d2",
+   "trim_offset": 0.4097959183673469,
+   "duration": 5.817664399092971
+  }
+ ],
+ "mix": {
+  "peak_before": 0.504669,
+  "gain": 1.585197,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "c9752c7781330fdfe39dd20060f862b86a6588e8c8d35770daffdfd034d1c83f"
+ }
+}
