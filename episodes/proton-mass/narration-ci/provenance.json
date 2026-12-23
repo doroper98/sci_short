@@ -1,0 +1,803 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/proton-mass/script.json",
+ "script_sha256": "444d6d8953aa7257d72444dccf3244dcc38a0adac61f677af7f876a21fc04c1e",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 822.68,
+  "align_sec": 51.17,
+  "prosody_trim_sec": 36.28,
+  "total": 913.05
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "쿼크 셋의 질량을 다 더해도 일퍼센트뿐인데, 양성자의 질량은 나머지 구십구퍼센트를 어디서 얻을까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4ce00763c5ca0078a243240081c94622118b9da5323248059ee2e3d36119a688",
+   "seed": 18283823396760375917,
+   "chunks": [
+    "쿼크 셋의 질량을 다 더해도 일퍼센트뿐인데, 양성자의 질량은 나머지 구십구퍼센트를 어디서 얻을까요?"
+   ],
+   "raw_mp3_sha256": "a033698e2b97a7ee9a3f39f2ef2e432b8550fa03aa535eaed159e277a64fdeef",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8329,
+    "elapsed_ms": 10059,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "8593a20b16ad521f87cf809eeae3304f27197e2dfc36f477209aeba2c4ef88f4",
+   "npy_sha256": "c313c475b134fc62eea6336161e60d3e4fbf64b5b8298669ba816f0a71064392",
+   "trim_offset": 0.4614965986394558,
+   "duration": 6.925124716553288
+  },
+  {
+   "id": "s02",
+   "tts": "양성자는 모든 원자의 핵에 들어 있고, 그 이름은 첫째를 뜻하는 그리스어에서 왔습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "2f87110a97b0691697a9779ba16cb27f888b427a0e189ec4d4f67e5d763a3bae",
+   "seed": 13504336685199880684,
+   "chunks": [
+    "양성자는 모든 원자의 핵에 들어 있고, 그 이름은 첫째를 뜻하는 그리스어에서 왔습니다."
+   ],
+   "raw_mp3_sha256": "8c598eb5a076f3c636c9543e677ec8d3c627e1101bc99cc76687b6c04ace372e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9409,
+    "elapsed_ms": 2100,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.415,
+     6.135
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.93,
+    "f0_end_hz": 125.82,
+    "octave_fixed_n": 32
+   },
+   "processing_fingerprint": "f07d5dce47565d118c7b94014b8d18dec22bbd84b8df67cbd901095a0bd19c57",
+   "npy_sha256": "778f73f53af8af7df7fe919d774bff1a3afe77f53dae1f4dc7a3e53069d047d1",
+   "trim_offset": 0.4715419501133787,
+   "duration": 5.504467120181406
+  },
+  {
+   "id": "s03",
+   "tts": "우리 몸무게의 거의 전부는, 양성자와 그 짝인 중성자의 무게입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "5c7815c0aa0a61f3038e776283d09376d99b9937a333d5f62b2bbf76fcc8364b",
+   "seed": 16922294516526454681,
+   "chunks": [
+    "우리 몸무게의 거의 전부는, 양성자와 그 짝인 중성자의 무게입니다."
+   ],
+   "raw_mp3_sha256": "42214346c1c7a826005abaa60de75455432a61fc2f18c04987cf0500e11a5b83",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9459,
+    "elapsed_ms": 1700,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.47,
+     5.165
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 177.39,
+    "f0_end_hz": 124.03,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "5434cdf217411ec4842d972cbf6ca714c15d605efa842b75f369eb8a38546b90",
+   "npy_sha256": "7d73a2e0640a5a25c914f1de9f3a0fb612fca4ce1fb39ce36c82fccebbbbf949",
+   "trim_offset": 0.5926757369614513,
+   "duration": 4.418185941043084
+  },
+  {
+   "id": "s04",
+   "tts": "천구백육십년대 말, 양성자에 빠른 전자를 쏘자, 일부가 안쪽의 작은 알갱이에 부딪힌 듯 크게 꺾여 나왔습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a32a3cf34a299716a61b0b4f7be5a0401c39632a89986f58e7141282bb8eeb3d",
+   "seed": 17484599705466221403,
+   "chunks": [
+    "천구백육십년대 말, 양성자에 빠른 전자를 쏘자, 일부가 안쪽의 작은 알갱이에 부딪힌 듯 크게 꺾여 나왔습니다."
+   ],
+   "raw_mp3_sha256": "18440cd233d778062d5a61dece914213a0fbbccb6c53d719785b6fad2fba0ce2",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8656,
+    "elapsed_ms": 2662,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.56,
+     8.25
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 147.21,
+    "f0_end_hz": 127.79,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "dfc16fe7d1a8e5b4ecfead15fbcf99ea2135b5a27d7e9ac3ecf328c49905cea8",
+   "npy_sha256": "a31f14a8327fded339a9de85313ce0eb6ede907f1cb547c90bb83110ad16ba5f",
+   "trim_offset": 0.5253514739229025,
+   "duration": 7.588231292517007
+  },
+  {
+   "id": "s05",
+   "tts": "그 알갱이가 쿼크이고, 양성자에는 업 쿼크 둘과 다운 쿼크 하나가 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "9dc9e9ce557e2f1d57abc5f70e43bcbd04425c4c612d367d236d6d3e352ced25",
+   "seed": 16865559762743856474,
+   "chunks": [
+    "그 알갱이가 쿼크이고, 양성자에는 업 쿼크 둘과 다운 쿼크 하나가 있습니다."
+   ],
+   "raw_mp3_sha256": "d6d5e6691c424cfff330466567b9259344154dcd59a7b928e4590beee2984472",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9267,
+    "elapsed_ms": 1813,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.58,
+     5.285
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 182.51,
+    "f0_end_hz": 122.09,
+    "octave_fixed_n": 39
+   },
+   "processing_fingerprint": "ab6ea5ebffcab7054f943cd28657ca70c1146fa4306f9d8ea93457f9a16b91cc",
+   "npy_sha256": "086930863131a7c8def3150ae1ec82f2dbcd59db7243223ba1168702d37387d3",
+   "trim_offset": 0.49621315192743765,
+   "duration": 4.637891156462585
+  },
+  {
+   "id": "s06",
+   "tts": "그런데 양성자의 질량을 백이라고 하면, 쿼크 셋의 질량은 다 더해도 일쯤밖에 되지 않습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "008d50050d4f7af07cbb2f4625eaced05c32ad04c9355ca7c543c171eaff8a21",
+   "seed": 6445566451357115162,
+   "chunks": [
+    "그런데 양성자의 질량을 백이라고 하면, 쿼크 셋의 질량은 다 더해도 일쯤밖에 되지 않습니다."
+   ],
+   "raw_mp3_sha256": "b1a72427bb4e4adb04c47ce917fd25a0f0abbfa625a4fee5c4781eee47812f07",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.885,
+    "elapsed_ms": 2229,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.185,
+     6.95
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 188.76,
+    "f0_end_hz": 127.68,
+    "octave_fixed_n": 32
+   },
+   "processing_fingerprint": "5d173b2ceff55aa4fe3229f1a8b5589990df0a831bcaed811c5db11b8e8b923c",
+   "npy_sha256": "9d71dccf90c88cdaa624f34fcf2d3de983167999ea604e883623d6071f5d821e",
+   "trim_offset": 0.5426303854875284,
+   "duration": 6.242018140589569
+  },
+  {
+   "id": "s07",
+   "tts": "나머지는 알갱이의 무게가 아니라, 양성자 안에 갇힌 에너지입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "cbbeab6878ed7bdf490860c8eba1ccfcaef344dabaff28838365ef815a58f74c",
+   "seed": 5287812343961689450,
+   "chunks": [
+    "나머지는 알갱이의 무게가 아니라, 양성자 안에 갇힌 에너지입니다."
+   ],
+   "raw_mp3_sha256": "791ae99489ea1192420f56536724eddbac3b5f5f50432827bc8ec42994703324",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9307,
+    "elapsed_ms": 1656,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.17,
+     4.88
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 181.39,
+    "f0_end_hz": 147.21,
+    "octave_fixed_n": 14
+   },
+   "processing_fingerprint": "c1d89dc4296f3a03d88a063fcfe56daf197b6d953d777a51e74190f2871519cb",
+   "npy_sha256": "52eaed642ee67a4f3177c10b1f9f9dbd2716eab474fa04c5bc050579d7efe145",
+   "trim_offset": 0.5624943310657596,
+   "duration": 4.170680272108844
+  },
+  {
+   "id": "s08",
+   "tts": "질량이 없는 빛도 거울 상자에 가두면, 상자는 그 빛의 에너지만큼 아주 조금 무거워집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "28235f6e3ee3b52ba664b4616fca55c733ad306a5da2816d640cd95635d17dcd",
+   "seed": 8109909696040596887,
+   "chunks": [
+    "질량이 없는 빛도 거울 상자에 가두면, 상자는 그 빛의 에너지만큼 아주 조금 무거워집니다."
+   ],
+   "raw_mp3_sha256": "ce2b832917c7306394918a6dd338d359559f0d05a6ef7bd7b33acae61da84b6a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9192,
+    "elapsed_ms": 2224,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.94,
+     6.7
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 180.32,
+    "f0_end_hz": 138.99,
+    "octave_fixed_n": 35
+   },
+   "processing_fingerprint": "ec1026e53f5ec38deba72d51ef7685e37e6325b7f84290a6d9f2edc3754822db",
+   "npy_sha256": "9c5967c5bfa5edc4f12770935f892e3ebad8a00ced4329474f95964fda15817d",
+   "trim_offset": 0.3850793650793651,
+   "duration": 6.142358276643991
+  },
+  {
+   "id": "s09",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식 이는 엠씨 제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e1a90276cc191f76bfd20dae0ff4bbacac8f8865614576206fcfbc2d2cf600a5",
+   "seed": 948830863387196877,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식 이는 엠씨 제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "f954d85e1bd93da71293791f75ca7f93ce7b718f2fbe54d739f38f98c57a89cf",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.915,
+    "elapsed_ms": 1970,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.155,
+     5.65
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 226.17,
+    "f0_end_hz": 119.98,
+    "octave_fixed_n": 1
+   },
+   "processing_fingerprint": "cb5909b8eb3b3caa86d2ded38cd889a4a9ba03cc0d215c0cfed464cf56c57ac9",
+   "npy_sha256": "b2bbe6e38d40ed0f629653f26bdf91d9652a25f8b39963d143fbe7702037bf2e",
+   "trim_offset": 0.5090929705215419,
+   "duration": 5.161337868480726
+  },
+  {
+   "id": "s10",
+   "tts": "양성자 안에서는, 붙이는 풀이라는 뜻에서 이름을 딴 글루온이 쿼크들을 붙들고 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "80c3daddb6ca890404381eb46df0f6f4efa44886f47c76a2dc135e67fdda2c35",
+   "seed": 3376157409829164664,
+   "chunks": [
+    "양성자 안에서는, 붙이는 풀이라는 뜻에서 이름을 딴 글루온이 쿼크들을 붙들고 있습니다."
+   ],
+   "raw_mp3_sha256": "67e4bf214b6c20d56ff86fec99331eeaa11f7bc27dfba671308f587c2e23dc45",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9365,
+    "elapsed_ms": 2080,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.565,
+     6.32
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.53,
+    "f0_end_hz": 126.04,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "0911dd39490f56a74398df74634d649b3ea97f05a4e59fc5dee4eba2750fac92",
+   "npy_sha256": "1034b4def9f83b55ff7cf320a50faa5980ae88dc8a848c44e5150b9b9183b7a8",
+   "trim_offset": 0.6056916099773243,
+   "duration": 5.509569160997732
+  },
+  {
+   "id": "s11",
+   "tts": "고무줄처럼, 쿼크를 떼어 놓으려 할쑤록 그 사이에 쌓이는 에너지가 커집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "6ca1a9e08c4505a2d6560d7f2a4b189dcb7b46d8d4ece9e603a2e4a003ba5b34",
+   "seed": 15927483382973840526,
+   "chunks": [
+    "고무줄처럼, 쿼크를 떼어 놓으려 할쑤록 그 사이에 쌓이는 에너지가 커집니다."
+   ],
+   "raw_mp3_sha256": "b6c7600506ee05a67954044ff4208b034d196b0ef7b0d54423abbd1068267740",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9159,
+    "elapsed_ms": 1790,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.685,
+     5.33
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 227.74,
+    "f0_end_hz": 120.87,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "e56378f2ac90ba169bddd7847048d8a1c546f4758dc6c3609275632393ac131c",
+   "npy_sha256": "59e57154356d421db24f1554d69de02e0738febc4d174589c951a6a02edee52d",
+   "trim_offset": 0.58718820861678,
+   "duration": 4.687800453514739
+  },
+  {
+   "id": "s12",
+   "tts": "그래서 쿼크는 혼자 빠져나오지 못하고, 일쪼분의 이밀리미터도 안 되는 곳에 갇힙니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "154c4fe2d305c38104c619b94e18c6af58364a9b55c49a1947362fbdf89004a4",
+   "seed": 9525943575268243595,
+   "chunks": [
+    "그래서 쿼크는 혼자 빠져나오지 못하고, 일쪼분의 이밀리미터도 안 되는 곳에 갇힙니다."
+   ],
+   "raw_mp3_sha256": "f31ac74493b72e16214e34fb12c8d95a4b43c95ae8d0a1ffec08f6bb7e9ee6a5",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.928,
+    "elapsed_ms": 2072,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.325,
+     6.12
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 201.27,
+    "f0_end_hz": 133.81,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "6946507cc5e97086b8efa33420de9fa0b822e356f9b2dbb6ad4fc64e390b25de",
+   "npy_sha256": "2aed008def5cb6039585b05b981b7d3dccd32a19daa7918f38b86192747bc53f",
+   "trim_offset": 0.6105442176870748,
+   "duration": 5.3362585034013605
+  },
+  {
+   "id": "s13",
+   "tts": "양자역학에서는 입자를 좁은 곳에 가둘쑤록, 파동이 촘촘해져 더 격렬하게 움직입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "8c65cd8f5c30c7ba514aa296a7a59a2df11054e9f7619a15bc3db3a30130f15c",
+   "seed": 11237169245597456367,
+   "chunks": [
+    "양자역학에서는 입자를 좁은 곳에 가둘쑤록, 파동이 촘촘해져 더 격렬하게 움직입니다."
+   ],
+   "raw_mp3_sha256": "9aaeb4d3e2c419cd1457f84c48a6984bc610dc8f7412c807c0d9833212cb24ab",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9486,
+    "elapsed_ms": 2207,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.865,
+     6.565
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 169.91,
+    "f0_end_hz": 122.7,
+    "octave_fixed_n": 16
+   },
+   "processing_fingerprint": "f0b3c8ebbca03dd535c27f29e7c832bfccef624afa135d9175c1e4a01be2f248",
+   "npy_sha256": "94d89033b4ecd889bf6937444b07e981f1bdda9b07f8b002273a84fa133e9c5b",
+   "trim_offset": 0.48959183673469386,
+   "duration": 5.942925170068027
+  },
+  {
+   "id": "s14",
+   "tts": "이렇게 갇힌 쿼크의 운동 에너지가, 양성자 질량의 약 삼분의 일을 만듭니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "bb63d6531af2c290b38bda228dfdf00bb6a16f4a940822d06afa174e330f251e",
+   "seed": 2319975981714587105,
+   "chunks": [
+    "이렇게 갇힌 쿼크의 운동 에너지가, 양성자 질량의 약 삼분의 일을 만듭니다."
+   ],
+   "raw_mp3_sha256": "aaa2f2f1f539ffeb409488b6cfe29626aa1227c1d7033305ae9baefcdddb9b1c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8989,
+    "elapsed_ms": 1923,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.735,
+     5.51
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 165.66,
+    "f0_end_hz": 145.13,
+    "octave_fixed_n": 9
+   },
+   "processing_fingerprint": "234a023e0b86969c5084b767188d500986f5efe4ddc5e06da94a5a12ea67508a",
+   "npy_sha256": "105b329dfbf154457f16f8fe0f4f7217dff136c07c4a021ae4404bbfb0b02ec7",
+   "trim_offset": 0.6104308390022676,
+   "duration": 4.775056689342404
+  },
+  {
+   "id": "s15",
+   "tts": "글루온은 질량이 없지만, 글루온이 지닌 에너지가 다시 삼분의 일 남짓을 만듭니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "7ba9b951af90bcb2ed6170c9e5096c031549833cf8032e6bc2ca2e49515328a6",
+   "seed": 9723672141776844473,
+   "chunks": [
+    "글루온은 질량이 없지만, 글루온이 지닌 에너지가 다시 삼분의 일 남짓을 만듭니다."
+   ],
+   "raw_mp3_sha256": "6638dbb6fcae81a228f79c6137792236f84b0485231ec4fc003503a4d4efcdb7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9359,
+    "elapsed_ms": 2020,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.145,
+     5.865
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 160.01,
+    "f0_end_hz": 137.46,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "e08b8453b08530cc3aa4dcf3d7891958c8a27f21a11f7e0bcc784bf21dd3e4b5",
+   "npy_sha256": "c0630c3d0d2da3ffedf7f3976dde3358762959d145ba3508c0abdae33406029f",
+   "trim_offset": 0.4501360544217687,
+   "duration": 5.281360544217687
+  },
+  {
+   "id": "s16",
+   "tts": "나머지 삼분의 일쯤은, 글루온 장의 양자 효과와 잠깐 생겼다 사라지는 쿼크들의 몫입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "50278bb0e7ae03f797b3bc1db69560643aa2931a1fc07a35ba65b1e165468777",
+   "seed": 1519006529092201822,
+   "chunks": [
+    "나머지 삼분의 일쯤은, 글루온 장의 양자 효과와 잠깐 생겼다 사라지는 쿼크들의 몫입니다."
+   ],
+   "raw_mp3_sha256": "ffe0bc63365a7b0f33520200bc77d4e1199cd9e82e69cb8555298cd9ef435b18",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9431,
+    "elapsed_ms": 2336,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.22,
+     6.865
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 194.69,
+    "f0_end_hz": 125.8,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "965829d17b942367d1b75dc795eab25983a4f0084d1d3bd1b4f8e77d44b66bb7",
+   "npy_sha256": "bf8d0931821f893d506106648e27a52b82126db95c8e384e9c9869dbef03e922",
+   "trim_offset": 0.5836507936507936,
+   "duration": 6.178843537414966
+  },
+  {
+   "id": "s17",
+   "tts": "이천십팔련 연구진은, 시공간을 촘촘한 격자로 나눈 컴퓨터 계산으로 이 몫들을 구했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "c8003ec985257e4c1b5979b22fdadcc394e83a612d7d28e0b95ee72d2944a53f",
+   "seed": 10500341479140553656,
+   "chunks": [
+    "이천십팔련 연구진은, 시공간을 촘촘한 격자로 나눈 컴퓨터 계산으로 이 몫들을 구했습니다."
+   ],
+   "raw_mp3_sha256": "5237354f6adde617675eb4559ffb6fd50a8b0eb480f2b72bd9ead4fd4b6b383e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8845,
+    "elapsed_ms": 2198,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.01,
+     6.63
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 214.77,
+    "f0_end_hz": 133.1,
+    "octave_fixed_n": 7
+   },
+   "processing_fingerprint": "93312b7d1cda0b5a3dceb0ea7d098ac0e51755e9644e2c7efd25e793fd9853cd",
+   "npy_sha256": "0f10ce42f92e7f3ce7df6ae59106f656cb1435c7fa1e8d9c6e62d16f34a45c45",
+   "trim_offset": 0.6043990929705215,
+   "duration": 5.950770975056689
+  },
+  {
+   "id": "s18",
+   "tts": "몸무게 육십킬로그램인 사람이라면, 쿼크 본래의 질량은 육백그램쯤입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a026af1f2dc7ddfa550c804ac499061fe68950e0b4ce1b57440965b06ab73778",
+   "seed": 406000682270396266,
+   "chunks": [
+    "몸무게 육십킬로그램인 사람이라면, 쿼크 본래의 질량은 육백그램쯤입니다."
+   ],
+   "raw_mp3_sha256": "98b547ac0223892f0b928973e0a40c59cc55bc8cfd575bdc1f5197a25e4f109d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7793,
+    "elapsed_ms": 1953,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.17,
+     5.825
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.13,
+    "f0_end_hz": 133.57,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "09c8e0ea125299f59210ca61c6386de5f84f5f7970a3d7069dd7b8823f3c8901",
+   "npy_sha256": "239f4cd7b501ad326551c1f814c99b9f85cfef94dd1f31a8308d3c13354307db",
+   "trim_offset": 0.5357142857142857,
+   "duration": 5.154761904761905
+  },
+  {
+   "id": "s19",
+   "tts": "나머지 오십구킬로그램 남짓은, 양성자와 중성자 속에 갇힌 에너지의 무게입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "c87ad814782817f0b4a638ae295a2921fb53d4755c2982ef71909c1e592e40ee",
+   "seed": 16930186747679931143,
+   "chunks": [
+    "나머지 오십구킬로그램 남짓은, 양성자와 중성자 속에 갇힌 에너지의 무게입니다."
+   ],
+   "raw_mp3_sha256": "67a36bfa469bc151395cc51a41a00509c7300c70f8ea8acca80550d0d6ce747d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8988,
+    "elapsed_ms": 2000,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.355,
+     5.96
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.48,
+    "f0_end_hz": 129.69,
+    "octave_fixed_n": 26
+   },
+   "processing_fingerprint": "3529ca325dbe55fb4c43972ff0835d02dbe52faf1782cf8db6395294cc05bf4c",
+   "npy_sha256": "e6e5121744fe3cf8d41dd00ee76d7e2b426ed1d7e877bac24f0e34bd3b1e9e41",
+   "trim_offset": 0.5265759637188209,
+   "duration": 5.411315192743764
+  },
+  {
+   "id": "s20",
+   "tts": "힉스가 질량을 준다는 말은, 쿼크와 전자 같은 기본 입자에 대한 이야기입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "971ce2796e02bbcc7911a333447e2fe925b97066215b4a4759ab5ddd164d0ab2",
+   "seed": 4729515463221804651,
+   "chunks": [
+    "힉스가 질량을 준다는 말은, 쿼크와 전자 같은 기본 입자에 대한 이야기입니다."
+   ],
+   "raw_mp3_sha256": "4a7dbaa130afa25cc93d5f831421050b1786c3c6482ce4bc65b098c2650824dc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9502,
+    "elapsed_ms": 1821,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.775,
+     5.245
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 158.84,
+    "f0_end_hz": 118.71,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "079249958caf9f6f11fd17d5b8815f619f7d03e21fd0156c3c4401b5830747c7",
+   "npy_sha256": "50f8f2aae7ffacffdcf4c1e426aa3046df3e2a1766b3679109ec6d5cb7d8d87a",
+   "trim_offset": 0.4597732426303855,
+   "duration": 4.889659863945578
+  },
+  {
+   "id": "s21",
+   "tts": "양성자의 질량은 대부분 알갱이의 무게가 아니라, 좁은 곳에 갇힌 쿼크와 글루온의 에너지입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "db7b57cc5946383a0a41edaed31ee7de2317f46fafdc24e96dd16a9f17d147f0",
+   "seed": 10395681396271608295,
+   "chunks": [
+    "양성자의 질량은 대부분 알갱이의 무게가 아니라, 좁은 곳에 갇힌 쿼크와 글루온의 에너지입니다."
+   ],
+   "raw_mp3_sha256": "c95094875c88abce6d9c43b91cd890df372993b1c21d2521b7671c197e7300e9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8906,
+    "elapsed_ms": 2345,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.375,
+     7.05
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 161.72,
+    "f0_end_hz": 136.1,
+    "octave_fixed_n": 34
+   },
+   "processing_fingerprint": "457d5e6d30f447dee7f99155ebdd997be71dacae1e399dab98dbcd215b4c9591",
+   "npy_sha256": "7b91b3ac668f7d622dadb6125ea71bd5e88b24b9e00e6d05c9999a710ee997c1",
+   "trim_offset": 0.5919954648526077,
+   "duration": 6.309251700680272
+  }
+ ],
+ "mix": {
+  "peak_before": 0.510315,
+  "gain": 1.567659,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "ee4a9943160dc693048363108c5ac8fe1ccc1e7bd495b29b398e03ad1f2baef4"
+ }
+}
