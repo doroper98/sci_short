@@ -1367,6 +1367,25 @@
       "hdr_bytes": 15519010
     },
     {
+      "number": 104,
+      "slug": "semi-etch",
+      "title": "옆은 그대로 두고 어떻게 아래로만 깎을까 — 식각 (반도체 공정 4 of 8)",
+      "status": "final",
+      "folder": "finals/104-semi-etch",
+      "video": "finals/104-semi-etch/semi-etch.mp4",
+      "duration_sec": 166.7,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 20010656,
+      "sha256": "90d570816449e3a1b0645a8f27f9d5c7c6f45c1f309bbb429920bd9572457b1b",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/semi-etch",
+      "upload_info": "finals/104-semi-etch/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"옆은 그대로 두고 / 어떻게 아래로만 깎을까?\", 그 아래 가장 큰 주황 주제어 \"식각\", 그 아래 줄 흰 글 \"4 of 8\". 뒤에는 비스듬히 본 웨이퍼 단면 덩어리 — 회색 규소, 청색 산화막, 그 위 호박색 감광액 줄 셋. 아직 깎이지 않음. 답은 쓰지 않음)",
+      "hdr": "finals/104-semi-etch/hdr/semi-etch.hdr.mp4",
+      "hdr_bytes": 16697894
+    },
+    {
       "number": 109,
       "slug": "gene-scissors",
       "title": "유전자 가위는 DNA 30억 글자에서 어떻게 한 자리만 자를까 — 유전자 가위",

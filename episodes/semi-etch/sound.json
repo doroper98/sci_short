@@ -1,0 +1,978 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_glow",
+   "at": 0,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     131,
+     196
+    ],
+    "dur": 2.9,
+    "attack": 0.05,
+    "gain_db": -31
+   },
+   "means": "훅 — 플라스마가 켜짐(빨리 감기) → 꺼짐"
+  },
+  {
+   "id": "h_ions",
+   "at": 0.12,
+   "kind": "noise",
+   "params": {
+    "dur": 1.1800000000000002,
+    "low": 220,
+    "high": 640,
+    "attack": 0.05,
+    "release": 0.15,
+    "gain_db": -32
+   },
+   "means": "훅 — 이온이 틈으로 내려와 산화막을 수직으로 깎음"
+  },
+  {
+   "id": "h_floor",
+   "at": 1.28,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "훅 — 홈이 규소에 닿음(식각 끝)"
+  },
+  {
+   "id": "h_strip",
+   "at": 1.3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7499999999999999,
+    "f_start": 220,
+    "f_end": 480,
+    "q": 1.2,
+    "gain_db": -30
+   },
+   "means": "훅 — 감광액이 타 없어짐"
+  },
+  {
+   "id": "h_rewind",
+   "at": 3.864,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 500,
+    "f_end": 180,
+    "q": 1.3,
+    "gain_db": -31
+   },
+   "means": "되감기 — 감광액 무늬가 있는 처음 웨이퍼로"
+  },
+  {
+   "id": "h_gap",
+   "at": 7.162,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "감광액의 틈"
+  },
+  {
+   "id": "h_ox",
+   "at": 8.364,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "드러난 산화막"
+  },
+  {
+   "id": "o_eat",
+   "at": 11.88,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "글자 — 蝕(좀먹을 식)"
+  },
+  {
+   "id": "o_carve",
+   "at": 12.502,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "글자 — 刻(새길 각)"
+  },
+  {
+   "id": "o_year",
+   "at": 17.681,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1500년대 초"
+  },
+  {
+   "id": "o_wax",
+   "at": 20.783,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.8,
+    "glide_to": 165,
+    "gain_db": -32
+   },
+   "means": "쇠판에 밀랍을 바름"
+  },
+  {
+   "id": "o_scr1",
+   "at": 21.625,
+   "kind": "noise",
+   "params": {
+    "dur": 0.4557499999999983,
+    "low": 300,
+    "high": 680,
+    "attack": 0.03,
+    "release": 0.08,
+    "gain_db": -33
+   },
+   "means": "바늘이 밀랍을 긁음 — 줄 1"
+  },
+  {
+   "id": "o_scr2",
+   "at": 22.201,
+   "kind": "noise",
+   "params": {
+    "dur": 0.4557499999999983,
+    "low": 300,
+    "high": 680,
+    "attack": 0.03,
+    "release": 0.08,
+    "gain_db": -33
+   },
+   "means": "바늘이 밀랍을 긁음 — 줄 2"
+  },
+  {
+   "id": "o_scr3",
+   "at": 22.776,
+   "kind": "noise",
+   "params": {
+    "dur": 0.4557499999999983,
+    "low": 300,
+    "high": 680,
+    "attack": 0.03,
+    "release": 0.08,
+    "gain_db": -33
+   },
+   "means": "바늘이 밀랍을 긁음 — 줄 3"
+  },
+  {
+   "id": "o_scr4",
+   "at": 23.352,
+   "kind": "noise",
+   "params": {
+    "dur": 0.4557499999999983,
+    "low": 300,
+    "high": 680,
+    "attack": 0.03,
+    "release": 0.08,
+    "gain_db": -33
+   },
+   "means": "바늘이 밀랍을 긁음 — 줄 4"
+  },
+  {
+   "id": "o_acid",
+   "at": 25.592,
+   "kind": "noise",
+   "params": {
+    "dur": 1.1000000000000008,
+    "low": 150,
+    "high": 420,
+    "attack": 0.1,
+    "release": 0.3,
+    "gain_db": -31
+   },
+   "means": "산성 용액이 차오름"
+  },
+  {
+   "id": "o_bite",
+   "at": 28.581,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 2.455000000000002,
+    "glide_to": 131,
+    "attack": 0.2,
+    "release": 0.4,
+    "gain_db": -33
+   },
+   "means": "드러난 쇠가 녹아 홈이 됨"
+  },
+  {
+   "id": "o_morph",
+   "at": 32.389,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1020000000000039,
+    "f_start": 200,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -32
+   },
+   "means": "쇠판·밀랍 → 산화막·감광액"
+  },
+  {
+   "id": "o_cut",
+   "at": 36.237,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.1,
+    "gain_db": -28
+   },
+   "means": "틈으로 드러난 막만 깎음"
+  },
+  {
+   "id": "w_in",
+   "at": 39.551,
+   "kind": "noise",
+   "params": {
+    "dur": 1.0000000000000029,
+    "low": 150,
+    "high": 420,
+    "attack": 0.1,
+    "release": 0.3,
+    "gain_db": -31
+   },
+   "means": "불산 용액이 덮음"
+  },
+  {
+   "id": "w_etch",
+   "at": 41.653,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 10.803000000000004,
+    "glide_to": 110,
+    "attack": 0.3,
+    "release": 0.4,
+    "gain_db": -34
+   },
+   "means": "홈이 사방으로 자람(등방)"
+  },
+  {
+   "id": "w_down",
+   "at": 43.294,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "자 — 아래로 d"
+  },
+  {
+   "id": "w_side",
+   "at": 44.195,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "자 — 옆으로도 d"
+  },
+  {
+   "id": "w_both",
+   "at": 51.295,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -28,
+    "repeat": 2,
+    "interval": 0.18
+   },
+   "means": "선이 양쪽에서 깎임"
+  },
+  {
+   "id": "w_swap",
+   "at": 54.575,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.6,
+    "f_start": 420,
+    "f_end": 220,
+    "q": 1.2,
+    "gain_db": -32
+   },
+   "means": "선 폭이 막 두께만큼인 무늬로 바꿈"
+  },
+  {
+   "id": "w_thin",
+   "at": 57.161,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 3.9510000000000005,
+    "glide_to": 110,
+    "attack": 0.2,
+    "release": 0.3,
+    "gain_db": -34
+   },
+   "means": "같은 습식 식각"
+  },
+  {
+   "id": "w_gone",
+   "at": 60.695,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "glide_to": 98,
+    "gain_db": -29
+   },
+   "means": "선 아래 산화막이 다 녹아 감광액이 떨어짐"
+  },
+  {
+   "id": "w_top",
+   "at": 65.133,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "위에서 아래로 한 방향 화살표"
+  },
+  {
+   "id": "p_year",
+   "at": 69.908,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "연표 1970년대"
+  },
+  {
+   "id": "p_pump",
+   "at": 76.369,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 420,
+    "f_end": 150,
+    "q": 1.1,
+    "gain_db": -32
+   },
+   "means": "진공 통"
+  },
+  {
+   "id": "p_gas",
+   "at": 76.85,
+   "kind": "noise",
+   "params": {
+    "dur": 2.403000000000006,
+    "low": 300,
+    "high": 650,
+    "attack": 0.1,
+    "release": 0.2,
+    "gain_db": -34
+   },
+   "means": "플루오린 기체가 들어옴"
+  },
+  {
+   "id": "p_rf",
+   "at": 79.503,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 10.488,
+    "attack": 0.2,
+    "release": 0.5,
+    "gain_db": -35
+   },
+   "means": "고주파 전기가 걸림(켜져 있는 동안)"
+  },
+  {
+   "id": "p_glow",
+   "at": 81.275,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     131,
+     196
+    ],
+    "dur": 1.3,
+    "attack": 0.25,
+    "gain_db": -31
+   },
+   "means": "기체가 쪼개져 플라스마가 빛남"
+  },
+  {
+   "id": "p_e",
+   "at": 84.761,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -30
+   },
+   "means": "전자"
+  },
+  {
+   "id": "p_ion",
+   "at": 85.402,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "이온(+)"
+  },
+  {
+   "id": "p_n",
+   "at": 88.067,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "중성 입자"
+  },
+  {
+   "id": "s_neg",
+   "at": 92.68,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.04,
+    "gain_db": -31,
+    "repeat": 5,
+    "interval": 0.16
+   },
+   "means": "빠른 전자가 전극에 먼저 쌓임(음전하)"
+  },
+  {
+   "id": "s_ion",
+   "at": 95.305,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.8,
+    "glide_to": 220,
+    "gain_db": -31
+   },
+   "means": "이온이 시스에서 수직으로 끌려 내려옴"
+  },
+  {
+   "id": "s_etch",
+   "at": 96.587,
+   "kind": "noise",
+   "params": {
+    "dur": 23.559999999999988,
+    "low": 220,
+    "high": 560,
+    "attack": 0.3,
+    "release": 0.5,
+    "gain_db": -37
+   },
+   "means": "이온이 내리는 동안(바닥만 깎임)"
+  },
+  {
+   "id": "s_hit1",
+   "at": 99.36,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 1"
+  },
+  {
+   "id": "s_hit2",
+   "at": 100.61,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 2"
+  },
+  {
+   "id": "s_hit3",
+   "at": 101.86,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 3"
+  },
+  {
+   "id": "s_hit4",
+   "at": 103.11,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 4"
+  },
+  {
+   "id": "s_hit5",
+   "at": 104.36,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 5"
+  },
+  {
+   "id": "s_hit6",
+   "at": 105.61,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 6"
+  },
+  {
+   "id": "s_hit7",
+   "at": 106.86,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 7"
+  },
+  {
+   "id": "s_hit8",
+   "at": 108.11,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 8"
+  },
+  {
+   "id": "s_film",
+   "at": 108.719,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.8630000000000138,
+    "glide_to": 196,
+    "attack": 0.2,
+    "release": 0.3,
+    "gain_db": -33
+   },
+   "means": "옆벽에 보호막이 쌓임"
+  },
+  {
+   "id": "s_hit9",
+   "at": 109.36,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 9"
+  },
+  {
+   "id": "s_hit10",
+   "at": 110.61,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 10"
+  },
+  {
+   "id": "s_hit11",
+   "at": 111.86,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 11"
+  },
+  {
+   "id": "s_clear",
+   "at": 112.73,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.06,
+    "gain_db": -29,
+    "repeat": 3,
+    "interval": 0.15
+   },
+   "means": "바닥의 보호막을 이온이 걷어 냄"
+  },
+  {
+   "id": "s_hit12",
+   "at": 113.11,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "따라가는 이온이 홈 바닥에 닿음 12"
+  },
+  {
+   "id": "s_ghost",
+   "at": 114.816,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.8,
+    "glide_to": 165,
+    "gain_db": -32
+   },
+   "means": "습식 단면 잔상과 겹쳐 봄"
+  },
+  {
+   "id": "s_name",
+   "at": 117.422,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.1,
+    "gain_db": -27
+   },
+   "means": "이름표 — 이방성"
+  },
+  {
+   "id": "f_ox",
+   "at": 123.338,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "막대 — 산화막 빨리"
+  },
+  {
+   "id": "f_res",
+   "at": 124.683,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "막대 — 감광액 느리게"
+  },
+  {
+   "id": "f_si",
+   "at": 125.886,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "막대 — 규소 느리게"
+  },
+  {
+   "id": "f_through",
+   "at": 129.681,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "산화막이 뚫려 홈이 규소에 닿음"
+  },
+  {
+   "id": "f_drop",
+   "at": 129.681,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 2.966000000000008,
+    "glide_to": 165,
+    "gain_db": -32
+   },
+   "means": "플라스마 빛의 한 가지 색이 약해짐(끝점)"
+  },
+  {
+   "id": "f_off",
+   "at": 135.013,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 400,
+    "f_end": 140,
+    "q": 1.2,
+    "gain_db": -31
+   },
+   "means": "식각 끝 — 플라스마 꺼짐"
+  },
+  {
+   "id": "f_oxy",
+   "at": 137.753,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     165,
+     247
+    ],
+    "dur": 1.2,
+    "attack": 0.2,
+    "gain_db": -32
+   },
+   "means": "산소 플라스마 켜짐"
+  },
+  {
+   "id": "f_ash",
+   "at": 138.835,
+   "kind": "noise",
+   "params": {
+    "dur": 2.3249999999999886,
+    "low": 200,
+    "high": 520,
+    "attack": 0.15,
+    "release": 0.3,
+    "gain_db": -33
+   },
+   "means": "감광액이 타 날아감"
+  },
+  {
+   "id": "f_left",
+   "at": 141.16,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.8,
+    "glide_to": 294,
+    "gain_db": -31
+   },
+   "means": "산화막 무늬만 남음"
+  },
+  {
+   "id": "d_width",
+   "at": 145.609,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "자 — 폭"
+  },
+  {
+   "id": "d_fifty",
+   "at": 146.129,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -28
+   },
+   "means": "자 — 깊이 50배 넘게"
+  },
+  {
+   "id": "d_drill",
+   "at": 147.03,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 3.115000000000009,
+    "glide_to": 98,
+    "attack": 0.3,
+    "release": 0.4,
+    "gain_db": -34
+   },
+   "means": "깊은 구멍이 곧게 내려감"
+  },
+  {
+   "id": "r_step1",
+   "at": 151.647,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 증착"
+  },
+  {
+   "id": "r_step2",
+   "at": 152.469,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 포토"
+  },
+  {
+   "id": "r_step3",
+   "at": 153.009,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 식각"
+  },
+  {
+   "id": "r_step4",
+   "at": 153.751,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -28
+   },
+   "means": "되풀이 1 바퀴 — 이온 주입"
+  },
+  {
+   "id": "r_step5",
+   "at": 154.752,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 증착"
+  },
+  {
+   "id": "r_step6",
+   "at": 155.027,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 포토"
+  },
+  {
+   "id": "r_step7",
+   "at": 155.302,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 식각"
+  },
+  {
+   "id": "r_step8",
+   "at": 155.577,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 2 바퀴 — 이온 주입"
+  },
+  {
+   "id": "r_step9",
+   "at": 155.853,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 증착"
+  },
+  {
+   "id": "r_step10",
+   "at": 156.128,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 포토"
+  },
+  {
+   "id": "r_step11",
+   "at": 156.403,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 식각"
+  },
+  {
+   "id": "r_step12",
+   "at": 156.678,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -31
+   },
+   "means": "되풀이 3 바퀴 — 이온 주입"
+  },
+  {
+   "id": "z_end",
+   "at": 158.953,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -32,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "마무리"
+  }
+ ]
+}
