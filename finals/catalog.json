@@ -1460,6 +1460,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"2시간 전 쏜 로켓은 / 이 나선을 어떻게 그렸을까?\", 그 아래 가장 큰 주황 주제어 \"로켓 나선\". 뒤에는 새벽하늘에 크게 번진 파란 나선. 답은 쓰지 않음)",
       "hdr": "finals/113-rocket-spiral/hdr/rocket-spiral.hdr.mp4",
       "hdr_bytes": 17319651
+    },
+    {
+      "number": 118,
+      "slug": "proton-mass",
+      "title": "쿼크 셋을 더해도 1%뿐인 양성자의 질량은 어디서 올까 — 양성자의 질량",
+      "status": "final",
+      "folder": "finals/118-proton-mass",
+      "video": "finals/118-proton-mass/proton-mass.mp4",
+      "duration_sec": 141.5,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 46905496,
+      "sha256": "fdd83e6dd6279dd324e058bdccebfc4a9a516abd67963f0c2828646573b6dd77",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/proton-mass",
+      "upload_info": "finals/118-proton-mass/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"쿼크 셋을 더해도 1%뿐, / 나머지 99%는 어디서 올까?\", 그 아래 가장 큰 주황 주제어 \"양성자의 질량\". 뒤에는 쿼크 셋이 비쳐 보이는 주황색 양성자. 답은 쓰지 않음)",
+      "hdr": "finals/118-proton-mass/hdr/proton-mass.hdr.mp4",
+      "hdr_bytes": 38444517
     }
   ],
   "legacy": [
