@@ -43,6 +43,7 @@
 | 101 | 모래 속 규소는 어떻게 웨이퍼가 될까 — 웨이퍼 (반도체 공정 1 of 8) | 169.0초 | [101-semi-wafer/](101-semi-wafer/) | [upload.md](101-semi-wafer/upload.md) | 2026-12-14 |
 | 102 | 왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8) | 164.3초 | [102-semi-oxidation/](102-semi-oxidation/) | [upload.md](102-semi-oxidation/upload.md) | uncommitted |
 | 103 | 193 nm 빛으로 어떻게 40 nm 선을 그릴까 — 포토 공정 (반도체 공정 3 of 8) | 165.6초 | [103-semi-photo/](103-semi-photo/) | [upload.md](103-semi-photo/upload.md) | uncommitted |
+| 104 | 옆은 그대로 두고 어떻게 아래로만 깎을까 — 식각 (반도체 공정 4 of 8) | 166.7초 | [104-semi-etch/](104-semi-etch/) | [upload.md](104-semi-etch/upload.md) | uncommitted |
 | 109 | 유전자 가위는 DNA 30억 글자에서 어떻게 한 자리만 자를까 — 유전자 가위 | 149.5초 | [109-gene-scissors/](109-gene-scissors/) | [upload.md](109-gene-scissors/upload.md) | uncommitted |
 | 11 | 에딩턴 한계 — 빛이 별을 밀어낸다 | 171.5초 | [11-eddington-limit/](11-eddington-limit/) | [upload.md](11-eddington-limit/upload.md) | 2026-11-27 |
 | 110 | 다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리 | 148.6초 | [110-immortal-jellyfish/](110-immortal-jellyfish/) | [upload.md](110-immortal-jellyfish/upload.md) | uncommitted |
@@ -112,7 +113,7 @@
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 | 120 | 하나씩 날려 보낸 분자가 어떻게 줄무늬를 그릴까 — 이중 슬릿 | 132.3초 | [120-molecule-double-slit/](120-molecule-double-slit/) | [upload.md](120-molecule-double-slit/upload.md) | uncommitted |
 
-합계 82편, 222.9분, 1954 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 83편, 225.7분, 1974 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
