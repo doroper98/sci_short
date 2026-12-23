@@ -1,0 +1,4 @@
+{
+ "_why": "2026-12-23 사용자: \"그 줄은 빼 줘\" — 이 편의 인스타 설명에는 해시태그 앞 유튜브 채널 주소 줄을 넣지 않는다. 다른 편의 기본(config/instagram.json youtube_link)은 그대로다.",
+ "instagram_youtube_link": false
+}

@@ -594,7 +594,9 @@ def process_episode(dir_: Path, cfg: IgConfig, *, dry_run: bool, auto: bool = Fa
             res["warnings"].append("아침 업로드 대기열(config/daily.json) 편 — push 에서는 게시하지 않습니다"
                                    "(인스타는 즉시 공개라 사용자가 유튜브 비공개 판을 보기 전에 공개되지 않게)")
             return res
-        caption = add_youtube_link(parse_instagram_caption(text), cfg.youtube_link)
+        # meta.json instagram_youtube_link=false: 그 편만 유튜브 링크 줄 없이 게시(2026-12-23 사용자, 69 양자 터널링: "그 줄은 빼 줘"). 기본은 그대로 붙인다
+        link = None if ep.meta.get("instagram_youtube_link") is False else cfg.youtube_link
+        caption = add_youtube_link(parse_instagram_caption(text), link)
         errs = validate_caption(caption, cfg)
         probe = probe_reel(ep.video)
         verrs, vwarns = check_reel(ep.video, probe)
