@@ -220,7 +220,7 @@
     "glide_to": 494,
     "gain_db": -27
    },
-   "means": "흐름이 포자를 실어 올림"
+   "means": "흐름이 포자를 실어 벽을 타고 올림"
   },
   {
    "id": "g_gills",
@@ -351,7 +351,7 @@
    "id": "c_evap",
    "at": {
     "sentence": "s12",
-    "word": "계속 증발하고",
+    "word": "계속 증발하는데",
     "offset": 0
    },
    "kind": "whoosh",
@@ -399,8 +399,8 @@
    "id": "c_flow",
    "at": {
     "sentence": "s13",
-    "word": "흐르기",
-    "offset": -0.2
+    "word": "바닥에",
+    "offset": -0.1
    },
    "kind": "env_noise",
    "params": {
@@ -410,15 +410,15 @@
       0
      ],
      [
-      0.72,
+      0.78,
       0.5
      ],
      [
-      1.68,
+      1.8199999999999998,
       0.5
      ],
      [
-      2.4,
+      2.6,
       0
      ]
     ],
@@ -426,7 +426,7 @@
     "high": 380,
     "gain_db": -30
    },
-   "means": "찬 공기가 흐르기 시작함"
+   "means": "식어 무거워진 공기가 바닥에 깔려 옆으로 흐름"
   },
   {
    "id": "f_out",
@@ -459,7 +459,7 @@
     "high": 380,
     "gain_db": -29
    },
-   "means": "갓 밑에서 바깥으로 퍼지는 흐름"
+   "means": "갓 밑에서 바닥을 따라 옆으로 퍼지는 흐름"
   },
   {
    "id": "f_carry",
@@ -479,11 +479,26 @@
    "means": "포자가 틈 밖으로 실려 나감"
   },
   {
+   "id": "f_wall",
+   "at": {
+    "sentence": "s15",
+    "word": "벽을",
+    "offset": 0
+   },
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -28
+   },
+   "means": "흐름이 벽(통나무)에 닿음"
+  },
+  {
    "id": "f_up",
    "at": {
     "sentence": "s15",
-    "word": "십 센티미터",
-    "offset": -0.2
+    "word": "벽을",
+    "offset": 0.25
    },
    "kind": "tone",
    "params": {
@@ -492,7 +507,7 @@
     "glide_to": 494,
     "gain_db": -27
    },
-   "means": "포자가 10 cm 넘게 떠오름"
+   "means": "벽을 타고 올라 포자가 10 cm 넘게 떠오름"
   },
   {
    "id": "f_ruler",
@@ -544,11 +559,11 @@
    "means": "버섯이 하나씩 돋음"
   },
   {
-   "id": "x_help",
+   "id": "x_climb",
    "at": {
     "sentence": "s18",
-    "word": "도울",
-    "offset": -0.2
+    "word": "이웃을",
+    "offset": -0.1
    },
    "kind": "tone",
    "params": {
@@ -557,7 +572,7 @@
     "glide_to": 494,
     "gain_db": -27
    },
-   "means": "함께 만든 흐름이 포자를 띄움"
+   "means": "흐름이 이웃 버섯을 타고 올라 포자를 띄움"
   },
   {
    "id": "m_drop",
@@ -589,7 +604,7 @@
     "glide_to": 494,
     "gain_db": -27
    },
-   "means": "버섯이 스스로 띄움"
+   "means": "버섯이 스스로 띄움(옆 통나무를 타고)"
   },
   {
    "id": "m_wind",
