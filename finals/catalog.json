@@ -1481,6 +1481,25 @@
       "hdr_bytes": 17319651
     },
     {
+      "number": 114,
+      "slug": "mushroom-wind",
+      "title": "바람 한 점 없는 숲에서 버섯은 어떻게 포자를 날릴까 — 버섯 포자",
+      "status": "final",
+      "folder": "finals/114-mushroom-wind",
+      "video": "finals/114-mushroom-wind/mushroom-wind.mp4",
+      "duration_sec": 155.9,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 20523467,
+      "sha256": "f1d452206bc7d748b6bc5924c45407832b21d89b8893440638688c55ad8c86b8",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/mushroom-wind",
+      "upload_info": "finals/114-mushroom-wind/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"바람 한 점 없는 숲에서 / 버섯은 어떻게 포자를 날릴까?\", 그 아래 가장 큰 주황 주제어 \"버섯 포자\". 뒤에는 갈색 갓의 큰 버섯과 왼쪽 이웃 버섯·오른쪽 통나무. 답은 쓰지 않음)",
+      "hdr": "finals/114-mushroom-wind/hdr/mushroom-wind.hdr.mp4",
+      "hdr_bytes": 16950824
+    },
+    {
       "number": 118,
       "slug": "proton-mass",
       "title": "쿼크 셋을 더해도 1%뿐인 양성자의 질량은 어디서 올까 — 양성자의 질량",

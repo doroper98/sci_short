@@ -50,6 +50,7 @@
 | 111 | 작은 얼음 알갱이는 어떻게 여섯 갈래 눈송이로 자랄까 — 눈송이 | 146.2초 | [111-snowflake-growth/](111-snowflake-growth/) | [upload.md](111-snowflake-growth/upload.md) | uncommitted |
 | 112 | 레인센서는 보이지 않는 빛으로 어떻게 비를 알아챌까 — 레인센서 | 148.3초 | [112-rain-sensor/](112-rain-sensor/) | [upload.md](112-rain-sensor/upload.md) | uncommitted |
 | 113 | 하늘의 파란 나선은 무엇일까 — 로켓이 그린 나선 | 159.8초 | [113-rocket-spiral/](113-rocket-spiral/) | [upload.md](113-rocket-spiral/upload.md) | uncommitted |
+| 114 | 바람 한 점 없는 숲에서 버섯은 어떻게 포자를 날릴까 — 버섯 포자 | 155.9초 | [114-mushroom-wind/](114-mushroom-wind/) | [upload.md](114-mushroom-wind/upload.md) | uncommitted |
 | 12 | 퀘이사 — 별처럼 보인 블랙홀 | 174.3초 | [12-quasar/](12-quasar/) | [upload.md](12-quasar/upload.md) | 2026-11-27 |
 | 13 | 감마선 폭발 — 우주에서 가장 밝은 섬광 | 175.5초 | [13-gamma-ray-burst/](13-gamma-ray-burst/) | [upload.md](13-gamma-ray-burst/upload.md) | 2026-11-27 |
 | 14 | 감기 주사는 왜 없을까 — 범인이 200가지 | 172.1초 | [14-cold-vaccine/](14-cold-vaccine/) | [upload.md](14-cold-vaccine/upload.md) | 2026-11-27 |
@@ -113,7 +114,7 @@
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 | 118 | 쿼크 셋을 더해도 1%뿐인 양성자의 질량은 어디서 올까 — 양성자의 질량 | 141.5초 | [118-proton-mass/](118-proton-mass/) | [upload.md](118-proton-mass/upload.md) | uncommitted |
 
-합계 83편, 225.8분, 1990 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 84편, 228.4분, 2011 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
