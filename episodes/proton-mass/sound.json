@@ -1,0 +1,663 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_open",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5,
+    "f_start": 150,
+    "f_end": 540,
+    "q": 1.2,
+    "gain_db": -21
+   },
+   "means": "껍질이 걷히고 갇힌 에너지가 드러난다(첫 소리)"
+  },
+  {
+   "id": "h_hum",
+   "at": 0.6,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 3.6,
+    "gain_db": -31,
+    "attack": 0.5,
+    "release": 0.8
+   },
+   "means": "갇힌 에너지의 낮은 울림"
+  },
+  {
+   "id": "h_back",
+   "at": 4.3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6000000000000005,
+    "f_start": 480,
+    "f_end": 160,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "다시 닫힌다(처음 상태)"
+  },
+  {
+   "id": "o_nuc",
+   "at": 10.179,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.9,
+    "glide_to": 110,
+    "gain_db": -27
+   },
+   "means": "원자 한가운데의 핵으로 다가감"
+  },
+  {
+   "id": "o_first",
+   "at": 11.884,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.15,
+    "gain_db": -26
+   },
+   "means": "첫째 — 양성자"
+  },
+  {
+   "id": "o_body",
+   "at": 15.962,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 1.2,
+    "gain_db": -30,
+    "attack": 0.2,
+    "release": 0.5
+   },
+   "means": "몸무게 막대가 찬다"
+  },
+  {
+   "id": "o_p",
+   "at": 16.925,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "양성자"
+  },
+  {
+   "id": "o_n",
+   "at": 18.149,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "중성자"
+  },
+  {
+   "id": "i_fire0",
+   "at": 21.469,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire1",
+   "at": 21.889,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire2",
+   "at": 22.309,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire3",
+   "at": 22.729,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_hit2",
+   "at": 22.929,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.16,
+    "click": 0.8,
+    "gain_db": -21
+   },
+   "means": "안쪽 알갱이에 부딪혀 크게 꺾임"
+  },
+  {
+   "id": "i_fire4",
+   "at": 23.149,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire5",
+   "at": 23.569,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire6",
+   "at": 23.989,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire7",
+   "at": 24.409,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_hit6",
+   "at": 24.609,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.16,
+    "click": 0.8,
+    "gain_db": -21
+   },
+   "means": "안쪽 알갱이에 부딪혀 크게 꺾임"
+  },
+  {
+   "id": "i_fire8",
+   "at": 24.829,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire9",
+   "at": 25.249,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire10",
+   "at": 25.669,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire11",
+   "at": 26.089,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_hit10",
+   "at": 26.289,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.16,
+    "click": 0.8,
+    "gain_db": -21
+   },
+   "means": "안쪽 알갱이에 부딪혀 크게 꺾임"
+  },
+  {
+   "id": "i_fire12",
+   "at": 26.509,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_fire13",
+   "at": 26.929,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.03,
+    "gain_db": -31
+   },
+   "means": "전자를 쏜다"
+  },
+  {
+   "id": "i_hit12",
+   "at": 27.129,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.16,
+    "click": 0.8,
+    "gain_db": -21
+   },
+   "means": "안쪽 알갱이에 부딪혀 크게 꺾임"
+  },
+  {
+   "id": "i_up1",
+   "at": 31.667,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.3
+   },
+   "means": "업 쿼크 둘"
+  },
+  {
+   "id": "i_down",
+   "at": 32.449,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.14,
+    "gain_db": -26
+   },
+   "means": "다운 쿼크"
+  },
+  {
+   "id": "c_fill",
+   "at": 34.974,
+   "kind": "noise",
+   "params": {
+    "dur": 2.083000000000004,
+    "low": 180,
+    "high": 620,
+    "attack": 0.2,
+    "release": 0.3,
+    "gain_db": -31
+   },
+   "means": "블록 100개가 쌓인다"
+  },
+  {
+   "id": "c_one",
+   "at": 39.765,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.2,
+    "gain_db": -23
+   },
+   "means": "100개 가운데 하나만 쿼크의 질량"
+  },
+  {
+   "id": "e_melt",
+   "at": 45.582,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6,
+    "f_start": 180,
+    "f_end": 520,
+    "q": 1.2,
+    "gain_db": -25
+   },
+   "means": "나머지 99개가 갇힌 에너지로"
+  },
+  {
+   "id": "b_in",
+   "at": 50.203,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 1.4,
+    "glide_to": 440,
+    "gain_db": -29,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "빛이 상자에 들어온다"
+  },
+  {
+   "id": "b_lid",
+   "at": 51.103,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.12,
+    "click": 0.6,
+    "gain_db": -24
+   },
+   "means": "뚜껑이 닫힌다"
+  },
+  {
+   "id": "b_heavy",
+   "at": 53.627,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.1,
+    "glide_to": 165,
+    "gain_db": -26
+   },
+   "means": "저울이 아주 조금 내려간다"
+  },
+  {
+   "id": "b_more",
+   "at": 56.882,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 1.4,
+    "glide_to": 131,
+    "gain_db": -26
+   },
+   "means": "빛을 더 가두면 더 무거워진다"
+  },
+  {
+   "id": "b_eq",
+   "at": 59.366,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.25,
+    "gain_db": -25
+   },
+   "means": "E = mc²"
+  },
+  {
+   "id": "g_hum",
+   "at": 65.975,
+   "kind": "tone",
+   "params": {
+    "freq": 110,
+    "dur": 2.2,
+    "gain_db": -30,
+    "attack": 0.3,
+    "release": 0.6
+   },
+   "means": "글루온 끈"
+  },
+  {
+   "id": "g_pull",
+   "at": 70.378,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 3.1470000000000056,
+    "glide_to": 440,
+    "gain_db": -25,
+    "attack": 0.1,
+    "release": 0.1
+   },
+   "means": "떼어 놓을수록 쌓이는 에너지(오르는 음)"
+  },
+  {
+   "id": "g_snap",
+   "at": 75.432,
+   "kind": "noise",
+   "params": {
+    "dur": 0.25,
+    "low": 120,
+    "high": 600,
+    "attack": 0.005,
+    "release": 0.2,
+    "gain_db": -22
+   },
+   "means": "끌려 돌아온다"
+  },
+  {
+   "id": "f_sq",
+   "at": 82.901,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 3.307000000000002,
+    "glide_to": 587,
+    "gain_db": -26,
+    "attack": 0.2,
+    "release": 0.3
+   },
+   "means": "좁힐수록 촘촘해지는 파동(오르는 음)"
+  },
+  {
+   "id": "f_third",
+   "at": 91.582,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.2,
+    "gain_db": -24
+   },
+   "means": "운동 에너지 몫 32"
+  },
+  {
+   "id": "s_third",
+   "at": 97.977,
+   "kind": "tick",
+   "params": {
+    "freq": 349,
+    "decay": 0.2,
+    "gain_db": -24
+   },
+   "means": "글루온 에너지 몫 36"
+  },
+  {
+   "id": "s_sea0",
+   "at": 104.051,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "쿼크 짝이 생겼다 사라진다"
+  },
+  {
+   "id": "s_sea1",
+   "at": 104.471,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "쿼크 짝이 생겼다 사라진다"
+  },
+  {
+   "id": "s_sea2",
+   "at": 104.891,
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "쿼크 짝이 생겼다 사라진다"
+  },
+  {
+   "id": "s_sea3",
+   "at": 105.311,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "쿼크 짝이 생겼다 사라진다"
+  },
+  {
+   "id": "s_sea4",
+   "at": 105.731,
+   "kind": "tick",
+   "params": {
+    "freq": 466,
+    "decay": 0.07,
+    "gain_db": -29
+   },
+   "means": "쿼크 짝이 생겼다 사라진다"
+  },
+  {
+   "id": "s_grid",
+   "at": 110.28,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -29,
+    "repeat": 6,
+    "interval": 0.1
+   },
+   "means": "격자가 펼쳐진다"
+  },
+  {
+   "id": "s_done",
+   "at": 112.402,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.25,
+    "gain_db": -25
+   },
+   "means": "몫을 다 구함"
+  },
+  {
+   "id": "d_kg",
+   "at": 115.779,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.9,
+    "glide_to": 110,
+    "gain_db": -26
+   },
+   "means": "사람이 저울에 선다"
+  },
+  {
+   "id": "d_q",
+   "at": 119.045,
+   "kind": "tick",
+   "params": {
+    "freq": 494,
+    "decay": 0.2,
+    "gain_db": -23
+   },
+   "means": "쿼크 본래의 질량 600 g"
+  },
+  {
+   "id": "d_fill",
+   "at": 121.408,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4,
+    "f_start": 150,
+    "f_end": 480,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "나머지는 갇힌 에너지로 차오른다"
+  },
+  {
+   "id": "y_q",
+   "at": 129.944,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.12,
+    "gain_db": -26,
+    "repeat": 3,
+    "interval": 0.14
+   },
+   "means": "쿼크"
+  },
+  {
+   "id": "y_e",
+   "at": 130.445,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "전자"
+  },
+  {
+   "id": "z_end",
+   "at": 134.409,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 4,
+    "gain_db": -30,
+    "attack": 0.6,
+    "release": 1.4
+   },
+   "means": "맺음"
+  }
+ ]
+}
