@@ -151,10 +151,10 @@ function ground(stage, t, p0, ctx) {
 
 // ---- orbit: 우주정거장 ---------------------------------------------------------------------------------------------------------
 function orbit(stage, t, p0, ctx) {
-  const p = P(ctx), R = 2.25, th = 1.9 - 0.42 * (t - p.o0), pt = a => V(Math.cos(a) * R, Math.sin(a) * R * 0.96, -Math.sin(a) * R * 0.45 + 0.35); W.view({yaw: 0, pitch: 12, dist: 18.5, at: [540, 830], fov: 33}); W.reset(); W.earth(V(0, 0, 0), 1, 60 + 1.5 * (t - p.o0), 16);
+  const p = P(ctx), R = 2.0, th = 2.0 - 0.36 * (t - p.o0), pt = a => V(Math.cos(a) * R, Math.sin(a) * R * 0.78, -Math.sin(a) * R * 0.62); W.view({yaw: 0, pitch: 12, dist: 18.5, at: [540, 830], fov: 33}); W.reset(); W.earth(V(0, 0, 0), 1, 60 + 1.5 * (t - p.o0), 16);
   for (const [age, a] of gens(t, p.o0 - 2.2, 3.0, 0.9)) W.lattice((x, y, z) => M.fall(x, y, z, age, 2.0), {...sees, a: a * 0.8, mask: [[V(0, 0, 0), 1]]});
-  const L = [], n = 60; for (let i = 0; i <= n; i++) L.push(pt(th + 1.9 * (1 - i / n))); W.glowline(L.slice(0, -14), 6, '#FF9A4A', q => 0.8 * q * q); const q = pt(th), d = pt(th - 0.02).sub(q); W.station(q, 0.92, d, q.clone().normalize().add(V(0, 0, 1.4)));
-  if (t > p.oSide - 0.2) { const k = up(t, p.oSide - 0.2, 0.5), dn = d.clone().normalize(); W.arrow3(q.clone().addScaledVector(dn, 0.9), q.clone().addScaledVector(dn, 0.9 + 1.0 * k), 0.05, '#E07A34'); }
+  const L = [], n = 60; for (let i = 0; i <= n; i++) L.push(pt(th + 1.9 * (1 - i / n))); W.glowline(L.slice(0, -14), 6, '#FF9A4A', q => 0.8 * q * q); const q = pt(th), d = pt(th - 0.02).sub(q); W.station(q, 0.64, d, q.clone().normalize().add(V(0, 0, 1.4)));
+  if (t > p.oSide - 0.2) { const k = up(t, p.oSide - 0.2, 0.5), dn = d.clone().normalize(); W.arrow3(q.clone().addScaledVector(dn, 0.6), q.clone().addScaledVector(dn, 0.6 + 0.85 * k), 0.05, '#E07A34'); }
   W.draw(stage, {rect: FULL}); scrim(stage); K.headList(stage, t, [[p.o0, '떨어지면서 옆으로 난다', '우주정거장']]); K.notePlate(stage, '우주정거장의 크기와 높이는 과장', 540, NOTE_Y, {size: 27});
 }
 
