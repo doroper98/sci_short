@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: banmal-samples
+  group: banmal-samples-f2
   cancel-in-progress: true
 jobs:
   voice:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: ["F1 1.15", "F2 1.05", "M1 1.15", "M4 1.15"]
+        v: ["F2 1.05"]
         shard: [0, 1, 2]
     env:
       V: ${{ matrix.v }}
@@ -48,5 +48,5 @@ jobs:
           python -m venv ~/a && ~/a/bin/pip install -q faster-whisper && ~/a/bin/python voice/banmal-samples/asr.py
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voice/banmal-samples/out2 && git commit -q -m "반말 샘플 $V $SHARD — 이 분기 전용"
+          git add voice/banmal-samples/out3 && git commit -q -m "반말 샘플 $V $SHARD — 이 분기 전용"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1

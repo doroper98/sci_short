@@ -5,7 +5,7 @@ sys.path.insert(0, ".")
 import numpy as np
 from pipeline.narration import synth, forced_align as fa, trim as T, stability, prosody
 from pipeline.narration.voice_config import load_voice_config, models_dir
-style, sp, shard, N = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), 14
+style, sp, shard, N = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), 22
 here = Path("voice/banmal-samples"); S = json.loads((here / "banmal.json").read_text())
 vc, md = load_voice_config(), models_dir(); pw = prosody._pyworld(); SR = T.SR
 def pitch(x, med):
@@ -14,11 +14,11 @@ def pitch(x, med):
     n = min(12, max(3, len(s)//6)); end = float(np.median(s[-n:])); pre = float(np.median(s[-6*n:-2*n])) if len(s) > 6*n else 0.
     return dict(range_st=round(float(np.percentile(s, 95)-np.percentile(s, 5)), 1), end_st=round(end, 1), end_minus_pre=round(end-pre, 1))
 cfg = dataclasses.replace(vc.supertonic, voice_style=style, speed=sp)
-out = here / "out2" / f"{style}_{sp}"; out.mkdir(parents=True, exist_ok=True)
+out = here / "out3" / f"{style}_{sp}_{shard}"; out.mkdir(parents=True, exist_ok=True)
 for i, s in enumerate(S):
-    if i % 3 != shard: continue
+    if s["id"] != "b02": continue
     c = []
-    for k in range(N):
+    for k in range(14 + shard*N, 14 + (shard+1)*N):
         wav, sr, _ = synth.synth_wav(s["tts"], cfg, md, k); mp3 = Path(f"/tmp/{s['id']}_{k}.mp3"); synth.write_mp3(wav, sr, mp3)
         st = stability.end_instability(wav, sr); raw = T.decode(mp3)
         try: al = fa.align_file(mp3, s["tts"], vc.alignment, md)["score_mean"]
