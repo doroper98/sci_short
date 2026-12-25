@@ -1,0 +1,148 @@
+{
+ "id": "b01",
+ "gap": 0.45,
+ "rise": true,
+ "tts": "야, 너네 이거 알아?",
+ "cands": [
+  {
+   "k": 6,
+   "stab": 2.0,
+   "align": 0.689,
+   "sec": 1.09,
+   "range_st": 10.7,
+   "end_st": 7.7,
+   "end_minus_pre": 9.2,
+   "cost": -0.1
+  },
+  {
+   "k": 10,
+   "stab": 3.0,
+   "align": 0.691,
+   "sec": 1.03,
+   "range_st": 9.0,
+   "end_st": 5.7,
+   "end_minus_pre": 6.5,
+   "cost": 1.2
+  },
+  {
+   "k": 0,
+   "stab": 4.0,
+   "align": 0.684,
+   "sec": 1.04,
+   "range_st": 9.9,
+   "end_st": 7.6,
+   "end_minus_pre": 8.4,
+   "cost": 2.0
+  },
+  {
+   "k": 2,
+   "stab": 5.0,
+   "align": 0.688,
+   "sec": 1.08,
+   "range_st": 13.7,
+   "end_st": 9.8,
+   "end_minus_pre": 11.5,
+   "cost": 2.3
+  },
+  {
+   "k": 1,
+   "stab": 5.0,
+   "align": 0.697,
+   "sec": 1.0,
+   "range_st": 12.1,
+   "end_st": 8.3,
+   "end_minus_pre": 8.8,
+   "cost": 2.6
+  },
+  {
+   "k": 7,
+   "stab": 5.0,
+   "align": 0.724,
+   "sec": 0.95,
+   "range_st": 11.1,
+   "end_st": 7.4,
+   "end_minus_pre": 9.2,
+   "cost": 2.8
+  },
+  {
+   "k": 8,
+   "stab": 6.0,
+   "align": 0.695,
+   "sec": 1.02,
+   "range_st": 11.8,
+   "end_st": 9.9,
+   "end_minus_pre": 10.9,
+   "cost": 3.6
+  },
+  {
+   "k": 13,
+   "stab": 6.0,
+   "align": 0.747,
+   "sec": 1.01,
+   "range_st": 11.0,
+   "end_st": 8.1,
+   "end_minus_pre": 8.4,
+   "cost": 3.8
+  },
+  {
+   "k": 3,
+   "stab": 8.0,
+   "align": 0.702,
+   "sec": 1.04,
+   "range_st": 11.6,
+   "end_st": 9.6,
+   "end_minus_pre": 10.8,
+   "cost": 5.7
+  },
+  {
+   "k": 4,
+   "stab": 9.0,
+   "align": 0.696,
+   "sec": 1.0,
+   "range_st": 11.2,
+   "end_st": 8.4,
+   "end_minus_pre": 8.9,
+   "cost": 6.8
+  },
+  {
+   "k": 9,
+   "stab": 0.0,
+   "align": 0.0,
+   "sec": 0.77,
+   "range_st": 10.5,
+   "end_st": 8.6,
+   "end_minus_pre": 8.4,
+   "cost": 17.9
+  },
+  {
+   "k": 12,
+   "stab": 3.0,
+   "align": 0.0,
+   "sec": 0.99,
+   "range_st": 12.6,
+   "end_st": 10.8,
+   "end_minus_pre": 11.7,
+   "cost": 20.5
+  },
+  {
+   "k": 5,
+   "stab": 3.0,
+   "align": 0.0,
+   "sec": 0.93,
+   "range_st": 10.4,
+   "end_st": 8.9,
+   "end_minus_pre": 10.2,
+   "cost": 20.9
+  },
+  {
+   "k": 11,
+   "stab": 7.0,
+   "align": 0.0,
+   "sec": 0.97,
+   "range_st": 8.5,
+   "end_st": 7.4,
+   "end_minus_pre": 8.6,
+   "cost": 25.3
+  }
+ ]
+}
