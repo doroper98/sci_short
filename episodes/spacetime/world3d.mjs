@@ -38,9 +38,9 @@ const CC = new Map();
 function inkRGB(t) { const T = t.map(s => s2l(Math.max(0.02, s))); let v = T.slice(); for (let i = 0; i < 80; i++) { const o = agx(v).map(s2l); v = v.map((x, k) => clamp(x * Math.pow((T[k] + 1e-4) / (o[k] + 1e-4), 0.6), 1e-5, 12)); } return v; }
 export function ink(h) { let v = CC.get(h); if (!v) CC.set(h, v = inkRGB(hex3(h))); return v; }
 export const lin = h => hex3(h).map(s2l), glowInk = (h, k = 1) => hex3(h).map(s => s2l(s) * k);
-/** 바탕색 → 색으로 가는 65단 표(평평한 색) */
-const RAMPS = new Map(), BG = '#1D1C20';
-function ramp(h) { let R = RAMPS.get(h); if (R) return R; const a = hex3(BG), b = hex3(h); R = Array.from({length: 65}, (_, i) => inkRGB(a.map((x, k) => lerp(x, b[k], i / 64)))); RAMPS.set(h, R); return R; }
+/** 색 → 진하기 0~1 의 65단 표 [r, g, b, 진하기](선 층은 진하기로 바탕에 스러진다) */
+const RAMPS = new Map();
+function ramp(h) { let R = RAMPS.get(h); if (!R) RAMPS.set(h, R = Array.from({length: 65}, (_, i) => [...ink(h), i / 64])); return R; }
 
 // ---- 물건 창고 ----
 const groups = [], POOLS = []; let USED = new Set();
@@ -49,8 +49,8 @@ const use = g => { USED.add(g); g.visible = true; };
 function pool(n, make) { const G = group(), items = []; const P = {k: 0, next() { use(G); if (P.k >= items.length) { if (items.length >= n) return null; const m = make(); G.add(m); items.push(m); } const m = items[P.k++]; m.visible = true; return m; }, reset() { for (let i = 0; i < P.k; i++) items[i].visible = false; P.k = 0; }}; POOLS.push(P); return P; }
 const RIB = [];
 /** 프레임 시작: 비우기. view() 뒤에 부른다. */
-export function reset() { for (const g of USED) g.visible = false; USED = new Set(); for (const p of POOLS) p.reset(); for (const r of RIB) r.k = 0; }
-export function draw(stage, o = {}) { for (const r of RIB) r.end(); const {feather: F, ...q} = o; q.dof ??= 0.22; q.focus ??= FOCUS - 0.4;
+export function reset() { for (const g of USED) g.visible = false; USED = new Set(); PROBE.mask.length = 0; for (const p of POOLS) p.reset(); for (const r of RIB) r.k = 0; }
+export function draw(stage, o = {}) { for (const r of RIB) r.end(); if (PROBE.on) return PROBE.on(lines, cam, PXK); const {feather: F, ...q} = o; q.dof ??= 0.22; q.focus ??= FOCUS - 0.4;
   if (!F) return drawThree(stage, scene, cam, q);
   const [rx, ry, rw, rh] = q.rect, ctx = stage.ctx, S = [[ry, F[0], 1], [ry + rh - F[1], F[1], -1]].filter(s => s[1] > 0).map(([y, h, d]) => ({y, h, d, img: ctx.getImageData(rx, y, rw, h)})), r = drawThree(stage, scene, cam, q);
   for (const s of S) { const now = ctx.getImageData(rx, s.y, rw, s.h), a = s.img.data, b = now.data; for (let y = 0; y < s.h; y++) { let k = (y + 0.5) / s.h; if (s.d < 0) k = 1 - k; k = smooth(k); for (let i = y * rw * 4, e = i + rw * 4; i < e; i++) b[i] = lerp(a[i], b[i], k); } ctx.putImageData(now, rx, s.y); }
@@ -58,10 +58,10 @@ export function draw(stage, o = {}) { for (const r of RIB) r.end(); const {feath
 
 // ---- 띠(카메라를 보는 가는 선) 묶음 ----
 class Ribbons {
-  constructor(n, glow) { this.n = n; this.k = 0; this.glow = glow; const g = new THREE.BufferGeometry(); this.pos = new Float32Array(n * 12); this.col = new Float32Array(n * 12); const nor = new Float32Array(n * 12); for (let i = 2; i < nor.length; i += 3) nor[i] = 1;
+  constructor(n, glow) { this.n = n; this.k = 0; this.glow = glow; const g = new THREE.BufferGeometry(); this.pos = new Float32Array(n * 12); this.col = new Float32Array(n * 12); const nor = this.nor = new Float32Array(n * 12); if (glow) for (let i = 2; i < nor.length; i += 3) nor[i] = 1;
     this.idx = new Uint32Array(n * 6); for (let i = 0; i < n; i++) this.idx.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 1, i * 4 + 3, i * 4 + 2], i * 6);
     g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(this.col, 3)); g.boundingSphere = new THREE.Sphere(vec(0, 0, 0), 0.01);
-    const m = glow ? glowMat('#ffffff', 1) : flatMat('#ffffff'); m.vertexColors = true; this.g = g; this.mesh = new THREE.Mesh(g, m); this.mesh.userData.noShadow = true; this.G = group(); this.G.add(this.mesh); RIB.push(this); }
+    const m = glow ? glowMat('#ffffff', 1) : flatMat('#ffffff'); m.vertexColors = true; this.g = g; this.mesh = new THREE.Mesh(g, m); this.mesh.userData.lines = !glow; this.G = group(); this.G.add(this.mesh); RIB.push(this); }
   /** 토막 a → b, 굵기 w(px, 거리 FOCUS 기준이 아니라 화면 px), 양 끝 색(선형) */
   seg(ax, ay, az, bx, by, bz, w, ca, cb) {
     if (this.k >= this.n) return; const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z;
@@ -71,17 +71,22 @@ class Ribbons {
     p[o] = ax - sx * ha; p[o + 1] = ay - sy * ha; p[o + 2] = az - sz * ha; p[o + 3] = ax + sx * ha; p[o + 4] = ay + sy * ha; p[o + 5] = az + sz * ha;
     p[o + 6] = bx - sx * hb; p[o + 7] = by - sy * hb; p[o + 8] = bz - sz * hb; p[o + 9] = bx + sx * hb; p[o + 10] = by + sy * hb; p[o + 11] = bz + sz * hb;
     for (let i = 0; i < 3; i++) { c[o + i] = c[o + 3 + i] = ca[i]; c[o + 6 + i] = c[o + 9 + i] = cb[i]; }
+    if (!this.glow) { const N = this.nor; N[o] = N[o + 3] = ca[3]; N[o + 6] = N[o + 9] = cb[3]; }
   }
   end() { this.g.setIndex(new THREE.BufferAttribute(this.idx.subarray(0, this.k * 6), 1)); }
 }
 const lines = new Ribbons(60000, false), glowLines = new Ribbons(3000, true);
 /** 평평한 선: 점 목록, 굵기 px, 색, 진하기(바탕색으로 스러짐) */
-export function polyline(P, w, color, a = 1) { const R = ramp(color), al = typeof a === 'function' ? a : () => a; let pa = al(0); for (let i = 1; i < P.length; i++) { const pb = al(i / (P.length - 1)); if (pa > 0.03 || pb > 0.03) lines.seg(P[i - 1].x, P[i - 1].y, P[i - 1].z, P[i].x, P[i].y, P[i].z, w, R[Math.round(clamp(pa) * 64)], R[Math.round(clamp(pb) * 64)]); pa = pb; } }
-/** 물체 앞을 지나는 부분을 뺀 직선. mask = [[중심, 반지름], …] */
-export function maskedLine(A, B, w, color, a, mask, n = 90) {
-  const M = mask.map(([q, r]) => { const d = q.clone().sub(cam.position), L = d.length(); return [d.divideScalar(L), L, (r / L) ** 2]; }), hid = p => { const d = p.clone().sub(cam.position), L = d.length(); return M.some(([u, l, k]) => { const c = d.dot(u) / L; return L < l && c > 0 && 1 - c * c < k; }); };
-  let run = []; for (let i = 0; i <= n; i++) { const p = A.clone().lerp(B, i / n); if (hid(p)) { if (run.length > 1) polyline([run[0], run[run.length - 1]], w, color, a); run = []; } else run.push(p); } if (run.length > 1) polyline([run[0], run[run.length - 1]], w, color, a);
+export function polyline(P, w, color, a = 1) { const R = ramp(color), al = typeof a === 'function' ? a : () => a; let pa = al(0); for (let i = 1; i < P.length; i++) { const pb = al(i / (P.length - 1)); if (pa > 0.008 || pb > 0.008) lines.seg(P[i - 1].x, P[i - 1].y, P[i - 1].z, P[i].x, P[i].y, P[i].z, w, R[Math.round(clamp(pa) * 64)], R[Math.round(clamp(pb) * 64)]); pa = pb; } }
+/** 물체(지구·사과·시계)를 선보다 앞에 두기. 선을 잘라내면 물체 가장자리 앞에서 끊겨 보이므로 자르지 않는다:
+ *  물체 앞을 지나는 점을 보는 방향 그대로 물체 뒤로 민다(화면 자리는 같다) → 깊이 검사가 물체 윤곽에서 화소 단위로 가린다. mask = [[중심, 반지름], …] */
+export const PROBE = {on: false, mask: []};   // tools/line_ends.mjs 가 켠다(선 끝 검사)
+export function pusher(mask = []) { PROBE.mask.push(...mask);
+  const c = cam.position, M = mask.filter(m => m[1] > 0.005).map(([q, r]) => { const x = q.x - c.x, y = q.y - c.y, z = q.z - c.z, L = Math.hypot(x, y, z); return [x / L, y / L, z / L, L, Math.min(0.9, (2.4 * r / L) ** 2), L + r * 1.35]; });
+  return p => { const x = p[0] - c.x, y = p[1] - c.y, z = p[2] - c.z, L = Math.hypot(x, y, z); let T = L; for (const m of M) { const k = (x * m[0] + y * m[1] + z * m[2]) / L; if (k > 0 && 1 - k * k < m[4] && T < m[5]) T = m[5]; } if (T === L) return p; const k = T / L; return [c.x + x * k, c.y + y * k, c.z + z * k]; };
 }
+/** 물체 뒤로 돌아가는 직선 */
+export function maskedLine(A, B, w, color, a, mask, n = 48) { const f = pusher(mask), L = []; for (let i = 0; i <= n; i++) { const p = A.clone().lerp(B, i / n); L.push(vec(...f([p.x, p.y, p.z]))); } polyline(L, w, color, a); }
 /** 빛나는 선(지나온 길): 밝은 심 + 색 */
 export function glowline(P, w, color, a = 1) { const al = typeof a === 'function' ? a : () => a; let pa = al(0); for (let i = 1; i < P.length; i++) { const pb = al(i / (P.length - 1)); for (const [k, f] of [[1, 0.5], [0.4, 1.1]]) glowLines.seg(P[i - 1].x, P[i - 1].y, P[i - 1].z, P[i].x, P[i].y, P[i].z, w * k, glowInk(color, pa * f), glowInk(color, pb * f)); pa = pb; } }
 
@@ -92,12 +97,11 @@ export function lattice(f, o = {}) {
   const s = o.s ?? S0, [nx, ny, nz] = o.n ?? [5, 7, 5], sub = o.sub ?? 6, a = o.a ?? 1, w = o.w ?? 2.2, far = o.far ?? 7, c0 = o.c ?? [0, 0, 0], R = ramp(o.color ?? GRID), R2 = o.hot && ramp(o.hotColor ?? '#FFB27A'), off = o.off ?? [S0 / 2, S0 / 2, S0 / 2], near0 = o.near ?? 1.5, dref = o.dref ?? FOCUS;
   if (a <= 0.02) return;
   const cx = cam.position.x, cy = cam.position.y, cz = cam.position.z;
-  // 물체(지구·사과·시계) 앞을 지나는 줄은 그리지 않는다 — 스러진 줄이 물체 위에 검은 금으로 보이지 않게. o.mask = [[중심, 반지름], …]
-  const MK = (o.mask || []).map(([q, r]) => { const vx = q.x - cx, vy = q.y - cy, vz = q.z - cz, L = Math.hypot(vx, vy, vz); return [vx / L, vy / L, vz / L, L, (r * 1.03 / L) ** 2]; });
-  const hid = p => { const vx = p[0] - cx, vy = p[1] - cy, vz = p[2] - cz, L = Math.hypot(vx, vy, vz); for (const m of MK) { if (L > m[3]) continue; const c = (vx * m[0] + vy * m[1] + vz * m[2]) / L; if (1 - c * c < m[4] && c > 0) return true; } return false; };
-  const shade = (X, p) => { if (MK.length && hid(p)) return -1; if (o.back && (p[0] - o.back.x) * FWD.x + (p[1] - o.back.y) * FWD.y + (p[2] - o.back.z) * FWD.z < 0) return -1; const r = Math.hypot(X[0] - c0[0], X[1] - c0[1], X[2] - c0[2]), d = Math.hypot(p[0] - cx, p[1] - cy, p[2] - cz); return a * (1 - smooth((r - far * 0.45) / (far * 0.55))) * smooth((d - near0) / 2.5) * depthA(d - dref); };
+  const push = pusher(o.mask), B = o.back;
+  const shade = (X, p) => { const r = Math.hypot(X[0] - c0[0], X[1] - c0[1], X[2] - c0[2]), d = Math.hypot(p[0] - cx, p[1] - cy, p[2] - cz), bk = B ? smooth(((p[0] - B.x) * FWD.x + (p[1] - B.y) * FWD.y + (p[2] - B.z) * FWD.z) / 1.4) : 1; return bk * a * (1 - smooth((r - far * 0.45) / (far * 0.55))) * smooth((d - near0) / 2.5) * depthA(d - dref); };
   const depthA = q => q < 0 ? lerp(1, 0.16, smooth(-q / 3.2)) : lerp(1, 0.10, smooth(q / 5.5));   // 지구 깊이의 줄이 가장 또렷하고, 앞(지구를 가림)·뒤는 옅다
-  const one = (X0, ax, n, hot) => { let pp = null, pa = 0; for (let i = -n * sub; i <= n * sub; i++) { const X = X0.slice(); X[ax] = i * s / sub + off[ax]; const p = f(X[0], X[1], X[2]), q = shade(X, p); if (pp && pa >= 0 && q >= 0 && (pa > 0.03 || q > 0.03)) { const T = hot ? R2 : R, h = hot ? hot(X) : 0; lines.seg(pp[0], pp[1], pp[2], p[0], p[1], p[2], w + h * 1.6, (h > 0.02 ? T : R)[Math.round(clamp(Math.max(pa, h)) * 64)], (h > 0.02 ? T : R)[Math.round(clamp(Math.max(q, h)) * 64)]); } pp = p; pa = q; } };
+  const HM = R2 && Array.from({length: 17}, (_, i) => R.map((v, k) => v.map((x, j) => lerp(x, R2[k][j], i / 16)))), tint = h => HM && h > 0 ? HM[Math.round(clamp(h * 1.25) * 16)] : R;   // 난색은 서서히 섞는다(색이 갑자기 바뀌면 끊겨 보인다)
+  const one = (X0, ax, n, hot) => { let pp = null, pa = 0, ph = 0; for (let i = -n * sub; i <= n * sub; i++) { const X = X0.slice(); X[ax] = i * s / sub + off[ax]; const raw = f(X[0], X[1], X[2]), end = smooth((n * sub - Math.abs(i)) / sub), q0 = shade(X, raw) * end, h = hot ? hot(X) * end : 0, q = Math.max(q0, h * a), p = push(raw); if (pp && (pa > 0.008 || q > 0.008)) lines.seg(pp[0], pp[1], pp[2], p[0], p[1], p[2], w + (h + ph) * 0.8, tint(ph)[Math.round(clamp(pa) * 64)], tint(h)[Math.round(clamp(q) * 64)]); pp = p; pa = q; ph = h; } };
   const hotOn = (ax, i, j) => o.hot && o.hot.ax !== undefined ? null : o.hot ? (o.hot(ax, i, j)) : null;
   for (let j = -ny; j < ny; j++) for (let k = -nz; k < nz; k++) one([0, j * s + off[1], k * s + off[2]], 0, nx, hotOn(0, j, k));
   for (let i = -nx; i < nx; i++) for (let k = -nz; k < nz; k++) one([i * s + off[0], 0, k * s + off[2]], 1, ny, hotOn(1, i, k));

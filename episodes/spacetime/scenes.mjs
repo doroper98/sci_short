@@ -17,7 +17,7 @@ const NOTE_Y = 1222;
 // ---- 떨어지는 격자: 세대마다 T 초. 앞 세대가 스러지는 동안 다음 세대가 나타난다 ------------------------------------------------
 /** GM 은 화면에서 보기 좋은 빠르기로 고른 값. gen(t) → [[나이, 진하기], …] */
 function gens(t, t0, T, X = 0.8) { const o = []; for (let k = Math.floor((t - t0) / T) - 1; k <= Math.floor((t - t0) / T); k++) { const age = t - t0 - k * T; const a = smooth(age / X) * (1 - smooth((age - T) / X)); if (a > 0.02) o.push([age, a, k]); } return o; }
-const sees = {n: [4, 6, 3], far: 9.6, sub: 7, w: 2.4}, H = W.S0 / 2;
+const sees = {n: [4, 6, 3], far: 9.6, sub: 14, w: 2.4}, H = W.S0 / 2;
 /** 자막 자리와 머리글 자리는 격자를 눌러 글이 읽히게(투명해지는 띠) */
 function scrim(stage, top = 1, bot = 1) { const c = stage.ctx, band = (y0, y1, y2, y3, a) => { if (a < 0.01) return; const g = c.createLinearGradient(0, y0, 0, y3), L = y3 - y0; for (const [y, k] of [[y0, 0], [(y0 + y1) / 2, 0.42], [y1, 0.84], [y2, 0.84], [(y2 + y3) / 2, 0.42], [y3, 0]]) g.addColorStop((y - y0) / L, `rgba(24,23,27,${k * a})`); c.fillStyle = g; c.fillRect(0, y0, 1080, L); }; band(130, 285, 395, 470, top); band(1080, 1275, 1400, 1640, bot); }
 
@@ -141,7 +141,7 @@ function flow(stage, t, p0, ctx) {
 function ground(stage, t, p0, ctx) {
   const p = P(ctx), hit = p.g16 + 0.25, g = 2.2, r = 0.62; W.view({yaw: -14 + 1.2 * (t - p.g0), pitch: 9, dist: 15, at: [540, 940], fov: 32, target: V(0, 0.2, 0)}); W.reset(); W.ground();
   const y = 0.92 * r + Math.max(0, 0.5 * g * (hit - t) * Math.abs(hit - t)) * (t < hit ? 1 : 0);
-  for (const [age, a] of gens(t, p.g0 - 1.2, 2.6, 0.7)) { const d = 0.5 * g * 0.55 * age * age; W.lattice((x, y, z) => { const k = 1 - 0.02 * d; return [x * k, y - d, z * k]; }, {n: [4, 6, 3], s: 1.25, off: [0.62, 3.4, 0], c: [0, 2.2, 0], far: 7.5, a: a * 0.95, w: 2.3, sub: 3, near: 9, dref: 16, back: V(0, 0.6, -0.5)}); }
+  for (const [age, a] of gens(t, p.g0 - 1.2, 2.6, 0.7)) { const d = 0.5 * g * 0.55 * age * age; W.lattice((x, y, z) => { const k = 1 - 0.02 * d; return [x * k, y - d, z * k]; }, {n: [4, 6, 3], s: 1.25, off: [0.62, 3.4, 0], c: [0, 2.2, 0], far: 7.5, a: a * 0.95, w: 2.3, sub: 8, near: 9, dref: 16, back: V(0, 0.6, -0.5)}); }
   W.apple(V(0, y, 0), r, 30);
   const push = up(t, p.gHold - 0.2, 0.6); if (push > 0.02) for (const s of [-1, 1]) W.arrow3(V(s * 1.05, 0.0, 0.5), V(s * 1.05, 0.05 + 1.75 * push, 0.5), 0.085, '#E07A34');
   W.draw(stage, {rect: FULL, dof: 0.25}); scrim(stage, 1, 0.55);
@@ -151,8 +151,8 @@ function ground(stage, t, p0, ctx) {
 
 // ---- orbit: 우주정거장 ---------------------------------------------------------------------------------------------------------
 function orbit(stage, t, p0, ctx) {
-  const p = P(ctx), R = 2.0, th = 2.0 - 0.36 * (t - p.o0), pt = a => V(Math.cos(a) * R, Math.sin(a) * R * 0.78, -Math.sin(a) * R * 0.62); W.view({yaw: 0, pitch: 12, dist: 18.5, at: [540, 830], fov: 33}); W.reset(); W.earth(V(0, 0, 0), 1, 60 + 1.5 * (t - p.o0), 16);
-  for (const [age, a] of gens(t, p.o0 - 2.2, 3.0, 0.9)) W.lattice((x, y, z) => M.fall(x, y, z, age, 2.0), {...sees, a: a * 0.8, mask: [[V(0, 0, 0), 1]]});
+  const p = P(ctx), R = 2.0, th = 2.0 - 0.30 * (t - p.o0), pt = a => V(Math.cos(a) * R, Math.sin(a) * R * 0.78, -Math.sin(a) * R * 0.62); W.view({yaw: 0, pitch: 12, dist: 18.5, at: [540, 830], fov: 33}); W.reset(); W.earth(V(0, 0, 0), 1, 60 + 1.5 * (t - p.o0), 16);
+  for (const [age, a] of gens(t, p.o0 - 2.2, 3.0, 0.9)) W.lattice((x, y, z) => M.fall(x, y, z, age, 2.0), {...sees, a: a * 0.8, mask: [[V(0, 0, 0), 1], [pt(th), 0.62]]});
   const L = [], n = 60; for (let i = 0; i <= n; i++) L.push(pt(th + 1.9 * (1 - i / n))); W.glowline(L.slice(0, -14), 6, '#FF9A4A', q => 0.8 * q * q); const q = pt(th), d = pt(th - 0.02).sub(q); W.station(q, 0.64, d, q.clone().normalize().add(V(0, 0, 1.4)));
   if (t > p.oSide - 0.2) { const k = up(t, p.oSide - 0.2, 0.5), dn = d.clone().normalize(); W.arrow3(q.clone().addScaledVector(dn, 0.6), q.clone().addScaledVector(dn, 0.6 + 0.85 * k), 0.05, '#E07A34'); }
   W.draw(stage, {rect: FULL}); scrim(stage); K.headList(stage, t, [[p.o0, '떨어지면서 옆으로 난다', '우주정거장']]); K.notePlate(stage, '우주정거장의 크기와 높이는 과장', 540, NOTE_Y, {size: 27});
