@@ -1517,6 +1517,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"쿼크 셋을 더해도 1%뿐, / 나머지 99%는 어디서 올까?\", 그 아래 가장 큰 주황 주제어 \"양성자의 질량\". 뒤에는 쿼크 셋이 비쳐 보이는 주황색 양성자. 답은 쓰지 않음)",
       "hdr": "finals/118-proton-mass/hdr/proton-mass.hdr.mp4",
       "hdr_bytes": 38444517
+    },
+    {
+      "number": 119,
+      "slug": "hydrogen-molecule",
+      "title": "전기로 중성인 수소 원자 둘은 왜 달라붙을까 — 수소 분자",
+      "status": "final",
+      "folder": "finals/119-hydrogen-molecule",
+      "video": "finals/119-hydrogen-molecule/hydrogen-molecule.mp4",
+      "duration_sec": 131.4,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 41882674,
+      "sha256": "4e81473af2dbf1fd464bc7c32c06b1a7af860da8dd609e1cc4a83438ccdf1120",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/hydrogen-molecule",
+      "upload_info": "finals/119-hydrogen-molecule/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"전기로는 중성인 원자 둘이 / 왜 서로 달라붙을까?\", 그 아래 가장 큰 난색 주제어 \"수소 분자\". 뒤에는 화면 양쪽을 채운 두 수소 원자 — 푸른 점 구름과 청록 점 구름, 가운데마다 난색 핵. 답은 쓰지 않음)",
+      "hdr": "finals/119-hydrogen-molecule/hdr/hydrogen-molecule.hdr.mp4",
+      "hdr_bytes": 47737578
     }
   ],
   "legacy": [
