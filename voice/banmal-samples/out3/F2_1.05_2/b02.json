@@ -1,0 +1,227 @@
+{
+ "id": "b02",
+ "gap": 0.35,
+ "tts": "가스버너 손잡이 돌리면, 딸깍 하고 불꽃 튀잖아.",
+ "cands": [
+  {
+   "k": 73,
+   "stab": 3.0,
+   "align": 0.888,
+   "sec": 2.97,
+   "range_st": 14.4,
+   "end_st": -7.9,
+   "end_minus_pre": -7.7,
+   "cost": 0.1
+  },
+  {
+   "k": 62,
+   "stab": 3.0,
+   "align": 0.9,
+   "sec": 3.21,
+   "range_st": 12.9,
+   "end_st": -5.0,
+   "end_minus_pre": -1.7,
+   "cost": 1.5
+  },
+  {
+   "k": 79,
+   "stab": 3.0,
+   "align": 0.875,
+   "sec": 2.95,
+   "range_st": 11.9,
+   "end_st": -4.6,
+   "end_minus_pre": -0.8,
+   "cost": 2.4
+  },
+  {
+   "k": 72,
+   "stab": 6.0,
+   "align": 0.898,
+   "sec": 2.99,
+   "range_st": 11.8,
+   "end_st": -4.1,
+   "end_minus_pre": -2.8,
+   "cost": 3.8
+  },
+  {
+   "k": 58,
+   "stab": 8.0,
+   "align": 0.874,
+   "sec": 3.0,
+   "range_st": 13.1,
+   "end_st": -6.0,
+   "end_minus_pre": -3.9,
+   "cost": 5.4
+  },
+  {
+   "k": 75,
+   "stab": 7.0,
+   "align": 0.884,
+   "sec": 2.91,
+   "range_st": 10.7,
+   "end_st": -2.1,
+   "end_minus_pre": -0.9,
+   "cost": 6.5
+  },
+  {
+   "k": 69,
+   "stab": 10.827586206896552,
+   "align": 0.894,
+   "sec": 2.98,
+   "range_st": 14.7,
+   "end_st": -8.2,
+   "end_minus_pre": -5.4,
+   "cost": 7.9
+  },
+  {
+   "k": 63,
+   "stab": 9.0,
+   "align": 0.873,
+   "sec": 3.02,
+   "range_st": 12.7,
+   "end_st": -2.4,
+   "end_minus_pre": -0.8,
+   "cost": 8.2
+  },
+  {
+   "k": 70,
+   "stab": 11.666666666666666,
+   "align": 0.89,
+   "sec": 3.1,
+   "range_st": 14.4,
+   "end_st": -9.4,
+   "end_minus_pre": -4.2,
+   "cost": 8.8
+  },
+  {
+   "k": 77,
+   "stab": 10.0,
+   "align": 0.878,
+   "sec": 2.89,
+   "range_st": 13.3,
+   "end_st": -2.4,
+   "end_minus_pre": -0.7,
+   "cost": 9.2
+  },
+  {
+   "k": 61,
+   "stab": 12.875,
+   "align": 0.896,
+   "sec": 2.96,
+   "range_st": 11.6,
+   "end_st": -8.7,
+   "end_minus_pre": -7.7,
+   "cost": 10.6
+  },
+  {
+   "k": 78,
+   "stab": 11.0,
+   "align": 0.889,
+   "sec": 2.99,
+   "range_st": 13.3,
+   "end_st": -3.9,
+   "end_minus_pre": 0.1,
+   "cost": 10.8
+  },
+  {
+   "k": 65,
+   "stab": 13.0,
+   "align": 0.884,
+   "sec": 2.89,
+   "range_st": 9.4,
+   "end_st": -6.0,
+   "end_minus_pre": -4.1,
+   "cost": 11.1
+  },
+  {
+   "k": 67,
+   "stab": 14.918032786885245,
+   "align": 0.902,
+   "sec": 3.13,
+   "range_st": 15.0,
+   "end_st": -8.8,
+   "end_minus_pre": -3.3,
+   "cost": 11.9
+  },
+  {
+   "k": 68,
+   "stab": 12.702702702702702,
+   "align": 0.882,
+   "sec": 2.99,
+   "range_st": 13.2,
+   "end_st": -2.8,
+   "end_minus_pre": 2.9,
+   "cost": 14.8
+  },
+  {
+   "k": 74,
+   "stab": 18.38095238095238,
+   "align": 0.874,
+   "sec": 3.04,
+   "range_st": 15.0,
+   "end_st": -7.3,
+   "end_minus_pre": -5.2,
+   "cost": 15.4
+  },
+  {
+   "k": 71,
+   "stab": 19.538461538461537,
+   "align": 0.88,
+   "sec": 2.96,
+   "range_st": 13.4,
+   "end_st": -9.5,
+   "end_minus_pre": -7.1,
+   "cost": 16.9
+  },
+  {
+   "k": 76,
+   "stab": 16.18181818181818,
+   "align": 0.882,
+   "sec": 2.98,
+   "range_st": 9.9,
+   "end_st": 1.8,
+   "end_minus_pre": 1.3,
+   "cost": 17.6
+  },
+  {
+   "k": 59,
+   "stab": 20.5,
+   "align": 0.899,
+   "sec": 2.93,
+   "range_st": 13.8,
+   "end_st": -9.3,
+   "end_minus_pre": -8.9,
+   "cost": 17.7
+  },
+  {
+   "k": 64,
+   "stab": 15.88888888888889,
+   "align": 0.907,
+   "sec": 3.0,
+   "range_st": 11.5,
+   "end_st": 0.5,
+   "end_minus_pre": 4.0,
+   "cost": 19.2
+  },
+  {
+   "k": 60,
+   "stab": 23.0,
+   "align": 0.879,
+   "sec": 2.95,
+   "range_st": 13.6,
+   "end_st": -9.1,
+   "end_minus_pre": -8.5,
+   "cost": 20.3
+  },
+  {
+   "k": 66,
+   "stab": 25.666666666666668,
+   "align": 0.9,
+   "sec": 2.99,
+   "range_st": 14.5,
+   "end_st": -6.1,
+   "end_minus_pre": -2.3,
+   "cost": 23.3
+  }
+ ]
+}
