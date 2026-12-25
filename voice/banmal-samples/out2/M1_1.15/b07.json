@@ -1,0 +1,147 @@
+{
+ "id": "b07",
+ "gap": 0.8,
+ "tts": "마리 퀴리 알지? 그 남편이랑, 남편 형이야.",
+ "cands": [
+  {
+   "k": 1,
+   "stab": 1.0,
+   "align": 0.924,
+   "sec": 2.68,
+   "range_st": 11.0,
+   "end_st": -9.1,
+   "end_minus_pre": -11.4,
+   "cost": -1.2
+  },
+  {
+   "k": 3,
+   "stab": 2.0,
+   "align": 0.94,
+   "sec": 2.81,
+   "range_st": 10.2,
+   "end_st": -10.1,
+   "end_minus_pre": -12.2,
+   "cost": -0.0
+  },
+  {
+   "k": 8,
+   "stab": 5.0,
+   "align": 0.92,
+   "sec": 2.77,
+   "range_st": 13.5,
+   "end_st": -6.6,
+   "end_minus_pre": -7.8,
+   "cost": 2.3
+  },
+  {
+   "k": 13,
+   "stab": 6.0,
+   "align": 0.905,
+   "sec": 2.71,
+   "range_st": 13.8,
+   "end_st": -6.4,
+   "end_minus_pre": -5.9,
+   "cost": 3.2
+  },
+  {
+   "k": 9,
+   "stab": 3.0,
+   "align": 0.924,
+   "sec": 2.79,
+   "range_st": 12.2,
+   "end_st": 3.6,
+   "end_minus_pre": 0.9,
+   "cost": 3.7
+  },
+  {
+   "k": 2,
+   "stab": 7.0,
+   "align": 0.907,
+   "sec": 2.83,
+   "range_st": 14.3,
+   "end_st": -9.2,
+   "end_minus_pre": -12.9,
+   "cost": 4.1
+  },
+  {
+   "k": 10,
+   "stab": 6.0,
+   "align": 0.928,
+   "sec": 2.89,
+   "range_st": 8.9,
+   "end_st": -6.1,
+   "end_minus_pre": -7.3,
+   "cost": 4.2
+  },
+  {
+   "k": 6,
+   "stab": 8.0,
+   "align": 0.934,
+   "sec": 2.71,
+   "range_st": 13.3,
+   "end_st": -6.1,
+   "end_minus_pre": -6.5,
+   "cost": 5.3
+  },
+  {
+   "k": 11,
+   "stab": 7.636363636363637,
+   "align": 0.923,
+   "sec": 2.72,
+   "range_st": 11.0,
+   "end_st": -6.0,
+   "end_minus_pre": -6.0,
+   "cost": 5.4
+  },
+  {
+   "k": 5,
+   "stab": 8.0,
+   "align": 0.897,
+   "sec": 2.79,
+   "range_st": 11.3,
+   "end_st": -7.5,
+   "end_minus_pre": -10.5,
+   "cost": 5.7
+  },
+  {
+   "k": 4,
+   "stab": 13.0,
+   "align": 0.92,
+   "sec": 2.66,
+   "range_st": 14.3,
+   "end_st": -9.0,
+   "end_minus_pre": -9.3,
+   "cost": 10.1
+  },
+  {
+   "k": 0,
+   "stab": 16.0,
+   "align": 0.922,
+   "sec": 2.7,
+   "range_st": 11.5,
+   "end_st": -8.1,
+   "end_minus_pre": -6.2,
+   "cost": 13.7
+  },
+  {
+   "k": 7,
+   "stab": 19.0,
+   "align": 0.928,
+   "sec": 2.86,
+   "range_st": 12.7,
+   "end_st": -8.6,
+   "end_minus_pre": -8.9,
+   "cost": 16.5
+  },
+  {
+   "k": 12,
+   "stab": 27.0,
+   "align": 0.912,
+   "sec": 2.71,
+   "range_st": 11.8,
+   "end_st": -7.7,
+   "end_minus_pre": -7.5,
+   "cost": 24.6
+  }
+ ]
+}
