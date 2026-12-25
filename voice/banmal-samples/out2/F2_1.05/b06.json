@@ -1,0 +1,147 @@
+{
+ "id": "b06",
+ "gap": 0.3,
+ "tts": "이거 천팔백팔씹년에 처음 알아낸 사람이, 퀴리 형제야.",
+ "cands": [
+  {
+   "k": 11,
+   "stab": 5.2727272727272725,
+   "align": 0.806,
+   "sec": 3.52,
+   "range_st": 13.1,
+   "end_st": -7.9,
+   "end_minus_pre": -8.3,
+   "cost": 2.7
+  },
+  {
+   "k": 3,
+   "stab": 6.833333333333334,
+   "align": 0.765,
+   "sec": 3.57,
+   "range_st": 16.8,
+   "end_st": -9.3,
+   "end_minus_pre": -9.4,
+   "cost": 3.5
+  },
+  {
+   "k": 12,
+   "stab": 8.857142857142858,
+   "align": 0.758,
+   "sec": 3.53,
+   "range_st": 15.0,
+   "end_st": -9.2,
+   "end_minus_pre": -7.9,
+   "cost": 5.9
+  },
+  {
+   "k": 7,
+   "stab": 9.407407407407407,
+   "align": 0.798,
+   "sec": 3.58,
+   "range_st": 15.6,
+   "end_st": -9.5,
+   "end_minus_pre": -6.5,
+   "cost": 6.3
+  },
+  {
+   "k": 1,
+   "stab": 11.341463414634147,
+   "align": 0.789,
+   "sec": 3.5,
+   "range_st": 14.2,
+   "end_st": -8.8,
+   "end_minus_pre": -8.0,
+   "cost": 8.5
+  },
+  {
+   "k": 0,
+   "stab": 12.272727272727272,
+   "align": 0.809,
+   "sec": 3.52,
+   "range_st": 18.2,
+   "end_st": -11.1,
+   "end_minus_pre": -8.9,
+   "cost": 8.6
+  },
+  {
+   "k": 8,
+   "stab": 14.705882352941178,
+   "align": 0.785,
+   "sec": 3.58,
+   "range_st": 16.1,
+   "end_st": -10.0,
+   "end_minus_pre": -8.7,
+   "cost": 11.5
+  },
+  {
+   "k": 4,
+   "stab": 11.0,
+   "align": 0.793,
+   "sec": 3.48,
+   "range_st": 14.3,
+   "end_st": 3.1,
+   "end_minus_pre": 5.0,
+   "cost": 14.5
+  },
+  {
+   "k": 2,
+   "stab": 18.452830188679243,
+   "align": 0.767,
+   "sec": 3.47,
+   "range_st": 17.0,
+   "end_st": -10.3,
+   "end_minus_pre": -7.3,
+   "cost": 15.1
+  },
+  {
+   "k": 10,
+   "stab": 20.63157894736842,
+   "align": 0.809,
+   "sec": 3.6,
+   "range_st": 16.9,
+   "end_st": -8.5,
+   "end_minus_pre": -4.1,
+   "cost": 17.3
+  },
+  {
+   "k": 9,
+   "stab": 20.666666666666664,
+   "align": 0.803,
+   "sec": 3.48,
+   "range_st": 15.6,
+   "end_st": -10.0,
+   "end_minus_pre": -9.9,
+   "cost": 17.5
+  },
+  {
+   "k": 5,
+   "stab": 22.0,
+   "align": 0.811,
+   "sec": 3.65,
+   "range_st": 16.2,
+   "end_st": -9.2,
+   "end_minus_pre": -7.6,
+   "cost": 18.8
+  },
+  {
+   "k": 6,
+   "stab": 25.666666666666668,
+   "align": 0.796,
+   "sec": 3.52,
+   "range_st": 17.6,
+   "end_st": -10.2,
+   "end_minus_pre": -7.4,
+   "cost": 22.1
+  },
+  {
+   "k": 13,
+   "stab": 21.0,
+   "align": 0.767,
+   "sec": 3.59,
+   "range_st": 15.0,
+   "end_st": 0.7,
+   "end_minus_pre": 4.7,
+   "cost": 24.2
+  }
+ ]
+}
