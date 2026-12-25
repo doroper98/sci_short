@@ -1,1 +1,695 @@
-{"version":1,"events":[]}
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_fall",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.3,
+    "f_start": 420,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -23
+   },
+   "means": "격자와 사과가 함께 떨어진다(첫 소리)"
+  },
+  {
+   "id": "h_tone",
+   "at": 0.02,
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 2.2,
+    "glide_to": 196,
+    "gain_db": -26,
+    "attack": 0.02,
+    "release": 0.3
+   },
+   "means": "떨어지는 사과(내려가는 음)"
+  },
+  {
+   "id": "h_hit",
+   "at": 2.32,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.25,
+    "gain_db": -20
+   },
+   "means": "사과가 지구에 닿는다"
+  },
+  {
+   "id": "h_again",
+   "at": 3.4,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.8,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -29
+   },
+   "means": "처음 자리로 돌아간다"
+  },
+  {
+   "id": "a_w",
+   "at": 7.465,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.14,
+    "gain_db": -23
+   },
+   "means": "가로 자"
+  },
+  {
+   "id": "a_d",
+   "at": 7.908,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.14,
+    "gain_db": -23
+   },
+   "means": "세로 자"
+  },
+  {
+   "id": "a_h",
+   "at": 8.35,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.14,
+    "gain_db": -23
+   },
+   "means": "높이 자"
+  },
+  {
+   "id": "a_t",
+   "at": 10.406,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.2,
+    "gain_db": -23,
+    "repeat": 2,
+    "interval": 0.35
+   },
+   "means": "시계가 놓인다"
+  },
+  {
+   "id": "a_row",
+   "at": 14.032,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6,
+    "f_start": 200,
+    "f_end": 520,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "상자가 시간을 따라 늘어선다"
+  },
+  {
+   "id": "a_one",
+   "at": 22.165,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.1,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "공간과 시간은 하나"
+  },
+  {
+   "id": "c_even0",
+   "at": 28.823,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_even1",
+   "at": 29.273,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_even2",
+   "at": 29.723,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_even3",
+   "at": 30.173,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_even4",
+   "at": 30.623,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_even5",
+   "at": 31.073,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "모든 시계가 똑같이 간다"
+  },
+  {
+   "id": "c_mass",
+   "at": 32.343,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.6,
+    "gain_db": -30,
+    "attack": 0.4,
+    "release": 0.6
+   },
+   "means": "무거운 물체 이야기"
+  },
+  {
+   "id": "c_earth",
+   "at": 38.769,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.35,
+    "gain_db": -20
+   },
+   "means": "지구가 놓인다"
+  },
+  {
+   "id": "c_warp",
+   "at": 39.119,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.6,
+    "glide_to": 175,
+    "gain_db": -26,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "격자가 지구 쪽으로 휜다"
+  },
+  {
+   "id": "c_far0",
+   "at": 45.312,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "먼 시계"
+  },
+  {
+   "id": "c_near0",
+   "at": 45.562,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.1,
+    "gain_db": -25
+   },
+   "means": "지구 가까운 시계는 느리다"
+  },
+  {
+   "id": "c_far1",
+   "at": 45.812,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "먼 시계"
+  },
+  {
+   "id": "c_far2",
+   "at": 46.312,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "먼 시계"
+  },
+  {
+   "id": "c_near1",
+   "at": 46.662,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.1,
+    "gain_db": -25
+   },
+   "means": "지구 가까운 시계는 느리다"
+  },
+  {
+   "id": "c_far3",
+   "at": 46.812,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "먼 시계"
+  },
+  {
+   "id": "c_year",
+   "at": 47.974,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.8,
+    "gain_db": -27,
+    "attack": 0.04,
+    "release": 0.4
+   },
+   "means": "1년에 0.02초"
+  },
+  {
+   "id": "p_board",
+   "at": 51.532,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1,
+    "f_start": 180,
+    "f_end": 460,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "시간과 높이의 판이 펼쳐진다"
+  },
+  {
+   "id": "p_cart",
+   "at": 58.074,
+   "kind": "noise",
+   "params": {
+    "dur": 5.780999999999997,
+    "low": 180,
+    "high": 460,
+    "attack": 0.2,
+    "release": 0.5,
+    "gain_db": -32
+   },
+   "means": "수레가 구른다"
+  },
+  {
+   "id": "p_bend",
+   "at": 62.065,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.2,
+    "glide_to": 220,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.4
+   },
+   "means": "수레가 느린 쪽으로 휜다"
+  },
+  {
+   "id": "p_go",
+   "at": 65.546,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 5.858999999999995,
+    "glide_to": 220,
+    "gain_db": -28,
+    "attack": 0.2,
+    "release": 0.5
+   },
+   "means": "사과의 길이 지구 쪽으로 기운다"
+  },
+  {
+   "id": "p_true",
+   "at": 74.589,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.4,
+    "glide_to": 392,
+    "gain_db": -25,
+    "attack": 0.05,
+    "release": 0.6
+   },
+   "means": "가장 곧은 길"
+  },
+  {
+   "id": "s_dip",
+   "at": 77.863,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1,
+    "f_start": 420,
+    "f_end": 160,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "고무판이 파인다"
+  },
+  {
+   "id": "s_no",
+   "at": 81.832,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.7,
+    "glide_to": 165,
+    "gain_db": -27,
+    "attack": 0.03,
+    "release": 0.3
+   },
+   "means": "시간이 빠져 있다"
+  },
+  {
+   "id": "f_let",
+   "at": 88.09,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4,
+    "f_start": 480,
+    "f_end": 160,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "격자점들이 함께 떨어진다"
+  },
+  {
+   "id": "f_with",
+   "at": 91.448,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4,
+    "f_start": 460,
+    "f_end": 160,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "사과가 격자와 함께 떨어진다"
+  },
+  {
+   "id": "f_zero",
+   "at": 95.723,
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 0.9,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "가속도계가 0"
+  },
+  {
+   "id": "g_hit",
+   "at": 98.018,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.3,
+    "gain_db": -18
+   },
+   "means": "사과가 땅에 닿는다"
+  },
+  {
+   "id": "g_grid",
+   "at": 98.568,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.2,
+    "f_start": 380,
+    "f_end": 150,
+    "q": 1.1,
+    "gain_db": -29
+   },
+   "means": "격자는 계속 떨어진다"
+  },
+  {
+   "id": "g_hold",
+   "at": 101.598,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.4,
+    "glide_to": 262,
+    "gain_db": -26,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "땅이 떠받친다"
+  },
+  {
+   "id": "g_push",
+   "at": 109.554,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.2,
+    "glide_to": 330,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "땅이 밀어 올린다"
+  },
+  {
+   "id": "o_fly",
+   "at": 112.505,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4,
+    "f_start": 200,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -29
+   },
+   "means": "우주정거장이 난다"
+  },
+  {
+   "id": "o_side",
+   "at": 116.112,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1,
+    "glide_to": 440,
+    "gain_db": -26,
+    "attack": 0.04,
+    "release": 0.4
+   },
+   "means": "옆으로 나아가는 화살표"
+  },
+  {
+   "id": "q_up0",
+   "at": 121.222,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "q_dn0",
+   "at": 121.322,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "아래쪽 원자는 조금 느리다"
+  },
+  {
+   "id": "q_up1",
+   "at": 121.842,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "q_dn1",
+   "at": 122.272,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "아래쪽 원자는 조금 느리다"
+  },
+  {
+   "id": "q_up2",
+   "at": 122.462,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "q_up3",
+   "at": 123.082,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "q_dn2",
+   "at": 123.222,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "아래쪽 원자는 조금 느리다"
+  },
+  {
+   "id": "q_mm",
+   "at": 123.661,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.2,
+    "gain_db": -23,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "1 mm 표시"
+  },
+  {
+   "id": "q_up4",
+   "at": 123.702,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "q_dn3",
+   "at": 124.172,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.06,
+    "gain_db": -26
+   },
+   "means": "아래쪽 원자는 조금 느리다"
+  },
+  {
+   "id": "q_up5",
+   "at": 124.322,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "위쪽 원자"
+  },
+  {
+   "id": "z_fall",
+   "at": 130.361,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.6,
+    "f_start": 420,
+    "f_end": 170,
+    "q": 1.1,
+    "gain_db": -28
+   },
+   "means": "사과와 격자가 함께 떨어진다"
+  },
+  {
+   "id": "z_path",
+   "at": 135.504,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.6,
+    "glide_to": 392,
+    "gain_db": -27,
+    "attack": 0.1,
+    "release": 0.7
+   },
+   "means": "가장 곧은 길"
+  },
+  {
+   "id": "z_end",
+   "at": 136.201,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2,
+    "gain_db": -32,
+    "attack": 0.5,
+    "release": 1
+   },
+   "means": "맺음"
+  }
+ ]
+}
