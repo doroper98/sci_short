@@ -1,0 +1,147 @@
+{
+ "id": "b05",
+ "gap": 0.8,
+ "tts": "얘를 꾹 누르면 전기가 생겨. 그것도 만 볼트 넘게.",
+ "cands": [
+  {
+   "k": 9,
+   "stab": 5.0,
+   "align": 0.955,
+   "sec": 3.02,
+   "range_st": 12.2,
+   "end_st": -5.0,
+   "end_minus_pre": -3.0,
+   "cost": 2.6
+  },
+  {
+   "k": 8,
+   "stab": 4.0,
+   "align": 0.919,
+   "sec": 3.13,
+   "range_st": 14.2,
+   "end_st": -2.9,
+   "end_minus_pre": 0.2,
+   "cost": 3.7
+  },
+  {
+   "k": 7,
+   "stab": 7.0,
+   "align": 0.931,
+   "sec": 3.11,
+   "range_st": 15.5,
+   "end_st": -7.4,
+   "end_minus_pre": -6.0,
+   "cost": 3.9
+  },
+  {
+   "k": 2,
+   "stab": 6.0,
+   "align": 0.916,
+   "sec": 3.18,
+   "range_st": 12.9,
+   "end_st": -5.3,
+   "end_minus_pre": -1.3,
+   "cost": 4.8
+  },
+  {
+   "k": 6,
+   "stab": 7.857142857142857,
+   "align": 0.93,
+   "sec": 3.12,
+   "range_st": 14.2,
+   "end_st": -5.7,
+   "end_minus_pre": -5.0,
+   "cost": 5.0
+  },
+  {
+   "k": 0,
+   "stab": 8.0,
+   "align": 0.947,
+   "sec": 2.95,
+   "range_st": 12.2,
+   "end_st": -5.9,
+   "end_minus_pre": -3.0,
+   "cost": 5.6
+  },
+  {
+   "k": 11,
+   "stab": 10.0,
+   "align": 0.948,
+   "sec": 3.1,
+   "range_st": 15.2,
+   "end_st": -7.1,
+   "end_minus_pre": -7.5,
+   "cost": 7.0
+  },
+  {
+   "k": 3,
+   "stab": 10.333333333333332,
+   "align": 0.925,
+   "sec": 3.0,
+   "range_st": 14.8,
+   "end_st": -7.9,
+   "end_minus_pre": -7.4,
+   "cost": 7.4
+  },
+  {
+   "k": 1,
+   "stab": 10.538461538461538,
+   "align": 0.932,
+   "sec": 3.16,
+   "range_st": 12.4,
+   "end_st": -4.7,
+   "end_minus_pre": -1.4,
+   "cost": 9.3
+  },
+  {
+   "k": 12,
+   "stab": 8.428571428571429,
+   "align": 0.946,
+   "sec": 3.31,
+   "range_st": 10.7,
+   "end_st": -0.7,
+   "end_minus_pre": 1.6,
+   "cost": 10.0
+  },
+  {
+   "k": 13,
+   "stab": 17.18181818181818,
+   "align": 0.939,
+   "sec": 3.32,
+   "range_st": 14.9,
+   "end_st": -9.0,
+   "end_minus_pre": -7.4,
+   "cost": 14.2
+  },
+  {
+   "k": 4,
+   "stab": 17.347826086956523,
+   "align": 0.929,
+   "sec": 3.0,
+   "range_st": 13.4,
+   "end_st": -8.7,
+   "end_minus_pre": -8.8,
+   "cost": 14.7
+  },
+  {
+   "k": 10,
+   "stab": 10.935483870967742,
+   "align": 0.942,
+   "sec": 3.26,
+   "range_st": 12.0,
+   "end_st": 4.4,
+   "end_minus_pre": 6.9,
+   "cost": 16.5
+  },
+  {
+   "k": 5,
+   "stab": 22.571428571428573,
+   "align": 0.931,
+   "sec": 3.15,
+   "range_st": 13.4,
+   "end_st": -7.7,
+   "end_minus_pre": -6.7,
+   "cost": 19.9
+  }
+ ]
+}
