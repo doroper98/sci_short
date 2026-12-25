@@ -1,0 +1,29 @@
+{
+  "file": "hydrogen-molecule.hdr.mp4",
+  "bytes": 47737578,
+  "sha256": "33c465ee575f5d9eec8d291a431956ade7b4e0466c77dcb2750d82acfe45f847",
+  "created": "2026-12-23T03:47:32+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 131.433,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 3943,
+  "lit_frames": 316,
+  "sdr_white_code": 573,
+  "peak_code": 731,
+  "peak_nits_estimate": 1092,
+  "encode_seconds": 490.1,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

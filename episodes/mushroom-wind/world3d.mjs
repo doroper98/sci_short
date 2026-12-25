@@ -4,8 +4,9 @@
 // pipeline/render/three3d.mjs 의 drawThree 로 그린다. 글·이름표·화살표·자막만 2D(scenes.mjs). 111 눈송이 world3d.mjs 의 틀을 옮겨 왔다.
 // 좌표: 화면 px 와 같은 자 — V(x, y, z) 는 z = 0 평면에서 화면 (x, y) 에 오는 점(1 px = 0.01). aim() 은 한 점을 그 화면
 // 자리에 붙인 채 카메라를 조금 돌린다. 3D 물체의 화면 자리는 project() 로 받는다.
-// 색(사용자 취향 '부드럽고 예쁜 색' — 코디네이터 전달): 산호·복숭아 갓, 크림 대, 연보라 주름, 크림·분홍 포자, 하늘색 찬 공기(그림용), 이끼 초록 바닥.
-// 빛나는 것: 위에서 비치는 부드러운 햇빛 줄기(glowMat) — 빛 에너지만. 버섯·포자·공기는 스스로 빛나지 않는다.
+// 색(표준 film 질감 — 숯색 바탕 위 난색 하나·한색 하나): 갈색 갓, 베이지 주름, 크림 대, 흰 포자(따라가는 포자 하나만 난색),
+// 찬 공기 = 한색 파랑 반투명 알갱이(그림용), 어두운 숲 바닥, 밤색 통나무. 모두 무광 덩어리.
+// 빛나는 것: 없음(포자·공기는 에너지가 아니다). 열을 가져가는 화살표만 scenes.mjs 에서 lit() 로 그린다.
 import {THREE, drawThree, mat, glowMat, flatMat} from '../../pipeline/render/three3d.mjs';
 import {PAL} from './kit.mjs';
 
@@ -85,7 +86,8 @@ const SPOTG = new THREE.SphereGeometry(1, 12, 8);
 const N_GILL = 40;
 export function makeMushroom(parent) {
   const g = new THREE.Group(); parent.add(g);
-  const capM = mat('#FFFFFF', {roughness: 0.62, vertexColors: true}), stemM = mat('#FFFFFF', {roughness: 0.75, vertexColors: true}), gillM = mat('#FFFFFF', {roughness: 0.7, vertexColors: true});
+  // 갓은 metalness 로 렌더러의 '쉰'(분홍빛 가장자리)을 줄여 갈색이 보이게 한다 — 거칠기는 그대로(무광)
+  const capM = mat('#FFFFFF', {roughness: 0.7, metalness: 0.45, vertexColors: true}), stemM = mat('#FFFFFF', {roughness: 0.75, metalness: 0.3, vertexColors: true}), gillM = mat('#FFFFFF', {roughness: 0.7, metalness: 0.3, vertexColors: true});
   const spotM = mat(PAL.cream, {roughness: 0.8});
   const cap = new THREE.Mesh(CAPG, capM); g.add(cap);
   const stem = new THREE.Mesh(STEMG, stemM); g.add(stem);
@@ -119,16 +121,7 @@ export function makeDots(parent, n, color, o = {}) {
   }};
 }
 
-// ---- 공기 흐름 모형(설명 모형 — 실제 흐름의 길은 연구에서 따로 확인하지 않았다) -------------------------------
-// 갓 밑에서 바깥으로 퍼져 나간 흐름이 둘레에서 위로 돌아 오른다. u 0..1, side ±1, f = {cx, capY(갓 아랫면 px), R(갓 반지름 px), groundY, H(오르는 높이 px)}
-export function flowPt(u, side, f, z = 0) {
-  const {cx, capY, R, groundY, H} = f, mid = (capY + groundY) / 2;
-  let x, y;
-  if (u < 0.3) { const q = u / 0.3; x = cx + side * lerp(0.15, 1.05, q) * R; y = lerp(capY + (groundY - capY) * 0.35, mid + (groundY - capY) * 0.2, q); }
-  else if (u < 0.5) { const q = (u - 0.3) / 0.2; x = cx + side * lerp(1.05, 1.55, q) * R; y = lerp(mid + (groundY - capY) * 0.2, groundY - 18, Math.sin(q * Math.PI / 2)); }
-  else { const q = (u - 0.5) / 0.5, e = 1 - (1 - q) * (1 - q); x = cx + side * (1.55 * R + 0.35 * R * Math.sin(q * Math.PI)); y = groundY - 18 - H * e; }
-  return [x, y, z];
-}
+// ---- 공기 흐름의 길은 scenes.mjs 의 flowLayout() 이 정한다(벽을 만날 때만 위로 — arXiv 1512.07611 / PNAS 2016, brief.md). ----
 
 /** 바람개비: 막대 + 날개 넷(파스텔). set({pos, size, spin(도), alpha}) */
 export function makePinwheel(parent) {
@@ -136,34 +129,17 @@ export function makePinwheel(parent) {
   const stick = new THREE.Mesh(unitCyl, mat(PAL.cream, {roughness: 0.8})); stick.scale.set(0.06, 2.2, 0.06); stick.position.y = -1.1; g.add(stick);
   const head = new THREE.Group(); g.add(head);
   const triG = new THREE.BufferGeometry(); triG.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0, 0.9, 0.15, 0, 0.55, 0.75, 0.08]), 3)); triG.computeVertexNormals();
-  [PAL.cap, PAL.mint, PAL.sky, PAL.gold].forEach((c, i) => { const m = new THREE.Mesh(triG, mat(c, {roughness: 0.7, side: THREE.DoubleSide})); m.rotation.z = i * Math.PI / 2; head.add(m); });
-  const pin = new THREE.Mesh(unitSph, mat(PAL.peach, {roughness: 0.6})); pin.scale.setScalar(0.14); head.add(pin);
+  [PAL.bar, PAL.plateM, PAL.bar, PAL.plateM].forEach((c, i) => { const m = new THREE.Mesh(triG, mat(c, {roughness: 0.7, side: THREE.DoubleSide})); m.rotation.z = i * Math.PI / 2; head.add(m); });
+  const pin = new THREE.Mesh(unitSph, mat(PAL.grey, {roughness: 0.6})); pin.scale.setScalar(0.14); head.add(pin);
   return {g, set(st) { const al = st.alpha ?? 1; g.visible = al > 0.01; if (!g.visible) return; g.position.copy(st.pos); g.scale.setScalar((st.size ?? 60) * U);
     g.rotation.set(0, (st.yaw ?? 20) * D2R, 0); head.rotation.z = (st.spin ?? 0) * D2R; }};
 }
 
 // =====================================================================================================
-// 배경(env): 위에서 비치는 부드러운 햇빛 줄기(glowMat, 약하게) + 흐린 빛망울 + 천천히 떠다니는 작은 먼지
+// 배경(env): 비워 둔다 — 시안의 햇빛 줄기·빛망울·떠다니는 먼지는 인과 사슬 밖의 장식이라 뺐다(영상미 문법, '몽글몽글'은 111·112 에만).
 // =====================================================================================================
-const ENV = group('env');
-const RAYS = [];
-{ const geo = new THREE.CylinderGeometry(0.4, 1.5, 1, 14, 1, true);
-  for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(geo, glowMat(i % 2 ? PAL.mint : PAL.sun, 0.16 + 0.05 * rnd(i), {opacity: 0.08})); ENV.add(m); RAYS.push(m); } }
-const BOKEH = [];
-{ const ms = [flatMat(PAL.mint, {opacity: 0.09}), flatMat(PAL.pink, {opacity: 0.08}), flatMat(PAL.gold, {opacity: 0.08})];
-  for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(unitSph, ms[i % 3]); ENV.add(m); BOKEH.push(m); } }
-const MOTES = [];
-{ const ms = [flatMat(PAL.cream, {opacity: 0.45}), flatMat(PAL.mint, {opacity: 0.35})];
-  for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(dotGeo, ms[i % 2]); ENV.add(m); MOTES.push(m); } }
-export function setEnv(t, o = {}) {
-  RAYS.forEach((m, i) => { const x = 220 + i * 320 + Math.sin(t * 0.25 + i) * 30;
-    m.position.copy(V(x, 700, -500 - i * 80)); m.scale.set((40 + 30 * rnd(i + 1)) * U, 2600 * U, (40 + 30 * rnd(i + 1)) * U); m.rotation.set(0, 0, (14 - 3 * Math.sin(t * 0.2 + i)) * D2R);
-    m.material.opacity = (o.rays ?? 1) * (0.03 + 0.015 * Math.sin(t * 0.6 + i * 2)); });
-  BOKEH.forEach((m, i) => { m.position.copy(V(rnd(i + 70) * 1080 + Math.sin(t * 0.15 + i) * 40, 450 + rnd(i + 80) * 850 + Math.cos(t * 0.12 + i) * 30, -700 - rnd(i + 90) * 300));
-    m.scale.setScalar((60 + 90 * rnd(i + 60)) * U); });
-  MOTES.forEach((m, i) => { const y = 1300 - ((rnd(i) * 900 + t * (6 + rnd(i + 2) * 8)) % 900);
-    m.position.copy(V(rnd(i + 20) * 1180 - 50 + Math.sin(t * 0.4 + i) * 25, y, -450 + rnd(i + 30) * 600)); m.scale.setScalar((3 + rnd(i + 40) * 4) * U * (o.motes ?? 1)); });
-}
+group('env');
+export function setEnv() {}
 
 // =====================================================================================================
 // 장면별 묶음
@@ -171,12 +147,13 @@ export function setEnv(t, o = {}) {
 // 숲 바닥(이끼 낀 둥근 땅) — 여러 장면이 함께 쓴다
 const GROUND = group('ground');
 export const ground = (() => {
-  const geo = colorize(new THREE.CylinderGeometry(1, 1, 1, 48, 1, false), (x, y, z) => grad([[0, PAL.moss], [0.6, PAL.mossHi], [1, PAL.mint]], 1 - Math.hypot(x, z)));
-  const m = new THREE.Mesh(geo, mat('#FFFFFF', {roughness: 0.95, vertexColors: true})); GROUND.add(m);
+  const geo = colorize(new THREE.CylinderGeometry(1, 1, 1, 48, 1, false), (x, y, z) => grad([[0, PAL.soilLo], [0.6, PAL.soil], [1, PAL.soilHi]], 1 - Math.hypot(x, z)));
+  // metalness: 렌더러의 '쉰'(거친 면 가장자리의 부드러운 빛)이 비스듬히 보이는 넓은 바닥을 회색으로 띄우므로 확산 몫을 줄인다(여전히 무광 — 반사 없음)
+  const m = new THREE.Mesh(geo, mat('#FFFFFF', {roughness: 0.95, metalness: 0.85, vertexColors: true})); GROUND.add(m);
   const tufts = []; const tg = new THREE.ConeGeometry(1, 3, 6);
-  for (let i = 0; i < 16; i++) { const tm = new THREE.Mesh(tg, mat(i % 2 ? PAL.mossHi : PAL.mint, {roughness: 0.9})); GROUND.add(tm); tufts.push(tm); }
+  for (let i = 0; i < 16; i++) { const tm = new THREE.Mesh(tg, mat(i % 2 ? PAL.moss : PAL.soilHi, {roughness: 0.9})); GROUND.add(tm); tufts.push(tm); }
   const leaves = []; const lg = new THREE.SphereGeometry(1, 10, 6);
-  for (let i = 0; i < 6; i++) { const lm = new THREE.Mesh(lg, mat([PAL.leaf, PAL.peach, PAL.gold][i % 3], {roughness: 0.85})); GROUND.add(lm); leaves.push(lm); }
+  for (let i = 0; i < 6; i++) { const lm = new THREE.Mesh(lg, mat([PAL.leaf, PAL.barkHi, PAL.soilHi][i % 3], {roughness: 0.85})); GROUND.add(lm); leaves.push(lm); }
   return {m, set(st) {   // st: {y(px 땅 높이), cx, w(px 반지름), alpha, z}
     const y = st.y ?? 1180, cx = st.cx ?? 540, w = st.w ?? 700, z = st.z ?? -40;
     m.position.copy(V(cx, y + 18, z)); m.scale.set(w * U, 36 * U, w * 0.55 * U);
@@ -187,28 +164,32 @@ export const ground = (() => {
 // 쓰러진 나무(gap): 둥근 통나무
 export const log = (() => {
   const geo = colorize(new THREE.CylinderGeometry(1, 1, 1, 28, 1, false), (x, y, z) => grad([[0, PAL.bark], [1, PAL.barkHi]], (z + 1) / 2));
-  const m = new THREE.Mesh(geo, mat('#FFFFFF', {roughness: 0.9, vertexColors: true})); m.rotation.z = Math.PI / 2; GROUND.add(m);
-  const endG = colorize(new THREE.CircleGeometry(1, 28), (x, y) => grad([[0, PAL.gold], [0.7, PAL.peach], [1, PAL.bark]], Math.hypot(x, y)));
+  const m = new THREE.Mesh(geo, mat('#FFFFFF', {roughness: 0.9, metalness: 0.75, vertexColors: true})); m.rotation.z = Math.PI / 2; GROUND.add(m);   // 바닥과 같은 까닭
+  const endG = colorize(new THREE.CircleGeometry(1, 28), (x, y) => grad([[0, PAL.wood], [0.55, PAL.woodLo], [0.8, PAL.wood], [1, PAL.bark]], Math.hypot(x, y)));
   const end = new THREE.Mesh(endG, mat('#FFFFFF', {roughness: 0.85, vertexColors: true, side: THREE.DoubleSide})); GROUND.add(end);
+  // st.axis 'x'(기본 — 화면 가로로 누운 통나무) | 'z'(앞뒤로 누운 통나무 — 둥근 끝면이 카메라 쪽, 옆 흐름이 만나는 '벽')
   return {m, end, set(st) { const vis = (st.alpha ?? 1) > 0.01; m.visible = end.visible = vis; if (!vis) return;
-    m.position.copy(st.pos); m.scale.set((st.r ?? 120) * U, (st.len ?? 900) * U, (st.r ?? 120) * U);
-    end.position.copy(st.pos).add(new THREE.Vector3((st.len ?? 900) * U / 2 + 0.001, 0, 0)); end.rotation.set(0, Math.PI / 2, 0); end.scale.setScalar((st.r ?? 120) * U); }};
+    const r = (st.r ?? 120) * U, len = (st.len ?? 900) * U;
+    m.position.copy(st.pos); m.scale.set(r, len, r);
+    if (st.axis === 'z') { m.rotation.set(Math.PI / 2, 0, 0); end.position.copy(st.pos).add(new THREE.Vector3(0, 0, len / 2 + 0.001)); end.rotation.set(0, 0, 0); }
+    else { m.rotation.set(0, 0, Math.PI / 2); end.position.copy(st.pos).add(new THREE.Vector3(len / 2 + 0.001, 0, 0)); end.rotation.set(0, Math.PI / 2, 0); }
+    end.scale.setScalar(r); }};
 })();
 
 // 주인공 버섯 + 포자 · 찬 공기 · 수증기(hook · essence · gap · cool · flow · close)
 const HERO = group('hero');
-export const hero = {mu: makeMushroom(HERO), spores: makeDots(HERO, 170, PAL.spore, {roughness: 0.6}), air: makeDots(HERO, 110, PAL.air, {flat: true, opacity: 0.42}),
+export const hero = {mu: makeMushroom(HERO), nb: makeMushroom(HERO), spores: makeDots(HERO, 170, PAL.spore, {roughness: 0.6}), air: makeDots(HERO, 110, PAL.air, {flat: true, opacity: 0.42}),
   vapor: makeDots(HERO, 60, PAL.vapor, {flat: true, opacity: 0.7}), pin: makePinwheel(HERO)};
 // 온도계(cool): 유리관 + 구 + 하늘색 기둥
 export const thermo = (() => {
   const g = new THREE.Group(); HERO.add(g);
   const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 3, 18, 1, true), mat('#FFFFFF', {roughness: 0.5, opacity: 0.35, side: THREE.DoubleSide})); g.add(glass);
-  const bulb = new THREE.Mesh(unitSph, mat(PAL.sky, {roughness: 0.5})); bulb.position.y = -1.6; bulb.scale.setScalar(0.62); g.add(bulb);
-  const fill = new THREE.Mesh(unitCyl, mat(PAL.sky, {roughness: 0.55})); g.add(fill);
+  const bulb = new THREE.Mesh(unitSph, mat(PAL.cool, {roughness: 0.5})); bulb.position.y = -1.6; bulb.scale.setScalar(0.62); g.add(bulb);
+  const fill = new THREE.Mesh(unitCyl, mat(PAL.cool, {roughness: 0.55})); g.add(fill);
   const cap = new THREE.Mesh(unitSph, mat(PAL.cream, {roughness: 0.7})); cap.position.y = 1.55; cap.scale.set(0.24, 0.12, 0.24); g.add(cap);
   return {g, set(st) { const al = st.alpha ?? 1; g.visible = al > 0.01; if (!g.visible) return; g.position.copy(st.pos); g.scale.setScalar((st.size ?? 60) * U);
     const lv = st.level ?? 0.6, top = -1.5 + 2.8 * lv; fill.position.y = (-1.5 + top) / 2; fill.scale.set(0.18, Math.max(0.01, top + 1.5), 0.18);
-    fill.material.color.copy(C(PAL.peach).lerp(C(PAL.sky), st.cool ?? 1)); bulb.material.color.copy(fill.material.color); }};
+    fill.material.color.copy(C(PAL.warm).lerp(C(PAL.cool), st.cool ?? 1)); bulb.material.color.copy(fill.material.color); }};
 })();
 
 // 주름 속 확대(gill): 마주 보는 주름 두 장 + 주름 면의 포자들(작은 자루 위) + 주인공 포자와 두 물방울
@@ -259,12 +240,12 @@ export const book = (() => {
   const vols = [];
   for (let i = 0; i < 4; i++) {
     const v = new THREE.Group(); g.add(v);
-    const cover = new THREE.Mesh(new THREE.BoxGeometry(1, 1.4, 0.32), mat([PAL.lilac, PAL.cap, PAL.mint, PAL.sky][i], {roughness: 0.7})); v.add(cover);
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(1, 1.4, 0.32), mat([PAL.bark, PAL.plateM, PAL.barkHi, PAL.grey][i], {roughness: 0.7})); v.add(cover);
     const pages = new THREE.Mesh(new THREE.BoxGeometry(0.94, 1.32, 0.3), mat(PAL.cream, {roughness: 0.85})); pages.position.x = 0.04; v.add(pages);
     v.position.set(-1.2 + i * 0.8, 0, 0); v.rotation.y = -0.15; vols.push(v);
   }
   const lens = new THREE.Group(); g.add(lens);
-  const ringM = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.07, 10, 36), mat(PAL.gold, {roughness: 0.5})); lens.add(ringM);
+  const ringM = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.07, 10, 36), mat(PAL.bar, {roughness: 0.5})); lens.add(ringM);
   const glass = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), mat('#FFFFFF', {roughness: 0.5, opacity: 0.25, side: THREE.DoubleSide})); lens.add(glass);
   const handle = new THREE.Mesh(unitCyl, mat(PAL.bark, {roughness: 0.7})); handle.scale.set(0.12, 0.9, 0.12); handle.position.set(0.62, -0.95, 0); handle.rotation.z = 0.6; lens.add(handle);
   return {g, vols, lens, set(st) { const al = st.alpha ?? 1; g.visible = al > 0.01; if (!g.visible) return; g.position.copy(st.pos); g.scale.setScalar((st.size ?? 120) * U);
