@@ -4,7 +4,7 @@
 // The scene graph, geometry, transforms and camera are plain three.js; this file only draws them.
 // Supported material fields (MeshStandardMaterial-like): color, vertexColors, roughness, metalness, emissive,
 // emissiveIntensity, opacity, transparent, side, visible, userData.additive (glow: added, no depth write),
-// userData.unlit (flat colour, no lighting).
+// userData.unlit (flat colour, no lighting). mesh.userData.noShadow = 그림자를 드리우지 않음(가는 격자 줄).
 import * as THREE from 'three';
 
 const _m = new THREE.Matrix4(), _nm = new THREE.Matrix3(), _v = new THREE.Vector3(), _n = new THREE.Vector3();
@@ -466,7 +466,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
       } else opaque.push({o, M, mi});
     });
     for (const {o, M, mi} of opaque) drawMesh(o, M, mi, 0, VP, cam);
-    if (HQ) { buildShadow(opaque); computeAO(VP, cam); }
+    if (HQ) { buildShadow(opaque.filter(q => !q.o.userData.noShadow)); computeAO(VP, cam); }
     // shade gbuffer: one shade per output pixel when its ss×ss samples share a material, else per sample
     const c = new Float64Array(3), m = ss * ss;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
