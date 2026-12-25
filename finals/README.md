@@ -114,8 +114,9 @@
 | 99 | 오락실에서 쓰던 따다기, 건전지 없는 압전 점화기는 어떻게 불꽃을 튀길까 — 압전 점화기 | 155.1초 | [99-piezo-igniter/](99-piezo-igniter/) | [upload.md](99-piezo-igniter/upload.md) | uncommitted |
 | 118 | 쿼크 셋을 더해도 1%뿐인 양성자의 질량은 어디서 올까 — 양성자의 질량 | 141.5초 | [118-proton-mass/](118-proton-mass/) | [upload.md](118-proton-mass/upload.md) | uncommitted |
 | 119 | 전기로 중성인 수소 원자 둘은 왜 달라붙을까 — 수소 분자 | 131.4초 | [119-hydrogen-molecule/](119-hydrogen-molecule/) | [upload.md](119-hydrogen-molecule/upload.md) | uncommitted |
+| 120 | 하나씩 날려 보낸 분자가 어떻게 줄무늬를 그릴까 — 이중 슬릿 | 132.3초 | [120-molecule-double-slit/](120-molecule-double-slit/) | [upload.md](120-molecule-double-slit/upload.md) | uncommitted |
 
-합계 85편, 230.6분, 2053 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 86편, 232.8분, 2083 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
