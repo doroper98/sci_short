@@ -1,0 +1,28 @@
+{
+ "media_id": "18134763895878451",
+ "permalink": "https://www.instagram.com/reel/DhWOzR8y7sX/",
+ "posted_at": "2026-12-24T22:04:47+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "semi-etch.mp4",
+ "video_bytes": 20010656,
+ "video_md5": "f7e9a2493c6fc642a0f03cd761a5616d",
+ "caption_chars": 482,
+ "hashtags": [
+  "#반도체",
+  "#식각",
+  "#반도체공정",
+  "#플라스마",
+  "#과학"
+ ],
+ "container_id": "17994441686923112",
+ "shortcode": "DhWOzR8y7sX",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 104,
+ "slug": "semi-etch",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}

@@ -1,22 +1,23 @@
 // 114 버섯 포자 — 장면 공통 부품. 111 눈송이 kit.mjs(머리글·포스터·맺음·글자 도구, 2026-12-08 위쪽 280 px 규칙)를 옮겨 왔다.
-// 색: 사용자 취향 '부드럽고 예쁜 색'(코디네이터 전달) — 연한 파스텔. 글자의 강조색은 복숭아색(warm) 하나, 한색(cool)은 하늘색.
-// 색의 뜻: 갓 = 산호→복숭아, 주름 = 연보라, 대 = 크림, 포자 = 크림·분홍 알갱이, 찬 공기 = 하늘색 반투명 알갱이(그림용 — 공기는 보이지 않는다),
-// 수증기 = 흰 하늘색 작은 알갱이, 물방울 = 연하늘(투명), 바닥 = 이끼 초록, 통나무 = 밤색.
+// 색: 표준 film 질감(숯색 바탕 위 난색 하나 — 주황, 한색 하나 — 파랑). 시안(2026-12-17)의 '몽글몽글' 파스텔은 111·112 에만 쓰는
+// 사용자 요청이라(HANDOFF) 이 편은 표준으로 다시 칠했다. 물체는 무광 덩어리의 중성색: 갓 = 갈색, 주름 = 베이지, 대 = 크림, 포자 = 흰 알갱이
+// (따라가는 포자 하나만 주황), 찬 공기 = 파랑 반투명 알갱이(그림용 — 공기는 보이지 않는다), 수증기 = 옅은 파랑, 물 = 파랑, 바닥 = 어두운 흙, 통나무 = 밤색.
 import {
   rgba, mix, clamp, lerp, smooth, easeInOut, easeOut, line, circle, rect, withAlpha, lit, ensureGain, ring, arrow, poly,
 } from '../../pipeline/render/index.mjs';
 
 export const W = 1080, H = 1920;
 export const PAL = {
-  ink: '#F1EDE6', muted: '#A9A7A2', border: '#3A3B40', plate: '#0B0B0D',
-  warm: '#FFB08A', warmHi: '#FFD2BA',
-  cool: '#9FD8FF', coolHi: '#D2EEFF',
-  line: '#E9DFCF', grey: '#6C6A66',
-  ice: '#ECE8FF', lilac: '#CDBEFF', sky: '#B9E4FF', pink: '#FFC8E1', mint: '#BFF3DE', cream: '#FFF1D2', peach: '#FFCBA8',
-  dust: '#B48C74', drop: '#A9DDF5', vapor: '#E4F6FF', cloud: '#F4F0FF', sun: '#FFE3AE', rose: '#F7A8C8', gold: '#FFD98A',
-  warmLayer: '#FFD9C2', coldLayer: '#BFD9FF',
-  cap: '#FF9E8E', capRim: '#FFB79C', stemLo: '#EAD7BE', gillLo: '#B9A8E8', spore: '#FFE7D6', sporeHi: '#FFD2E4', air: '#9ED4FF',
-  moss: '#6FAF86', mossHi: '#9ED8A8', leaf: '#F2B27A', bark: '#5E4034', barkHi: '#80604E',
+  ink: '#F1EDE6', muted: '#A3A19B', border: '#3A3B40', plate: '#0B0B0D',
+  warm: '#FF7A22', warmHi: '#F5A066',
+  cool: '#5BA8F0', coolHi: '#A9D2FA',
+  line: '#E9DFCF', grey: '#6C6A66', bar: '#CFCAC2', plateM: '#8E9096',
+  // 이름표 테두리에 쓰는 별칭(시안의 이름을 그대로 두고 값만 표준색으로)
+  pink: '#F5A066', sky: '#A9D2FA', lilac: '#A89C88', mint: '#8E9096', cream: '#D8D0C0', mossHi: '#8E9096', gold: '#CFCAC2', peach: '#8C5E3E',
+  // 물체(무광, 중성)
+  cap: '#6A4026', capRim: '#80553A', stemLo: '#8E8270', gillLo: '#6E6252',
+  spore: '#EFE9DC', sporeHi: '#FF8A3A', air: '#5BA8F0', vapor: '#A9D2FA', drop: '#7FB2DA',
+  moss: '#2A2D24', soil: '#5A5246', soilHi: '#6A6050', soilLo: '#3A352E', leaf: '#3E2E22', bark: '#54402F', barkHi: '#6E5641', wood: '#9A7A54', woodLo: '#6E5238',
 };
 export const so = {shadow: 'rgba(0,0,0,0.9)', shadowBlur: 16};
 export const fadeIn = (t, t0, d = 0.4) => smooth((t - t0) / d);
