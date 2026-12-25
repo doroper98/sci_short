@@ -1,0 +1,476 @@
+{
+ "style": "F1",
+ "speed": 1.15,
+ "syl_per_sec": 6.35,
+ "sec": 32.7,
+ "rows": [
+  {
+   "id": "b01",
+   "tts": "야, 너네 이거 알아?",
+   "chosen": 0,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 6.0,
+     "align": 0.83,
+     "sec": 1.06,
+     "range_st": 9.6,
+     "end_st": 7.8,
+     "end_minus_pre": 9.5
+    },
+    {
+     "k": 1,
+     "stab": 8.379310344827587,
+     "align": 0.701,
+     "sec": 1.14,
+     "range_st": 7.2,
+     "end_st": 6.1,
+     "end_minus_pre": 7.1
+    },
+    {
+     "k": 2,
+     "stab": 8.0,
+     "align": 0.0,
+     "sec": 1.03,
+     "range_st": 8.9,
+     "end_st": 7.3,
+     "end_minus_pre": 9.1
+    },
+    {
+     "k": 3,
+     "stab": 8.0,
+     "align": 0.724,
+     "sec": 1.06,
+     "range_st": 10.1,
+     "end_st": 8.6,
+     "end_minus_pre": 10.6
+    },
+    {
+     "k": 4,
+     "stab": 10.0,
+     "align": 0.0,
+     "sec": 1.03,
+     "range_st": 9.7,
+     "end_st": 8.4,
+     "end_minus_pre": 9.5
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "tts": "가스버너 손잡이 돌리면, 딸깍 하고 불꽃 튀잖아.",
+   "chosen": 3,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 6.0,
+     "align": 0.895,
+     "sec": 2.93,
+     "range_st": 12.4,
+     "end_st": -4.6,
+     "end_minus_pre": -2.9
+    },
+    {
+     "k": 1,
+     "stab": 6.0,
+     "align": 0.909,
+     "sec": 3.14,
+     "range_st": 10.0,
+     "end_st": -3.7,
+     "end_minus_pre": -0.9
+    },
+    {
+     "k": 2,
+     "stab": 5.0,
+     "align": 0.897,
+     "sec": 2.97,
+     "range_st": 11.4,
+     "end_st": -4.3,
+     "end_minus_pre": -0.3
+    },
+    {
+     "k": 3,
+     "stab": 3.0,
+     "align": 0.901,
+     "sec": 2.99,
+     "range_st": 12.4,
+     "end_st": -4.1,
+     "end_minus_pre": 0.4
+    },
+    {
+     "k": 4,
+     "stab": 5.0,
+     "align": 0.905,
+     "sec": 2.88,
+     "range_st": 11.7,
+     "end_st": -3.3,
+     "end_minus_pre": 0.8
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "tts": "근데 거기, 건전지 하나도 안 들어 있다?",
+   "chosen": 3,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 4.0,
+     "align": 0.975,
+     "sec": 1.98,
+     "range_st": 6.5,
+     "end_st": 2.4,
+     "end_minus_pre": 4.9
+    },
+    {
+     "k": 1,
+     "stab": 7.0,
+     "align": 0.962,
+     "sec": 1.91,
+     "range_st": 8.8,
+     "end_st": 2.8,
+     "end_minus_pre": 7.1
+    },
+    {
+     "k": 2,
+     "stab": 8.0,
+     "align": 0.968,
+     "sec": 2.09,
+     "range_st": 8.1,
+     "end_st": 3.4,
+     "end_minus_pre": 6.5
+    },
+    {
+     "k": 3,
+     "stab": 4.0,
+     "align": 0.971,
+     "sec": 1.82,
+     "range_st": 8.7,
+     "end_st": 3.2,
+     "end_minus_pre": 7.4
+    },
+    {
+     "k": 4,
+     "stab": 10.0,
+     "align": 0.978,
+     "sec": 1.86,
+     "range_st": 9.6,
+     "end_st": 7.0,
+     "end_minus_pre": 11.0
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "tts": "대신 쪼끄만 결쩡이 들어 있거든?",
+   "chosen": 0,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 5.0,
+     "align": 0.943,
+     "sec": 1.74,
+     "range_st": 14.3,
+     "end_st": 11.7,
+     "end_minus_pre": 14.4
+    },
+    {
+     "k": 1,
+     "stab": 9.181818181818182,
+     "align": 0.929,
+     "sec": 1.84,
+     "range_st": 12.8,
+     "end_st": 7.0,
+     "end_minus_pre": 12.1
+    },
+    {
+     "k": 2,
+     "stab": 6.0,
+     "align": 0.917,
+     "sec": 1.74,
+     "range_st": 12.6,
+     "end_st": 5.1,
+     "end_minus_pre": 10.7
+    },
+    {
+     "k": 3,
+     "stab": 6.0,
+     "align": 0.935,
+     "sec": 1.77,
+     "range_st": 13.7,
+     "end_st": 9.6,
+     "end_minus_pre": 13.5
+    },
+    {
+     "k": 4,
+     "stab": 9.0,
+     "align": 0.933,
+     "sec": 1.71,
+     "range_st": 12.8,
+     "end_st": 7.0,
+     "end_minus_pre": 12.2
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "tts": "얘가 꾹 누르면 전기가 생겨. 그것도 만 볼트 넘게.",
+   "chosen": 4,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 4.0,
+     "align": 0.935,
+     "sec": 3.26,
+     "range_st": 11.4,
+     "end_st": -2.8,
+     "end_minus_pre": 0.9
+    },
+    {
+     "k": 1,
+     "stab": 10.0,
+     "align": 0.964,
+     "sec": 3.19,
+     "range_st": 10.0,
+     "end_st": -3.5,
+     "end_minus_pre": -0.1
+    },
+    {
+     "k": 2,
+     "stab": 6.0,
+     "align": 0.947,
+     "sec": 3.09,
+     "range_st": 10.5,
+     "end_st": -2.2,
+     "end_minus_pre": -0.2
+    },
+    {
+     "k": 3,
+     "stab": 10.0,
+     "align": 0.946,
+     "sec": 3.17,
+     "range_st": 13.8,
+     "end_st": -4.4,
+     "end_minus_pre": -2.9
+    },
+    {
+     "k": 4,
+     "stab": 2.0,
+     "align": 0.932,
+     "sec": 3.21,
+     "range_st": 12.3,
+     "end_st": -3.6,
+     "end_minus_pre": -0.8
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "tts": "이거 천팔백팔씹년에 퀴리 형제가 처음 알아낸 거야.",
+   "chosen": 1,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 6.0,
+     "align": 0.749,
+     "sec": 3.23,
+     "range_st": 13.4,
+     "end_st": -5.1,
+     "end_minus_pre": 1.2
+    },
+    {
+     "k": 1,
+     "stab": 4.0,
+     "align": 0.781,
+     "sec": 3.23,
+     "range_st": 13.9,
+     "end_st": -5.2,
+     "end_minus_pre": 1.2
+    },
+    {
+     "k": 2,
+     "stab": 4.0,
+     "align": 0.765,
+     "sec": 3.24,
+     "range_st": 13.1,
+     "end_st": -1.7,
+     "end_minus_pre": 2.9
+    },
+    {
+     "k": 3,
+     "stab": 9.0,
+     "align": 0.79,
+     "sec": 3.24,
+     "range_st": 12.6,
+     "end_st": -4.6,
+     "end_minus_pre": 1.7
+    },
+    {
+     "k": 4,
+     "stab": 3.0,
+     "align": 0.773,
+     "sec": 3.28,
+     "range_st": 13.2,
+     "end_st": -6.5,
+     "end_minus_pre": 0.4
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "tts": "마리 퀴리 말고, 남편 피에르랑 그 형 자크.",
+   "chosen": 3,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 13.484848484848484,
+     "align": 0.924,
+     "sec": 2.58,
+     "range_st": 11.3,
+     "end_st": -3.9,
+     "end_minus_pre": -4.0
+    },
+    {
+     "k": 1,
+     "stab": 10.0,
+     "align": 0.928,
+     "sec": 2.49,
+     "range_st": 9.1,
+     "end_st": -3.8,
+     "end_minus_pre": -2.5
+    },
+    {
+     "k": 2,
+     "stab": 8.379310344827587,
+     "align": 0.939,
+     "sec": 2.54,
+     "range_st": 9.8,
+     "end_st": -2.6,
+     "end_minus_pre": -2.2
+    },
+    {
+     "k": 3,
+     "stab": 6.0,
+     "align": 0.909,
+     "sec": 2.4,
+     "range_st": 9.7,
+     "end_st": -2.6,
+     "end_minus_pre": -2.2
+    },
+    {
+     "k": 4,
+     "stab": 12.571428571428571,
+     "align": 0.937,
+     "sec": 2.48,
+     "range_st": 10.3,
+     "end_st": -4.2,
+     "end_minus_pre": -3.2
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "tts": "이름은 압쩐. 그리스어로 누른다는 말에서 왔는데, 우리말로도 누를 압 자를 써.",
+   "chosen": 1,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 4.0,
+     "align": 0.919,
+     "sec": 5.06,
+     "range_st": 8.9,
+     "end_st": -1.2,
+     "end_minus_pre": -0.7
+    },
+    {
+     "k": 1,
+     "stab": 4.0,
+     "align": 0.918,
+     "sec": 5.32,
+     "range_st": 10.0,
+     "end_st": -3.3,
+     "end_minus_pre": -2.0
+    },
+    {
+     "k": 2,
+     "stab": 8.0,
+     "align": 0.915,
+     "sec": 5.13,
+     "range_st": 8.7,
+     "end_st": -3.2,
+     "end_minus_pre": -2.2
+    },
+    {
+     "k": 3,
+     "stab": 4.0,
+     "align": 0.911,
+     "sec": 5.26,
+     "range_st": 8.8,
+     "end_st": -3.7,
+     "end_minus_pre": -2.0
+    },
+    {
+     "k": 4,
+     "stab": 6.0,
+     "align": 0.914,
+     "sec": 5.37,
+     "range_st": 9.2,
+     "end_st": -4.1,
+     "end_minus_pre": -6.1
+    }
+   ]
+  },
+  {
+   "id": "b09",
+   "tts": "그러니까 원리는 간단해. 꾹 누르면, 결쩡 속 전하가 어긋나면서 전압이 생기는 거야.",
+   "chosen": 2,
+   "cands": [
+    {
+     "k": 0,
+     "stab": 4.0,
+     "align": 0.909,
+     "sec": 5.57,
+     "range_st": 9.0,
+     "end_st": -1.5,
+     "end_minus_pre": 2.3
+    },
+    {
+     "k": 1,
+     "stab": 5.0,
+     "align": 0.932,
+     "sec": 5.86,
+     "range_st": 10.6,
+     "end_st": -3.7,
+     "end_minus_pre": 0.5
+    },
+    {
+     "k": 2,
+     "stab": 2.0,
+     "align": 0.922,
+     "sec": 5.65,
+     "range_st": 10.4,
+     "end_st": -2.9,
+     "end_minus_pre": 1.5
+    },
+    {
+     "k": 3,
+     "stab": 5.0,
+     "align": 0.918,
+     "sec": 5.85,
+     "range_st": 9.8,
+     "end_st": -1.9,
+     "end_minus_pre": 2.6
+    },
+    {
+     "k": 4,
+     "stab": 2.0,
+     "align": 0.92,
+     "sec": 5.68,
+     "range_st": 9.5,
+     "end_st": -2.1,
+     "end_minus_pre": 0.5
+    }
+   ]
+  }
+ ]
+}
