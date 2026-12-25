@@ -1,0 +1,147 @@
+{
+ "id": "b09",
+ "gap": 0.0,
+ "tts": "그러니까 원리는 간단해. 꾹 누르면, 결쩡 속 전하가 어긋나면서 전압이 생기는 거야.",
+ "cands": [
+  {
+   "k": 4,
+   "stab": 2.0,
+   "align": 0.917,
+   "sec": 5.66,
+   "range_st": 14.4,
+   "end_st": -10.9,
+   "end_minus_pre": -11.2,
+   "cost": -0.9
+  },
+  {
+   "k": 2,
+   "stab": 4.0,
+   "align": 0.941,
+   "sec": 5.54,
+   "range_st": 14.2,
+   "end_st": -10.5,
+   "end_minus_pre": -11.5,
+   "cost": 1.2
+  },
+  {
+   "k": 13,
+   "stab": 8.0,
+   "align": 0.92,
+   "sec": 5.56,
+   "range_st": 14.5,
+   "end_st": -10.7,
+   "end_minus_pre": -10.8,
+   "cost": 5.1
+  },
+  {
+   "k": 8,
+   "stab": 8.0,
+   "align": 0.925,
+   "sec": 5.45,
+   "range_st": 13.9,
+   "end_st": -10.3,
+   "end_minus_pre": -11.4,
+   "cost": 5.2
+  },
+  {
+   "k": 9,
+   "stab": 9.0,
+   "align": 0.924,
+   "sec": 5.45,
+   "range_st": 14.9,
+   "end_st": -11.0,
+   "end_minus_pre": -9.3,
+   "cost": 6.0
+  },
+  {
+   "k": 3,
+   "stab": 9.0,
+   "align": 0.928,
+   "sec": 5.54,
+   "range_st": 13.8,
+   "end_st": -10.2,
+   "end_minus_pre": -13.7,
+   "cost": 6.2
+  },
+  {
+   "k": 6,
+   "stab": 11.0,
+   "align": 0.931,
+   "sec": 5.61,
+   "range_st": 15.5,
+   "end_st": -9.4,
+   "end_minus_pre": -10.7,
+   "cost": 7.9
+  },
+  {
+   "k": 11,
+   "stab": 11.0,
+   "align": 0.919,
+   "sec": 5.47,
+   "range_st": 15.3,
+   "end_st": -10.3,
+   "end_minus_pre": -10.8,
+   "cost": 7.9
+  },
+  {
+   "k": 7,
+   "stab": 12.0,
+   "align": 0.937,
+   "sec": 5.63,
+   "range_st": 13.6,
+   "end_st": -9.5,
+   "end_minus_pre": -6.7,
+   "cost": 9.3
+  },
+  {
+   "k": 10,
+   "stab": 12.0,
+   "align": 0.93,
+   "sec": 5.44,
+   "range_st": 11.9,
+   "end_st": -10.2,
+   "end_minus_pre": -11.0,
+   "cost": 9.6
+  },
+  {
+   "k": 12,
+   "stab": 13.0,
+   "align": 0.923,
+   "sec": 5.61,
+   "range_st": 13.9,
+   "end_st": -10.8,
+   "end_minus_pre": -14.6,
+   "cost": 10.2
+  },
+  {
+   "k": 5,
+   "stab": 14.0,
+   "align": 0.933,
+   "sec": 5.69,
+   "range_st": 14.9,
+   "end_st": -8.7,
+   "end_minus_pre": -6.1,
+   "cost": 11.0
+  },
+  {
+   "k": 1,
+   "stab": 17.0,
+   "align": 0.922,
+   "sec": 5.73,
+   "range_st": 15.8,
+   "end_st": -11.0,
+   "end_minus_pre": -9.5,
+   "cost": 13.8
+  },
+  {
+   "k": 0,
+   "stab": 31.0,
+   "align": 0.931,
+   "sec": 5.43,
+   "range_st": 13.6,
+   "end_st": -8.4,
+   "end_minus_pre": -8.4,
+   "cost": 28.3
+  }
+ ]
+}
