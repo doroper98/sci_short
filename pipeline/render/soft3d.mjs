@@ -294,12 +294,14 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
   }
   // --- 피사계 심도: 초점 = 카메라 정면 광선이 z=0 평면(무대 면)과 만나는 거리 ---
   const DOF_A = 70, DOF_MAX = 7;
-  function depthOfField(camera, cam) {
+  // o.dof (기본 1): 흐림 세기 배수(0 = 끔). o.focus: 초점 거리(세계 단위, 카메라부터) — 없으면 z = 0 면.
+  function depthOfField(camera, cam, {dof = 1, focus = null} = {}) {
+    if (!(dof > 0)) return;
     const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
-    let f = Math.abs(fwd.z) > 1e-3 ? -cam.z / fwd.z : NaN;
+    let f = focus > 0 ? focus : Math.abs(fwd.z) > 1e-3 ? -cam.z / fwd.z : NaN;
     if (!(f > 0)) { const ds = []; for (let i = 0; i < W * H; i += 7) if (distOut[i] < Infinity) ds.push(distOut[i]); ds.sort((p, q) => p - q); f = ds.length ? ds[ds.length >> 1] : 1; }
     const coc = new Float32Array(W * H); let any = false;
-    for (let i = 0; i < W * H; i++) { const d = distOut[i]; if (d === Infinity) continue; const c = Math.min(DOF_MAX, DOF_A * Math.abs(d - f) / d); coc[i] = c; if (c > 0.6) any = true; }
+    for (let i = 0; i < W * H; i++) { const d = distOut[i]; if (d === Infinity) continue; const c = Math.min(DOF_MAX, DOF_A * dof * Math.abs(d - f) / d); coc[i] = c; if (c > 0.6) any = true; }
     if (!any) return;
     const acc = new Float32Array(W * H * 4), wsum = new Float32Array(W * H), src = out.slice();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -444,7 +446,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
     }
   }
 
-  function render(scene, camera) {
+  function render(scene, camera, o = {}) {
     clear();
     scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
     camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
@@ -499,7 +501,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
       out[o] = r * inv; out[o + 1] = g * inv; out[o + 2] = b * inv; out[o + 3] = a * inv;
       glowOut[og] = gr * inv; glowOut[og + 1] = gg * inv; glowOut[og + 2] = gb * inv;
     }
-    if (HQ) { depthOfField(camera, cam); bloomPass(); }
+    if (HQ) { depthOfField(camera, cam, o); bloomPass(); }
     return {out, glow: glowOut, bloom: HQ ? bloomOut : null, W, H};
   }
 
