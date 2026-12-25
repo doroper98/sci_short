@@ -6,6 +6,9 @@ on:
     paths: ["voice/banmal-samples/*.*", ".github/workflows/banmal-samples.yml"]
 permissions:
   contents: write
+concurrency:
+  group: banmal-samples
+  cancel-in-progress: true
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -13,9 +16,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        style: [current, F1, F2, F4, M1, M4]
+        style: [F1, F2, F4, M1, M4]
+        speed: ["1.05", "1.15", "1.25"]
+        include:
+          - {style: current, speed: "1.15"}
     env:
       STYLE: ${{ matrix.style }}
+      SPEED: ${{ matrix.speed }}
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
@@ -42,11 +49,12 @@ jobs:
             ~/v/bin/python pipeline/narration/narrate.py --script voice/banmal-samples/current.script.json --out /tmp/cur
             d=voice/banmal-samples/out/current; mkdir -p $d; cp /tmp/cur/narration.wav /tmp/cur/timeline.json $d/
           else
-            ~/v/bin/python voice/banmal-samples/run.py $STYLE 1.05,1.15,1.25
+            ~/v/bin/python voice/banmal-samples/run.py $STYLE $SPEED
           fi
-      - run: |
+      - continue-on-error: true
+        run: |
           python -m venv ~/a && ~/a/bin/pip install -q faster-whisper && ~/a/bin/python voice/banmal-samples/asr.py
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voice/banmal-samples/out && git commit -q -m "반말 샘플 $STYLE — 이 분기 전용"
+          git add voice/banmal-samples/out && git commit -q -m "반말 샘플 $STYLE $SPEED — 이 분기 전용"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
