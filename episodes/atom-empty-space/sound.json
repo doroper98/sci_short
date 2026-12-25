@@ -1,0 +1,862 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_down",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.42,
+    "f_start": 420,
+    "f_end": 160,
+    "q": 1.2,
+    "gain_db": -21
+   },
+   "means": "손이 내려온다(첫 소리)"
+  },
+  {
+   "id": "h_land",
+   "at": 0.42,
+   "kind": "noise",
+   "params": {
+    "dur": 0.16,
+    "low": 70,
+    "high": 320,
+    "attack": 0.002,
+    "release": 0.13,
+    "gain_db": -20
+   },
+   "means": "손이 책상에 닿아 멈춘다"
+  },
+  {
+   "id": "h_zoom",
+   "at": 0.46,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 160,
+    "f_end": 520,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "손끝의 원자로 확대"
+  },
+  {
+   "id": "h_press",
+   "at": 1.2,
+   "kind": "tone",
+   "params": {
+    "freq": 150,
+    "dur": 1.5000000000000002,
+    "glide_to": 480,
+    "gain_db": -25,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "두 구름이 눌릴수록 에너지가 오른다(오르는 음)"
+  },
+  {
+   "id": "h_back",
+   "at": 3.4,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1,
+    "f_start": 480,
+    "f_end": 170,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "처음 상태로 돌아간다"
+  },
+  {
+   "id": "h_land2",
+   "at": 5.439,
+   "kind": "noise",
+   "params": {
+    "dur": 0.14,
+    "low": 70,
+    "high": 300,
+    "attack": 0.002,
+    "release": 0.11,
+    "gain_db": -23
+   },
+   "means": "손이 다시 책상에 닿아 멈춘다"
+  },
+  {
+   "id": "z_pan",
+   "at": 8.977,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.08,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "핵과 전자를 저울 두 접시에 올린다"
+  },
+  {
+   "id": "z_tip",
+   "at": 10.946,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.8,
+    "glide_to": 131,
+    "gain_db": -23
+   },
+   "means": "저울이 핵 쪽으로 기운다"
+  },
+  {
+   "id": "z_zoom",
+   "at": 13.956,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.5620000000000012,
+    "f_start": 160,
+    "f_end": 560,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "야구장 한가운데로 다가간다"
+  },
+  {
+   "id": "z_pea",
+   "at": 15.518,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.1,
+    "gain_db": -22
+   },
+   "means": "콩 한 알"
+  },
+  {
+   "id": "z_out",
+   "at": 16.56,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 520,
+    "f_end": 170,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "다시 야구장 전체로 물러난다"
+  },
+  {
+   "id": "c_fill",
+   "at": 21.674,
+   "kind": "noise",
+   "params": {
+    "dur": 2.6069999999999993,
+    "low": 220,
+    "high": 640,
+    "attack": 0.6,
+    "release": 0.6,
+    "gain_db": -32
+   },
+   "means": "핵 둘레가 점 구름으로 차오른다"
+  },
+  {
+   "id": "c_near",
+   "at": 26.958,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 3.246000000000002,
+    "glide_to": 247,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.4
+   },
+   "means": "두 구름이 다가가 스며들 듯 겹친다"
+  },
+  {
+   "id": "e_push",
+   "at": 33.717,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -23,
+    "repeat": 3,
+    "interval": 0.28
+   },
+   "means": "전자끼리 밀어내는 화살표"
+  },
+  {
+   "id": "e_plus",
+   "at": 40.067,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.6,
+    "gain_db": -26
+   },
+   "means": "핵의 양전하"
+  },
+  {
+   "id": "e_pull",
+   "at": 42.41,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 0.8,
+    "glide_to": 175,
+    "gain_db": -24
+   },
+   "means": "상대 핵이 전자를 끌어당기는 화살표"
+  },
+  {
+   "id": "k_block0",
+   "at": 49.582,
+   "kind": "custom",
+   "params": {
+    "gain_db": -21,
+    "layers": [
+     {
+      "kind": "noise",
+      "params": {
+       "dur": 0.1,
+       "low": 90,
+       "high": 420,
+       "attack": 0.002,
+       "release": 0.08
+      }
+     },
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 220,
+       "dur": 0.3,
+       "glide_to": 165,
+       "gain_db": -6
+      }
+     }
+    ]
+   },
+   "means": "같은 상태의 칸에 들어가려던 두 번째 전자가 막힌다"
+  },
+  {
+   "id": "k_block1",
+   "at": 50.804,
+   "kind": "custom",
+   "params": {
+    "gain_db": -21,
+    "layers": [
+     {
+      "kind": "noise",
+      "params": {
+       "dur": 0.1,
+       "low": 90,
+       "high": 420,
+       "attack": 0.002,
+       "release": 0.08
+      }
+     },
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 220,
+       "dur": 0.3,
+       "glide_to": 165,
+       "gain_db": -6
+      }
+     }
+    ]
+   },
+   "means": "같은 상태의 칸에 들어가려던 두 번째 전자가 막힌다"
+  },
+  {
+   "id": "k_block2",
+   "at": 53.891,
+   "kind": "custom",
+   "params": {
+    "gain_db": -21,
+    "layers": [
+     {
+      "kind": "noise",
+      "params": {
+       "dur": 0.1,
+       "low": 90,
+       "high": 420,
+       "attack": 0.002,
+       "release": 0.08
+      }
+     },
+     {
+      "kind": "tone",
+      "params": {
+       "freq": 220,
+       "dur": 0.3,
+       "glide_to": 165,
+       "gain_db": -6
+      }
+     }
+    ]
+   },
+   "means": "같은 상태의 칸에 들어가려던 두 번째 전자가 막힌다"
+  },
+  {
+   "id": "k_seat0",
+   "at": 55.395,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "칸마다 전자 하나씩"
+  },
+  {
+   "id": "k_seat1",
+   "at": 55.815,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "칸마다 전자 하나씩"
+  },
+  {
+   "id": "k_seat2",
+   "at": 56.235,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "칸마다 전자 하나씩"
+  },
+  {
+   "id": "k_seat3",
+   "at": 56.655,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "칸마다 전자 하나씩"
+  },
+  {
+   "id": "s_step0",
+   "at": 61.075,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "에너지 계단 1번째 칸"
+  },
+  {
+   "id": "s_step1",
+   "at": 61.205,
+   "kind": "tick",
+   "params": {
+    "freq": 205,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "에너지 계단 2번째 칸"
+  },
+  {
+   "id": "s_step2",
+   "at": 61.335,
+   "kind": "tick",
+   "params": {
+    "freq": 245,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "에너지 계단 3번째 칸"
+  },
+  {
+   "id": "s_step3",
+   "at": 61.465,
+   "kind": "tick",
+   "params": {
+    "freq": 285,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "에너지 계단 4번째 칸"
+  },
+  {
+   "id": "s_step4",
+   "at": 61.595,
+   "kind": "tick",
+   "params": {
+    "freq": 325,
+    "decay": 0.08,
+    "gain_db": -27
+   },
+   "means": "에너지 계단 5번째 칸"
+  },
+  {
+   "id": "s_e1",
+   "at": 62.938,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "첫 전자가 맨 아래 칸에"
+  },
+  {
+   "id": "s_flip",
+   "at": 64.814,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.4,
+    "glide_to": 220,
+    "gain_db": -26
+   },
+   "means": "둘째 전자의 스핀이 뒤집힌다"
+  },
+  {
+   "id": "s_e2",
+   "at": 65.464,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "스핀이 반대인 전자가 같은 칸에"
+  },
+  {
+   "id": "s_e3",
+   "at": 66.366,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "셋째 전자는 둘째 칸으로"
+  },
+  {
+   "id": "s_fill0",
+   "at": 69.646,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "s_fill1",
+   "at": 69.806,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "s_fill2",
+   "at": 69.966,
+   "kind": "tick",
+   "params": {
+    "freq": 205,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "s_fill3",
+   "at": 70.126,
+   "kind": "tick",
+   "params": {
+    "freq": 205,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "s_fill4",
+   "at": 70.286,
+   "kind": "tick",
+   "params": {
+    "freq": 245,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "s_fill5",
+   "at": 70.446,
+   "kind": "tick",
+   "params": {
+    "freq": 245,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "낮은 칸이 전자로 찬다"
+  },
+  {
+   "id": "p_near",
+   "at": 73.67,
+   "kind": "tone",
+   "params": {
+    "freq": 150,
+    "dur": 1.1809999999999974,
+    "glide_to": 162,
+    "gain_db": -28,
+    "attack": 0.3,
+    "release": 0.3
+   },
+   "means": "손 구름이 내려온다"
+  },
+  {
+   "id": "p_hop0",
+   "at": 81.609,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "click": 0.6,
+    "gain_db": -19
+   },
+   "means": "전자가 한 칸 위로 올라간다"
+  },
+  {
+   "id": "p_soar",
+   "at": 85.075,
+   "kind": "tone",
+   "params": {
+    "freq": 253,
+    "dur": 1.2220000000000084,
+    "glide_to": 379,
+    "gain_db": -23,
+    "attack": 0.08,
+    "release": 0.3
+   },
+   "means": "에너지가 가파르게 치솟는다(오르는 음)"
+  },
+  {
+   "id": "p_hop1",
+   "at": 85.559,
+   "kind": "tick",
+   "params": {
+    "freq": 415,
+    "decay": 0.16,
+    "click": 0.6,
+    "gain_db": -19
+   },
+   "means": "전자가 한 칸 위로 올라간다"
+  },
+  {
+   "id": "p_push",
+   "at": 87.504,
+   "kind": "tone",
+   "params": {
+    "freq": 394,
+    "dur": 0.9,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.4
+   },
+   "means": "밀어내는 힘"
+  },
+  {
+   "id": "p_nudge0",
+   "at": 90.345,
+   "kind": "tone",
+   "params": {
+    "freq": 217,
+    "dur": 0.55,
+    "glide_to": 264,
+    "gain_db": -28,
+    "attack": 0.03,
+    "release": 0.2
+   },
+   "means": "조금 더 누를 때마다 힘이 몇 배로(1)"
+  },
+  {
+   "id": "p_nudge1",
+   "at": 91.709,
+   "kind": "tone",
+   "params": {
+    "freq": 264,
+    "dur": 0.55,
+    "glide_to": 344,
+    "gain_db": -26,
+    "attack": 0.03,
+    "release": 0.2
+   },
+   "means": "조금 더 누를 때마다 힘이 몇 배로(2)"
+  },
+  {
+   "id": "p_nudge2",
+   "at": 92.709,
+   "kind": "tone",
+   "params": {
+    "freq": 344,
+    "dur": 0.9,
+    "glide_to": 480,
+    "gain_db": -24,
+    "attack": 0.03,
+    "release": 0.2
+   },
+   "means": "조금 더 누를 때마다 힘이 몇 배로(3)"
+  },
+  {
+   "id": "p_stop",
+   "at": 93.559,
+   "kind": "noise",
+   "params": {
+    "dur": 0.16,
+    "low": 70,
+    "high": 300,
+    "attack": 0.002,
+    "release": 0.13,
+    "gain_db": -21
+   },
+   "means": "손이 멈춘다"
+  },
+  {
+   "id": "n_off",
+   "at": 96.887,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.15,
+    "gain_db": -22
+   },
+   "means": "배타 원리를 껐다고 가정"
+  },
+  {
+   "id": "n_fall0",
+   "at": 98.8,
+   "kind": "tick",
+   "params": {
+    "freq": 300,
+    "decay": 0.09,
+    "gain_db": -23
+   },
+   "means": "전자가 맨 아래 칸으로 떨어진다"
+  },
+  {
+   "id": "n_fall1",
+   "at": 99.02,
+   "kind": "tick",
+   "params": {
+    "freq": 255,
+    "decay": 0.09,
+    "gain_db": -23
+   },
+   "means": "전자가 맨 아래 칸으로 떨어진다"
+  },
+  {
+   "id": "n_fall2",
+   "at": 99.24,
+   "kind": "tick",
+   "params": {
+    "freq": 210,
+    "decay": 0.09,
+    "gain_db": -23
+   },
+   "means": "전자가 맨 아래 칸으로 떨어진다"
+  },
+  {
+   "id": "n_shrink",
+   "at": 99.271,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 2.5220000000000056,
+    "glide_to": 98,
+    "gain_db": -25
+   },
+   "means": "물질 덩어리가 줄어든다(내려가는 음)"
+  },
+  {
+   "id": "n_fall3",
+   "at": 99.46,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.09,
+    "gain_db": -23
+   },
+   "means": "전자가 맨 아래 칸으로 떨어진다"
+  },
+  {
+   "id": "n_on",
+   "at": 106.532,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.15,
+    "gain_db": -21
+   },
+   "means": "배타 원리를 다시 켠다"
+  },
+  {
+   "id": "n_grow",
+   "at": 107.032,
+   "kind": "tone",
+   "params": {
+    "freq": 98,
+    "dur": 1.262999999999991,
+    "glide_to": 262,
+    "gain_db": -26
+   },
+   "means": "부피가 돌아온다"
+  },
+  {
+   "id": "t_press",
+   "at": 112.337,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2.846999999999994,
+    "glide_to": 110,
+    "gain_db": -27,
+    "attack": 0.3,
+    "release": 0.4
+   },
+   "means": "별이 눌려 지구만 해진다"
+  },
+  {
+   "id": "t_hold",
+   "at": 116.048,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.2,
+    "gain_db": -25,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "전자들이 버틴다"
+  },
+  {
+   "id": "u_nu0",
+   "at": 119.239,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "u_nu1",
+   "at": 120.139,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "u_nu2",
+   "at": 121.039,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "u_nu3",
+   "at": 121.939,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "u_nu4",
+   "at": 122.839,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "u_nu5",
+   "at": 123.739,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 560,
+    "f_end": 260,
+    "q": 2.2,
+    "gain_db": -30
+   },
+   "means": "중성미자가 그대로 지나간다"
+  },
+  {
+   "id": "q_land",
+   "at": 126.966,
+   "kind": "noise",
+   "params": {
+    "dur": 0.15,
+    "low": 70,
+    "high": 300,
+    "attack": 0.002,
+    "release": 0.12,
+    "gain_db": -22
+   },
+   "means": "손이 책상 위에 놓인다"
+  },
+  {
+   "id": "q_end",
+   "at": 129.48,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 3,
+    "gain_db": -30,
+    "attack": 0.6,
+    "release": 1.2
+   },
+   "means": "맺음"
+  }
+ ]
+}

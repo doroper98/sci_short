@@ -1,0 +1,29 @@
+{
+  "file": "atom-empty-space.hdr.mp4",
+  "bytes": 45768258,
+  "sha256": "5205c6b42d013c91ebd70b2c42b158dfa5d6088d1533e320ea6dd51a931270b8",
+  "created": "2026-12-23T04:57:50+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 133.333,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4000,
+  "lit_frames": 923,
+  "sdr_white_code": 573,
+  "peak_code": 774,
+  "peak_nits_estimate": 1712,
+  "encode_seconds": 184.0,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
