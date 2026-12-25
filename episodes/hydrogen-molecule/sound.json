@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_join",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3,
+    "f_start": 180,
+    "f_end": 560,
+    "q": 1.2,
+    "gain_db": -21
+   },
+   "means": "두 원자가 서로 끌려가 하나의 구름으로 합쳐진다(첫 소리)"
+  },
+  {
+   "id": "h_bind",
+   "at": 1.05,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1,
+    "glide_to": 196,
+    "gain_db": -26
+   },
+   "means": "하나로 붙어 낮은 에너지에 앉는다"
+  },
+  {
+   "id": "h_back",
+   "at": 3.3,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.6000000000000005,
+    "f_start": 480,
+    "f_end": 170,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "다시 떨어진 두 원자(처음 상태)"
+  },
+  {
+   "id": "o_flame",
+   "at": 7.298,
+   "kind": "noise",
+   "params": {
+    "dur": 3.4,
+    "low": 90,
+    "high": 420,
+    "attack": 0.5,
+    "release": 0.9,
+    "gain_db": -31
+   },
+   "means": "수소가 타는 작은 불꽃"
+  },
+  {
+   "id": "o_drop0",
+   "at": 8.6,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "차가운 접시에 물방울이 맺힌다"
+  },
+  {
+   "id": "o_drop1",
+   "at": 9.05,
+   "kind": "tick",
+   "params": {
+    "freq": 463,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "차가운 접시에 물방울이 맺힌다"
+  },
+  {
+   "id": "o_drop2",
+   "at": 9.4,
+   "kind": "tick",
+   "params": {
+    "freq": 403,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "차가운 접시에 물방울이 맺힌다"
+  },
+  {
+   "id": "o_pair",
+   "at": 14.609,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "둘씩 짝지은 수소"
+  },
+  {
+   "id": "o_wave",
+   "at": 21.963,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 170,
+    "f_end": 520,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "공이 파동으로 풀린다"
+  },
+  {
+   "id": "o_wave2",
+   "at": 22.263,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2.2,
+    "gain_db": -31,
+    "attack": 0.4,
+    "release": 0.7
+   },
+   "means": "떨리는 파동"
+  },
+  {
+   "id": "e_spread",
+   "at": 28.296,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 2.306000000000001,
+    "glide_to": 196,
+    "gain_db": -25
+   },
+   "means": "파동이 두 핵에 걸쳐 퍼지며 에너지 막대가 내려간다(내려가는 음)"
+  },
+  {
+   "id": "e_low",
+   "at": 30.702,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.22,
+    "gain_db": -24
+   },
+   "means": "더 낮은 에너지에 멈춘다"
+  },
+  {
+   "id": "a_nuc",
+   "at": 34.694,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -25
+   },
+   "means": "양성자 하나"
+  },
+  {
+   "id": "a_cloud",
+   "at": 35.838,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 180,
+    "f_end": 480,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "전자가 구름처럼 퍼진다"
+  },
+  {
+   "id": "a_pull",
+   "at": 41.187,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "gain_db": -28
+   },
+   "means": "끌림"
+  },
+  {
+   "id": "a_push",
+   "at": 41.729,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "gain_db": -28
+   },
+   "means": "밀어냄 — 같은 크기, 같은 음"
+  },
+  {
+   "id": "a_even",
+   "at": 42.552,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.2,
+    "gain_db": -26
+   },
+   "means": "거의 비긴다"
+  },
+  {
+   "id": "v_near",
+   "at": 45.885,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2,
+    "f_start": 160,
+    "f_end": 460,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "두 구름이 다가가 겹친다"
+  },
+  {
+   "id": "v_both",
+   "at": 49.576,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.2,
+    "gain_db": -30,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "두 전자가 두 핵 모두에 걸친다"
+  },
+  {
+   "id": "v_tight",
+   "at": 52.435,
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 1.3630000000000009,
+    "gain_db": -30,
+    "attack": 0.1,
+    "release": 0.2
+   },
+   "means": "좁은 파동 — 촘촘한 떨림(높은 음)"
+  },
+  {
+   "id": "v_wide",
+   "at": 53.798,
+   "kind": "tone",
+   "params": {
+    "freq": 523,
+    "dur": 3.3429999999999964,
+    "glide_to": 147,
+    "gain_db": -26
+   },
+   "means": "넓게 퍼질수록 느슨해져 움직이는 에너지가 낮아진다(내려가는 음)"
+  },
+  {
+   "id": "b_add",
+   "at": 60.042,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.4,
+    "glide_to": 294,
+    "gain_db": -27
+   },
+   "means": "두 파동이 더해져 가운데가 차오른다"
+  },
+  {
+   "id": "b_up",
+   "at": 63.026,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.16,
+    "gain_db": -26
+   },
+   "means": "가운데 확률이 높아졌다"
+  },
+  {
+   "id": "b_pull",
+   "at": 67.203,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 0.9,
+    "glide_to": 175,
+    "gain_db": -26
+   },
+   "means": "가운데 전자가 양쪽 핵을 끌어당긴다"
+  },
+  {
+   "id": "b_bind",
+   "at": 68.697,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.2,
+    "gain_db": -23
+   },
+   "means": "벌어지려다 되돌아와 묶인다"
+  },
+  {
+   "id": "l_slide",
+   "at": 70.948,
+   "kind": "tone",
+   "params": {
+    "freq": 440,
+    "dur": 3.991000000000014,
+    "glide_to": 131,
+    "gain_db": -26,
+    "attack": 0.3,
+    "release": 0.2
+   },
+   "means": "공이 골짜기를 굴러 내려간다(내려가는 음)"
+  },
+  {
+   "id": "l_floor",
+   "at": 74.939,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.2,
+    "gain_db": -24
+   },
+   "means": "바닥"
+  },
+  {
+   "id": "l_push",
+   "at": 76.244,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 4.313999999999993,
+    "glide_to": 659,
+    "gain_db": -25
+   },
+   "means": "너무 가까워져 에너지가 치솟는다(오르는 음)"
+  },
+  {
+   "id": "l_back",
+   "at": 81.347,
+   "kind": "tone",
+   "params": {
+    "freq": 587,
+    "dur": 0.9000000000000057,
+    "glide_to": 131,
+    "gain_db": -28
+   },
+   "means": "다시 바닥으로"
+  },
+  {
+   "id": "l_num",
+   "at": 83.847,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "gain_db": -26
+   },
+   "means": "바닥의 거리 0.074 nm"
+  },
+  {
+   "id": "l_lift",
+   "at": 90.175,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 5.114000000000004,
+    "glide_to": 440,
+    "gain_db": -25,
+    "attack": 0.2,
+    "release": 0.3
+   },
+   "means": "에너지를 넣어 골짜기 밖으로 밀어 올린다(오르는 음)"
+  },
+  {
+   "id": "s_one",
+   "at": 99.079,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.14,
+    "gain_db": -24
+   },
+   "means": "전자 하나가 자리에 앉는다"
+  },
+  {
+   "id": "s_two",
+   "at": 100.691,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.14,
+    "gain_db": -24
+   },
+   "means": "스핀이 반대인 둘째 전자"
+  },
+  {
+   "id": "s_full",
+   "at": 101.562,
+   "kind": "noise",
+   "params": {
+    "dur": 0.12,
+    "low": 130,
+    "high": 480,
+    "attack": 0.002,
+    "release": 0.09,
+    "gain_db": -23
+   },
+   "means": "셋째는 들어가지 못하고 밀려난다"
+  },
+  {
+   "id": "s_meet",
+   "at": 105.878,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.1,
+    "f_start": 160,
+    "f_end": 400,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "헬륨 원자 둘이 다가간다"
+  },
+  {
+   "id": "s_low",
+   "at": 110.131,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.16,
+    "gain_db": -24,
+    "repeat": 2,
+    "interval": 0.22
+   },
+   "means": "둘은 낮은 자리 — 이득"
+  },
+  {
+   "id": "s_high",
+   "at": 112.418,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.16,
+    "gain_db": -24,
+    "repeat": 2,
+    "interval": 0.22
+   },
+   "means": "남은 둘은 높은 자리"
+  },
+  {
+   "id": "s_lose",
+   "at": 114.857,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1,
+    "glide_to": 196,
+    "gain_db": -26
+   },
+   "means": "이득이 지워져 0 이 된다"
+  },
+  {
+   "id": "g_h",
+   "at": 117.726,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.1,
+    "gain_db": -27,
+    "repeat": 2,
+    "interval": 0.14
+   },
+   "means": "수소는 둘씩"
+  },
+  {
+   "id": "g_he",
+   "at": 120.515,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.12,
+    "gain_db": -27
+   },
+   "means": "헬륨은 하나씩"
+  },
+  {
+   "id": "z_join",
+   "at": 127.248,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 2.4,
+    "glide_to": 165,
+    "gain_db": -27,
+    "attack": 0.3,
+    "release": 0.8
+   },
+   "means": "파동이 두 핵에 걸쳐 퍼지며 낮은 에너지에 앉는다"
+  }
+ ]
+}

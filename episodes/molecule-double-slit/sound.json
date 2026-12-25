@@ -1,0 +1,899 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_fill",
+   "at": 0,
+   "kind": "noise",
+   "params": {
+    "dur": 2.1,
+    "low": 260,
+    "high": 680,
+    "attack": 0.02,
+    "release": 0.4,
+    "gain_db": -26
+   },
+   "means": "점 수천 개가 줄줄이 찍힌다(첫 소리)"
+  },
+  {
+   "id": "h_tap0",
+   "at": 0,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap1",
+   "at": 0.22,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap2",
+   "at": 0.44,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap3",
+   "at": 0.66,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap4",
+   "at": 0.88,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap5",
+   "at": 1.1,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap6",
+   "at": 1.32,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap7",
+   "at": 1.54,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_tap8",
+   "at": 1.76,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "분자가 유리판에 닿는다"
+  },
+  {
+   "id": "h_wipe",
+   "at": 3.5,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 520,
+    "f_end": 170,
+    "q": 1.2,
+    "gain_db": -27
+   },
+   "means": "점이 지워지고 처음 상태로"
+  },
+  {
+   "id": "l_pass",
+   "at": 10.678,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 180,
+    "f_end": 540,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "빛이 두 틈을 지나 퍼진다"
+  },
+  {
+   "id": "l_wave",
+   "at": 14.958,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.6,
+    "gain_db": -30,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "두 틈에서 물결이 퍼진다"
+  },
+  {
+   "id": "l_bright",
+   "at": 17.361,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.9,
+    "gain_db": -24,
+    "attack": 0.03,
+    "release": 0.4
+   },
+   "means": "마루 + 마루 — 커진 물결, 밝은 줄"
+  },
+  {
+   "id": "l_dark",
+   "at": 19.364,
+   "kind": "tone",
+   "params": {
+    "freq": 131,
+    "dur": 0.6,
+    "gain_db": -33,
+    "attack": 0.03,
+    "release": 0.4
+   },
+   "means": "마루 + 골 — 지워진 물결, 어두운 줄(거의 안 들리게)"
+  },
+  {
+   "id": "v_ball",
+   "at": 24.65,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "날아가는 알갱이"
+  },
+  {
+   "id": "v_wave",
+   "at": 24.971,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.6,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "알갱이에 물결이 함께 간다"
+  },
+  {
+   "id": "v_short",
+   "at": 28.833,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 1.5610000000000035,
+    "glide_to": 587,
+    "gain_db": -27
+   },
+   "means": "무겁고 빨라질수록 파장이 짧아진다(오르는 음)"
+  },
+  {
+   "id": "v_zoom",
+   "at": 32.098,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2,
+    "f_start": 160,
+    "f_end": 600,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "분자 가장자리로 확대"
+  },
+  {
+   "id": "u_mol",
+   "at": 37.832,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -27,
+    "repeat": 3,
+    "interval": 0.12
+   },
+   "means": "원자 58개짜리 색소 분자"
+  },
+  {
+   "id": "u_vac",
+   "at": 40.496,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 420,
+    "f_end": 180,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "진공 속을 날아간다"
+  },
+  {
+   "id": "u_plate",
+   "at": 42.434,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.18,
+    "gain_db": -26
+   },
+   "means": "아주 얇은 판"
+  },
+  {
+   "id": "u_50",
+   "at": 44.676,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.08,
+    "gain_db": -26,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "틈 너비 표시"
+  },
+  {
+   "id": "u_close",
+   "at": 51.496,
+   "kind": "tick",
+   "params": {
+    "freq": 165,
+    "decay": 0.12,
+    "gain_db": -26,
+    "repeat": 3,
+    "interval": 0.1
+   },
+   "means": "나머지 틈이 닫히고 둘만 남는다"
+  },
+  {
+   "id": "d_stick0",
+   "at": 54.784,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "분자 하나가 유리창에 붙는다"
+  },
+  {
+   "id": "d_stick1",
+   "at": 56.133,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "분자 하나가 유리창에 붙는다"
+  },
+  {
+   "id": "d_laser",
+   "at": 56.707,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "레이저가 켜진다"
+  },
+  {
+   "id": "d_stick2",
+   "at": 56.983,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "분자 하나가 유리창에 붙는다"
+  },
+  {
+   "id": "d_glow",
+   "at": 57.67,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.2,
+    "gain_db": -24
+   },
+   "means": "붙은 분자가 점으로 빛난다"
+  },
+  {
+   "id": "d_stick3",
+   "at": 57.783,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.08,
+    "gain_db": -23
+   },
+   "means": "분자 하나가 유리창에 붙는다"
+  },
+  {
+   "id": "d_one0",
+   "at": 59.848,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one1",
+   "at": 60.268,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one2",
+   "at": 60.688,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one3",
+   "at": 61.108,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one4",
+   "at": 61.528,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one5",
+   "at": 61.948,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one6",
+   "at": 62.368,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one7",
+   "at": 62.788,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_one8",
+   "at": 63.208,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.05,
+    "gain_db": -26
+   },
+   "means": "점이 하나씩 늘어난다"
+  },
+  {
+   "id": "d_fill",
+   "at": 65.854,
+   "kind": "noise",
+   "params": {
+    "dur": 3.1299999999999955,
+    "low": 280,
+    "high": 680,
+    "attack": 0.8,
+    "release": 0.6,
+    "gain_db": -31
+   },
+   "means": "90분 동안 점이 쌓인다"
+  },
+  {
+   "id": "d_stripe",
+   "at": 68.384,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "glide_to": 392,
+    "gain_db": -26,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "줄무늬가 드러난다"
+  },
+  {
+   "id": "e_pass0",
+   "at": 71.319,
+   "kind": "tone",
+   "params": {
+    "freq": 208,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "분자 하나의 물결이 두 틈을 함께 지난다"
+  },
+  {
+   "id": "e_land0",
+   "at": 73.602,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "한 점에서 발견된다"
+  },
+  {
+   "id": "e_pass1",
+   "at": 74.322,
+   "kind": "tone",
+   "params": {
+    "freq": 208,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "분자 하나의 물결이 두 틈을 함께 지난다"
+  },
+  {
+   "id": "e_land1",
+   "at": 76.606,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "한 점에서 발견된다"
+  },
+  {
+   "id": "e_pass2",
+   "at": 77.326,
+   "kind": "tone",
+   "params": {
+    "freq": 208,
+    "dur": 1.5,
+    "glide_to": 262,
+    "gain_db": -29,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "분자 하나의 물결이 두 틈을 함께 지난다"
+  },
+  {
+   "id": "s_one",
+   "at": 79.396,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1,
+    "gain_db": -30,
+    "attack": 0.2,
+    "release": 0.3
+   },
+   "means": "한 틈의 물결"
+  },
+  {
+   "id": "s_two",
+   "at": 80.465,
+   "kind": "tone",
+   "params": {
+    "freq": 247,
+    "dur": 1.2,
+    "gain_db": -28,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "두 물결이 겹친다"
+  },
+  {
+   "id": "s_easy",
+   "at": 81.727,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.6,
+    "gain_db": -26,
+    "attack": 0.04,
+    "release": 0.3
+   },
+   "means": "곡선이 높은 곳"
+  },
+  {
+   "id": "s_hard",
+   "at": 82.769,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 0.6,
+    "gain_db": -29,
+    "attack": 0.04,
+    "release": 0.3
+   },
+   "means": "곡선이 낮은 곳"
+  },
+  {
+   "id": "s_point",
+   "at": 86.9,
+   "kind": "tick",
+   "params": {
+    "freq": 587,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "한 점에서 발견"
+  },
+  {
+   "id": "s_pile",
+   "at": 88.465,
+   "kind": "noise",
+   "params": {
+    "dur": 2.0049999999999955,
+    "low": 280,
+    "high": 680,
+    "attack": 0.6,
+    "release": 0.5,
+    "gain_db": -31
+   },
+   "means": "점이 모인다"
+  },
+  {
+   "id": "w_mark",
+   "at": 93.856,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.12,
+    "gain_db": -24,
+    "repeat": 2,
+    "interval": 0.2
+   },
+   "means": "지나간 틈에 표시가 켜진다"
+  },
+  {
+   "id": "w_gone",
+   "at": 95.498,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.2,
+    "glide_to": 165,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.6
+   },
+   "means": "줄무늬가 사라진다(내려가는 음)"
+  },
+  {
+   "id": "w_heat",
+   "at": 100.166,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.8,
+    "glide_to": 440,
+    "gain_db": -28,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "분자가 달궈진다(오르는 음)"
+  },
+  {
+   "id": "w_emit0",
+   "at": 102.569,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 알갱이 하나가 나간다"
+  },
+  {
+   "id": "w_emit1",
+   "at": 103.169,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 알갱이 하나가 나간다"
+  },
+  {
+   "id": "w_emit2",
+   "at": 103.769,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 알갱이 하나가 나간다"
+  },
+  {
+   "id": "w_emit3",
+   "at": 104.369,
+   "kind": "tick",
+   "params": {
+    "freq": 659,
+    "decay": 0.1,
+    "gain_db": -26
+   },
+   "means": "빛 알갱이 하나가 나간다"
+  },
+  {
+   "id": "w_erase",
+   "at": 105.306,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 2.686000000000007,
+    "glide_to": 165,
+    "gain_db": -28,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "길의 정보가 나갈수록 무늬가 지워진다"
+  },
+  {
+   "id": "b_na",
+   "at": 112.52,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.3,
+    "gain_db": -23
+   },
+   "means": "나트륨 원자 5천 개 넘는 덩어리"
+  },
+  {
+   "id": "b_wave",
+   "at": 114.383,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 1.6,
+    "glide_to": 220,
+    "gain_db": -28,
+    "attack": 0.3,
+    "release": 0.5
+   },
+   "means": "덩어리도 물결처럼 간섭한다"
+  },
+  {
+   "id": "b_short",
+   "at": 119.308,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.2,
+    "glide_to": 680,
+    "gain_db": -29,
+    "attack": 0.1,
+    "release": 0.3
+   },
+   "means": "야구공의 파장 — 짧아져 보이지 않는다"
+  },
+  {
+   "id": "b_hit0",
+   "at": 120.552,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit1",
+   "at": 120.792,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit2",
+   "at": 121.032,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit3",
+   "at": 121.272,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit4",
+   "at": 121.512,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit5",
+   "at": 121.752,
+   "kind": "tick",
+   "params": {
+    "freq": 247,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit6",
+   "at": 121.992,
+   "kind": "tick",
+   "params": {
+    "freq": 196,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "b_hit7",
+   "at": 122.232,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.05,
+    "gain_db": -27
+   },
+   "means": "공기 분자가 부딪힌다"
+  },
+  {
+   "id": "z_end",
+   "at": 125.308,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 3,
+    "gain_db": -32,
+    "attack": 0.6,
+    "release": 1.2
+   },
+   "means": "맺음"
+  },
+  {
+   "id": "z_land0",
+   "at": 127.491,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "한 점씩 닿는다"
+  },
+  {
+   "id": "z_land1",
+   "at": 130.475,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.12,
+    "gain_db": -26
+   },
+   "means": "한 점씩 닿는다"
+  }
+ ]
+}
