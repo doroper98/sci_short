@@ -1,0 +1,147 @@
+{
+ "id": "b08",
+ "gap": 0.8,
+ "tts": "이런 걸 압쩐이라고 해. 그리스어로 누른다는 말에서 온 건데, 우리도 누를 압 자를 써.",
+ "cands": [
+  {
+   "k": 3,
+   "stab": 3.0,
+   "align": 0.919,
+   "sec": 5.4,
+   "range_st": 16.4,
+   "end_st": -8.5,
+   "end_minus_pre": -12.7,
+   "cost": -0.3
+  },
+  {
+   "k": 6,
+   "stab": 7.0,
+   "align": 0.92,
+   "sec": 5.3,
+   "range_st": 14.3,
+   "end_st": -10.0,
+   "end_minus_pre": -10.1,
+   "cost": 4.1
+  },
+  {
+   "k": 7,
+   "stab": 9.0,
+   "align": 0.925,
+   "sec": 5.39,
+   "range_st": 15.8,
+   "end_st": -8.0,
+   "end_minus_pre": -12.6,
+   "cost": 5.8
+  },
+  {
+   "k": 12,
+   "stab": 10.0,
+   "align": 0.929,
+   "sec": 5.33,
+   "range_st": 14.5,
+   "end_st": 0.4,
+   "end_minus_pre": -3.4,
+   "cost": 7.1
+  },
+  {
+   "k": 9,
+   "stab": 10.0,
+   "align": 0.928,
+   "sec": 5.55,
+   "range_st": 15.2,
+   "end_st": -1.3,
+   "end_minus_pre": -2.0,
+   "cost": 7.8
+  },
+  {
+   "k": 13,
+   "stab": 11.0,
+   "align": 0.92,
+   "sec": 5.38,
+   "range_st": 13.5,
+   "end_st": -7.3,
+   "end_minus_pre": -8.8,
+   "cost": 8.3
+  },
+  {
+   "k": 10,
+   "stab": 12.0,
+   "align": 0.933,
+   "sec": 5.54,
+   "range_st": 15.9,
+   "end_st": -8.0,
+   "end_minus_pre": -8.3,
+   "cost": 8.8
+  },
+  {
+   "k": 1,
+   "stab": 13.0,
+   "align": 0.941,
+   "sec": 5.36,
+   "range_st": 15.3,
+   "end_st": -9.6,
+   "end_minus_pre": -11.1,
+   "cost": 9.9
+  },
+  {
+   "k": 5,
+   "stab": 13.0,
+   "align": 0.92,
+   "sec": 5.37,
+   "range_st": 14.9,
+   "end_st": 0.6,
+   "end_minus_pre": -1.3,
+   "cost": 11.4
+  },
+  {
+   "k": 0,
+   "stab": 15.0,
+   "align": 0.934,
+   "sec": 5.31,
+   "range_st": 16.2,
+   "end_st": -7.6,
+   "end_minus_pre": -9.0,
+   "cost": 11.8
+  },
+  {
+   "k": 4,
+   "stab": 17.0,
+   "align": 0.918,
+   "sec": 5.31,
+   "range_st": 13.5,
+   "end_st": -5.6,
+   "end_minus_pre": -6.4,
+   "cost": 14.3
+  },
+  {
+   "k": 11,
+   "stab": 17.0,
+   "align": 0.933,
+   "sec": 5.35,
+   "range_st": 15.9,
+   "end_st": -0.9,
+   "end_minus_pre": -2.0,
+   "cost": 14.6
+  },
+  {
+   "k": 2,
+   "stab": 22.0,
+   "align": 0.924,
+   "sec": 5.31,
+   "range_st": 16.4,
+   "end_st": -8.0,
+   "end_minus_pre": -8.8,
+   "cost": 18.7
+  },
+  {
+   "k": 8,
+   "stab": 28.0,
+   "align": 0.934,
+   "sec": 5.47,
+   "range_st": 14.7,
+   "end_st": -9.8,
+   "end_minus_pre": -9.5,
+   "cost": 25.1
+  }
+ ]
+}

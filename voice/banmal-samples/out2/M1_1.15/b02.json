@@ -1,0 +1,147 @@
+{
+ "id": "b02",
+ "gap": 0.35,
+ "tts": "가스버너 손잡이 돌리면, 딸깍 하고 불꽃 튀잖아.",
+ "cands": [
+  {
+   "k": 7,
+   "stab": 1.0,
+   "align": 0.882,
+   "sec": 3.02,
+   "range_st": 14.6,
+   "end_st": -9.5,
+   "end_minus_pre": -8.6,
+   "cost": -1.9
+  },
+  {
+   "k": 10,
+   "stab": 4.0,
+   "align": 0.897,
+   "sec": 2.92,
+   "range_st": 14.2,
+   "end_st": -9.1,
+   "end_minus_pre": -9.6,
+   "cost": 1.2
+  },
+  {
+   "k": 4,
+   "stab": 4.0,
+   "align": 0.896,
+   "sec": 2.92,
+   "range_st": 13.0,
+   "end_st": -10.2,
+   "end_minus_pre": -10.5,
+   "cost": 1.4
+  },
+  {
+   "k": 2,
+   "stab": 7.0,
+   "align": 0.887,
+   "sec": 2.95,
+   "range_st": 14.3,
+   "end_st": -10.7,
+   "end_minus_pre": -8.3,
+   "cost": 4.1
+  },
+  {
+   "k": 12,
+   "stab": 8.0,
+   "align": 0.895,
+   "sec": 2.9,
+   "range_st": 13.0,
+   "end_st": -9.8,
+   "end_minus_pre": -9.8,
+   "cost": 5.4
+  },
+  {
+   "k": 5,
+   "stab": 9.0,
+   "align": 0.888,
+   "sec": 2.96,
+   "range_st": 14.6,
+   "end_st": -10.7,
+   "end_minus_pre": -6.4,
+   "cost": 6.1
+  },
+  {
+   "k": 0,
+   "stab": 9.0,
+   "align": 0.875,
+   "sec": 2.88,
+   "range_st": 12.7,
+   "end_st": -10.8,
+   "end_minus_pre": -9.0,
+   "cost": 6.5
+  },
+  {
+   "k": 1,
+   "stab": 12.0,
+   "align": 0.883,
+   "sec": 2.92,
+   "range_st": 13.6,
+   "end_st": -10.6,
+   "end_minus_pre": -7.6,
+   "cost": 9.3
+  },
+  {
+   "k": 11,
+   "stab": 13.0,
+   "align": 0.884,
+   "sec": 2.92,
+   "range_st": 13.0,
+   "end_st": -9.3,
+   "end_minus_pre": -8.7,
+   "cost": 10.4
+  },
+  {
+   "k": 8,
+   "stab": 13.947368421052632,
+   "align": 0.871,
+   "sec": 2.87,
+   "range_st": 15.2,
+   "end_st": -11.0,
+   "end_minus_pre": -11.8,
+   "cost": 10.9
+  },
+  {
+   "k": 9,
+   "stab": 14.0,
+   "align": 0.887,
+   "sec": 2.96,
+   "range_st": 13.5,
+   "end_st": -10.5,
+   "end_minus_pre": -7.9,
+   "cost": 11.3
+  },
+  {
+   "k": 3,
+   "stab": 14.526315789473683,
+   "align": 0.898,
+   "sec": 2.93,
+   "range_st": 10.4,
+   "end_st": -3.2,
+   "end_minus_pre": -2.7,
+   "cost": 12.7
+  },
+  {
+   "k": 13,
+   "stab": 15.0,
+   "align": 0.887,
+   "sec": 2.87,
+   "range_st": 11.6,
+   "end_st": -2.1,
+   "end_minus_pre": -1.5,
+   "cost": 13.9
+  },
+  {
+   "k": 6,
+   "stab": 20.0,
+   "align": 0.894,
+   "sec": 2.93,
+   "range_st": 12.9,
+   "end_st": -9.1,
+   "end_minus_pre": -8.1,
+   "cost": 17.4
+  }
+ ]
+}
