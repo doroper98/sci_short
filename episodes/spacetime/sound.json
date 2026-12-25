@@ -37,7 +37,7 @@
   },
   {
    "id": "h_hit",
-   "at": 2.32,
+   "at": 2.43,
    "kind": "tick",
    "params": {
     "freq": 147,
@@ -48,7 +48,7 @@
   },
   {
    "id": "h_again",
-   "at": 3.4,
+   "at": 2.9,
    "kind": "whoosh",
    "params": {
     "dur": 0.8,
@@ -57,11 +57,11 @@
     "q": 1.2,
     "gain_db": -29
    },
-   "means": "처음 자리로 돌아간다"
+   "means": "되감아 처음 자리로"
   },
   {
    "id": "a_w",
-   "at": 7.465,
+   "at": 7.247,
    "kind": "tick",
    "params": {
     "freq": 262,
@@ -72,7 +72,7 @@
   },
   {
    "id": "a_d",
-   "at": 7.908,
+   "at": 7.649,
    "kind": "tick",
    "params": {
     "freq": 330,
@@ -83,7 +83,7 @@
   },
   {
    "id": "a_h",
-   "at": 8.35,
+   "at": 8.23,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -94,7 +94,7 @@
   },
   {
    "id": "a_t",
-   "at": 10.406,
+   "at": 10.417,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -107,7 +107,7 @@
   },
   {
    "id": "a_row",
-   "at": 14.032,
+   "at": 13.82,
    "kind": "whoosh",
    "params": {
     "dur": 1.6,
@@ -120,7 +120,7 @@
   },
   {
    "id": "a_one",
-   "at": 22.165,
+   "at": 21.545,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -133,7 +133,7 @@
   },
   {
    "id": "c_even0",
-   "at": 28.823,
+   "at": 28.002,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -144,7 +144,7 @@
   },
   {
    "id": "c_even1",
-   "at": 29.273,
+   "at": 28.452,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -155,7 +155,7 @@
   },
   {
    "id": "c_even2",
-   "at": 29.723,
+   "at": 28.902,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -166,7 +166,7 @@
   },
   {
    "id": "c_even3",
-   "at": 30.173,
+   "at": 29.352,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -177,7 +177,7 @@
   },
   {
    "id": "c_even4",
-   "at": 30.623,
+   "at": 29.802,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -188,7 +188,7 @@
   },
   {
    "id": "c_even5",
-   "at": 31.073,
+   "at": 30.252,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -199,7 +199,7 @@
   },
   {
    "id": "c_mass",
-   "at": 32.343,
+   "at": 31.371,
    "kind": "tone",
    "params": {
     "freq": 147,
@@ -212,7 +212,7 @@
   },
   {
    "id": "c_earth",
-   "at": 38.769,
+   "at": 37.468,
    "kind": "tick",
    "params": {
     "freq": 131,
@@ -223,7 +223,7 @@
   },
   {
    "id": "c_warp",
-   "at": 39.119,
+   "at": 37.818,
    "kind": "tone",
    "params": {
     "freq": 330,
@@ -237,7 +237,7 @@
   },
   {
    "id": "c_far0",
-   "at": 45.312,
+   "at": 43.528,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -248,7 +248,7 @@
   },
   {
    "id": "c_near0",
-   "at": 45.562,
+   "at": 43.778,
    "kind": "tick",
    "params": {
     "freq": 247,
@@ -259,7 +259,7 @@
   },
   {
    "id": "c_far1",
-   "at": 45.812,
+   "at": 44.028,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -270,7 +270,7 @@
   },
   {
    "id": "c_far2",
-   "at": 46.312,
+   "at": 44.528,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -281,7 +281,7 @@
   },
   {
    "id": "c_near1",
-   "at": 46.662,
+   "at": 44.878,
    "kind": "tick",
    "params": {
     "freq": 247,
@@ -292,7 +292,7 @@
   },
   {
    "id": "c_far3",
-   "at": 46.812,
+   "at": 45.028,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -303,7 +303,7 @@
   },
   {
    "id": "c_year",
-   "at": 47.974,
+   "at": 46.084,
    "kind": "tone",
    "params": {
     "freq": 392,
@@ -316,7 +316,7 @@
   },
   {
    "id": "p_board",
-   "at": 51.532,
+   "at": 49.73,
    "kind": "whoosh",
    "params": {
     "dur": 1,
@@ -329,10 +329,10 @@
   },
   {
    "id": "p_cart",
-   "at": 58.074,
+   "at": 56.213,
    "kind": "noise",
    "params": {
-    "dur": 5.780999999999997,
+    "dur": 5.831999999999999,
     "low": 180,
     "high": 460,
     "attack": 0.2,
@@ -343,7 +343,7 @@
   },
   {
    "id": "p_bend",
-   "at": 62.065,
+   "at": 60.359,
    "kind": "tone",
    "params": {
     "freq": 330,
@@ -357,11 +357,11 @@
   },
   {
    "id": "p_go",
-   "at": 65.546,
+   "at": 63.551,
    "kind": "tone",
    "params": {
     "freq": 392,
-    "dur": 5.858999999999995,
+    "dur": 5.539999999999992,
     "glide_to": 220,
     "gain_db": -28,
     "attack": 0.2,
@@ -371,7 +371,7 @@
   },
   {
    "id": "p_true",
-   "at": 74.589,
+   "at": 72.069,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -385,7 +385,7 @@
   },
   {
    "id": "s_dip",
-   "at": 77.863,
+   "at": 75.349,
    "kind": "whoosh",
    "params": {
     "dur": 1.1,
@@ -398,7 +398,7 @@
   },
   {
    "id": "s_no",
-   "at": 81.832,
+   "at": 79.183,
    "kind": "tone",
    "params": {
     "freq": 220,
@@ -412,7 +412,7 @@
   },
   {
    "id": "f_let",
-   "at": 88.09,
+   "at": 84.968,
    "kind": "whoosh",
    "params": {
     "dur": 2.4,
@@ -424,8 +424,21 @@
    "means": "격자점들이 함께 떨어진다"
   },
   {
+   "id": "f_back1",
+   "at": 86.945,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.75,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -30
+   },
+   "means": "되감아 처음 자리로"
+  },
+  {
    "id": "f_with",
-   "at": 91.448,
+   "at": 88.144,
    "kind": "whoosh",
    "params": {
     "dur": 2.4,
@@ -438,7 +451,7 @@
   },
   {
    "id": "f_zero",
-   "at": 95.723,
+   "at": 92.288,
    "kind": "tone",
    "params": {
     "freq": 440,
@@ -451,7 +464,7 @@
   },
   {
    "id": "g_hit",
-   "at": 98.018,
+   "at": 94.694,
    "kind": "tick",
    "params": {
     "freq": 131,
@@ -462,7 +475,7 @@
   },
   {
    "id": "g_grid",
-   "at": 98.568,
+   "at": 95.244,
    "kind": "whoosh",
    "params": {
     "dur": 2.2,
@@ -475,7 +488,7 @@
   },
   {
    "id": "g_hold",
-   "at": 101.598,
+   "at": 98.076,
    "kind": "tone",
    "params": {
     "freq": 165,
@@ -489,7 +502,7 @@
   },
   {
    "id": "g_push",
-   "at": 109.554,
+   "at": 105.852,
    "kind": "tone",
    "params": {
     "freq": 196,
@@ -503,7 +516,7 @@
   },
   {
    "id": "o_fly",
-   "at": 112.505,
+   "at": 108.705,
    "kind": "whoosh",
    "params": {
     "dur": 2.4,
@@ -516,7 +529,7 @@
   },
   {
    "id": "o_side",
-   "at": 116.112,
+   "at": 112.392,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -530,7 +543,7 @@
   },
   {
    "id": "q_up0",
-   "at": 121.222,
+   "at": 117.415,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -541,7 +554,7 @@
   },
   {
    "id": "q_dn0",
-   "at": 121.322,
+   "at": 117.515,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -552,7 +565,7 @@
   },
   {
    "id": "q_up1",
-   "at": 121.842,
+   "at": 118.035,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -563,7 +576,7 @@
   },
   {
    "id": "q_dn1",
-   "at": 122.272,
+   "at": 118.465,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -574,7 +587,7 @@
   },
   {
    "id": "q_up2",
-   "at": 122.462,
+   "at": 118.655,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -585,7 +598,7 @@
   },
   {
    "id": "q_up3",
-   "at": 123.082,
+   "at": 119.275,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -596,7 +609,7 @@
   },
   {
    "id": "q_dn2",
-   "at": 123.222,
+   "at": 119.415,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -607,7 +620,7 @@
   },
   {
    "id": "q_mm",
-   "at": 123.661,
+   "at": 119.835,
    "kind": "tick",
    "params": {
     "freq": 330,
@@ -620,7 +633,7 @@
   },
   {
    "id": "q_up4",
-   "at": 123.702,
+   "at": 119.895,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -631,7 +644,7 @@
   },
   {
    "id": "q_dn3",
-   "at": 124.172,
+   "at": 120.365,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -642,7 +655,7 @@
   },
   {
    "id": "q_up5",
-   "at": 124.322,
+   "at": 120.515,
    "kind": "tick",
    "params": {
     "freq": 587,
@@ -653,7 +666,7 @@
   },
   {
    "id": "z_fall",
-   "at": 130.361,
+   "at": 126.098,
    "kind": "whoosh",
    "params": {
     "dur": 2.6,
@@ -666,7 +679,7 @@
   },
   {
    "id": "z_path",
-   "at": 135.504,
+   "at": 131.278,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -680,7 +693,7 @@
   },
   {
    "id": "z_end",
-   "at": 136.201,
+   "at": 131.894,
    "kind": "tone",
    "params": {
     "freq": 196,

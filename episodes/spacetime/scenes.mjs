@@ -35,9 +35,9 @@ function fallingStage(stage, t, o) {
 }
 
 function hook(stage, t, p0, ctx) {
-  const p = P(ctx), GM = 2.6, a0 = 1.55; // 0초에 이미 휘어 떨어지는 중 → 사과가 2초 안에 땅에 닿는다 → 처음으로 돌아가 다시
-  const t1 = 3.3, first = t < t1, age = first ? a0 + t : (t - t1 - 0.4) * 0.8;
-  fallingStage(stage, t, {age, GM, a: first ? 1 - smooth((t - t1 + 0.4) / 0.4) : smooth((t - t1) / 0.6), yaw: -24 + 5.5 * t, pitch: 12 + 1.2 * t, dist: 21, at: [540, 1010], lon: 127});
+  // 0초에 이미 휘어 떨어지는 중 → 사과가 2.4초에 땅에 닿는다 → 빨리 되감아 처음으로 → 다시 떨어진다. 격자는 사라지지 않고 이어진다.
+  const p = P(ctx), GM = 2.6, a0 = 1.55, t1 = 2.9, t2 = 3.7, age = t < t1 ? a0 + t : t < t2 ? (a0 + t1) * (1 - ez(t, t1, t2)) : (t - t2) * 0.8;
+  fallingStage(stage, t, {age, GM, a: 1, yaw: -24 + 5.5 * t, pitch: 12 + 1.2 * t, dist: 21, at: [540, 1010], lon: 127});
   scrim(stage, ez(t, ...p.morph), 1); K.posterTitle(stage, ez(t, ...p.morph), 1);
 }
 
@@ -130,9 +130,9 @@ function sheet(stage, t, p0, ctx) {
 function gauge(stage, v, a, cx = 540, cy = 1130) { // 사과에 붙인 가속도계 = 사과가 느끼는 무게(1 kg 마다): 0 ~ 9.8 m/s²
   if (a <= 0.01) return; const c = stage.ctx, w = 520, x0 = cx - w / 2, q = v / 12; withAlpha(c, a, () => { K.unlitRect(stage, x0 - 30, cy - 66, w + 60, 122, 1); rect(c, x0 - 30, cy - 66, w + 60, 122, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); stage.text('사과에 붙인 가속도계', x0, cy - 34, {size: 29, weight: 500, color: PAL.muted}); stage.text(v.toFixed(1) + ' m/s²', x0 + w, cy - 34, {role: 'display', size: 38, weight: 700, color: v > 0.05 ? PAL.warmHi : PAL.ink, align: 'right'}); rect(c, x0, cy + 8, w, 20, 8, '#2B2C31'); if (q > 0.005) rect(c, x0, cy + 8, w * q, 20, 8, PAL.warm); line(c, [[x0 + w * 9.8 / 12, cy + 2], [x0 + w * 9.8 / 12, cy + 34]], PAL.ink, 3); }); }
 function flow(stage, t, p0, ctx) {
-  const p = P(ctx), GM = 1.6, T = Math.min(M.fallTime(HR0, HR1, GM) + 0.5, p.flowEnd - p.f0), n = Math.max(1, Math.floor((p.flowEnd - p.f0) / T)), L = (p.flowEnd - p.f0) / n, k = Math.min(n - 1, Math.floor((t - p.f0) / L)), age = t - p.f0 - k * L;
-  const a = smooth(age / 0.5) * (k < n - 1 ? 1 - smooth((age - L + 0.35) / 0.35) : 1);
-  fallingStage(stage, t, {age: Math.max(0, age - 0.4), GM, a, yaw: 14 - 1.6 * (t - p.f0), pitch: 12, dist: 21, at: [600, 850], lon: 100});
+  const p = P(ctx), {GM, n, L, back} = p.fl, k = Math.min(n - 1, Math.floor((t - p.f0) / L)), u = t - p.f0 - k * L, tb = L - back, run = x => Math.max(0, x - 0.4);
+  const age = k < n - 1 && u > tb ? run(tb) * (1 - ez(u, tb, L)) : run(u);   // 한 번 떨어지면 빨리 되감아 다시 — 격자는 사라지지 않는다
+  fallingStage(stage, t, {age, GM, a: smooth((t - p.f0) / 0.5), yaw: 14 - 1.6 * (t - p.f0), pitch: 12, dist: 21, at: [600, 850], lon: 100});
   scrim(stage); gauge(stage, 0, up(t, p.f15 - 0.2, 0.4)); K.headList(stage, t, [[p.f0, '함께 떨어지는 점들로 그린 격자', '시간에 따른 움직임'], [p.f15 - 0.2, '사과는 격자와 함께', '떨어지는 동안 무게 0']]);
   K.notePlate(stage, '설명 모형: 공간이 흘러내린다는 뜻은 아님', 540, NOTE_Y, {alpha: up(t, p.fFall, 0.4), size: 27});
 }

@@ -1,5 +1,7 @@
 // 123 시공간 — 같은 시계. 장면(scenes.mjs)과 소리(make_sound.mjs)가 이 시각표 하나를 쓴다.
+import * as M from './model.mjs';
 let CACHE = null;
+const H = 0.8, HR = Math.hypot(3 * H, 3 * H, H), HIT_R = 1 + 0.36 * 0.86;   // 사과가 놓인 격자점과 지구에 닿는 거리(scenes.mjs HA·HR1)
 export function plan(tl) {
   if (CACHE && CACHE.tl === tl) return CACHE.p;
   const w = (s, x, off = 0) => tl.wordStart(s, x) + off, S = id => tl.sentence(id), sc = id => tl.scenes.find(x => x.id === id);
@@ -15,6 +17,7 @@ export function plan(tl) {
     q0: sc('proof').start, qMm: w('s19', '일밀리미터만'), qDiff: w('s19', '다르게'), proofEnd: sc('proof').end,
     z0: sc('close').start, z20: S('s20').start, zPath: w('s20', '가장'), end: tl.duration,
   };
+  { const GM = 1.6, T = Math.min(M.fallTime(HR, HIT_R, GM) + 0.5, p.flowEnd - p.f0), n = Math.max(1, Math.floor((p.flowEnd - p.f0) / T)); p.fl = {GM, n, L: (p.flowEnd - p.f0) / n, back: 0.75}; }   // flow: 떨어지는 횟수와 한 번의 길이
   CACHE = {tl, p}; return p;
 }
 
@@ -26,7 +29,7 @@ export function sounds(p) {
   add('h_fall', 0.0, 'whoosh', {dur: 2.3, f_start: 420, f_end: 170, q: 1.1, gain_db: -23}, '격자와 사과가 함께 떨어진다(첫 소리)');
   add('h_tone', 0.02, 'tone', {freq: 440, dur: 2.2, glide_to: 196, gain_db: -26, attack: 0.02, release: 0.3}, '떨어지는 사과(내려가는 음)');
   add('h_hit', HIT, 'tick', {freq: 147, decay: 0.25, gain_db: -20}, '사과가 지구에 닿는다');
-  add('h_again', 3.4, 'whoosh', {dur: 0.8, f_start: 180, f_end: 420, q: 1.2, gain_db: -29}, '처음 자리로 돌아간다');
+  add('h_again', 2.9, 'whoosh', {dur: 0.8, f_start: 180, f_end: 420, q: 1.2, gain_db: -29}, '되감아 처음 자리로');
   // axes
   add('a_w', p.aW, 'tick', {freq: 262, decay: 0.14, gain_db: -23}, '가로 자');
   add('a_d', p.aD, 'tick', {freq: 330, decay: 0.14, gain_db: -23}, '세로 자');
@@ -53,6 +56,7 @@ export function sounds(p) {
   add('s_no', p.hNo, 'tone', {freq: 220, dur: 0.7, glide_to: 165, gain_db: -27, attack: 0.03, release: 0.3}, '시간이 빠져 있다');
   // flow
   add('f_let', p.fFall, 'whoosh', {dur: 2.4, f_start: 480, f_end: 160, q: 1.1, gain_db: -26}, '격자점들이 함께 떨어진다');
+  for (let k = 1; k < p.fl.n; k++) add('f_back' + k, p.f0 + k * p.fl.L - p.fl.back, 'whoosh', {dur: 0.75, f_start: 180, f_end: 420, q: 1.2, gain_db: -30}, '되감아 처음 자리로');
   add('f_with', p.f15 + 0.2, 'whoosh', {dur: 2.4, f_start: 460, f_end: 160, q: 1.1, gain_db: -28}, '사과가 격자와 함께 떨어진다');
   add('f_zero', p.fZero, 'tone', {freq: 440, dur: 0.9, gain_db: -26, attack: 0.05, release: 0.5}, '가속도계가 0');
   // ground
