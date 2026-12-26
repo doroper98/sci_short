@@ -274,7 +274,8 @@ export function tube(x, y0, y1, f, a = 1, r = 30, color = '#E8763A') {
 }
 
 // ---- 양성자 ---------------------------------------------------------------------------------------------------------
-import {FIELD, NF, flow, quarkAt, BODY, BONES, NB} from './model.mjs';
+import {FIELD, NF, flow, quarkAt, BODY, NB} from './model.mjs';
+import {buildBody} from './body.mjs';
 export const QCOL = ['#5FA6EA', '#5FA6EA', '#3FC0B4'];   // 업 · 업 · 다운
 const E3 = ['#7A3414', '#C85A24', '#F08A48', '#FFC592'].map(c => ink(c));
 const T3 = [0, 0, 0];
@@ -343,14 +344,18 @@ export function mirrorBox(x, y, s, a = 1, lid = 1) {
 }
 
 // ---- 사람 ------------------------------------------------------------------------------------------------------------------
-/** 사람: 발 가운데 (x, y) px, 키 H px. solid 0..1 무광 몸, fill 0..1 속을 채운 에너지 점 */
+/** 사람: 발 가운데 (x, y) px, 키 H px. solid 0..1 옷 입은 몸(이어진 한 겹의 메시), fill 0..1 속을 채운 에너지 점. ry 는 몸을 돌리는 각 */
+const MAN = (() => { const b = buildBody(), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(b.col, 3)); g.setIndex(new THREE.BufferAttribute(b.idx, 1));
+  const m = mat('#ffffff', {roughness: 0.8}); m.vertexColors = true; const o = new THREE.Mesh(g, m); o.frustumCulled = false;
+  group('man').add(o); return o; })();
 export function person(x, y, H, t, o = {}) {
-  const a = o.a ?? 1, sol = (o.solid ?? 1) * a, k = H * U, ox = (x - 540) * U, oy = (960 - y) * U, cr = Math.cos(o.ry ?? 0), sr = Math.sin(o.ry ?? 0);
+  const a = o.a ?? 1, sol = (o.solid ?? 1) * a, k = H * U, ox = (x - 540) * U, oy = (960 - y) * U, ry = o.ry ?? 0, cr = Math.cos(ry), sr = Math.sin(ry);
+  MAN.visible = sol > 0.02; MAN.position.set(ox, oy, 0); MAN.scale.setScalar(k); MAN.rotation.set(0, ry, 0);
+  MAN.material.opacity = sol; MAN.material.transparent = sol < 0.999; MAN.material.depthWrite = true;
   const pt = v => new THREE.Vector3(ox + (v[0] * cr + v[2] * sr) * k, oy + v[1] * k, (v[2] * cr - v[0] * sr) * k);
-  if (sol > 0.02) for (const [p, q, r] of BONES) { const A = pt(p), B = pt(q); cyl(A, B, r * H, '#B9B2A8', sol, {rough: 0.8}); ball(A, r * H, '#B9B2A8', sol, {rough: 0.8}); ball(B, r * H, '#B9B2A8', sol, {rough: 0.8}); }
   const f = (o.fill ?? 0) * a; if (f > 0.02) for (let i = 0; i < NB; i++) {
-    const w = 0.006 * Math.sin(t * 5 + i), v = pt([BODY[i * 3] + w, BODY[i * 3 + 1] + 0.006 * Math.cos(t * 4.3 + i * 1.7), BODY[i * 3 + 2]]), up = clamp((f * 1.25 - BODY[i * 3 + 1]) * 8); if (up <= 0.05) continue;
-    dots.add(v.x, v.y, v.z, 3.1 * up, E3[1 + i % 3]); if (i % 9 === 0) glows.add(v.x, v.y, v.z, 7 * up, GL[8]);
+    const w = 0.003 * Math.sin(t * 5 + i), v = pt([BODY[i * 3] + w, BODY[i * 3 + 1] + 0.003 * Math.cos(t * 4.3 + i * 1.7), BODY[i * 3 + 2]]), up = clamp((f * 1.25 - BODY[i * 3 + 1]) * 8); if (up <= 0.05) continue;
+    dots.add(v.x, v.y, v.z, 2.9 * up, E3[1 + i % 3]); if (i % 9 === 0) glows.add(v.x, v.y, v.z, 6.5 * up, GL[8]);
   }
 }
 /** 격자: 가운데 (x, y), n 칸, 간격 g px. 점(무광)과 선 */

@@ -1,10 +1,10 @@
 {
   "file": "proton-mass.mp4",
-  "bytes": 46905496,
-  "sha256": "fdd83e6dd6279dd324e058bdccebfc4a9a516abd67963f0c2828646573b6dd77",
-  "created": "2026-12-23T03:09:21+00:00",
+  "bytes": 46846274,
+  "sha256": "09938d2202d633e520931c735ad02a50830087396db80404bfd8fde7d275319c",
+  "created": "2026-12-26T11:11:59+00:00",
   "title": "쿼크 셋을 더해도 1%뿐인 양성자의 질량은 어디서 올까 | 양성자의 질량",
-  "timeline_duration": 141.518,
+  "timeline_duration": 141.517,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2173952,
         "duration": "141.533333",
-        "bit_rate": "2481720",
+        "bit_rate": "2477832",
         "bits_per_raw_sample": "8",
         "nb_frames": "4246",
         "extradata_size": 49,
@@ -93,9 +93,9 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 6792864,
-        "duration": "141.518000",
-        "bit_rate": "160691",
+        "duration_ts": 6792816,
+        "duration": "141.517000",
+        "bit_rate": "161249",
         "nb_frames": "6631",
         "extradata_size": 5,
         "disposition": {
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "141.533333",
-      "size": "46905496",
-      "bit_rate": "2651276",
+      "size": "46846274",
+      "bit_rate": "2647928",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -146,21 +146,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-17.95",
-    "input_tp": "-1.90",
-    "input_lra": "4.30",
-    "input_thresh": "-28.20",
+    "input_i": "-17.94",
+    "input_tp": "-1.88",
+    "input_lra": "4.20",
+    "input_thresh": "-28.19",
     "output_i": "-14.09",
     "output_tp": "-1.50",
-    "output_lra": "4.30",
-    "output_thresh": "-24.32",
+    "output_lra": "4.20",
+    "output_thresh": "-24.33",
     "normalization_type": "dynamic",
     "target_offset": "0.09"
   },
   "encoded_audio": {
     "input_i": "-14.04",
-    "input_tp": "-1.44",
-    "input_lra": "4.20"
+    "input_tp": "-1.45",
+    "input_lra": "4.10"
   },
   "targets": {
     "lufs": -14.0,
