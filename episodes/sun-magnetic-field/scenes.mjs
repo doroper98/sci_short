@@ -23,16 +23,17 @@ const lab = (stage, v, s, a, o = {}) => { const [x, y] = W.project(v); K.tagBox(
 function poles(stage, pol, a = 1, o = {}) { const k = Math.abs(pol), s = pol >= 0, vis = a * smooth((k - 0.12) / 0.35), r = W.RS * (o.s ?? 1), c = o.c ?? V(0, 0, 0); for (const [y, n, dy] of [[1, s, -44], [-1, !s, 44]]) lab(stage, V(0, y * r, 0).add(c), n ? 'N극' : 'S극', vis, {dx: o.dx ?? 0, dy: dy + (y > 0 ? o.dyN ?? 0 : o.dyS ?? 0), size: o.size ?? 36, color: n ? W.NC : W.SC, ink: n ? '#FFC9A3' : '#BFE0FF'}); }
 /** 속이 비쳐 보이는 태양과 그 속에 감기는 선 */
 const FRONT = 1.25;
-function glassStage(stage, T, pol, o = {}) { W.halo(stage, o.c, o.s); W.outerLines((o.out ?? 1) * Math.abs(pol), {cut: FRONT, rot: 0.2, c: o.c, s: o.s}); W.glassSun({cap: [pol, -pol], ry: o.ry, c: o.c, s: o.s, rl: o.rl}); W.windLines(T, {rf: o.rl, rot: (o.rot ?? 0) + (o.ry ?? 0), c: o.c, s: o.s, a: o.la ?? 1, w: o.w}); }
+function glassStage(stage, T, pol, o = {}) { W.halo(stage, o.c, o.s); W.outerLines((o.out ?? 1) * Math.abs(pol), {cut: FRONT, rot: 0.2, c: o.c, s: o.s}); W.glassSun({cap: [pol, -pol], adv: {T, rate: o.rate ?? 0, rigid: o.rot ?? 0, rr: o.rr ?? 0, P: o.P ?? 30}, c: o.c, s: o.s, rl: o.rl, solid: o.solid}); const la = 1 - smooth((o.solid ?? 0) / 0.7); if (la > 0.01) W.windLines(T, {rf: o.rl, rot: o.rot ?? 0, c: o.c, s: o.s, a: la, w: o.w}); }
+const DT = 1 / 30, rateOf = (f, t) => (f(t + DT / 2) - f(t - DT / 2));   // 한 프레임에 흐르는 날 수(잔무늬 흐림에 쓴다)
 function meter(stage, rows, a, y0) { if (a < 0.01) return; const c = stage.ctx, h = 26 + rows.length * 52, x0 = 220, w = 640; withAlpha(c, a, () => { K.unlitRect(stage, x0, y0, w, h, 1); rect(c, x0, y0, w, h, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); rows.forEach(([name, val, color], i) => { const y = y0 + 40 + i * 52; stage.text(name, x0 + 32, y, {size: 32, weight: 500, color: PAL.muted}); stage.text(val, x0 + w - 32, y, {role: 'display', size: 38, weight: 700, color: color || PAL.ink, align: 'right'}); }); }); }
 
 // ---- hook: 나침반은 그대로, 비쳐 보이는 태양 속에서는 선이 감기고 두 극이 뒤바뀐다(결과 먼저) → 되감아 처음으로 -------------------------------------
 function hook(stage, t, p0, ctx) {
-  const p = P(ctx), t1 = 2.9, t2 = 3.7, T1 = 50 + 290 * smooth(t / 2.1) , T = t < t1 ? T1 : t < t2 ? 340 * (1 - ez(t, t1, t2)) : 210 * ez(t, t2, p.hookEnd + 1.5);
+  const p = P(ctx), t1 = 2.9, t2 = 3.7, Tf = t => t < t1 ? 45 + 175 * smooth(t / 2.5) : t < t2 ? 220 * (1 - ez(t, t1, t2)) : 190 * ez(t, t2, p.hookEnd + 1.5), T = Tf(t);
   const f = x => 1 - 2 * smooth((x - 1.35) / 0.95), pol = t < t1 ? f(t) : t < t2 ? lerp(-1, 1, ez(t, t1, t2)) : 1;
-  W.view({yaw: -4 + 1.6 * t, pitch: 11, dist: 20.4, at: [612, 1072], fov: 36}); W.reset(); glassStage(stage, T, pol, {rot: 0.3});
+  W.view({yaw: -4 + 1.6 * t, pitch: 7, dist: 20.4, at: [612, 1072], fov: 36}); W.reset(); glassStage(stage, T, pol, {rot: 0.3, rate: rateOf(Tf, t), P: 60});
   const c = W.atPx(150, 1010, 13); W.compass(c, 0.50, 0.42 * Math.exp(-t * 1.9) * Math.cos(t * 7.5));
-  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage, ez(t, ...p.morph), 1);
+  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage, ez(t, ...p.morph), 0.62);
   poles(stage, pol, 1, {dx: 330, dyN: 150, dyS: -190}); K.tagBox(stage, '태양 속', 214, 764, {size: 30, alpha: 1});
   { const [x, y] = [150, 1010 - 148]; K.tagBox(stage, '북쪽', x, y, {size: 28, alpha: 1}); }
   K.posterTitle(stage, ez(t, ...p.morph), 1);
@@ -42,21 +43,20 @@ function hook(stage, t, p0, ctx) {
 const EQC = '#E8722E', PLC = '#4E9BE8', L80 = 80 * D;
 const SPOTS0 = [[16, -30, 4.2], [14, -20, 3.2], [-19, 12, 3.6], [-17, 21, 2.6], [22, 62, 3.4], [-12, -70, 3.8]].map(([a, b, c]) => ({lat: a * D, lon: b * D, r: c * D}));
 function spin(stage, t, p0, ctx) {
-  const p = P(ctx), d0 = p.aEq - 0.7, days = t < p.a5 - 0.3 ? 36 * ez(t, d0, p.a4e + 0.3) : lerp(36, M.lapDays, ez(t, p.a5 - 0.3, p.a5e - 0.05));
-  const pre = 0.11 * (Math.min(t, d0) - d0), eq = days * M.omega(0) * D, pl = days * M.omega(L80) * D, tot = M.lapDays * M.omega(0), ext = (Math.ceil(tot / 360) * 360 - tot) * D * ez(t, p.a5 - 0.3, p.a5e - 0.05), sp = pre + ext;
+  const p = P(ctx), d0 = p.aEq - 0.7, ramp = (t, a, b) => { const x = clamp((t - a) / (b - a)), k = 0.22, v = 1 / (1 - k); return x < k ? v * x * x / (2 * k) : x > 1 - k ? 1 - v * (1 - x) ** 2 / (2 * k) : v * (x - k / 2); }, dayOf = t => t < p.a5 - 0.3 ? 36 * ramp(t, d0, p.a4e + 0.3) : lerp(36, M.lapDays, ramp(t, p.a5 - 0.3, p.a5e - 0.05)), days = dayOf(t);
+  const spOf = t => 0.11 * (Math.min(t, d0) - d0) - Math.max(0, dayOf(t) - 36) * M.omega(L80) * D, sp = spOf(t), eq = days * M.omega(0) * D, pl = days * M.omega(L80) * D, w45 = M.omega(45 * D) * D, rate = rateOf(dayOf, t);
   const b = up(t, p.a4 + 0.2, 0.6);
-  W.view({yaw: 0, pitch: lerp(12, 30, ez(t, p.a3 + 2, p.a4 + 1.2)), dist: 22, at: [540, 790], fov: 36}); W.reset(); W.halo(stage); W.sun({spin: sp + days * M.omega(30 * D) * D, spots: SPOTS0.map(q => ({...q, lon: q.lon + (M.omega(q.lat) - M.omega(30 * D)) * days * D, a: 1 - b}))});
+  W.view({yaw: 0, pitch: lerp(12, 30, ez(t, p.a3 + 2, p.a4 + 1.2)), dist: 22, at: [540, 790], fov: 36}); W.reset(); W.halo(stage); W.sun({adv: {T: days, rate, rigid: sp + days * w45, rr: rateOf(spOf, t) + rate * w45, P: 24}, spots: SPOTS0.map(q => ({...q, lon: q.lon + sp + M.omega(q.lat) * days * D, a: 1 - b}))});
   if (b > 0.01) { for (const [la, c] of [[0, EQC], [L80, PLC]]) W.parallel(la, 0.55 * b, {color: c, w: 3.4});
-    const trail = (la, ang, c) => { const L = Math.min(ang, 2 * Math.PI * 0.62), Q = []; for (let i = 0; i <= 60; i++) Q.push(W.onSun(la, sp + ang - L * (1 - i / 60), W.RS * 1.012)); W.polyline(Q, 9, c, q => 0.95 * q * b); };
+    const cor = ez(t, p.a5 - 0.5, p.a5 + 0.2), trail = (la, ang, c) => { const L = lerp(Math.min(ang, 2 * Math.PI * 0.62), la ? 0 : eq - pl, cor), Q = []; for (let i = 0; i <= 60; i++) Q.push(W.onSun(la, sp + ang - L * (1 - i / 60), W.RS * 1.012)); W.polyline(Q, 9, c, q => 0.95 * q * b * (la ? 1 - cor : 1)); };
     if (days > 0.5) { trail(0, eq, EQC); trail(L80, pl, PLC); }
     // 두 표시를 잇는 선: 처음에는 남북으로 곧고, 적도가 앞서면 휜다
     const Q = []; for (let i = 0; i <= 120; i++) { const la = L80 * i / 120; Q.push(W.onSun(la, sp + days * M.omega(la) * D, W.RS * 1.008)); } W.polyline(Q, 4, W.FIELD, 0.9 * b);
     W.ball(W.onSun(0, sp + eq, W.RS * 1.03), 0.15 * b, EQC); W.ball(W.onSun(L80, sp + pl, W.RS * 1.03), 0.13 * b, PLC); }
   W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage);
-  const fr = (n, x) => (x / (2 * Math.PI)).toFixed(1) + '바퀴';
-  if (t < p.a5 - 0.2) { K.tagBox(stage, '적도 약 25일', 250, 1120, {alpha: win(t, p.aEq, p.a5 - 0.5), size: 34, color: EQC}); K.tagBox(stage, '극 가까이 약 34일', 780, 1120, {alpha: win(t, p.aPole, p.a5 - 0.5), size: 34, color: PLC}); K.notePlate(stage, Math.round(days) + '일째', 540, 1196, {alpha: win(t, d0, p.a5 - 0.5), size: 32}); }
-  meter(stage, [['적도', fr(0, eq), '#FFB483'], ['극 가까이', fr(0, pl), '#A9D2FA']], up(t, p.a5 - 0.1, 0.4), 1094);
-  K.headList(stage, t, [[p.a0, '', '태양 = 플라스마 덩어리'], [p.a4 - 0.2, '위도마다 다른 자전', '적도가 더 빨리 돈다'], [p.a5 - 0.2, Math.round(days) + '일째', '적도가 앞지른다']].map((x, i) => i === 2 ? [x[0], '석 달쯤 지나면', '적도가 한 바퀴 더'] : x));
+    if (t < p.a5 - 0.2) { K.tagBox(stage, '적도 약 25일', 250, 1120, {alpha: win(t, p.aEq, p.a5 - 0.5), size: 34, color: EQC}); K.tagBox(stage, '극 가까이 약 34일', 780, 1120, {alpha: win(t, p.aPole, p.a5 - 0.5), size: 34, color: PLC}); K.notePlate(stage, Math.round(days) + '일째', 540, 1196, {alpha: win(t, d0, p.a5 - 0.5), size: 32}); }
+  meter(stage, [['지난 날', Math.round(days) + '일'], ['적도가 앞선 만큼', ((eq - pl) / (2 * Math.PI)).toFixed(1) + '바퀴', '#FFB483']], up(t, p.a5 - 0.1, 0.4), 1094);
+  K.headList(stage, t, [[p.a0, '', '태양 = 플라스마 덩어리'], [p.a4 - 0.2, '위도마다 다른 자전', '적도가 더 빨리 돈다'], [p.a5 - 0.2, Math.round(days) + '일째', '적도가 앞지른다']].map((x, i) => i === 2 ? [x[0], '극 가까이를 세워 놓고 보면', '적도가 한 바퀴 더'] : x));
 }
 
 // ---- freeze: 플라스마(알갱이)와 자기력선. 함께 움직이고, 가운데가 앞서면 선이 휘어 늘어난다 --------------------------------------------------
@@ -74,8 +74,8 @@ function freeze(stage, t, p0, ctx) {
 
 // ---- wind: 비쳐 보이는 태양 속에서 감긴다 ----------------------------------------------------------------------------------------------
 function wind(stage, t, p0, ctx) {
-  const p = P(ctx), T = M.TW * clamp((t - p.cGo + 0.2) / (p.windEnd - 0.9 - p.cGo + 0.2)) ** 1.15;
-  W.view({yaw: -7 + 14 * ez(t, p.c0, p.windEnd), pitch: 13 + 3 * Math.sin((t - p.c0) * 0.25), dist: 17.4, at: [540, 846], fov: 36}); W.reset(); glassStage(stage, T, POL0, {rot: 0.3 + 0.03 * (t - p.c0)});
+  const p = P(ctx), Tf = t => M.TW * clamp((t - p.cGo + 0.2) / (p.windEnd - 0.9 - p.cGo + 0.2)) ** 1.15, T = Tf(t);
+  W.view({yaw: -7 + 14 * ez(t, p.c0, p.windEnd), pitch: 8 + 2 * Math.sin((t - p.c0) * 0.25), dist: 17.4, at: [540, 846], fov: 36}); W.reset(); glassStage(stage, T, POL0, {rot: 0.3 + 0.03 * (t - p.c0), rate: rateOf(Tf, t), rr: 0.001});
   W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); poles(stage, POL0, 1, {dx: 350, dyN: 150, dyS: -190}); K.tagBox(stage, '태양 속', 168, 560, {size: 34, alpha: up(t, p.c0 + 0.3, 0.5)}); K.notePlate(stage, '단순하게 그린 모형', 540, NOTE_Y + 14, {alpha: up(t, p.c0 + 0.6, 0.5), size: 28});
   K.headList(stage, t, [[p.c0, '태양 속을 들여다보면', '남북으로 뻗은 자기력선'], [p.cGo - 0.3, '앞서가는 적도에 끌려', '여러 겹 감긴다'], [p.c9 - 0.2, '촘촘해질수록', '자기장이 세진다']]);
 }
@@ -121,11 +121,13 @@ function belt(stage, t, p0, ctx) {
 const FP = Array.from({length: 16}, (_, i) => { const h = i % 2 ? -1 : 1, k = i >> 1; return {q: pairOf((19 + 5 * (rnd(i, 5) - 0.5)) * D, (-150 + k * 45 + (h > 0 ? 0 : 20) + 8 * rnd(i, 6)) * D, h, (4.2 + 1.2 * rnd(i, 7)) * D), d: 0.14 * rnd(i, 8)}; });
 /** 극성 얼룩: q 0 → 1 이면 뒤쪽 극성이 위도 22도에서 극까지 간다 */
 function patches(q, pol, kk = 1) { const o = []; for (const {q: b, d} of FP) { const x = clamp((q - d) / (1 - 0.14)), la = lerp(Math.abs(b.trail.lat) / D, 80, x), k = kk; o.push({lat: b.h * la * D, lon: b.trail.lon - 0.55 * x, sa: lerp(3.6, 6, x) * D, so: lerp(4.2, 12, x) * D / Math.max(0.35, Math.cos(la * D)), sh: b.h * -1.2 * x, k: -b.h * pol * k * 1.5 * (1 - smooth((la - 72) / 9))}); o.push({lat: b.h * lerp(Math.abs(b.lead.lat) / D, 5, x) * D, lon: b.lead.lon + 0.12 * x, sa: lerp(3.6, 5, x) * D, so: lerp(4.2, 9, x) * D, k: b.h * pol * k * 1.5 * (1 - smooth((x - 0.35) / 0.4))}); } return o; }
+/** 극으로 가는 얼룩과 같은 빠르기로 결도 끌고 간다: 위도 65도/q, 경도 −0.64/q(뒤처짐). 적도에서는 0 */
+const flowAdv = (qf, t, c0 = 0, rigid = 0) => ({T: qf(t), rate: rateOf(qf, t), P: 0.3, c0, rigid, disp: (la, s) => { const k = smooth(Math.abs(la) / D / 16); return [Math.sign(la) * 65 * D * k * (1 - smooth((Math.abs(la) / D - 72) / 14)) * s, -0.64 * k * s]; }});
 function flip(stage, t, p0, ctx) {
-  const p = P(ctx), q = clamp((t - p.f16 - 1.0) / (p.f17e + 0.5 - p.f16 - 1.0)) ** 0.85, sp = 1 - ez(t, p.f16 + 0.2, p.f16 + 2.0), kk = ez(t, p.f0 + 0.3, p.f16 + 1.2);
+  const p = P(ctx), qf = t => clamp((t - p.f16 - 1.0) / (p.f17e + 0.5 - p.f16 - 1.0)) ** 0.85, q = qf(t), sp = 1 - ez(t, p.f16 + 0.2, p.f16 + 2.0), kk = ez(t, p.f0 + 0.3, p.f16 + 1.2);
   const pol = POL0 * (t < p.f17 + 0.5 ? 1 - 0.1 * ez(t, p.fGo + 1, p.f17 + 0.5) : t < p.fFlip - 0.1 ? lerp(0.9, 0.0, ez(t, p.f17 + 0.5, p.fFlip - 0.1)) : lerp(0.0, -1, ez(t, p.fFlip - 0.1, p.f17e + 0.5)));
   W.view({yaw: -8 + 1.1 * (t - p.f0), pitch: 4, dist: 23.4, at: [540, 768], fov: 36}); W.reset(); W.halo(stage); const L = FP.map(b => ({q: b.q, a: sp})).filter(x => x.a > 0.02);
-  W.outerLines(0.8 * Math.abs(pol)); W.sun({spots: drawPairs(L), blobs: patches(q, POL0, kk), cap: [pol, -pol]});
+  W.outerLines(0.8 * Math.abs(pol)); W.sun({adv: flowAdv(qf, t), spots: drawPairs(L, 0, {limb: 0.72, limbW: 0.14}), blobs: patches(q, POL0, kk), cap: [pol, -pol]});
   const fl = win(t, p.fGo - 0.4, p.f17 + 0.3, 0.6); if (fl > 0.02) for (const [i, lo] of [-52, -17, 18, 53].entries()) for (const g of [1]) { const u = (t * 0.2 + i * 0.27 + (g < 0 ? 0.5 : 0)) % 1, la = lerp(26, 50, u) * D * g; W.flow(la - 9 * D * g, la, lo * D, 0.9 * fl * smooth(u / 0.2) * (1 - smooth((u - 0.8) / 0.2))); }
   W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage); poles(stage, pol, 1, {dx: 250, dyN: 76, dyS: -76}); if (fl > 0.02) K.tagBox(stage, '표면의 느린 흐름', 176, 560, {alpha: fl, size: 28});
   { const a = up(t, p.f0 + 0.6, 0.5), x0 = 240, w = 600, y = 1144, c = stage.ctx; withAlpha(c, a, () => { K.unlitRect(stage, x0 - 30, y - 22, w + 60, 118, 1); rect(c, x0 - 30, y - 22, w + 60, 118, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); stage.text('북극의 자기장', 540, y + 10, {size: 30, weight: 500, color: PAL.muted, align: 'center'}); stage.text('S', x0 + 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#A9D2FA', align: 'center'}); stage.text('N', x0 + w - 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#FFB483', align: 'center'}); rect(c, x0 + 40, y + 52, w - 80, 20, 8, '#2B2C31'); const m = 540, d = pol * (w / 2 - 44); if (Math.abs(d) > 1) rect(c, Math.min(m, m + d), y + 52, Math.abs(d), 20, 6, pol > 0 ? W.NC : W.SC); line(c, [[m, y + 44], [m, y + 80]], PAL.ink, 3); }); }
@@ -135,11 +137,11 @@ function flip(stage, t, p0, ctx) {
 // ---- cycle: 다시 감긴다 → 흑점 수의 막대판과 극성의 띠 ----------------------------------------------------------------------------------
 const NB = 24;
 function cycle(stage, t, p0, ctx) {
-  const p = P(ctx), g = ez(t, p.g18e + 0.05, p.g19 + 1.0), c = V(0, lerp(0, 1.12, g), 0), s = lerp(1, 0.50, g), ry = Math.PI * ez(t, p.g18e - 0.05, p.g19 + 0.5), span = 1 + ez(t, p.g21 - 0.3, p.g21 + 1.0);
-  const u = t < p.g19 ? 0 : t < p.g21 ? M.uMax * ez(t, p.g19 + 0.2, p.gMax + 0.2) + 0.07 * ez(t, p.g24 - 0.5, p.g24 + 1.6) : lerp(M.uMax + 0.07, 2, ez(t, p.g21 + 0.3, p.cycleEnd - 0.5)), pol = ry < 3.1 ? 1 : M.polar(u);
-  W.view({yaw: lerp(-6 + 1.2 * (t - p.g0), 0, g), pitch: lerp(14, 9, g), dist: 21.5, at: [540, 800], fov: 36}); W.reset();
-  if (ry < 3.1) glassStage(stage, 330 * ez(t, p.g18 + 0.5, p.g18e + 0.2), 1, {rot: 0.3, ry, c, s, out: 1 - g * 0.4});
-  else { const n = M.spots(u % 1), L = BELT.map((b, i) => ({q: {...b.q}, i})).map(({q, i}) => { const la = M.beltLat(u % 1) + (rnd(i, 4) - 0.5) * 16; return {q: pairOf(Math.max(5, la) * D, (-66 + 132 * ((i * 0.38 + 0.2) % 1)) * D, i % 2 ? -1 : 1, (3.0 + 1.6 * rnd(i, 3)) * D), a: smooth((n - (i + 0.4) / 18) / 0.07)}; }).filter(x => x.a > 0.02); W.halo(stage, c, s); W.outerLines(0.75 * Math.abs(pol), {c, s}); W.sun({c, s, cap: [pol, -pol], spots: L.flatMap(({q, a}) => [{...q.lead, a}, {...q.trail, a}])}); }
+  const p = P(ctx), g = ez(t, p.g18e + 0.05, p.g19 + 1.0), c = V(0, lerp(0, 1.12, g), 0), s = lerp(1, 0.50, g), sol = ez(t, p.g18e - 0.05, p.g19 + 0.4), Tf = t => 240 * ez(t, p.g18 + 0.5, p.g18e + 0.2), span = 1 + ez(t, p.g21 - 0.3, p.g21 + 1.0);
+  const u = t < p.g19 ? 0 : t < p.g21 ? M.uMax * ez(t, p.g19 + 0.2, p.gMax + 0.2) + 0.07 * ez(t, p.g24 - 0.5, p.g24 + 1.6) : lerp(M.uMax + 0.07, 2, ez(t, p.g21 + 0.3, p.cycleEnd - 0.5)), pol = sol < 0.999 ? 1 : M.polar(u);
+  W.view({yaw: lerp(-6 + 1.2 * (t - p.g0), 0, g), pitch: lerp(8, 9, g), dist: 21.5, at: [540, 800], fov: 36}); W.reset();
+  if (sol < 0.999) glassStage(stage, Tf(t), 1, {rot: 0.3, rate: rateOf(Tf, t), solid: sol, c, s, out: 1 - g * 0.4});
+  else { const n = M.spots(u % 1), L = BELT.map((b, i) => ({q: {...b.q}, i})).map(({q, i}) => { const la = M.beltLat(u % 1) + (rnd(i, 4) - 0.5) * 16; return {q: pairOf(Math.max(5, la) * D, (-66 + 132 * ((i * 0.38 + 0.2) % 1)) * D, i % 2 ? -1 : 1, (3.0 + 1.6 * rnd(i, 3)) * D), a: smooth((n - (i + 0.4) / 18) / 0.07)}; }).filter(x => x.a > 0.02); W.halo(stage, c, s); W.outerLines(0.75 * Math.abs(pol), {c, s}); W.sun({c, s, adv: {T: 240, rigid: 0.3}, cap: [pol, -pol], spots: L.flatMap(({q, a}) => [{...q.lead, a}, {...q.trail, a}])}); }
   const X0 = -3.05, XW = 6.4, Y0 = -2.35, HB = 1.62; const gg = smooth((g - 0.60) / 0.40); if (gg > 0.02) { const N = NB * 2; W.box(V(X0 + XW / 2, Y0 - 0.06, 0), [XW + 0.35, 0.05 * gg, 0.9 * gg], '#26272C', {a: 1});
     for (let i = 0; i < N; i++) { const uu = (i + 0.5) / NB, x = X0 + uu / span * XW, bw = XW / NB / span * 0.74; if (x > X0 + XW + 0.01) continue; const h = Math.max(0.015, M.spots(uu % 1) * HB) * smooth(gg * 2.2 - (uu / span) * 1.2), past = uu <= u + 0.02; W.box(V(x, Y0 + h / 2, 0), [bw, h, 0.42], past ? '#D9CDB8' : '#6B6862'); const pv = M.polar(uu), cl = pv > 0 ? mix('#4A4A4E', W.NC, clamp(Math.abs(pv) * 1.2)) : mix('#4A4A4E', W.SC, clamp(Math.abs(pv) * 1.2)); W.box(V(x, Y0 - 0.30, 0.25), [XW / NB / span * 1.01, 0.20 * gg, 0.3 * gg], cl); }
     const xc = X0 + u / span * XW; if (gg > 0.9) { W.cyl(V(xc, Y0 - 0.5, 0.45), V(xc, Y0 + HB + 0.25, 0.45), 0.022, '#F1EDE6'); W.ball(V(xc, Y0 + HB + 0.25, 0.45), 0.075, '#F1EDE6'); } }
@@ -151,16 +153,16 @@ function cycle(stage, t, p0, ctx) {
 // ---- depth: 어디에서 감기는가 -------------------------------------------------------------------------------------------------------
 function depth(stage, t, p0, ctx) {
   const p = P(ctx), k = ez(t, p.hDeep - 0.5, p.hDeep + 0.7), a0 = up(t, p.hDeep - 2.2, 0.6);
-  W.view({yaw: -6 + 1.4 * (t - p.h0), pitch: 13, dist: 18.6, at: [540, 830], fov: 36}); W.reset(); glassStage(stage, 200, 1, {rl: lerp(0.70, 0.95, k), rot: 0.3 + 0.05 * (t - p.h0), out: 0.8});
+  W.view({yaw: -6 + 1.4 * (t - p.h0), pitch: 8, dist: 18.6, at: [540, 830], fov: 36}); W.reset(); glassStage(stage, 200, 1, {rl: lerp(0.70, 0.95, k), rot: 0.3 + 0.05 * (t - p.h0), rr: 0.0017, out: 0.8});
   W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); K.tagBox(stage, '깊은 바닥 쪽?', 540, 1218, {alpha: a0 * (1 - smooth(k * 2)), size: 36, color: PAL.warm}); K.tagBox(stage, '겉면 가까이?', 540, 1218, {alpha: smooth(k * 2 - 1), size: 36, color: PAL.warm});
   K.headList(stage, t, [[p.h0, '단순하게 그린 모형', '어디에서 감길까? 아직 연구 중']]);
 }
 
 // ---- close: 감긴다 → 솟는다 → 극에 쌓여 뒤바뀐다 ------------------------------------------------------------------------------------
 function close(stage, t, p0, ctx) {
-  const p = P(ctx), ry = Math.PI * ez(t, p.zUp - 0.9, p.zUp + 0.8), T = 50 + 290 * ez(t, p.z0, p.zUp - 0.4), q = clamp((t - p.zUp - 1.0) / (p.zFlip + 3.0 - p.zUp - 1.0)) ** 0.85, pol = lerp(1, -1, ez(t, p.zFlip + 0.6, p.zFlip + 2.6)), at = [540, 880];
-  W.view({yaw: -5 + 1.0 * (t - p.z0), pitch: 18, dist: 22, at, fov: 36}); W.reset();
-  if (ry < 3.1) glassStage(stage, T, 1, {rot: 0.3, ry}); else { const sp = 1 - ez(t, p.zUp + 1.6, p.zFlip + 1.0), L = FP.map(b => ({q: b.q, a: sp * ez(t, p.zUp + 0.6, p.zUp + 1.2)})).filter(x => x.a > 0.02); W.halo(stage); W.outerLines(0.8 * Math.abs(pol)); W.sun({spots: drawPairs(L), blobs: patches(q, 1, ez(t, p.zUp + 0.8, p.zUp + 1.6)), cap: [pol, -pol]}); }
+  const p = P(ctx), sol = ez(t, p.zUp - 1.1, p.zUp - 0.1), Tf = t => 50 + 190 * ez(t, p.z0, p.zUp - 0.8), T = Tf(t), qf = t => clamp((t - p.zUp - 1.0) / (p.zFlip + 3.0 - p.zUp - 1.0)) ** 0.85, q = qf(t), pol = lerp(1, -1, ez(t, p.zFlip + 0.6, p.zFlip + 2.6)), at = [540, 880];
+  W.view({yaw: -5 + 1.0 * (t - p.z0), pitch: 9, dist: 22, at, fov: 36}); W.reset();
+  if (sol < 0.999) glassStage(stage, T, 1, {rot: 0.3, rate: rateOf(Tf, t), solid: sol}); else { const sp = 1 - ez(t, p.zUp + 1.6, p.zFlip + 1.0), L = FP.map(b => ({q: b.q, a: sp * ez(t, p.zUp - 0.1, p.zUp + 0.5)})).filter(x => x.a > 0.02); W.halo(stage); W.outerLines(0.8 * Math.abs(pol)); W.sun({adv: flowAdv(qf, t, 8, 0.3), spots: drawPairs(L, 0, {limb: 0.72, limbW: 0.14}), blobs: patches(q, 1, ez(t, p.zUp + 0.8, p.zUp + 1.6)), cap: [pol, -pol]}); }
   W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage, 0, 1); poles(stage, pol, 1, {dx: 240, dyN: 92, dyS: -72}); K.closing(stage, up(t, p.z0 + 0.3, 0.6), up(t, p.zUp, 0.5));
 }
 export const scenes = {hook, spin, freeze, wind, rise, belt, flip, cycle, depth, close};

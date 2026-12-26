@@ -9,7 +9,7 @@ export const period = lat => 360 / omega(lat);
 export const shear = (lat, T, ref = omega(45 * D2R)) => (omega(lat) - ref) * T * D2R;
 export const gain = (lat, T) => Math.hypot(1, Math.cos(lat) * dOmega(lat) * D2R * T);
 export const lapDays = 360 / (omega(0) - omega(80 * D2R));
-export const TW = 340;      // 감기는 장면이 보여 주는 날 수(약 11개월)
+export const TW = 240;      // 감기는 장면이 보여 주는 날 수(약 8개월)
 // 4) 흑점 수(모식): 빨리 늘고 천천히 주는 모양. 꼭대기는 주기의 약 0.43(2019-12 시작, 2024-10 꼭대기 — SIDC)
 export const spots = u => { if (u <= 0 || u >= 1) return 0; const a = 1.75, b = 2.35, m = a / (a + b); return (u / m) ** a * ((1 - u) / (1 - m)) ** b; };
 export const uMax = 1.75 / (1.75 + 2.35);
