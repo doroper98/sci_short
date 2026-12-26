@@ -201,6 +201,31 @@ class AnalyticsTest(unittest.TestCase):
         self.assertIn("| 새 형식(물음으로 시작) | 0 |", md)                        # since 앞에 공개한 질문형 편은 새 형식이 아니다
         self.assertIn("새 형식 편이 아직 0편입니다", md)
 
+    def test_classify_opening_reads_two_sentences(self) -> None:
+        self.assertEqual(an.classify_opening(["국에 소금을 넣으면 퍼집니다.", "반대로 이온은 어떻게 모을까요?"]), "familiar")
+        self.assertEqual(an.classify_opening(["이온은 어떻게 모을까요?", "정말 그럴까요?"]), "question")
+        self.assertEqual(an.classify_opening(["오늘은 헬륨에 대해 알아볼까요?", "헬륨은 가볍습니다."]), "today")
+        self.assertEqual(an.classify_opening(["헬륨은 가볍습니다.", "하늘로 뜹니다."]), "?")
+        self.assertEqual(an.classify_opening([]), "?")
+
+    def test_familiar_experiment(self) -> None:
+        """2026-12-26 사용자 결정: 아는 장면 → 물음 편을 물음으로 바로 연 편, 같은 시리즈 앞 편과 견준다."""
+        def row(n: int, opener: str, day: str, views: int, eng: int) -> an.VideoRow:
+            return an.VideoRow(video_id=f"V{n}", title="t", published=day, privacy="public", duration_sec=160, views=views, likes=0,
+                               comments=0, episode=f"{n}-x", number=n, opener=opener,
+                               a_total={"views": views, "engagedViews": eng, "averageViewPercentage": 60.0})
+        old = [row(88, "question", "2026-12-09", 1000, 400), row(101, "question", "2026-12-17", 1000, 500),
+               row(20, "question", "2026-11-01", 1000, 100)]                              # 11-14 앞의 편은 세지 않는다
+        new = [row(105 + i, "familiar", "2027-01-02", 1000, 600) for i in range(3)]
+        md = "\n".join(an.familiar_md(old + new + [row(108, "familiar", "2027-01-08", 40, 10)], True))
+        self.assertIn("| 아는 장면 먼저 | 3 | 1,000 | 60% | 60% |", md)
+        self.assertIn("| 물음으로 바로 시작 | 2 | 1,000 | 60% | 45% |", md)
+        self.assertIn("| 같은 시리즈(반도체 1~4편, 물음으로 바로) | 1 | 1,000 | 60% | 50% |", md)
+        self.assertIn("세지 않은 편 1편: 108-x", md)
+        self.assertIn("아직 3편입니다. 4편부터 견줍니다.", md)
+        md = "\n".join(an.familiar_md(old + new + [row(108, "familiar", "2027-01-08", 1000, 600)], True))
+        self.assertIn("4편이 모였습니다. 넘기지 않고 본 비율 중앙값 60.0%, 물음으로 바로 시작한 편과 차이 +15.0%p, 같은 시리즈 앞 편과 차이 +10.0%p", md)
+
     def test_opening_experiment_without_analytics(self) -> None:
         md, _ = an.run(FakeYT(analytics=False), "AT", today=TODAY, finals=self.finals, prev=None)
         self.assertIn("분석 API 자료가 있어야 참여 조회 비율이 나옵니다", md)

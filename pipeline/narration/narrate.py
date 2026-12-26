@@ -218,6 +218,8 @@ def build(args: argparse.Namespace) -> int:
     opener = script_opener_problems(script)       # 2026-11-17 사용자 규칙: 영상 시작에 '오늘은'을 쓰지 않는다 — 합성 전에 막는다
     if opener:
         raise ScriptError(opener)
+    if script.opener is None:                     # 2026-12-26: 새로 쓰는 대본은 '아는 장면 → 물음'. 옛 대본은 그대로 통과
+        log('알림: 대본에 "opener" 가 없어 2026-12-26 전 형식으로 봅니다. 새로 쓰는 대본이면 "opener": "familiar" 를 적으세요(SKILL.md 2단계)')
     out = Path(args.out).resolve()
     raw_dir, cor_dir = out / "raw", out / "corrected"
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -295,6 +297,7 @@ def build(args: argparse.Namespace) -> int:
                 "voice_overrides": vc.overrides,
                 "degraded": degraded, "sample_rate": SR, "duration": round(duration, 3),
                 "lead_sec": script.lead_sec, "tail_sec": script.tail_sec,
+                **({"opener": script.opener} if script.opener else {}),
                 "scenes": [{**sc, "start": round(sc["start"], 3), "end": round(sc["end"], 3)} for sc in scenes],
                 "sentences": sent_out, "captions": [c.to_dict() for c in all_cues]}
     too_long = duration > args.max_sec

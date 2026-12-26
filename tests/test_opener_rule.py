@@ -56,6 +56,57 @@ class ValidateOpenerRowTest(unittest.TestCase):
             self.assertEqual(va.opener_row(tl)[1], "PASS", d)
 
 
+GOOD = [{"id": "s01", "scene": "hook", "text": "국에 소금을 넣으면, 짠맛이 국물 전체로 퍼집니다."},
+        {"id": "s02", "scene": "hook", "text": "반대로 반도체의 이온 주입은, 어떻게 불순물을 정한 깊이에 모아 넣을까요?"}]
+
+
+def _script(sents: list[dict], **top) -> ss.Script:
+    return ss.validate_script({"title": "t", "language": "ko", "sentences": sents, **top})
+
+
+class FamiliarOpenerTest(unittest.TestCase):
+    """2026-12-26 사용자: "불친절한걸 좀 친절한 질문으로 시작해도 좋을듯" — 아는 장면(평서문) → 물음. "opener": "familiar" 인 대본만 본다."""
+
+    def test_familiar_then_question_passes(self) -> None:
+        self.assertEqual(ss.script_opener_problems(_script(GOOD, opener="familiar")), [])
+
+    def test_question_first_is_refused_only_when_marked(self) -> None:
+        old = [GOOD[1], {"id": "s03", "scene": "hook", "text": "이온은 전기를 띤 원자입니다."}]
+        self.assertEqual(ss.script_opener_problems(_script(old)), [])                      # 표시 없는 옛 대본은 그대로
+        self.assertEqual(len(ss.script_opener_problems(_script(old, opener="familiar"))), 2)
+
+    def test_other_shapes_refused(self) -> None:
+        self.assertTrue(ss.script_opener_problems(_script(GOOD[:1], opener="familiar")))   # 물음이 없음
+        split = [GOOD[0], {**GOOD[1], "scene": "origin"}]
+        self.assertTrue(ss.script_opener_problems(_script(split, opener="familiar")))
+        today = [GOOD[0], {**GOOD[1], "text": "그럼 오늘은 무엇을 알아볼까요?"}]
+        self.assertTrue(any("둘째 문장" in p for p in ss.script_opener_problems(_script(today, opener="familiar"))))
+
+    def test_unknown_opener_value_is_a_script_error(self) -> None:
+        with self.assertRaises(ss.ScriptError):
+            _script(GOOD, opener="question")
+
+    def test_validate_row(self) -> None:
+        self.assertIsNone(va.familiar_row({"sentences": GOOD}))
+        self.assertIsNone(va.familiar_row(None))
+        self.assertEqual(va.familiar_row({"opener": "familiar", "sentences": GOOD})[1], "PASS")
+        self.assertEqual(va.familiar_row({"opener": "familiar", "sentences": GOOD[::-1]})[1], "FAIL")
+
+    def test_template_starts_the_new_way(self) -> None:
+        sc = ss.load_script(ROOT / "episodes" / "_template" / "script.json")
+        self.assertEqual((sc.opener, sc.lead_sec), ("familiar", 0.2))
+        self.assertEqual(ss.script_opener_problems(sc), [])
+
+    def test_existing_finals_and_scripts_are_untouched(self) -> None:
+        """이미 만든 편과 이미 대본이 있는 편(115 금, 116 칼 만들기 포함)은 이 점검을 받지 않는다."""
+        for f in sorted((ROOT / "finals").glob("*/timeline.json")):
+            tl = json.loads(f.read_text(encoding="utf-8"))
+            if tl.get("opener") is None:
+                self.assertIsNone(va.familiar_row(tl), f)
+        for slug in ("gold-origin", "knife-forging", "spacetime", "proton-mass"):
+            self.assertEqual(ss.script_opener_problems(ss.load_script(ROOT / "episodes" / slug / "script.json")), [], slug)
+
+
 class NarrateRefusesTest(unittest.TestCase):
     def test_narrate_checks_before_synthesis(self) -> None:
         """narrate.py 는 무거운 의존성을 읽으므로 원문으로 확인한다: 대본을 읽은 바로 뒤, 모델 점검·합성 전에 막는다."""
