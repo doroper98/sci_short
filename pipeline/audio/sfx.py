@@ -96,10 +96,9 @@ def _ledger_says() -> tuple[tuple[str, str], ...]:
 
 
 def _plain(s: str) -> str:
-    s = s.replace("쩜", "점")
     for write, say in _ledger_says():          # 글자 수가 같아 자리가 어긋나지 않는다
         s = s.replace(say, write)
-    return s
+    return s.replace("쩜", "점")                 # 낱말 뒤에 — 먼저 바꾸면 '꼭찌쩜'(꼭짓점)을 원장에서 찾지 못한다
 
 
 def word_start(sent: dict, word: str) -> float:

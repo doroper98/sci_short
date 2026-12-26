@@ -77,7 +77,8 @@ export class Timeline {
       // 띄어쓰기를 무시하고, 소수점 '쩜'과 '점'을 같은 글자로 본다(2026-12-02 규정집 decimal_point — 옛 장면 코드의
       // '백구점오도씩' 참조가 다시 합성한 '백구 쩜 오도씩'에서도 찾아지게, #198 Codex 리뷰 P1). 바꿈은 한 글자 대 한 글자.
       // 발음 원장이 저절로 바꾼 낱말도 맞춤법 표기로 찾아지게 한다('결정' ↔ '결쩡', 2026-12-26). 글자 수가 같아 자리가 어긋나지 않는다.
-      const norm = x => ledgerSays().reduce((y, [write, say]) => y.replaceAll(say, write), x.replace(/쩜/g, '점'));
+      // 낱말을 먼저 되돌린다 — 쩜을 먼저 점으로 바꾸면 '꼭찌쩜'(꼭짓점)을 원장에서 찾지 못한다(#348 Codex 리뷰).
+      const norm = x => ledgerSays().reduce((y, [write, say]) => y.replaceAll(say, write), x).replace(/쩜/g, '점');
       const j = norm(chars.filter(c => c.c.trim()).map(c => c.c).join('')).indexOf(norm(word.replace(/\s+/g, '')));
       if (j < 0) throw new Error(`word "${word}" not found in chars of ${sid}`);
       return chars.filter(c => c.c.trim())[j].start;
