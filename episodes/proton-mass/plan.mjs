@@ -11,7 +11,7 @@ export function plan(tl) {
     i4: S('s04').start, i4Fire: w('s04', '빠른'), i4Hit: w('s04', '부딪힌'), i4Out: w('s04', '꺾여'), i5: S('s05').start, i5Up: w('s05', '업'), i5Down: w('s05', '다운'),
     c6: S('s06').start, c6Hund: w('s06', '백이라고'), c6Q: w('s06', '쿼크'), c6One: w('s06', '일쯤밖에'),
     e7: S('s07').start, e7En: w('s07', '갇힌'),
-    b8: S('s08').start, b8In: w('s08', '거울'), b8Heavy: w('s08', '아주'), b9: S('s09').start, b9Mass: w('s09', '질량이'), b9E: w('s09', '이는'),
+    b8: S('s08').start, b8In: w('s08', '거울'), b8Heavy: w('s08', '아주'), b9: S('s09').start, b9Mass: w('s09', '질량이'), b9E: w('s09', '이 는'),
     g10: S('s10').start, g10Glue: w('s10', '글루온이'), g11: S('s11').start, g11Pull: w('s11', '떼어'), g11Up: w('s11', '에너지가'), g12: S('s12').start, g12Back: w('s12', '빠져나오지'), g12Size: w('s12', '일쪼분의'),
     f13: S('s13').start, f13In: w('s13', '좁은'), f13Dense: w('s13', '촘촘해져'), f14: S('s14').start, f14Third: w('s14', '삼분의'),
     h15: S('s15').start, h15Third: w('s15', '삼분의'), h16: S('s16').start, h16Q: w('s16', '글루온'), h16Sea: w('s16', '잠깐'), h17: S('s17').start, h17Grid: w('s17', '격자로'), h17Get: w('s17', '몫들을'),

@@ -1,8 +1,8 @@
 {
   "file": "proton-mass.hdr.mp4",
-  "bytes": 38444517,
-  "sha256": "c4717ca50f9ce4f3d15a50035f0efa613206158e116675f1f518a9478c0273b9",
-  "created": "2026-12-23T03:23:50+00:00",
+  "bytes": 38238956,
+  "sha256": "c7ef3c89fc33f386176501d0535460d07226a3063edd5a3bdf81bc7926b1b84b",
+  "created": "2026-12-26T11:17:11+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -22,8 +22,8 @@
   "frames": 4246,
   "lit_frames": 2329,
   "sdr_white_code": 573,
-  "peak_code": 746,
-  "peak_nits_estimate": 1277,
-  "encode_seconds": 200.9,
+  "peak_code": 756,
+  "peak_nits_estimate": 1418,
+  "encode_seconds": 258.0,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
