@@ -1,0 +1,296 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/emc2-variants/script.json",
+ "script_sha256": "6041cfe40b7c1acc44228a556b16735f9565d8c3a287ab23ec8d7384882156eb",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 230.84,
+  "align_sec": 20.97,
+  "prosody_trim_sec": 10.78,
+  "total": 265.44
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이 는 엠씨 제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e3cd1278a1d047b7bf825a2b7e11d3af8903cd55cd471da747ff652e89da6596",
+   "seed": 4304974319608511502,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이 는 엠씨 제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "1a12eb44f8a6a6fd888f3ded2bfb3fc1f86435c256c2346b9db122501229aff9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9063,
+    "elapsed_ms": 10408,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.3,
+     5.935
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 209.67,
+    "f0_end_hz": 131.31,
+    "octave_fixed_n": 41
+   },
+   "processing_fingerprint": "054caec4c999916e5cfefa43dd0ce4ae515595312c2d638164be2266f66bdc24",
+   "npy_sha256": "3693f26fb0b491c9ec4b6cbd1f66a479be6c8168eb31350993e18d07bba710bb",
+   "trim_offset": 0.5873922902494331,
+   "duration": 5.199569160997733
+  },
+  {
+   "id": "s02",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이, 는 엠씨 제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "2ddd36c0e60512f56b1f6b2192926bab99d0bfcb8fbd4faae87446fc050056cd",
+   "seed": 17838893528506146172,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이, 는 엠씨 제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "de85a27cc00d5ed60286e8200e717fa7664f758562d4e6015064bb33e23dada5",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8123,
+    "elapsed_ms": 2144,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.605,
+     6.295
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 249.56,
+    "f0_end_hz": 131.5,
+    "octave_fixed_n": 22
+   },
+   "processing_fingerprint": "34260917bf8f8980a5ae428553a1bf263a582e2584b8336075a9d8714cd179c9",
+   "npy_sha256": "f9bfb130f77e263736249b486a0648cfb44243c7306120b352cce0e482c3f855",
+   "trim_offset": 0.4364399092970522,
+   "duration": 5.700680272108843
+  },
+  {
+   "id": "s03",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이는 엠씨제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "1afb0ee78e6e4dd6d5f5b4d214fa3a914f1d80fc0e5482d43abfe4bdd7768a43",
+   "seed": 13138775790665966027,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이는 엠씨제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "9063bacf9da5cbcf96cd2fe2046c137ecded3623f8b15c887094a151d12a459e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9095,
+    "elapsed_ms": 1985,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.23,
+     5.875
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 205.68,
+    "f0_end_hz": 142.69,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "317a812b22c24418415b4d5b2ce53b93fb2605e745baedbca69cc680bb133116",
+   "npy_sha256": "523c076ae9a6ff480aa3ef7e59d9805fbb88c99773f15287ce607d2080607535",
+   "trim_offset": 0.4463265306122449,
+   "duration": 5.288231292517007
+  },
+  {
+   "id": "s04",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이 는, 엠씨제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "2d62160f714ecaaaa5d239c82d1e57b47d9c45842dbd842adbbdf309611cd4a4",
+   "seed": 15271792577067172509,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이 는, 엠씨제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "0c0399b7fec809857b1d2951263975abd274e0736b6f8c1e14fa0ca80c1adffc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9307,
+    "elapsed_ms": 2018,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.53,
+     6.15
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 225.5,
+    "f0_end_hz": 132.26,
+    "octave_fixed_n": 43
+   },
+   "processing_fingerprint": "57daa278732e29438759bd022c3b33837eb804d1776cb7f792afde43babaa034",
+   "npy_sha256": "aaea1af42d526d5370605c4c30110ccd7a1a80f374e37d620ba67554cddcc861",
+   "trim_offset": 0.4248526077097506,
+   "duration": 5.617414965986394
+  },
+  {
+   "id": "s05",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이이는 엠씨 제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "14acc2efc226dde80b926cf1f7727c83ff1be43dbbdeb492473717d74ca58a8f",
+   "seed": 10469054770993958090,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식, 이이는 엠씨 제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "06b9dca3df4264fd896b7713fd6ce99a38efd8e15dd94b84d3a255873e8ce776",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8516,
+    "elapsed_ms": 2125,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.47,
+     6.155
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 241.51,
+    "f0_end_hz": 138.79,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "e2ff15990f1237a2490b9c398e62943d09bf732a2871a45e3d39ff37d42c2ac7",
+   "npy_sha256": "65c3a7f2359cc3e015beba8dad02b865666ab8dfe7c319a764ba7f4e498ea7c8",
+   "trim_offset": 0.5641269841269841,
+   "duration": 5.477120181405896
+  },
+  {
+   "id": "s06",
+   "tts": "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식... 이는, 엠씨 제곱의 뜻입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "0a8e437d6e64a174808d58ba4512ae10a79abf632b67d00249a5e6416bf5cd69",
+   "seed": 2575025194851246063,
+   "chunks": [
+    "에너지를 가두면 질량이 된다는 것이, 아인슈타인의 식... 이는, 엠씨 제곱의 뜻입니다."
+   ],
+   "raw_mp3_sha256": "f130ee1b45d5ee1c1d265761befd65b399b860b534d026032fb9eb4631f33e79",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8972,
+    "elapsed_ms": 2283,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.985,
+     6.69
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 229.4,
+    "f0_end_hz": 134.76,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "c861c5b0831c7db4671f5a7fbc1bcdc373ad064e584c901c15a498a2d02d792b",
+   "npy_sha256": "227c73d4658b8ce3c4105fe5f9fa655a18b5ab8d03fd092f832987c9bf05d504",
+   "trim_offset": 0.4480498866213152,
+   "duration": 6.075374149659864
+  }
+ ],
+ "mix": {
+  "peak_before": 0.443359,
+  "gain": 1.804405,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "a96f80e11efd8d7c86957233d995b6bbf0714f8a372e36009ba551d893abe73c"
+ }
+}
