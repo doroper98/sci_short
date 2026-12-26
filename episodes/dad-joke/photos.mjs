@@ -12,3 +12,12 @@ export function photo(stage, im, x, y, h, q = 1) {
   c.save(); c.fillStyle = 'rgba(0,0,0,0.42)'; c.filter = 'blur(14px)'; c.beginPath(); c.ellipse(x, y - 6, w * 0.5, 17, 0, 0, 6.2832); c.fill(); c.filter = 'none';
   c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, x - w / 2, y - H, w, H); c.restore();
 }
+
+// 비의 매니저 물음에 사진을 띄우는 판(A)은 DAD_JOKE_RAIN_PHOTO 에 사진 파일을 줄 때만 만들어진다. 주지 않으면 구름만 나오는 판(B)이다.
+export const RAIN = process.env.DAD_JOKE_RAIN_PHOTO ? await loadImage(fs.readFileSync(process.env.DAD_JOKE_RAIN_PHOTO)) : null;
+/** 액자에 넣은 사진 한 장: 가운데 (x, y), 너비 w, 밝기 a. 사진은 손대지 않는다 */
+export function framed(stage, im, x, y, w, a = 1) {
+  if (a <= 0.01) return; const c = stage.ctx, h = w * im.height / im.width, b = 12;
+  c.save(); c.globalAlpha = a; c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 34; c.shadowOffsetY = 12; c.fillStyle = '#E9E3D6'; c.fillRect(x - w / 2 - b, y - h / 2 - b, w + 2 * b, h + 2 * b); c.shadowColor = 'transparent';
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, x - w / 2, y - h / 2, w, h); c.restore();
+}

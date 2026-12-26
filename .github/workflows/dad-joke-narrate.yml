@@ -8,6 +8,30 @@ on:
 permissions:
   contents: write
 jobs:
+  variants:   # 짧은 답("글로 벌")을 어떻게 적어야 정확히 읽는지 점수만 견준다
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "pipeline\nconfig\nepisodes/dad-joke"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: models, key: narration-models-v1}
+      - run: python -m venv ~/.venv-scishort && ~/.venv-scishort/bin/pip install -q -r pipeline/narration/requirements.txt && ~/.venv-scishort/bin/python pipeline/narration/fetch_assets.py --all
+      - run: |
+          python - <<'EOF'
+          import json, subprocess, os, sys
+          d = json.load(open('episodes/dad-joke/script.json')); py = os.path.expanduser('~/.venv-scishort/bin/python'); os.makedirs('/tmp/v', exist_ok=True)
+          V = ['글로벌!', '글로, 벌.', '글로 벌.', '정답은, 글로벌.', '바로, 글로벌!', '글로벌입니다.', '비만관리.', '비만, 관리.', '비만관리!', '비만관리입니다.', '정답은, 비만관리.']
+          for i, v in enumerate(V):
+              q = {**d, 'sentences': [{'id': 's01', 'scene': 'hook', 'text': '반성문을 영어로 하면?'}, {'id': 's02', 'scene': 'hook', 'text': v}]}
+              f = f'/tmp/v/{i}.json'; json.dump(q, open(f, 'w'), ensure_ascii=False)
+              r = subprocess.run([py, 'pipeline/narration/narrate.py', '--script', f, '--out', f'/tmp/v/o{i}'], capture_output=True, text=True)
+              print('VARIANT', v, '|', ' / '.join(l for l in (r.stdout + r.stderr).splitlines() if 's02' in l or '실패' in l)[:300], flush=True)
+          EOF
   narrate:
     runs-on: ubuntu-latest
     timeout-minutes: 60

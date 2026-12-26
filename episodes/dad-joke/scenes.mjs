@@ -2,8 +2,8 @@
 // 사슬: 한 소리 → 뜻이 둘로 갈라진다 → 뇌에서 둘이 함께 켜진다 → 뜻을 고르는 자리와 보상 자리가 활발해진다 → 어떤 유머가 끌리는지는 나이대마다 조금씩 다르다.
 import * as K from './kit.mjs';
 import * as W from './world3d.mjs';
-import {plan} from './plan.mjs';
-import {PHOTO, photo} from './photos.mjs';
+import {plan, SH} from './plan.mjs';
+import {PHOTO, photo, RAIN, framed} from './photos.mjs';
 import {clamp, lerp, smooth, easeInOut, easeOut, line, rect, withAlpha, rgba} from '../../pipeline/render/index.mjs';
 const {PAL} = K, V = W.vec, PI = Math.PI;
 export const theme = 'film';
@@ -15,12 +15,11 @@ const WARM = '#E07A34', COOL = '#5B9BD8', GREY = '#B9B2A4', FLOOR = '#24262C';
 const big = (stage, s, x, y, size, color, a = 1, o = {}) => { if (a > 0.01) withAlpha(stage.ctx, a, () => K.uText(stage, s, x, y, {role: 'display', weight: 700, size, color, align: 'center', shadow: 'rgba(0,0,0,0.92)', shadowBlur: 24, maxWidth: 1000, ...o})); };
 const tag = (stage, v, s, a = 1, o = {}) => { const [x, y] = W.project(v); K.tagBox(stage, s, x + (o.dx || 0), y + (o.dy || 0), {alpha: a, size: o.size || 34, color: o.color || PAL.border, ink: o.ink}); };
 /** 3·2·1: 숫자 하나씩 커졌다 스러지고, 둘레의 고리가 남은 시간을 보인다 */
-function countdown(stage, t, c, x, y) { for (let i = 0; i < 3; i++) { const a = win(t, c[i] - 0.05, c[i + 1] - 0.03, 0.09); if (a < 0.01) continue; const q = clamp((t - c[i]) / (c[i + 1] - c[i])), cx = stage.ctx; big(stage, String(3 - i), x, y + 6, 190 * (1.12 - 0.12 * easeOut(q)), PAL.ink, a);
-  withAlpha(cx, a, () => { cx.lineCap = 'round'; cx.lineWidth = 8; cx.strokeStyle = 'rgba(255,255,255,0.14)'; cx.beginPath(); cx.arc(x, y, 146, 0, 6.2832); cx.stroke(); cx.strokeStyle = PAL.warm; cx.beginPath(); cx.arc(x, y, 146, -PI / 2, -PI / 2 + 6.2832 * (1 - q)); cx.stroke(); }); } }
+function countdown(stage, t, c, x, y, k = 1) { for (let i = 0; i < 3; i++) { const a = win(t, c[i] - 0.05, c[i + 1] - 0.03, 0.09); if (a < 0.01) continue; const q = clamp((t - c[i]) / (c[i + 1] - c[i])), cx = stage.ctx; big(stage, String(3 - i), x, y + 6, 190 * k * (1.12 - 0.12 * easeOut(q)), PAL.ink, a);
+  withAlpha(cx, a, () => { cx.lineCap = 'round'; cx.lineWidth = 8; cx.strokeStyle = 'rgba(255,255,255,0.14)'; cx.beginPath(); cx.arc(x, y, 146 * k, 0, 6.2832); cx.stroke(); cx.strokeStyle = PAL.warm; cx.beginPath(); cx.arc(x, y, 146 * k, -PI / 2, -PI / 2 + 6.2832 * (1 - q)); cx.stroke(); }); } }
 const floor = (y, r = 3.6, z = 0) => W.cyl(V(0, y - 0.16, z), V(0, y, z), r, FLOOR, {rough: 0.95});
 
 // ---- hook: 반성문을 영어로 하면? → 글로 벌 --------------------------------------------------------------------------------------
-const SH = 0.72;   // 반성문 한 장을 넘기는 간격(초)
 function hook(stage, t, p0, ctx) {
   const p = P(ctx), A = ez(t, p.a1, p.a1 + 0.5), y0 = -1.72;
   W.view({yaw: -6 + 2.2 * t, pitch: 18, at: [540, 960], dist: 20}); W.reset(); floor(y0, 3.5);
@@ -42,14 +41,17 @@ function hook(stage, t, p0, ctx) {
 
 // ---- rain: 비의 매니저는? → 비만 관리 --------------------------------------------------------------------------------------------
 function rain(stage, t, p0, ctx) {
-  const p = P(ctx), A = ez(t, p.a2, p.a2 + 0.45), y = -1.55, bob = 0.03 * Math.sin(t * 2.4);
+  const p = P(ctx), A = ez(t, p.a2, p.a2 + 0.45), X = RAIN ? lerp(6, 0, easeOut(clamp((t - p.a2 + 0.1) / 0.36))) : 0, y = -1.55, bob = 0.03 * Math.sin(t * 2.4);
   W.view({yaw: -10 + 2.5 * (t - p.r0), pitch: 14, at: [540, 960], dist: 20}); W.reset(); floor(y - 0.29, 3.3);
-  W.weigh(V(0, y, 0), 1.02, lerp(0.22, 0.9, A) + 0.012 * Math.sin(t * 9) * (1 - A));
-  const cy = lerp(0.72, y + 0.62, A) + bob * (1 - A), s = 1.16; W.cloud(V(0, cy, -0.25), s); if (A > 0.55) W.tape(V(0, cy, -0.25), s * lerp(1.35, 1, smooth((A - 0.55) / 0.45)));
+  // 사진이 있는 판(A): 물음과 초읽기 동안은 사진만 보이고, 사진이 완전히 사라진 뒤에 체중계와 구름이 옆에서 들어온다. 사진 속 사람과 체중계가 한 화면에 있지 않게 한다
+  if (RAIN && t < p.a2 - 0.1) { W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]}); const f = 1 - up(t, p.a2 - 0.34, 0.2); framed(stage, RAIN, 540, 690, 850, f); big(stage, '비의 매니저는?', 540, 352, 100, PAL.ink, f); countdown(stage, t, p.c2, 540, 1094, 0.72); return; }
+  W.weigh(V(X, y, 0), 1.02, lerp(0.22, 0.9, A) + 0.012 * Math.sin(t * 9) * (1 - A));
+  // 사진이 없는 판(B): 비구름이 민무늬 검은 비니를 쓰고 있다(구름과 한 몸으로 움직인다)
+  const cy = lerp(0.3, y + 0.62, A) + bob * (1 - A), s = 1.16, C = V(X, cy, -0.25); W.cloud(C, s); if (!RAIN) W.hat(C, s); if (A > 0.55) W.tape(C, s * lerp(1.35, 1, smooth((A - 0.55) / 0.45)));
   // 비: 구름 밑에서 떨어져 발판에 닿는다
-  if (A < 0.9) for (let i = 0; i < 46; i++) { const u = (i * 0.618) % 1, v = (i * 0.381) % 1, f = ((t * 1.25 + i * 0.137) % 1), Y = lerp(cy - 0.45, y + 0.05, f * f * 0.55 + f * 0.45); if (Y > cy - 0.42) continue; W.drop(V((u - 0.5) * 2.7, Y, -0.2 + (v - 0.5) * 1.2), 0.095 * (1 - A)); }
+  if (!RAIN && A < 0.9) for (let i = 0; i < 46; i++) { const u = (i * 0.618) % 1, v = (i * 0.381) % 1, f = ((t * 1.25 + i * 0.137) % 1), Y = lerp(cy - 0.45, y + 0.05, f * f * 0.55 + f * 0.45); if (Y > cy - 0.42) continue; W.drop(V((u - 0.5) * 2.7, Y, -0.2 + (v - 0.5) * 1.2), 0.095 * (1 - A)); }
   W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]});
-  const qa = win(t, p.r0 - 0.2, p.c2[0] - 0.05, 0.2); big(stage, '비의 매니저는?', 540, 400, 108, PAL.ink, qa); countdown(stage, t, p.c2, 540, 470);
+  const qa = win(t, p.r0 - 0.2, p.c2[0] - 0.05, 0.2); if (!RAIN) { big(stage, '비의 매니저는?', 540, 400, 108, PAL.ink, qa); countdown(stage, t, p.c2, 540, 412, 0.76); } else if (t < p.c2[3]) countdown(stage, t, p.c2, 540, 1094, 0.72);
   const q = pop(t, p.a2), g = 20 * ez(t, p.a2 + 0.25, p.a2 + 0.7); if (q > 0) { big(stage, '비만', 540 - 170 - g, 460, 176 * q, PAL.warm); big(stage, '관리', 540 + 170 + g, 460, 176 * q, PAL.ink); }
 }
 
