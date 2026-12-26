@@ -1,0 +1,583 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_wind",
+   "at": 0,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.7,
+    "f_start": 190,
+    "f_end": 520,
+    "q": 1.1,
+    "gain_db": -23
+   },
+   "means": "자기력선이 빠르게 감긴다(첫 소리)"
+  },
+  {
+   "id": "h_tone",
+   "at": 0.02,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 1.6,
+    "glide_to": 392,
+    "gain_db": -26,
+    "attack": 0.02,
+    "release": 0.3
+   },
+   "means": "감길수록 높아지는 음"
+  },
+  {
+   "id": "h_flipa",
+   "at": 1.5,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.9,
+    "glide_to": 262,
+    "gain_db": -24,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "한 극이 뒤바뀐다"
+  },
+  {
+   "id": "h_flipb",
+   "at": 1.62,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 392,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "반대쪽 극도 뒤바뀐다"
+  },
+  {
+   "id": "h_again",
+   "at": 2.9,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.8,
+    "f_start": 460,
+    "f_end": 180,
+    "q": 1.2,
+    "gain_db": -29
+   },
+   "means": "되감아 처음 모습으로"
+  },
+  {
+   "id": "a_turn",
+   "at": 9.198,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2,
+    "f_start": 170,
+    "f_end": 260,
+    "q": 1.1,
+    "gain_db": -30
+   },
+   "means": "태양이 돈다"
+  },
+  {
+   "id": "a_eq",
+   "at": 18.723,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.16,
+    "gain_db": -22
+   },
+   "means": "적도의 표시"
+  },
+  {
+   "id": "a_pole",
+   "at": 20.133,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.16,
+    "gain_db": -22
+   },
+   "means": "극 가까이의 표시"
+  },
+  {
+   "id": "a_lap",
+   "at": 28.472,
+   "kind": "tick",
+   "params": {
+    "freq": 523,
+    "decay": 0.24,
+    "gain_db": -21,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "적도가 꼭 한 바퀴를 더 돌아 다시 나란해진다"
+  },
+  {
+   "id": "b_both",
+   "at": 33.441,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 200,
+    "f_end": 330,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "플라스마와 자기력선이 함께 움직인다"
+  },
+  {
+   "id": "b_pull",
+   "at": 36.96,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2.4,
+    "glide_to": 349,
+    "gain_db": -26,
+    "attack": 0.2,
+    "release": 0.6
+   },
+   "means": "자기력선이 끌려가 늘어난다"
+  },
+  {
+   "id": "c_wind",
+   "at": 46.362,
+   "kind": "tone",
+   "params": {
+    "freq": 165,
+    "dur": 8.397999999999996,
+    "glide_to": 392,
+    "gain_db": -27,
+    "attack": 0.4,
+    "release": 0.8
+   },
+   "means": "감길수록 높아지는 음"
+  },
+  {
+   "id": "c_air",
+   "at": 46.362,
+   "kind": "whoosh",
+   "params": {
+    "dur": 4.890999999999998,
+    "f_start": 180,
+    "f_end": 460,
+    "q": 1.1,
+    "gain_db": -29
+   },
+   "means": "자기력선이 태양 속을 감는다"
+  },
+  {
+   "id": "d_up",
+   "at": 59.663,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8,
+    "f_start": 160,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "다발이 떠오른다"
+  },
+  {
+   "id": "d_out",
+   "at": 61.274,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.3,
+    "gain_db": -20
+   },
+   "means": "표면을 뚫고 나온다"
+  },
+  {
+   "id": "d_block",
+   "at": 68.384,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1,
+    "glide_to": 165,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.4
+   },
+   "means": "올라오던 열이 막힌다"
+  },
+  {
+   "id": "d_n",
+   "at": 74.201,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.18,
+    "gain_db": -22
+   },
+   "means": "N극"
+  },
+  {
+   "id": "d_s",
+   "at": 75.008,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.18,
+    "gain_db": -22
+   },
+   "means": "S극"
+  },
+  {
+   "id": "d_hale",
+   "at": 78.427,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "gain_db": -30,
+    "attack": 0.1,
+    "release": 0.6
+   },
+   "means": "1908년"
+  },
+  {
+   "id": "e_sp0",
+   "at": 86.054,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_sp1",
+   "at": 87.184,
+   "kind": "tick",
+   "params": {
+    "freq": 410,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_sp2",
+   "at": 88.313,
+   "kind": "tick",
+   "params": {
+    "freq": 380,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_sp3",
+   "at": 89.443,
+   "kind": "tick",
+   "params": {
+    "freq": 350,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_sp4",
+   "at": 90.573,
+   "kind": "tick",
+   "params": {
+    "freq": 320,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_sp5",
+   "at": 91.702,
+   "kind": "tick",
+   "params": {
+    "freq": 290,
+    "decay": 0.09,
+    "gain_db": -24
+   },
+   "means": "흑점 짝이 생긴다(적도에 가까울수록 낮은 음)"
+  },
+  {
+   "id": "e_lead",
+   "at": 95.665,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "앞서 도는 흑점"
+  },
+  {
+   "id": "e_trail",
+   "at": 97.397,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "뒤따르는 흑점"
+  },
+  {
+   "id": "f_go",
+   "at": 103.417,
+   "kind": "whoosh",
+   "params": {
+    "dur": 3,
+    "f_start": 190,
+    "f_end": 360,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "자기장이 극으로 옮겨 간다"
+  },
+  {
+   "id": "f_erase",
+   "at": 110.728,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.3,
+    "glide_to": 196,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "극의 자기장이 약해진다"
+  },
+  {
+   "id": "f_flipa",
+   "at": 111.957,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.9,
+    "glide_to": 262,
+    "gain_db": -25,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "한 극이 뒤바뀐다"
+  },
+  {
+   "id": "f_flipb",
+   "at": 112.077,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 392,
+    "gain_db": -27,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "반대쪽 극도 뒤바뀐다"
+  },
+  {
+   "id": "g_wind",
+   "at": 115.247,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 3.2,
+    "glide_to": 330,
+    "gain_db": -28,
+    "attack": 0.3,
+    "release": 0.7
+   },
+   "means": "다시 감긴다"
+  },
+  {
+   "id": "g_bars",
+   "at": 121.857,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -28
+   },
+   "means": "흑점 수의 막대가 선다"
+  },
+  {
+   "id": "g_max",
+   "at": 125.242,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.24,
+    "gain_db": -21
+   },
+   "means": "흑점이 가장 많은 때"
+  },
+  {
+   "id": "g_flipa",
+   "at": 129.045,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.9,
+    "glide_to": 262,
+    "gain_db": -27,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "한 극이 뒤바뀐다"
+  },
+  {
+   "id": "g_flipb",
+   "at": 129.165,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 392,
+    "gain_db": -29,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "반대쪽 극도 뒤바뀐다"
+  },
+  {
+   "id": "g_two",
+   "at": 135.749,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.2,
+    "f_start": 200,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -29
+   },
+   "means": "다음 11년이 이어진다"
+  },
+  {
+   "id": "g_22",
+   "at": 139.379,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1,
+    "glide_to": 392,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "온전한 한 주기"
+  },
+  {
+   "id": "h_deep",
+   "at": 143.876,
+   "kind": "tone",
+   "params": {
+    "freq": 147,
+    "dur": 1.2,
+    "gain_db": -26,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "대류층 바닥 쪽"
+  },
+  {
+   "id": "h_top",
+   "at": 145.776,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 1.2,
+    "gain_db": -27,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "겉면 가까이"
+  },
+  {
+   "id": "z_wind",
+   "at": 150.002,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 3.4,
+    "glide_to": 392,
+    "gain_db": -28,
+    "attack": 0.3,
+    "release": 0.6
+   },
+   "means": "감긴다"
+  },
+  {
+   "id": "z_up",
+   "at": 153.145,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.24,
+    "gain_db": -22
+   },
+   "means": "흑점이 솟는다"
+  },
+  {
+   "id": "z_flipa",
+   "at": 155.855,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 0.9,
+    "glide_to": 262,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "한 극이 뒤바뀐다"
+  },
+  {
+   "id": "z_flipb",
+   "at": 155.975,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 392,
+    "gain_db": -28,
+    "attack": 0.05,
+    "release": 0.35
+   },
+   "means": "반대쪽 극도 뒤바뀐다"
+  },
+  {
+   "id": "z_end",
+   "at": 157.388,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.8,
+    "gain_db": -32,
+    "attack": 0.5,
+    "release": 0.9
+   },
+   "means": "맺음"
+  }
+ ]
+}
