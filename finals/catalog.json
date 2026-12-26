@@ -1509,14 +1509,14 @@
       "duration_sec": 141.5,
       "width": 1080,
       "height": 1920,
-      "bytes": 46905496,
-      "sha256": "fdd83e6dd6279dd324e058bdccebfc4a9a516abd67963f0c2828646573b6dd77",
+      "bytes": 46846274,
+      "sha256": "09938d2202d633e520931c735ad02a50830087396db80404bfd8fde7d275319c",
       "video_date": "uncommitted",
       "episode_code": "episodes/proton-mass",
       "upload_info": "finals/118-proton-mass/upload.md",
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"쿼크 셋을 더해도 1%뿐, / 나머지 99%는 어디서 올까?\", 그 아래 가장 큰 주황 주제어 \"양성자의 질량\". 뒤에는 쿼크 셋이 비쳐 보이는 주황색 양성자. 답은 쓰지 않음)",
       "hdr": "finals/118-proton-mass/hdr/proton-mass.hdr.mp4",
-      "hdr_bytes": 38444517
+      "hdr_bytes": 38238956
     },
     {
       "number": 119,

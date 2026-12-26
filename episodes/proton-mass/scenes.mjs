@@ -63,14 +63,14 @@ function origin(stage, t, p, ctx) {
     const f = prog(t, pl.o3 + 0.2, pl.o3All + 1.2);
     // 사람 하나: 무광 몸이 옅어지며 속의 핵자(난색 = 양성자, 회색 = 중성자)가 드러난다
     W.person(540, 1190, 730, t, {solid: a3 * (1 - f)}); nucleonBody(540, 1190, 730, t, a3 * f, fadeA(t, pl.o3P - 0.1, 0.5), fadeA(t, pl.o3N - 0.1, 0.5));
-    three(stage, ['cyls', 'balls', 'dots']);
+    three(stage, ['man', 'dots']);
     K.tagBox(stage, '양성자', 235, 760, {size: 34, alpha: a3 * fadeA(t, pl.o3P), color: PAL.warm}); K.tagBox(stage, '중성자', 845, 760, {size: 34, alpha: a3 * fadeA(t, pl.o3N), color: PAL.border});
   }
 }
 import {BODY, NB} from './model.mjs';
 function nucleonBody(x, y, H, t, a, hp, hn) {
   if (a <= 0.03) return; const cw = W.ink('#E8763A', lerp(0.55, 1, hp) * a), cg = W.ink('#B4AFA8', lerp(0.55, 1, hn) * a);
-  for (let i = 0; i < NB; i++) { const w = 0.004 * Math.sin(t * 4 + i), v = W.V(x + (BODY[i * 3] + w) * H, y - (BODY[i * 3 + 1] + 0.004 * Math.cos(t * 3.4 + i * 1.7)) * H, BODY[i * 3 + 2] * H); W.dots.add(v.x, v.y, v.z, 5.6 * smooth(a), i % 9 < 5 ? cw : cg); }
+  for (let i = 0; i < NB; i++) { const w = 0.0025 * Math.sin(t * 4 + i), v = W.V(x + (BODY[i * 3] + w) * H, y - (BODY[i * 3 + 1] + 0.0025 * Math.cos(t * 3.4 + i * 1.7)) * H, BODY[i * 3 + 2] * H); W.dots.add(v.x, v.y, v.z, 4.4 * smooth(a), i % 9 < 5 ? cw : cg); }
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -231,7 +231,7 @@ function body(stage, t, p, ctx) {
   W.aim(sway(t, 4, 12, 11), 7, [px, 860]); W.reset();
   const step = prog(t, pl.d18Kg - 0.5, pl.d18Kg + 0.3), y = 1130 + 10 * step;
   W.person(px, y, 640, t, {a, solid: 1 - f * 0.86, fill: f, ry: 0.25 * Math.sin(t * 0.5)});
-  three(stage, ['cyls', 'balls', 'dots', 'glow'], {rect: [0, 420, lerp(1080, 660, prog(t, pl.d18Q - 1.5, pl.d18Q - 0.5)), 770]});
+  three(stage, ['man', 'dots', 'glow'], {rect: [0, 420, lerp(1080, 660, prog(t, pl.d18Q - 1.5, pl.d18Q - 0.5)), 770]});
   W.aim(sway(t, 0, 10, 9), 12, [800, 860]); W.reset();
   W.cyl(W.V(px, y + 34, 0), W.V(px, y + 6, 0), 190, '#7F848F', 0, {});
   // 오른쪽 저울 둘: 위 = 쿼크 본래의 질량, 아래 = 갇힌 에너지
