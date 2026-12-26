@@ -1,0 +1,871 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/sun-magnetic-field/script.json",
+ "script_sha256": "d121d462488ed4ef31d220e03d6f4436c3b30f9141a7ff6a98297cb8707eb796",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 284.58,
+  "align_sec": 35.83,
+  "prosody_trim_sec": 26.15,
+  "total": 348.77
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "나침반의 바늘은, 지구 자기장을 따라 북쪽을 가리킵니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "87127aecfcb08629e12ed1401099671440f963fc3a923c8bc8ad86d201bfb600",
+   "seed": 8927603988128711403,
+   "chunks": [
+    "나침반의 바늘은, 지구 자기장을 따라 북쪽을 가리킵니다."
+   ],
+   "raw_mp3_sha256": "d8cc291479108e71d2242caf9941c0377a0c3bebbebd93a531b062754d03c8f6",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9569,
+    "elapsed_ms": 5396,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.605,
+     4.325
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 186.07,
+    "f0_end_hz": 126.05,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "9fe616fcea97a2c408a8db370b70b8fb9def56949176913787d755d81cd146d9",
+   "npy_sha256": "11c66a7a7ff696d87d3130289524c9baed346d75b0a2368f48a8cccf20e786ec",
+   "trim_offset": 0.5969387755102041,
+   "duration": 3.6104081632653062
+  },
+  {
+   "id": "s02",
+   "tts": "그런데 태양 자기장은, 왜 약 십일년마다 남과 북이 뒤바뀔까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "64f1c2804441ffa6665f5383d12edb895a2d52c7449e6670e648ece9edd3cd46",
+   "seed": 8609927724272639390,
+   "chunks": [
+    "그런데 태양 자기장은, 왜 약 십일년마다 남과 북이 뒤바뀔까요?"
+   ],
+   "raw_mp3_sha256": "a64b3c554d1dc638403d64ef1c20cc3507c0db3be0de7ace641ca7cae1ab7792",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7571,
+    "elapsed_ms": 1147,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "f77dd69ed777bbd1f91cfd557e283bf589016ce6f911639ae5fe47885a02aaa7",
+   "npy_sha256": "b59e4f0f493067d1d761452b2cd6a41d8425058f4728f61c92bb77e0f8d00723",
+   "trim_offset": 0.5756916099773243,
+   "duration": 4.094172335600907
+  },
+  {
+   "id": "s03",
+   "tts": "태양은 단단한 공이 아니라, 전기가 통하는 뜨거운 기체, 플라스마 덩어리입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "c7021ae6e5ec2559ddd9ea36fbbf8db01fde7925f9266c4c47919a7a5d96e9cf",
+   "seed": 11910908905430554140,
+   "chunks": [
+    "태양은 단단한 공이 아니라, 전기가 통하는 뜨거운 기체, 플라스마 덩어리입니다."
+   ],
+   "raw_mp3_sha256": "50dd25b03f9bdef24ad7677a22f4c2dcdb3f10f52245d9ec58a0800c4c1e16dc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9505,
+    "elapsed_ms": 1329,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.98,
+     5.575
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 154.62,
+    "f0_end_hz": 139.86,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "ddaea2f86bf8cd07315b4cca498ce3947558282edf98c119987b22317b1effef",
+   "npy_sha256": "767f678429156c1be04e66821cb70e3d41cc934e1a7279051254d4b43b07c0fa",
+   "trim_offset": 0.3806122448979592,
+   "duration": 5.050385487528344
+  },
+  {
+   "id": "s04",
+   "tts": "그래서 자리마다 따로 돌 쑤 있어, 적도는 약 이십오일, 극 가까이는 약 삼십사일에 한바퀴를 돕니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "1b4b311a5e222d2a0295eb9f786d5d9c1d425fcc065e2d10c9650a1e97274b28",
+   "seed": 16028325013965618027,
+   "chunks": [
+    "그래서 자리마다 따로 돌 쑤 있어, 적도는 약 이십오일, 극 가까이는 약 삼십사일에 한바퀴를 돕니다."
+   ],
+   "raw_mp3_sha256": "ba44ed86bd0e2a6f1ad0ef21083af24d9adb3daea93991337f53385378db07ee",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8602,
+    "elapsed_ms": 1620,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.185,
+     6.925
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 184.72,
+    "f0_end_hz": 128.2,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "0ce57fc7e84906384648bf22d3c745a7ae99a397bb0644920b7a40bad28ca270",
+   "npy_sha256": "fadb47baccb29db746b9df92d6402baf2106927283ec5f602f05957d3b7dcff0",
+   "trim_offset": 0.3901814058956916,
+   "duration": 6.382607709750567
+  },
+  {
+   "id": "s05",
+   "tts": "석달쯤 지나면, 적도는 극 가까운 곳보다 한바퀴를 더 돕니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "662131ecc544cb77e6bb524e831a9edfb2e175bdd14cb552b2058402c149ccc9",
+   "seed": 4530948129374688028,
+   "chunks": [
+    "석달쯤 지나면, 적도는 극 가까운 곳보다 한바퀴를 더 돕니다."
+   ],
+   "raw_mp3_sha256": "4a6c9005d5b088f0e0ce206e456f1aea4af1a42a09b31a4fbfc49d1663748003",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9527,
+    "elapsed_ms": 1068,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.865,
+     4.6
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.87,
+    "f0_end_hz": 127.94,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "c93d35e698441ef3edc30de0459891adb7405dae9a9b6c4998bd4fac957f8fda",
+   "npy_sha256": "dd9d425dee3ee41f9b434f32390cf6566eb19adfba6af71dd03374968dc7c38c",
+   "trim_offset": 0.6107709750566893,
+   "duration": 3.852312925170068
+  },
+  {
+   "id": "s06",
+   "tts": "플라스마는 전기가 아주 잘 통해서, 자기장이 붙들린 듯 함께 움직입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "a73d4f76eb5c29510dae65317e4616d92e08a93456bff27178acf2716d72e61f",
+   "seed": 3332713908344082960,
+   "chunks": [
+    "플라스마는 전기가 아주 잘 통해서, 자기장이 붙들린 듯 함께 움직입니다."
+   ],
+   "raw_mp3_sha256": "1cd6ac76cc7d29c5b75b35373705fed3149fab0721107235f420a03ec127b0be",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.962,
+    "elapsed_ms": 1272,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.525,
+     5.22
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 190.72,
+    "f0_end_hz": 146.3,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "97c581e925d07d965123065eb53827126de93fbc18fb22f3c3b7190cd5afdc9a",
+   "npy_sha256": "fc82bb1f8c68f1e429aef5a182d8c331b0f8511424443cb2f34688eab8128e1a",
+   "trim_offset": 0.5757596371882087,
+   "duration": 4.4708390022675735
+  },
+  {
+   "id": "s07",
+   "tts": "그래서 플라스마가 앞서 나가면, 자기장의 방향을 나타낸 자기력선도 함께 끌려가 늘어납니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "90a2b44fdfbea66a21384205f6599ca6d3904f5f48eabb97e9a110b3f08550f9",
+   "seed": 318109223137695100,
+   "chunks": [
+    "그래서 플라스마가 앞서 나가면, 자기장의 방향을 나타낸 자기력선도 함께 끌려가 늘어납니다."
+   ],
+   "raw_mp3_sha256": "62f2819b8c6c13be50d58cf31e9826fdeca277a4313f94d84797d01f62fbe96c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9305,
+    "elapsed_ms": 1576,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.235,
+     6.935
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.8,
+    "f0_end_hz": 123.78,
+    "octave_fixed_n": 27
+   },
+   "processing_fingerprint": "f6f3f6bfe2b27ae48124a0fdf5f612cf8ae6400c24423af60b353a2b10c49d52",
+   "npy_sha256": "ba3431e8bf96236116dcfec758b8c3dfcbad7fa54f3099661ee20db37ec10933",
+   "trim_offset": 0.5311337868480726,
+   "duration": 6.2614739229024945
+  },
+  {
+   "id": "s08",
+   "tts": "남북으로 뻗어 있던 자기력선은, 앞서가는 적도에 끌려, 태양 속에서 여러 겹 감깁니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "299e55421da49f4590e80557fbd30728ff661b9ebabadcd27a21358981e74f45",
+   "seed": 13300800313815884448,
+   "chunks": [
+    "남북으로 뻗어 있던 자기력선은, 앞서가는 적도에 끌려, 태양 속에서 여러 겹 감깁니다."
+   ],
+   "raw_mp3_sha256": "880dcf24ad0afaccfdb78b435751e0503ecff8b1f11ed9544340be96d5f7fad2",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9489,
+    "elapsed_ms": 1497,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.64,
+     6.475
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 179.23,
+    "f0_end_hz": 121.34,
+    "octave_fixed_n": 31
+   },
+   "processing_fingerprint": "2e8df4066047f95cce1fb064bf54225bf02355e7631034c7ca481c2bd10c64a8",
+   "npy_sha256": "4b367a5ac6e41d9455252927818cefd122427d07d026b22f0c9f4cb9e4169c06",
+   "trim_offset": 0.5131746031746032,
+   "duration": 5.787891156462585
+  },
+  {
+   "id": "s09",
+   "tts": "감길쑤록 선은 촘촘해지고, 자기장은 점점 세집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a807b2f62256d27ee54284d54958de5252aa05cbee5125b1391d017aa5a8f3a3",
+   "seed": 15492012366561847640,
+   "chunks": [
+    "감길쑤록 선은 촘촘해지고, 자기장은 점점 세집니다."
+   ],
+   "raw_mp3_sha256": "5ed33aa796a64084015dc4e6d352d09b53a538e797e12e7b46a655e37ce6255c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9631,
+    "elapsed_ms": 1036,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.36,
+     4.09
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 216.09,
+    "f0_end_hz": 132.34,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "bfaf6ced6819b399815d83c2ac9c6d4d0879a126082bcd3b3ff8cf5dcf41af6a",
+   "npy_sha256": "d409c51504368c4089f7a6d3945cbadfb9169bab427e9168ef7fd8ed10795622",
+   "trim_offset": 0.5661904761904762,
+   "duration": 3.4197732426303853
+  },
+  {
+   "id": "s10",
+   "tts": "강해진 자기장 다발은 둘레보다 가벼워져 떠오르고, 표면을 뚫고 나와 고리를 만듭니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "35f119c5fc6cbf3a3e737912b7abde381e58e82747275a456d40eb414238a1ca",
+   "seed": 12466461516230118825,
+   "chunks": [
+    "강해진 자기장 다발은 둘레보다 가벼워져 떠오르고, 표면을 뚫고 나와 고리를 만듭니다."
+   ],
+   "raw_mp3_sha256": "723b12c54f94f4d90b200718a0e46af2107c34314855d50c05dbae20425b8018",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9027,
+    "elapsed_ms": 1383,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.34,
+     5.915
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 161.7,
+    "f0_end_hz": 118.52,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "b2e07f79b898ba5e8a9acce88dd7fec7e52334eb26d0ff968e69864aa848e334",
+   "npy_sha256": "933c2e0e68cb6e194fc98bcb2e6d57bb1d075ea23b117839187c80af0ca0fd27",
+   "trim_offset": 0.42657596371882084,
+   "duration": 5.522471655328798
+  },
+  {
+   "id": "s11",
+   "tts": "고리가 뚫고 나온 두 자리는, 센 자기장이 속에서 올라오는 열을 막아, 온도가 낮고 어둡게 보입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b9e4b4acbd9f954669335a83777d385616f3922abc43b693f830257ca1d46a8e",
+   "seed": 1400130081999659609,
+   "chunks": [
+    "고리가 뚫고 나온 두 자리는, 센 자기장이 속에서 올라오는 열을 막아, 온도가 낮고 어둡게 보입니다."
+   ],
+   "raw_mp3_sha256": "72cb9816470b6c26cdf1a2de314ff6e764a30d0a2b99113b63445237be16cf0f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9113,
+    "elapsed_ms": 1616,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.265,
+     6.755
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.99,
+    "f0_end_hz": 114.01,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "f36c7c5a5e676d744e69821232e27e742062390d27dddfadc96b6a42c0f9ac7f",
+   "npy_sha256": "54525ad0dc50e3cb54bb385ba7c544bd260421bb78a670b553c58a1db7189747",
+   "trim_offset": 0.5755782312925171,
+   "duration": 6.299160997732426
+  },
+  {
+   "id": "s12",
+   "tts": "이것이 흑점이고, 자기장이 나오는 쪽과 들어가는 쪽이, 흔히 엔극과 에스극으로 짝을 이룹니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "8c5e400c680919979a11a332603d88df83521b657e48f5a6b1b60c40255504f7",
+   "seed": 1947507439635818164,
+   "chunks": [
+    "이것이 흑점이고, 자기장이 나오는 쪽과 들어가는 쪽이, 흔히 엔극과 에스극으로 짝을 이룹니다."
+   ],
+   "raw_mp3_sha256": "442bb44d1f84831e7a7a6596b790cd019f5bbd88b4688b855747f68a6f577c8f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9466,
+    "elapsed_ms": 1531,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.95,
+     6.41
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 192.7,
+    "f0_end_hz": 121.0,
+    "octave_fixed_n": 3
+   },
+   "processing_fingerprint": "ced8bfaefbf08cb4037d02cff700344110bbc776075f8ca27d4c425730409a4f",
+   "npy_sha256": "e87a2dc1df41ad2456ae5046951983254e18767b1058b70547fd10dc4f8c46d3",
+   "trim_offset": 0.44823129251700683,
+   "duration": 6.064126984126984
+  },
+  {
+   "id": "s13",
+   "tts": "흑점은 처음에 위도 삼십도 둘레에 많이 생기다가, 해가 갈쑤록 적도 가까이에 생깁니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "48d7c83de1062efb2a4fe4aba6f8c0d8ab0245d8534629b0e075cb013a32a55f",
+   "seed": 5986854775078730627,
+   "chunks": [
+    "흑점은 처음에 위도 삼십도 둘레에 많이 생기다가, 해가 갈쑤록 적도 가까이에 생깁니다."
+   ],
+   "raw_mp3_sha256": "625142ba3b3e97eff6af2fa7482e402771bed6ad9961d9fbaad294f629879c48",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.88,
+    "elapsed_ms": 1393,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.615,
+     6.28
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 195.97,
+    "f0_end_hz": 144.01,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "4a47abc6f4f7d6e6743e245c775c3a1ef4a4759387b16b8225e3df2697d5cc13",
+   "npy_sha256": "adec4f6ccd8b7aba96acf2c607d67f68be2a0915682eff85ade6b5e2e05becf0",
+   "trim_offset": 0.4639455782312925,
+   "duration": 5.670544217687075
+  },
+  {
+   "id": "s14",
+   "tts": "흑점 짝은 조금 기울어서, 앞서 도는 흑점은 적도에, 뒤따르는 흑점은 극에 더 가깝습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7d4f5d9e9d9b49187c6dc480eafb023326fd14aa6e3e9d0c6c96e76604932ac2",
+   "seed": 7794254483758466151,
+   "chunks": [
+    "흑점 짝은 조금 기울어서, 앞서 도는 흑점은 적도에, 뒤따르는 흑점은 극에 더 가깝습니다."
+   ],
+   "raw_mp3_sha256": "4b3d138e5c2a243c67b15efa2b2411430a47082519e6d6596169d602359f7c15",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9471,
+    "elapsed_ms": 1483,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.605,
+     6.355
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.56,
+    "f0_end_hz": 140.21,
+    "octave_fixed_n": 14
+   },
+   "processing_fingerprint": "0b6c9911324a5bf728584413eb550d9276e45442634d732721177f7a00f2d426",
+   "npy_sha256": "5425d498c257d884c6a1ac9acaa883a5d2980182a215f5bb4fbcc835a4d61dbe",
+   "trim_offset": 0.506031746031746,
+   "duration": 5.698548752834467
+  },
+  {
+   "id": "s15",
+   "tts": "흑점이 흩어지면, 뒤따르던 흑점의 자기장이, 표면의 느린 흐름을 타고 극으로 더 많이 갑니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "bebb3f96a84d7c1907e8ad9dc2e4b25bfebd55c854d7b8ca017cb3f454f0badb",
+   "seed": 16596987987668112757,
+   "chunks": [
+    "흑점이 흩어지면, 뒤따르던 흑점의 자기장이, 표면의 느린 흐름을 타고 극으로 더 많이 갑니다."
+   ],
+   "raw_mp3_sha256": "442d4dd3ffbf8910bb9618ef0fa3432e4d4f2e7b85582694de27375ee0c62749",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9611,
+    "elapsed_ms": 1538,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.645,
+     6.365
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 192.17,
+    "f0_end_hz": 132.6,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "75d8d9171d98201cef4cbc92b9a7994633d9e38bf0c3b47732da807c5cc59bf0",
+   "npy_sha256": "391695a963df97c32b08a2825674d2cee12e3ceca15b9d1905ed0c95cf6650d9",
+   "trim_offset": 0.40793650793650793,
+   "duration": 5.830680272108843
+  },
+  {
+   "id": "s16",
+   "tts": "이 자기장은 극의 자기장과 방향이 반대여서, 옛 자기장을 조금씩 지우다가 마침내 뒤바꿉니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "adb8d28a294786f6c7a84c4fcb60571f6900fef4b445d60ba3e73a94ada19b60",
+   "seed": 9531890033965519529,
+   "chunks": [
+    "이 자기장은 극의 자기장과 방향이 반대여서, 옛 자기장을 조금씩 지우다가 마침내 뒤바꿉니다."
+   ],
+   "raw_mp3_sha256": "471837885e5de541cb20cb5ff53df3cd4bffc3260ea98bdb8c137cf5ac66735c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8987,
+    "elapsed_ms": 1648,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.235,
+     6.88
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 186.43,
+    "f0_end_hz": 123.37,
+    "octave_fixed_n": 3
+   },
+   "processing_fingerprint": "575796be57037800eaae1dcbd8487ce052661b8c4a62549e6e52ff0d87fc3a31",
+   "npy_sha256": "f51707d5a6ed653277d74b308e70271df3e0048f6c61ff44d72c88ad016f706a",
+   "trim_offset": 0.3955328798185941,
+   "duration": 6.455487528344671
+  },
+  {
+   "id": "s17",
+   "tts": "뒤바뀐 자기장은 다시 감기기 시작하고, 이렇게 한번 되풀이되기까지 약 십일년이 걸립니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "4aea724b452c078685639efd57fee4966d7954657172f4cfe4e48feee8e00e01",
+   "seed": 3692906164905776466,
+   "chunks": [
+    "뒤바뀐 자기장은 다시 감기기 시작하고, 이렇게 한번 되풀이되기까지 약 십일년이 걸립니다."
+   ],
+   "raw_mp3_sha256": "8c30085988123da5b493c65e3b2f498babdb211b33decd5f4588b84112606c24",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8564,
+    "elapsed_ms": 1506,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.735,
+     6.44
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 189.75,
+    "f0_end_hz": 132.63,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "b4b96f41730fec890268578ea6570002cad75df4191e179f6e8ead76e333ba50",
+   "npy_sha256": "8b323351ac5f8c222495dc93e3144aa1cca02d5772951c4f7645ec4416018745",
+   "trim_offset": 0.45954648526077096,
+   "duration": 5.828526077097505
+  },
+  {
+   "id": "s18",
+   "tts": "극은 흑점이 사라질 때가 아니라, 가장 많은 무렵에 뒤바뀝니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "d5abceb80a9fc8d6d8458433847eb3ce8d971d72e8ebc3b97c79e6c89f36683a",
+   "seed": 6620436037685672835,
+   "chunks": [
+    "극은 흑점이 사라질 때가 아니라, 가장 많은 무렵에 뒤바뀝니다."
+   ],
+   "raw_mp3_sha256": "0515c860570f28a90d9f0cb0c64f6eb65548bbae6adbe4b675de4bc7e62ce31b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.969,
+    "elapsed_ms": 1033,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.755,
+     4.56
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 194.39,
+    "f0_end_hz": 111.53,
+    "octave_fixed_n": 26
+   },
+   "processing_fingerprint": "6ce20fa5fbeef4e7e1f405fd2a396b79aa464ac2b1ee323298e9511bbe420e7a",
+   "npy_sha256": "9448101f367ab63e9bc2eec3415e2b3ec2844e3558e29ecc9d539d1624b3376b",
+   "trim_offset": 0.5426303854875284,
+   "duration": 3.9014965986394556
+  },
+  {
+   "id": "s19",
+   "tts": "가장 최근에는 이천이십사년 무렵에, 남극과 북극이 차례로 뒤바뀐 것으로 보입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "fb33acb22145cff03c66dacbcd3b1c302ec3815298bccb385afe1d00ff1111de",
+   "seed": 4809967382176151848,
+   "chunks": [
+    "가장 최근에는 이천이십사년 무렵에, 남극과 북극이 차례로 뒤바뀐 것으로 보입니다."
+   ],
+   "raw_mp3_sha256": "30ab92aad21c3d300ff14dfc6e026704aee79f5e5a5824a36b56a2878e30812e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8489,
+    "elapsed_ms": 1422,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.255,
+     5.96
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 182.24,
+    "f0_end_hz": 128.65,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "340abb7d56ac491bc5fbccef577cd0913666eb6b70e944c84a8a1a2a04f0f838",
+   "npy_sha256": "6296375b68cbda94624c739fe667b43220fc444a2c5b57245ddd086b9e42abe4",
+   "trim_offset": 0.5987981859410431,
+   "duration": 5.262448979591837
+  },
+  {
+   "id": "s20",
+   "tts": "한번 더 뒤바뀌어야 처음 모습이 되니, 온전한 한 주기는 약 이십이년입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "391592259ee873aba0455c99d70424fd95408e0292f8c52abe7d723b85dec094",
+   "seed": 8999642963500010202,
+   "chunks": [
+    "한번 더 뒤바뀌어야 처음 모습이 되니, 온전한 한 주기는 약 이십이년입니다."
+   ],
+   "raw_mp3_sha256": "a38871ee63ef400adf3e05310bca36e7c5efe200ab0022397f1a60de8259e5f9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9228,
+    "elapsed_ms": 1255,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.59,
+     5.24
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 161.93,
+    "f0_end_hz": 129.91,
+    "octave_fixed_n": 47
+   },
+   "processing_fingerprint": "165038a5c907765685cd595fac5ed7ccca22b19ccd66c377181c1b9763608e9a",
+   "npy_sha256": "4720165bbdcdef19ceee607eec2817707abf97c93298414ec9cc819f45140944",
+   "trim_offset": 0.4208390022675737,
+   "duration": 4.680362811791383
+  },
+  {
+   "id": "s21",
+   "tts": "다만 이것은 단순하게 그린 모형이고, 태양 속 어느 깊이에서 감기는지는 아직 의견이 갈립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "c6bd5147d690c9c5ee2e9499dfa62b9c49cbf5f19d2386c5b8f50999d05247f9",
+   "seed": 1122676535717440455,
+   "chunks": [
+    "다만 이것은 단순하게 그린 모형이고, 태양 속 어느 깊이에서 감기는지는 아직 의견이 갈립니다."
+   ],
+   "raw_mp3_sha256": "5fffae771060bfd6523aad12d90d014f38702f74b18b5684a962160e4a79fd08",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9461,
+    "elapsed_ms": 1516,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.905,
+     6.635
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 183.99,
+    "f0_end_hz": 127.25,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "d4d76cc9af0e6a4e058ff8dc71f072e2581051abe72643c2e57975a3571ffe6f",
+   "npy_sha256": "3188b2776a58b5a5312963ed44bf2a5611354e872e31b116fcfa566b8754864b",
+   "trim_offset": 0.5849433106575964,
+   "duration": 5.905510204081633
+  },
+  {
+   "id": "s22",
+   "tts": "태양 자기장은, 빨리 도는 적도에 감겨 세지고, 흑점으로 솟습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "e35c8939188cc691fb4a79f4c289fa98c725ce084156c99968286d54f737a54e",
+   "seed": 102178998598619951,
+   "chunks": [
+    "태양 자기장은, 빨리 도는 적도에 감겨 세지고, 흑점으로 솟습니다."
+   ],
+   "raw_mp3_sha256": "5ec2b4f182e32356d31c4a43b4ab3399bc12e0ed707e803fe36db2de7a7ac9ac",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9636,
+    "elapsed_ms": 1175,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.07,
+     4.815
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 236.44,
+    "f0_end_hz": 131.79,
+    "octave_fixed_n": 19
+   },
+   "processing_fingerprint": "5846dbaa04bfc0c0215e07a9431b517c330c942a67aa5ad46db81a052c1b724e",
+   "npy_sha256": "f0868feaab0f537b4e1835b45f027a423c97267c384d296bbb97062e53ec67b5",
+   "trim_offset": 0.5873696145124716,
+   "duration": 4.090521541950113
+  },
+  {
+   "id": "s23",
+   "tts": "그리고 반대 방향 자기장이 극에 쌓이면서, 약 십일년마다 남과 북이 뒤바뀝니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "369d85105071b9bdd0dfa510a84832a518d197c15dc810a5371bba0ab42252f2",
+   "seed": 9391052960127989901,
+   "chunks": [
+    "그리고 반대 방향 자기장이 극에 쌓이면서, 약 십일년마다 남과 북이 뒤바뀝니다."
+   ],
+   "raw_mp3_sha256": "f1870850b36adfdcc2a1083c15385f74144b07b853112ec1159297faf7e2afaa",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.911,
+    "elapsed_ms": 1382,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.07,
+     5.855
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 199.39,
+    "f0_end_hz": 123.14,
+    "octave_fixed_n": 31
+   },
+   "processing_fingerprint": "dff245330b14ba20c304904466e99931fc872046127c1ca12fc44684317a0f74",
+   "npy_sha256": "c122bad56a28f610d952ff3ff35eb3744f1dd837cadc1d6a9a4a6fca97534975",
+   "trim_offset": 0.5525170068027211,
+   "duration": 5.1571428571428575
+  }
+ ],
+ "mix": {
+  "peak_before": 0.534546,
+  "gain": 1.496597,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "7d98d477336484c620930006189614b3c4c769d3e89473a686b21a0267e102cd"
+ }
+}
