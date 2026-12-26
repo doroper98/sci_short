@@ -13,7 +13,7 @@ export function photo(stage, im, x, y, h, q = 1) {
   c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, x - w / 2, y - H, w, H); c.restore();
 }
 
-// 비의 매니저 물음에 사진을 띄우는 판(A)은 DAD_JOKE_RAIN_PHOTO 에 사진 파일을 줄 때만 만들어진다. 주지 않으면 구름만 나오는 판(B)이다.
+// 비의 매니저 물음에 띄우는 사진은 DAD_JOKE_RAIN_PHOTO 로 준 파일이다. 주지 않으면 비구름만 나온다.
 export const RAIN = process.env.DAD_JOKE_RAIN_PHOTO ? await loadImage(fs.readFileSync(process.env.DAD_JOKE_RAIN_PHOTO)) : null;
 /** 액자에 넣은 사진 한 장: 가운데 (x, y), 너비 w, 밝기 a. 사진은 손대지 않는다 */
 export function framed(stage, im, x, y, w, a = 1) {

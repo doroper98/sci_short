@@ -43,11 +43,10 @@ function hook(stage, t, p0, ctx) {
 function rain(stage, t, p0, ctx) {
   const p = P(ctx), A = ez(t, p.a2, p.a2 + 0.45), X = RAIN ? lerp(6, 0, easeOut(clamp((t - p.a2 + 0.1) / 0.36))) : 0, y = -1.55, bob = 0.03 * Math.sin(t * 2.4);
   W.view({yaw: -10 + 2.5 * (t - p.r0), pitch: 14, at: [540, 960], dist: 20}); W.reset(); floor(y - 0.29, 3.3);
-  // 사진이 있는 판(A): 물음과 초읽기 동안은 사진만 보이고, 사진이 완전히 사라진 뒤에 체중계와 구름이 옆에서 들어온다. 사진 속 사람과 체중계가 한 화면에 있지 않게 한다
+  // 사진이 있을 때: 물음과 초읽기 동안은 사진만 보이고, 사진이 완전히 사라진 뒤에 체중계와 구름이 옆에서 들어온다. 사진 속 사람과 체중계가 한 화면에 있지 않게 한다
   if (RAIN && t < p.a2 - 0.1) { W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]}); const f = 1 - up(t, p.a2 - 0.34, 0.2); framed(stage, RAIN, 540, 690, 850, f); big(stage, '비의 매니저는?', 540, 352, 100, PAL.ink, f); countdown(stage, t, p.c2, 540, 1094, 0.72); return; }
   W.weigh(V(X, y, 0), 1.02, lerp(0.22, 0.9, A) + 0.012 * Math.sin(t * 9) * (1 - A));
-  // 사진이 없는 판(B): 비구름이 민무늬 검은 비니를 쓰고 있다(구름과 한 몸으로 움직인다)
-  const cy = lerp(0.3, y + 0.62, A) + bob * (1 - A), s = 1.16, C = V(X, cy, -0.25); W.cloud(C, s); if (!RAIN) W.hat(C, s); if (A > 0.55) W.tape(C, s * lerp(1.35, 1, smooth((A - 0.55) / 0.45)));
+  const cy = lerp(0.3, y + 0.62, A) + bob * (1 - A), s = 1.16, C = V(X, cy, -0.25); W.cloud(C, s); if (A > 0.55) W.tape(C, s * lerp(1.35, 1, smooth((A - 0.55) / 0.45)));
   // 비: 구름 밑에서 떨어져 발판에 닿는다
   if (!RAIN && A < 0.9) for (let i = 0; i < 46; i++) { const u = (i * 0.618) % 1, v = (i * 0.381) % 1, f = ((t * 1.25 + i * 0.137) % 1), Y = lerp(cy - 0.45, y + 0.05, f * f * 0.55 + f * 0.45); if (Y > cy - 0.42) continue; W.drop(V((u - 0.5) * 2.7, Y, -0.2 + (v - 0.5) * 1.2), 0.095 * (1 - A)); }
   W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]});
