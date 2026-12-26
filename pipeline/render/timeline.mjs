@@ -3,6 +3,15 @@
 import fs from 'node:fs';
 import {clamp} from './draw.mjs';
 
+let _says = null;
+/** 발음 원장(config/pronunciation.json)의 낱말 [write, say], 긴 것부터. 파일이 없으면 []. */
+function ledgerSays() {
+  if (_says) return _says;
+  const f = new URL('../../config/pronunciation.json', import.meta.url);
+  const words = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).words || [] : [];
+  return _says = words.map(w => [w.write, w.say]).sort((a, b) => b[0].length - a[0].length);
+}
+
 /**
  * Time reference grammar ("at"):
  *   12.0                       absolute seconds
@@ -67,7 +76,8 @@ export class Timeline {
     if (i < 0) {
       // 띄어쓰기를 무시하고, 소수점 '쩜'과 '점'을 같은 글자로 본다(2026-12-02 규정집 decimal_point — 옛 장면 코드의
       // '백구점오도씩' 참조가 다시 합성한 '백구 쩜 오도씩'에서도 찾아지게, #198 Codex 리뷰 P1). 바꿈은 한 글자 대 한 글자.
-      const norm = x => x.replace(/쩜/g, '점');
+      // 발음 원장이 저절로 바꾼 낱말도 맞춤법 표기로 찾아지게 한다('결정' ↔ '결쩡', 2026-12-26). 글자 수가 같아 자리가 어긋나지 않는다.
+      const norm = x => ledgerSays().reduce((y, [write, say]) => y.replaceAll(say, write), x.replace(/쩜/g, '점'));
       const j = norm(chars.filter(c => c.c.trim()).map(c => c.c).join('')).indexOf(norm(word.replace(/\s+/g, '')));
       if (j < 0) throw new Error(`word "${word}" not found in chars of ${sid}`);
       return chars.filter(c => c.c.trim())[j].start;

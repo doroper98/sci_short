@@ -141,7 +141,7 @@ def check_rulebook(data: dict) -> list[tuple[str, str]]:
     words = data.get("words")
     if not isinstance(words, list):
         raise RulebookError("발음 규정집: words 는 목록이어야 한다")
-    out, seen = [], set()
+    out, seen, keep = [], set(), []
     for i, w in enumerate(words):
         if not isinstance(w, dict) or not isinstance(w.get("write"), str) or not isinstance(w.get("say"), str):
             raise RulebookError(f"발음 규정집 words[{i}]: write·say 문자열이 있어야 한다")
@@ -156,11 +156,17 @@ def check_rulebook(data: dict) -> list[tuple[str, str]]:
             raise RulebookError(f"발음 규정집 words[{i}]: {a!r} 가 두 번 적혀 있다")
         seen.add(a)
         out.append((a, b))
+        exc = w.get("except", [])
+        if not isinstance(exc, list) or any(not isinstance(x, str) or not _HANGUL.match(x) or a not in x or x == a for x in exc):
+            raise RulebookError(f"발음 규정집 words[{i}]: except 는 {a!r} 를 품은 더 긴 한글 낱말의 목록이어야 한다")
+        keep += [(x, x) for x in exc]
     for a, _ in out:                      # say 가 다른 항목의 write 를 다시 만들면 적용 순서에 따라 결과가 달라진다
         for _, b in out:
             if a in b:
                 raise RulebookError(f"발음 규정집: {b!r}(say) 안에 다른 항목의 write {a!r} 가 들어 있다")
-    return sorted(out, key=lambda ab: (-len(ab[0]), ab[0]))
+    # except = 글자는 같지만 소리가 다른 긴 낱말(발사[발싸] ↔ 이발사[이발사]). 그대로 두는 짝으로 함께 돌려주면 긴 것부터 맞춰 보며
+    # 걸러진다 — osint_generator 의 script/lint.apply_dict('브렌트유가' → '브렌트유가')와 같은 방식.
+    return sorted(dict.fromkeys(out + keep), key=lambda ab: (-len(ab[0]), ab[0]))
 
 
 @lru_cache(maxsize=4)
@@ -177,14 +183,21 @@ def load_rulebook(path: str | None = None) -> tuple[tuple[str, str], ...]:
 
 
 def apply_rulebook(tts: str, rules: tuple[tuple[str, str], ...] | None = None) -> tuple[str, list[tuple[str, str]]]:
-    """발음 텍스트의 규정집 낱말을 표준 발음 표기로 바꾼다 → (바뀐 텍스트, [(write, say)] 실제로 바뀐 것). 글자 수는 그대로."""
+    """발음 텍스트의 규정집 낱말을 표준 발음 표기로 바꾼다 → (바뀐 텍스트, [(write, say)] 실제로 바뀐 것). 글자 수는 그대로.
+    한 번만 훑으며 자리마다 가장 긴 항목 하나를 맞춘다(바뀐 글자를 다시 바꾸지 않는다)."""
     rules = load_rulebook() if rules is None else rules
-    done = []
-    for a, b in rules:
-        if a in tts:
-            tts = tts.replace(a, b)
-            done.append((a, b))
-    return tts, done
+    if not rules:
+        return tts, []
+    say = dict(rules)
+    hit: set[str] = set()
+
+    def repl(m: re.Match) -> str:
+        if say[m.group(0)] != m.group(0):
+            hit.add(m.group(0))
+        return say[m.group(0)]
+
+    out = re.sub("|".join(re.escape(a) for a, _ in sorted(rules, key=lambda ab: -len(ab[0]))), repl, tts)
+    return out, [(a, b) for a, b in rules if a in hit]
 
 
 # ── 소수점 읽기(2026-12-02 사용자, F1 로 다시 만든 78 을 듣고): "109.5 도 를 \"백구점오도\" 로 발음하네? 원래는
@@ -206,7 +219,8 @@ def _decimal_pattern(int_part: str, frac: str, before: str = "", after: str = ""
     글자와 같은 음절은 그 글자를 읽은 것이므로 허용한다 — '1.5일' → '일 점 오일', '0.5이상' → '영 점 오이상'(#200 Codex 리뷰 P2)."""
     ints = read_int(int(int_part.replace(",", "")))
     fr = [("[영공]" if c == "0" else re.escape(DIGITS[int(c)])) for c in frac]
-    i_pat = r"\s*".join(re.escape(ch) for ch in ints)
+    # 대본이 팔씹·칠씹(발음 원장의 된소리)으로 적은 정수도 같은 수로 본다
+    i_pat = r"\s*".join("[십씹]" if ch == "십" else re.escape(ch) for ch in ints)
     nb = "".join(c for c in _NUM_BEFORE if c != before)
     na = "".join(c for c in _NUM_AFTER if c != after)
     return re.compile(rf"(?<![{nb}])(?P<i>{i_pat})\s*[점쩜]\s*(?P<f>{'\\s*'.join(fr)})(?![{na}])")

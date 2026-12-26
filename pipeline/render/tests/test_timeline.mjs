@@ -105,3 +105,14 @@ test('wordStart: 쩜 and 점 are the same letter, spaces ignored (decimal_point 
   close(t2.wordStart('s15', '쩜'), 1 + 6 * 0.1);
   assert.throws(() => t2.wordStart('s15', '백사점오'), /not found/);
 });
+
+test('wordStart: a word the pronunciation ledger respelled is found by its normal spelling (2026-12-26)', async () => {
+  const {Timeline} = await import('../timeline.mjs');
+  const tts = '실쩨 결쩡이 자랍니다.';
+  const chars = [...tts].map((c, k) => ({c, start: 1 + k * 0.1, end: 1.1 + k * 0.1}));
+  const t2 = new Timeline({schema_version: 1, duration: 6, scenes: [{id: 'a', start: 0, end: 6, sentence_ids: ['s01']}],
+    sentences: [{id: 's01', scene: 'a', text: '실제 결정이 자랍니다.', tts, start: 1, end: 5, chars}], captions: []});
+  close(t2.wordStart('s01', '결쩡'), 1 + 3 * 0.1);
+  close(t2.wordStart('s01', '결정이'), 1 + 3 * 0.1);
+  assert.throws(() => t2.wordStart('s01', '물질'), /not found/);
+});
