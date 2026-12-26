@@ -1,0 +1,828 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/dad-joke/script.json",
+ "script_sha256": "53c9d5abb0822499a074a951db8fd4cb38e6f854052599a27ab8f33746cf192c",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 404.13,
+  "align_sec": 31.28,
+  "prosody_trim_sec": 34.72,
+  "total": 473.27
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "반성문을 영어로 하면?",
+   "tts_source": "auto",
+   "synth_fingerprint": "9078ad87982340fc7371c9b4e4aeb5697996c14d221ca9e63de36251bc4b20dc",
+   "seed": 14476110067955972779,
+   "chunks": [
+    "반성문을 영어로 하면?"
+   ],
+   "raw_mp3_sha256": "b081eb7fb7035632a33db69a563eba8d54261a573290eaa2aa020ae9e7b1318c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9755,
+    "elapsed_ms": 6884,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "351cd7ffea470ed8eec642ce15db866dc7e9a6ea7e6a8b28d02c192546ae2ef9",
+   "npy_sha256": "aff30a54f0e09e513e9d7b609cdc40b22d8722b8df1d9c7c1697ee9ab1b89b49",
+   "trim_offset": 0.38104308390022673,
+   "duration": 1.180408163265306
+  },
+  {
+   "id": "s02",
+   "tts": "글로벌입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "745c6ffd6540072e4069c4051cf4612d2677d9339a2d0eb8a743c9481e679155",
+   "seed": 14527492484230746711,
+   "chunks": [
+    "글로벌입니다."
+   ],
+   "raw_mp3_sha256": "16310808c3d34f6f47328126775282ce8d507f05cc41074bc2328982d897e499",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9441,
+    "elapsed_ms": 323,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     0.725,
+     1.225
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 172.73,
+    "f0_end_hz": 137.23,
+    "octave_fixed_n": 13
+   },
+   "processing_fingerprint": "84c77c20123a2db972c32d1ed19c3f0f0a28c7bc3206898c520c7ea91437cdb0",
+   "npy_sha256": "25b3f9476af4d169ca62a0803881e29810ea81d9a000b32b264824492a4facde",
+   "trim_offset": 0.3453968253968254,
+   "duration": 0.8094784580498866
+  },
+  {
+   "id": "s03",
+   "tts": "그러면 비의 매니저는?",
+   "tts_source": "auto",
+   "synth_fingerprint": "c60df91e11e7fcf419828c8ba80ac7475810a88cf4f3c1bb76e075fccf16d532",
+   "seed": 14869782116116939120,
+   "chunks": [
+    "그러면 비의 매니저는?"
+   ],
+   "raw_mp3_sha256": "ab21ff6e6e1514516e421046d136764c0b686534a7d836cd1dae9048ba4cb994",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.7816,
+    "elapsed_ms": 373,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "5bd5037c87f46366cc3fc75f2a5edb0175ae46b182c29e475f8e73bf33466432",
+   "npy_sha256": "ac9ddec80f71b0dc09da85d8c2a162db90aff003751e04f069f5393c63730f77",
+   "trim_offset": 0.35514739229024944,
+   "duration": 1.1012698412698412
+  },
+  {
+   "id": "s04",
+   "tts": "비만 관리입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "1ef04c8136d4c89e9de8a2ce82273117dc31ad94f2cd73ee509fba4be385c8cd",
+   "seed": 2150792587802911540,
+   "chunks": [
+    "비만 관리입니다."
+   ],
+   "raw_mp3_sha256": "b8b48d27fb277140bf4e20c0b80089ccc6ca8afb8ca9ffe01f926b8e3aff3a13",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9579,
+    "elapsed_ms": 339,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     0.885,
+     1.425
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 161.7,
+    "f0_end_hz": 131.32,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "189226e805df6170ab3360a226e572cd5ffd1d214a85b316acc3f8692027df5d",
+   "npy_sha256": "ae1ea6f7187c3a2ffa6b419e1510bda9db89b53a843e09d234f36d7dae55b2c1",
+   "trim_offset": 0.36691609977324263,
+   "duration": 1.0078004535147391
+  },
+  {
+   "id": "s05",
+   "tts": "새우랑 고래랑 싸우면, 누가 이길까요?",
+   "tts_source": "auto",
+   "synth_fingerprint": "f828f19354c94d76ee1d87e6545ca72b19bee9dcd631b9589f033c4bd1593a8d",
+   "seed": 12402110116225183233,
+   "chunks": [
+    "새우랑 고래랑 싸우면, 누가 이길까요?"
+   ],
+   "raw_mp3_sha256": "33d8d394bf86e6b23607bc7b90c64c8b7a732f5f9980ea4205879098a1933d5e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.925,
+    "elapsed_ms": 578,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "e615674fec28cfd4c8e90fc56ef439d6444a610a13dc7cb5b66872c3d1bb3c5f",
+   "npy_sha256": "9a305a56ce1b1fd5aa64ff2fe9608c8503a8536ad25bdb4dee455378e91644a5",
+   "trim_offset": 0.3961904761904762,
+   "duration": 2.2877097505668935
+  },
+  {
+   "id": "s06",
+   "tts": "새우입니다. 새우는 깡이 있고, 고래는, 밥입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "9561c4a9767e2b03bb376ff8e462a634fae54f882d26ff92110336afadd9d930",
+   "seed": 13861294045930547613,
+   "chunks": [
+    "새우입니다. 새우는 깡이 있고, 고래는, 밥입니다."
+   ],
+   "raw_mp3_sha256": "0239b3cf228bc52cc9dbf9e08da86759189dcd8d133fa5ea4e8b59bad1ea9a51",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.929,
+    "elapsed_ms": 712,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.02,
+     3.515
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 192.99,
+    "f0_end_hz": 125.41,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "610e9e0137762edbb6f88b29eb1499678d913ace3e9c375f842ab9463245bbbf",
+   "npy_sha256": "b79e3a011a9a9f8dcbfa33b37b6fc25681debc7f0371cf9a5867d86df51fe4e4",
+   "trim_offset": 0.4199092970521542,
+   "duration": 3.207301587301587
+  },
+  {
+   "id": "s07",
+   "tts": "그런데 이런 아재개그에는, 정말 아재들만 웃을까요?",
+   "tts_source": "auto",
+   "synth_fingerprint": "35676d9c8c2f34e5a03ec3a23c288e5168a2dc31f58500f964840c79bf06ae28",
+   "seed": 18052474430648914720,
+   "chunks": [
+    "그런데 이런 아재개그에는, 정말 아재들만 웃을까요?"
+   ],
+   "raw_mp3_sha256": "57cdfdb0a452b9aba8ad235b53eb1f04dcc4ec74041459053eca25e2b5faf843",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9043,
+    "elapsed_ms": 728,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "2b07921443ad4b78e8d28b9bab234f9373e7e484c87f216b4de156fb56980109",
+   "npy_sha256": "6c8b5f0ea8fa9ac3d8013a4cc6afc80c71dc50d3f11b9e408b0cf30578932be2",
+   "trim_offset": 0.506077097505669,
+   "duration": 2.9975510204081632
+  },
+  {
+   "id": "s08",
+   "tts": "방금 들은 개그 셋은 모두, 한 소리에 뜻을 두 개씩 겹친 말장난입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "21e5536ad8b327a45f9550faef50f88d7fbec51e16bd5a17a4130b08655494a9",
+   "seed": 15440000453638140642,
+   "chunks": [
+    "방금 들은 개그 셋은 모두, 한 소리에 뜻을 두 개씩 겹친 말장난입니다."
+   ],
+   "raw_mp3_sha256": "46ba100bb3a276793bb7e1af2d56890f52f7ed7ce77a136b47c5333388c85ef8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9382,
+    "elapsed_ms": 938,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.37,
+     5.025
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 174.14,
+    "f0_end_hz": 143.23,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "2501c498d7266029a8677b11fffd7b9ccf732a8a75180e361092a0ec88c7dec4",
+   "npy_sha256": "afb1dffbf33d5bd13c9b260abf55357e05732cbf5286b82f0d97c7cdd4d99593",
+   "trim_offset": 0.5297732426303855,
+   "duration": 4.373718820861678
+  },
+  {
+   "id": "s09",
+   "tts": "글로벌은 세계적이라는 뜻이지만, 띄어 읽으면 글로 받는 벌이 됩니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "357668d6d9b1c3ae4a69c4299977a4e7a5dac7567458a32f3ffd1f7625c1be6f",
+   "seed": 15233507216329208956,
+   "chunks": [
+    "글로벌은 세계적이라는 뜻이지만, 띄어 읽으면 글로 받는 벌이 됩니다."
+   ],
+   "raw_mp3_sha256": "eb88f616bc2137322e5bc03c87c4364d5a1b9505f25c4521bfdfaf3b9fb6c6be",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9239,
+    "elapsed_ms": 916,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.1,
+     4.815
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.08,
+    "f0_end_hz": 139.42,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "624ec8cb77d7b2b1d4b04a55c341026110ca738db902cad339553ba7ec2a5dab",
+   "npy_sha256": "36d334ccd9e9975a7af23bb832c84f512b19f479eef2150d0a20898df016b2d0",
+   "trim_offset": 0.5662131519274376,
+   "duration": 4.138390022675737
+  },
+  {
+   "id": "s10",
+   "tts": "뜻이 여럿인 낱말을 들으면 우리 뇌는 보통, 문장에 어울리는 뜻 하나만 골라 남깁니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "3e26922f4b15aab424e164850557f31bae30da968b53599f5b5725d25190d722",
+   "seed": 14059282596255025285,
+   "chunks": [
+    "뜻이 여럿인 낱말을 들으면 우리 뇌는 보통, 문장에 어울리는 뜻 하나만 골라 남깁니다."
+   ],
+   "raw_mp3_sha256": "cde68830202e0dd224eb3dd0ac30cf55111635b634971341826d67acb44dcf58",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9254,
+    "elapsed_ms": 1186,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.435,
+     6.215
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 159.46,
+    "f0_end_hz": 114.29,
+    "octave_fixed_n": 46
+   },
+   "processing_fingerprint": "d5f0f6442f0f193f41660688dcd18236f2c70338942b046fb07f96cda593cfdc",
+   "npy_sha256": "f9247768a38be3316b8f5a43cf44f80ceea391eeae3cde9a92fa172c330ce25b",
+   "trim_offset": 0.3895918367346939,
+   "duration": 5.673151927437642
+  },
+  {
+   "id": "s11",
+   "tts": "하지만 말장난을 들으면, 말이 끝난 바로 뒤에도 두 뜻이 함께 살아 있습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "3dc7aea2cd03f7aa0fd9b11ed56c1935d9996e05d27cada8cff376789b6b6fe2",
+   "seed": 10046549780858437954,
+   "chunks": [
+    "하지만 말장난을 들으면, 말이 끝난 바로 뒤에도 두 뜻이 함께 살아 있습니다."
+   ],
+   "raw_mp3_sha256": "c10ad5e79100e4db3bcbbbf3e8598783dcc2f48f80af287ec809a6d5e57706f6",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.944,
+    "elapsed_ms": 1027,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.145,
+     5.79
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 211.6,
+    "f0_end_hz": 121.26,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "19fe1996f00d6cc8190fe5817ba5b26c5e621e3900dfc85a7e757a655cf8ee91",
+   "npy_sha256": "40a57e69d560c43dfc7c546a2a03699eb34e402700a317efbaef99b186424450",
+   "trim_offset": 0.6110657596371882,
+   "duration": 5.070997732426304
+  },
+  {
+   "id": "s12",
+   "tts": "이천십일년 영국 연구진이 뇌를 촬영했더니, 말장난을 들을 때는 다른 농담보다, 뜻을 고르는 왼쪽 앞부분이 더 활발했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e38c89447ce7048ce33778ae22ffeb7963387f82a8a26fe116f3bb00bf97f815",
+   "seed": 16902250697748108490,
+   "chunks": [
+    "이천십일년 영국 연구진이 뇌를 촬영했더니, 말장난을 들을 때는 다른 농담보다, 뜻을 고르는 왼쪽 앞부분이 더 활발했습니다."
+   ],
+   "raw_mp3_sha256": "c24983ccf44e5a1ed886dd9b5d950bde446078753948bd1fa7cfd131f875cf7c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.901,
+    "elapsed_ms": 1703,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.39,
+     9.075
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.61,
+    "f0_end_hz": 125.97,
+    "octave_fixed_n": 26
+   },
+   "processing_fingerprint": "3aed672bf30702fb9989e3ffe9ae4308fe0eedca7d34be5128d859c9a6f9de00",
+   "npy_sha256": "b735ea94395d2846daeaec10e988299bf85519bfed20eeb844c8db4dbe524f72",
+   "trim_offset": 0.4773015873015873,
+   "duration": 8.45453514739229
+  },
+  {
+   "id": "s13",
+   "tts": "그리고 더 웃기다고 답한 농담일쑤록, 기쁨과 보상에 반응하는 뇌 깊은 곳도 더 활발했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "9b3eb690a40ff3c74d9a29ffa5437f6b11dc739414f72add5172b3e640948455",
+   "seed": 12556225823743361836,
+   "chunks": [
+    "그리고 더 웃기다고 답한 농담일쑤록, 기쁨과 보상에 반응하는 뇌 깊은 곳도 더 활발했습니다."
+   ],
+   "raw_mp3_sha256": "8d2ce0ce533c1d34c2af34161f266589554a097fa8d3c8fa87ead8074bde05b0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9227,
+    "elapsed_ms": 1238,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.115,
+     6.805
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 181.88,
+    "f0_end_hz": 126.62,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "809b09e6dacc1d7d2603d3a9cb4ddad4f24215b57cfda8fd644c49d4ed2daf9e",
+   "npy_sha256": "cea97a81e35ff0ed22bf4708bfc30173c5f4c797e327b8fac76f80f7fa9a900c",
+   "trim_offset": 0.5527664399092971,
+   "duration": 6.104195011337868
+  },
+  {
+   "id": "s14",
+   "tts": "그러면 나이에 따라서는 어떨까요? 천구백구십년 독일 연구진이, 이 물음을 크게 조사했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "cf75e1d9b55708dae3cab388f92910c02aa2218754bb29ee3763429db239e16a",
+   "seed": 4507058578745116690,
+   "chunks": [
+    "그러면 나이에 따라서는 어떨까요? 천구백구십년 독일 연구진이, 이 물음을 크게 조사했습니다."
+   ],
+   "raw_mp3_sha256": "362cb00b6befcec4d7fe5db60897429f14781771512f70fe8f5234757bf5e736",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8982,
+    "elapsed_ms": 1206,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.035,
+     6.78
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.7,
+    "f0_end_hz": 119.71,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "a1e434cd87a78431bfbf70e2363382bb8f7f197c4a6b576e43e7d7f0aa9b4f3c",
+   "npy_sha256": "bcf9d49c74f027fca83ea7b84146d6ba4284acff7948a86883d20ecd2cd0e32d",
+   "trim_offset": 0.4015192743764172,
+   "duration": 6.186485260770975
+  },
+  {
+   "id": "s14b",
+   "tts": "열네살부터 예순여섯살까지 사천이백구십이명에게 농담과 만화를 보여 주고, 얼마나 웃긴지 점쑤를 매기게 했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "69c2292a4698d8a17a426e1aba7ae742455739c998a4f6933b478851e8add87c",
+   "seed": 7230579574241243662,
+   "chunks": [
+    "열네살부터 예순여섯살까지 사천이백구십이명에게 농담과 만화를 보여 주고, 얼마나 웃긴지 점쑤를 매기게 했습니다."
+   ],
+   "raw_mp3_sha256": "776af2df9842448789f8b51f7e6d6c09934a26b956fbe61c01a0121fdedf6bf0",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8796,
+    "elapsed_ms": 1666,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.01,
+     8.595
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 157.07,
+    "f0_end_hz": 124.51,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "a01d69969b0b2df060ef487976ac6b372038a1472f1fa9e9d6c7777ab9d3168a",
+   "npy_sha256": "59efe5db9d3bb2a5a606fc4c24707d7b1e545238563384a96753639b160b0307",
+   "trim_offset": 0.5589342403628118,
+   "duration": 7.971882086167801
+  },
+  {
+   "id": "s15",
+   "tts": "앞뒤가 딱 맞아떨어지는 유머는, 십대 후반부터 나이대가 높을쑤록 점쑤도 조금씩 높았고, 사십대 초반에서 크게 뛰었습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a3f356f2024f72b8bf0a0ac70ceddceb10db5719115db4178d1db86d70031721",
+   "seed": 16385931471077231003,
+   "chunks": [
+    "앞뒤가 딱 맞아떨어지는 유머는, 십대 후반부터 나이대가 높을쑤록 점쑤도 조금씩 높았고, 사십대 초반에서 크게 뛰었습니다."
+   ],
+   "raw_mp3_sha256": "5f0b8abab7ae0ce4efa19bc9fb6d4931c98b6539f5a18211dd7561032660429d",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8649,
+    "elapsed_ms": 1755,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.33,
+     8.995
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 190.66,
+    "f0_end_hz": 123.63,
+    "octave_fixed_n": 32
+   },
+   "processing_fingerprint": "f6c0f6cf4e25ed2dcc10345e1d64eff2f91274b0532634e74d5004ae61ed06f3",
+   "npy_sha256": "cddab21e6bb0a0c36529e2728852e62a40b43892620c60c06e02388ac4e58ca9",
+   "trim_offset": 0.5872789115646259,
+   "duration": 8.286848072562359
+  },
+  {
+   "id": "s16",
+   "tts": "반대로 끝까지 말이 안 되는 엉뚱한 유머는, 사십대까지 나이가 많을쑤록 점쑤가 낮았습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "737bf8d65aba6779a3053d8a696beb24cf74205c9f6cd896e0cb387c7c9ee952",
+   "seed": 6377896627758762240,
+   "chunks": [
+    "반대로 끝까지 말이 안 되는 엉뚱한 유머는, 사십대까지 나이가 많을쑤록 점쑤가 낮았습니다."
+   ],
+   "raw_mp3_sha256": "8f07adce07d0bf6012287d2c6ef1797b682f62a4e3e55bb729a6dadbf877d2da",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9011,
+    "elapsed_ms": 1242,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.915,
+     6.665
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 174.38,
+    "f0_end_hz": 119.07,
+    "octave_fixed_n": 43
+   },
+   "processing_fingerprint": "e10ed45673387f90ceafc9a5a2e854155c01a8150166260a51cd0ddfcbd499a3",
+   "npy_sha256": "cdf1bed5fbb0270e02177e081d073a3c10c070f87a97bee3089027dff34b61c0",
+   "trim_offset": 0.4711111111111111,
+   "duration": 6.0468934240362815
+  },
+  {
+   "id": "s17",
+   "tts": "한국에서 백사십삼명에게 물었더니, 십대는 몸찟 같은 비언어 유머를, 사십대 이상은 말로 웃기는 유머를 더 좋아했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "a889f4b3ae1227077571bf39f649ec1bec4a30a9e8464dce1e009c6fea16a28c",
+   "seed": 14568649286548526753,
+   "chunks": [
+    "한국에서 백사십삼명에게 물었더니, 십대는 몸찟 같은 비언어 유머를, 사십대 이상은 말로 웃기는 유머를 더 좋아했습니다."
+   ],
+   "raw_mp3_sha256": "4475072ce767062c74e5702af05fe881181a85687ab0c327a336f172e693c12b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8513,
+    "elapsed_ms": 1655,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.78,
+     8.465
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 175.71,
+    "f0_end_hz": 120.34,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "854bd30a553d431007f2b0eb0daf6806d2388736a7fa6e36b52ddda222ce4f5a",
+   "npy_sha256": "26ab6c0aea3aebc980f170f5738e17e8f4394aabc1236d672b2287a61057878b",
+   "trim_offset": 0.46736961451247166,
+   "duration": 7.849501133786848
+  },
+  {
+   "id": "s18",
+   "tts": "미국에서는 육백이십일명이 아재개그에 점쑤를 매겼는데, 아이가 있는 사람들이, 또 아빠들이 더 웃기다고 답했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "74067cafdae81263e5f57143a01888aacf48ffb53d4dce822e2f9a6737e7f7c5",
+   "seed": 8707602017201754107,
+   "chunks": [
+    "미국에서는 육백이십일명이 아재개그에 점쑤를 매겼는데, 아이가 있는 사람들이, 또 아빠들이 더 웃기다고 답했습니다."
+   ],
+   "raw_mp3_sha256": "18201b2c846514a2e838af34d04b9f5f4dbba948281d29398c4a80abadc102e1",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8994,
+    "elapsed_ms": 1555,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.415,
+     8.06
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.35,
+    "f0_end_hz": 113.09,
+    "octave_fixed_n": 38
+   },
+   "processing_fingerprint": "d14c79b7db5ab6f78f1e5229c1f8057ccfd977ca68ef02e58a7ee52218bacde6",
+   "npy_sha256": "0ed817a2acda4ad0c3e6cdfe21a982a73434d38233bfaa1c2d97495607b25096",
+   "trim_offset": 0.4248526077097506,
+   "duration": 7.5418820861678
+  },
+  {
+   "id": "s19",
+   "tts": "하지만 아재만 웃는 것은 아닙니다. 프랑스 조사에서는 청년도 말장난을 좋아했고, 직접 한다는 점쑤는 오히려 노년보다 높았습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "d13a244c034db5af30fc18d1fbbb1baf6f3f3a0e3e018651770f1c480b67b685",
+   "seed": 1083480230985113867,
+   "chunks": [
+    "하지만 아재만 웃는 것은 아닙니다. 프랑스 조사에서는 청년도 말장난을 좋아했고, 직접 한다는 점쑤는 오히려 노년보다 높았습니다."
+   ],
+   "raw_mp3_sha256": "2f754c8f84d3106626e8eb10335b1c7c1ccee5b78fe172f86f8cc754072a38b1",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.946,
+    "elapsed_ms": 1798,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.51,
+     9.27
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.34,
+    "f0_end_hz": 124.8,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "524bc1ad9654bf61f4f88ecf2a642cc544681f6a1285620595d1497d6773e335",
+   "npy_sha256": "06d055eca523928da9cc5fdc932751e7912cf5a8499efc23f7e25acb5589681d",
+   "trim_offset": 0.4196371882086168,
+   "duration": 8.722290249433106
+  },
+  {
+   "id": "s20",
+   "tts": "다만 이 연구들은 한 시쩜에 여러 나이대를 견준 것이라, 나이가 들어서인지 그 세대가 원래 그런지는 아직 가릴 쑤 없습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "bf5e476dcfe298f7300e8070bb06af3cece5f8c6307235b527f98dd1938170e2",
+   "seed": 5334580288475489113,
+   "chunks": [
+    "다만 이 연구들은 한 시쩜에 여러 나이대를 견준 것이라, 나이가 들어서인지 그 세대가 원래 그런지는 아직 가릴 쑤 없습니다."
+   ],
+   "raw_mp3_sha256": "2970cab199dcfecf4d828d97e8405a09ab87c7db7a2af98ab3a61b786174e6a1",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9335,
+    "elapsed_ms": 1665,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.13,
+     8.795
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 185.98,
+    "f0_end_hz": 132.51,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "f9b592e403725507b195691479c93f9f379025a75f58ed79fc530a338031d324",
+   "npy_sha256": "74082a7924ae268b3ab92c8155fd7c7de60963e03d71ab73e2227a3687dd4f7b",
+   "trim_offset": 0.44997732426303855,
+   "duration": 8.31607709750567
+  },
+  {
+   "id": "s21",
+   "tts": "아재개그는 한 소리에 두 뜻을 겹친 말장난입니다. 그리고 아재만 웃는 것이 아니라, 나이대마다 끌리는 유머가 조금씩 다른 것입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "213246a1defafe42d2964fa4dd28f3e98de26e14020d8d508c0b42cc3a350e1b",
+   "seed": 9752831433578953573,
+   "chunks": [
+    "아재개그는 한 소리에 두 뜻을 겹친 말장난입니다. 그리고 아재만 웃는 것이 아니라, 나이대마다 끌리는 유머가 조금씩 다른 것입니다."
+   ],
+   "raw_mp3_sha256": "d78fdca77758e59e4315d5e98d0739f5b6193524189faa5b9fe83b5e33b49344",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9533,
+    "elapsed_ms": 1787,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.67,
+     9.355
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.39,
+    "f0_end_hz": 131.19,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "28398af60867190fd2573c4c4d0d5c1b9c40abc7608ea75c413c94f37de6f6bf",
+   "npy_sha256": "8b2dd61b216583c730185ebe0c8bca9718f68dfd2088532043cf938fa23c902b",
+   "trim_offset": 0.5436507936507936,
+   "duration": 8.634172335600907
+  }
+ ],
+ "mix": {
+  "peak_before": 0.633057,
+  "gain": 1.26371,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "267eea0d8d7e54f4cb677c30d8294dfca8b1c26a7b5f5e015b58bc8958cb070e"
+ }
+}
