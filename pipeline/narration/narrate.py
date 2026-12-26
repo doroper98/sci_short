@@ -36,7 +36,8 @@ from pipeline.narration import trim as trim_mod  # noqa: E402
 from pipeline.narration.pronounce import (  # noqa: E402
     PronounceError, RulebookError, TtsLintError, apply_decimal, apply_rulebook, auto_tts, lint_tts,
 )
-from pipeline.narration.script_schema import Script, ScriptError, load_script, script_opener_problems  # noqa: E402
+from pipeline.narration.script_schema import (OPENER_GOAL_SYLLABLES, Script, ScriptError, load_script, opener_syllables,  # noqa: E402
+                                              script_opener_problems)
 from pipeline.narration.timeline import place_sentences, scene_bounds  # noqa: E402
 from pipeline.narration.voice_config import (  # noqa: E402
     SOURCE_COMMIT, VoiceConfig, load_voice_config, models_dir, sha256_file,
@@ -104,19 +105,37 @@ def resolve_tts(script: Script) -> dict[str, tuple[str, str]]:
             tts = s.tts if s.tts is not None else auto_tts(s.text)
             # 발음 규정집(config/pronunciation.json, 2026-11-28 사용자 "상대썽이론이어야 되자나"): 엔진이 글자대로 읽는
             # 낱말을 표준 발음 표기로 — 명시 tts 에도 적용한다(잊어도 틀리지 않게). 글자 수는 그대로.
-            tts, swapped = apply_rulebook(tts)
-            if swapped:
-                print(f"  발음 규정집 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in swapped))
+            # 소수점을 먼저 맞춘다 — 낱말 규정이 칠십→칠씹으로 바꾼 뒤에는 '이백칠십삼 점 일오'를 숫자로 찾지 못한다.
             tts, dec = apply_decimal(s.text, tts)     # 소수점 꼴(2026-12-02 사용자 "백구쩜 오도") — 규정집 decimal_point
             if dec:
                 print(f"  소수점 {s.id}: " + ", ".join(f"{a}→{b}" if b else f"{a} 의 읽기를 발음 텍스트에서 찾지 못함(그대로 합성)"
                                                       for a, b in dec))
+            tts, swapped = apply_rulebook(tts)
+            if swapped:
+                print(f"  발음 규정집 {s.id}: " + ", ".join(f"{a}→{b}" for a, b in swapped))
             out[s.id] = (lint_tts(tts), "explicit" if s.tts is not None else "auto")
         except (PronounceError, TtsLintError, RulebookError) as ex:
             errs.append(f"{s.id}: {ex}")
     if errs:
         raise NarrateError("발음 텍스트 오류(합성 전에 멈춤):\n  " + "\n  ".join(errs))
     return out
+
+
+def ledger_notice(script: Script, script_path: Path) -> int:
+    """대본에 적은 발음 가운데 발음 원장에 없는 것을 알린다 → 개수. 합성은 멈추지 않는다(밤 자동 제작에는 물어볼 사람이 없다).
+    2026-12-26 사용자: "발음의 경우애는 무조건 원장에 다 기록해둬"."""
+    try:
+        from pipeline.narration import ledger  # noqa: PLC0415
+
+        data = ledger.load()
+        found = [(s.id, a, b) for s in script.sentences for a, b in ledger.missing(s.text, s.tts, data)]
+    except Exception as ex:  # noqa: BLE001 — 알림이 합성을 막으면 안 된다
+        log(f"경고: 발음 원장 점검을 하지 못했습니다({type(ex).__name__}: {ex})")
+        return 0
+    if found:
+        log(f"경고: 발음 원장에 없는 발음 {len(found)}개 — " + ", ".join(f"{i} {a}→{b}" for i, a, b in found))
+        log(f"  적기: python -m pipeline.narration.ledger --script {script_path} --add")
+    return len(found)
 
 
 # ---- 2. 합성(캐시) --------------------------------------------------------------------------------------------------
@@ -218,6 +237,12 @@ def build(args: argparse.Namespace) -> int:
     opener = script_opener_problems(script)       # 2026-11-17 사용자 규칙: 영상 시작에 '오늘은'을 쓰지 않는다 — 합성 전에 막는다
     if opener:
         raise ScriptError(opener)
+    if script.opener is None:                     # 2026-12-26: 새로 쓰는 대본은 '아는 것에 빗댄 사실 → 물음'. 옛 대본은 그대로 통과
+        log('알림: 대본에 "opener" 가 없어 2026-12-26 전 형식으로 봅니다. 새로 쓰는 대본이면 "opener": "familiar" 를 적으세요(SKILL.md 2단계)')
+    else:
+        n = opener_syllables([(s.scene, s.text, s.tts) for s in script.sentences[:2]])
+        if n > OPENER_GOAL_SYLLABLES:
+            log(f"경고: 시작 두 문장이 {n}음절입니다. {OPENER_GOAL_SYLLABLES}음절 이하면 물음이 약 7초에 끝납니다(SKILL.md 1단계)")
     out = Path(args.out).resolve()
     raw_dir, cor_dir = out / "raw", out / "corrected"
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -225,6 +250,7 @@ def build(args: argparse.Namespace) -> int:
         log(DEGRADED_BANNER)
 
     tts_of = resolve_tts(script)
+    ledger_notice(script, Path(args.script))
     # 사전 점검 — 합성 전에 실패
     synth.require_assets(vc.supertonic, mdir)
     model_sha1 = None
@@ -295,6 +321,7 @@ def build(args: argparse.Namespace) -> int:
                 "voice_overrides": vc.overrides,
                 "degraded": degraded, "sample_rate": SR, "duration": round(duration, 3),
                 "lead_sec": script.lead_sec, "tail_sec": script.tail_sec,
+                **({"opener": script.opener} if script.opener else {}),
                 "scenes": [{**sc, "start": round(sc["start"], 3), "end": round(sc["end"], 3)} for sc in scenes],
                 "sentences": sent_out, "captions": [c.to_dict() for c in all_cues]}
     too_long = duration > args.max_sec

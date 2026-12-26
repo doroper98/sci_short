@@ -206,3 +206,16 @@ def test_env_noise_follows_amplitude_table(tmp_path, tl):
     assert expect - 1 / sfx.SR <= onset(y) <= expect + 0.002
     with pytest.raises(ValueError):
         sfx.v_env_noise({"points": [[0, 1]]}, 0)
+
+
+def test_word_start_finds_every_ledger_word_by_normal_spelling():
+    """장면 코드가 맞춤법으로 적은 낱말(꼭짓점)을 원장이 바꾼 발음(꼭찌쩜)에서도 찾는다(#348 Codex 리뷰)."""
+    import json
+    from pathlib import Path
+
+    from pipeline.audio.sfx import word_start
+
+    words = json.loads((Path(__file__).resolve().parents[3] / "config" / "pronunciation.json").read_text(encoding="utf-8"))["words"]
+    for w in words:
+        sent = {"id": "s01", "chars": [{"c": c, "start": k * 0.1} for k, c in enumerate(f"그 {w['say']}의 자리")]}
+        assert abs(word_start(sent, w["write"] + "의") - 0.2) < 1e-9, w["write"]

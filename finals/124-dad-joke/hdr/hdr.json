@@ -1,0 +1,29 @@
+{
+  "file": "dad-joke.hdr.mp4",
+  "bytes": 20202073,
+  "sha256": "074eb396ea3eee8638d50063966e98cf4fb23671c4aac390a71df1c98c128a65",
+  "created": "2026-12-26T05:18:19+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 145.667,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4370,
+  "lit_frames": 1887,
+  "sdr_white_code": 573,
+  "peak_code": 739,
+  "peak_nits_estimate": 1187,
+  "encode_seconds": 244.2,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
