@@ -4,6 +4,8 @@
 // The scene graph, geometry, transforms and camera are plain three.js; this file only draws them.
 // Supported material fields (MeshStandardMaterial-like): color, vertexColors, roughness, metalness, emissive,
 // emissiveIntensity, opacity, transparent, side, visible, userData.additive (glow: added, no depth write),
+// mesh.userData.lines = 옅은 선 묶음. normal.x 를 진하기(0~1)로 읽고, 물체에는 가려지되 선끼리는 가장 진한 것을 쓴다.
+// 깊이를 쓰지 않아 옅은 앞 선이 뒤의 밝은 선·빛 자취를 검게 끊지 않고, 진하기 0 에서 진짜 바탕으로 스러진다.
 // userData.unlit (flat colour, no lighting).
 import * as THREE from 'three';
 
@@ -18,7 +20,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
   const P = new Float32Array(n * 3), N = new Float32Array(n * 3), A = new Float32Array(n * 3);
   const col = new Float32Array(n * 3), cov = new Float32Array(n), glow = new Float32Array(n * 3);
   const out = new Float32Array(W * H * 4), glowOut = new Float32Array(W * H * 3);
-  let mats = [];
+  let mats = [], lineA = null, lineC = null;   // 선 층(userData.lines): 표본마다 가장 진한 선 하나의 진하기와 색
 
   // per-triangle scratch (clip-space polygon up to 9 verts after near clipping)
   const cx = new Float64Array(12), cy = new Float64Array(12), cz = new Float64Array(12), cw = new Float64Array(12);
@@ -28,7 +30,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
     depth.fill(Infinity); mat.fill(-1); col.fill(0); cov.fill(0); glow.fill(0);
   }
 
-  // rasterize one screen triangle; mode 0 = opaque gbuffer write, 1 = transparent blend, 2 = additive
+  // rasterize one screen triangle; mode 0 = opaque gbuffer write, 1 = transparent blend, 2 = additive, 3 = line layer
   function raster(i0, i1, i2, mode, mi, M, cam) {
     const x0 = cx[i0], y0 = cy[i0], x1 = cx[i1], y1 = cy[i1], x2 = cx[i2], y2 = cy[i2];
     const area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
@@ -60,7 +62,8 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
         const px = r0 * ca[b0] + r1 * ca[b1] + r2 * ca[b2], pyy = r0 * ca[b0 + 1] + r1 * ca[b1 + 1] + r2 * ca[b2 + 1], pz = r0 * ca[b0 + 2] + r1 * ca[b1 + 2] + r2 * ca[b2 + 2];
         const nx = r0 * ca[b0 + 3] + r1 * ca[b1 + 3] + r2 * ca[b2 + 3], ny = r0 * ca[b0 + 4] + r1 * ca[b1 + 4] + r2 * ca[b2 + 4], nz = r0 * ca[b0 + 5] + r1 * ca[b1 + 5] + r2 * ca[b2 + 5];
         const ar = r0 * ca[b0 + 6] + r1 * ca[b1 + 6] + r2 * ca[b2 + 6], ag = r0 * ca[b0 + 7] + r1 * ca[b1 + 7] + r2 * ca[b2 + 7], ab = r0 * ca[b0 + 8] + r1 * ca[b1 + 8] + r2 * ca[b2 + 8];
-        if (!shadeT) {
+        if (mode === 3) { const a = Math.min(1, nx); if (a > lineA[row]) { lineA[row] = a; lineC[k] = ar; lineC[k + 1] = ag; lineC[k + 2] = ab; } }
+        else if (!shadeT) {
           depth[row] = z; mat[row] = mi;
           P[k] = px; P[k + 1] = pyy; P[k + 2] = pz; N[k] = nx; N[k + 1] = ny; N[k + 2] = nz; A[k] = ar; A[k + 1] = ag; A[k + 2] = ab;
         } else {
@@ -294,12 +297,14 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
   }
   // --- 피사계 심도: 초점 = 카메라 정면 광선이 z=0 평면(무대 면)과 만나는 거리 ---
   const DOF_A = 70, DOF_MAX = 7;
-  function depthOfField(camera, cam) {
+  // o.dof (기본 1): 흐림 세기 배수(0 = 끔). o.focus: 초점 거리(세계 단위, 카메라부터) — 없으면 z = 0 면.
+  function depthOfField(camera, cam, {dof = 1, focus = null} = {}) {
+    if (!(dof > 0)) return;
     const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
-    let f = Math.abs(fwd.z) > 1e-3 ? -cam.z / fwd.z : NaN;
+    let f = focus > 0 ? focus : Math.abs(fwd.z) > 1e-3 ? -cam.z / fwd.z : NaN;
     if (!(f > 0)) { const ds = []; for (let i = 0; i < W * H; i += 7) if (distOut[i] < Infinity) ds.push(distOut[i]); ds.sort((p, q) => p - q); f = ds.length ? ds[ds.length >> 1] : 1; }
     const coc = new Float32Array(W * H); let any = false;
-    for (let i = 0; i < W * H; i++) { const d = distOut[i]; if (d === Infinity) continue; const c = Math.min(DOF_MAX, DOF_A * Math.abs(d - f) / d); coc[i] = c; if (c > 0.6) any = true; }
+    for (let i = 0; i < W * H; i++) { const d = distOut[i]; if (d === Infinity) continue; const c = Math.min(DOF_MAX, DOF_A * dof * Math.abs(d - f) / d); coc[i] = c; if (c > 0.6) any = true; }
     if (!any) return;
     const acc = new Float32Array(W * H * 4), wsum = new Float32Array(W * H), src = out.slice();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -444,24 +449,24 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
     }
   }
 
-  function render(scene, camera) {
+  function render(scene, camera, o = {}) {
     clear();
     scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
     camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
     const VP = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const cam = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
-    const opaque = [], trans = [];
+    const opaque = [], trans = [], lineM = [];
     mats = [];
     scene.traverseVisible(o => {
       if (!o.isMesh || !o.material || !o.material.visible) return;
       const M = matInfo(o.material);
       if (M.opacity <= 0.002) return;
-      const mi = mats.push(M) - 1;
+      M.lines = !!o.userData.lines; const mi = mats.push(M) - 1;
       if (M.transparent || M.opacity < 1) {
         o.geometry.boundingSphere || o.geometry.computeBoundingSphere();
         _v.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);
         trans.push({o, M, mi, d: _v.distanceTo(cam) + (o.userData.sortBias || 0)});
-      } else opaque.push({o, M, mi});
+      } else if (M.lines) lineM.push({o, M, mi}); else opaque.push({o, M, mi});
     });
     for (const {o, M, mi} of opaque) drawMesh(o, M, mi, 0, VP, cam);
     if (HQ) { buildShadow(opaque); computeAO(VP, cam); }
@@ -487,6 +492,11 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
           col[k] = c[0]; col[k + 1] = c[1]; col[k + 2] = c[2]; cov[i] = 1; }
       }
     }
+    if (lineM.length) {
+      lineA ??= new Float32Array(n); lineC ??= new Float32Array(n * 3); lineA.fill(0);
+      for (const {o, M, mi} of lineM) drawMesh(o, M, mi, 3, VP, cam);
+      for (let i = 0, k = 0; i < n; i++, k += 3) { const a = lineA[i]; if (a <= 0) continue; const q = 1 - a; col[k] = col[k] * q + lineC[k] * a; col[k + 1] = col[k + 1] * q + lineC[k + 1] * a; col[k + 2] = col[k + 2] * q + lineC[k + 2] * a; cov[i] = cov[i] * q + a; }
+    }
     trans.sort((a, b) => b.d - a.d);
     for (const {o, M, mi} of trans) drawMesh(o, M, mi, M.additive ? 2 : 1, VP, cam);
     // downsample (box ss×ss) into premultiplied linear out + glow
@@ -499,7 +509,7 @@ export function createRenderer(W, H, ss = 2, opts = {}) {
       out[o] = r * inv; out[o + 1] = g * inv; out[o + 2] = b * inv; out[o + 3] = a * inv;
       glowOut[og] = gr * inv; glowOut[og + 1] = gg * inv; glowOut[og + 2] = gb * inv;
     }
-    if (HQ) { depthOfField(camera, cam); bloomPass(); }
+    if (HQ) { depthOfField(camera, cam, o); bloomPass(); }
     return {out, glow: glowOut, bloom: HQ ? bloomOut : null, W, H};
   }
 

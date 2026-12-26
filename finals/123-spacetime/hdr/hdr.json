@@ -1,0 +1,29 @@
+{
+  "file": "spacetime.hdr.mp4",
+  "bytes": 48023110,
+  "sha256": "c4405c5f129fa348da1aa43dba3501785112048ca75644e2c6dbce436d740530",
+  "created": "2026-12-25T17:04:58+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 134.1,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4023,
+  "lit_frames": 1892,
+  "sdr_white_code": 573,
+  "peak_code": 742,
+  "peak_nits_estimate": 1225,
+  "encode_seconds": 328.1,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

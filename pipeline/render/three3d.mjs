@@ -60,6 +60,7 @@ function rendererFor(stage, w, h, ss, hq) {
  * three.js 장면을 stage 화면 위에 그린다(지금 화면 = 바탕, 3D = 위 층).
  * o.alpha (0..1)  층 전체의 투명도.            o.gain (0..1, 기본 1)  빛나는 재질이 빛 지도에 찍히는 세기(0 = 안 찍음).
  * o.ss (기본 2)   초표본 배수(1 = 빠르고 거침).  o.rect [x, y, w, h]  화면의 이 사각형만 그린다(카메라는 그 띠에 맞춰 자른다).
+ * o.dof (기본 1)  초점 흐림 세기 배수(0 = 끔).  o.focus  초점 거리(카메라부터 세계 단위, 없으면 z = 0 면).
  * 돌려주는 값: {project(vec3) → {x, y, z, ok}}  — 화면 px(전체 화면 기준).
  */
 export function drawThree(stage, scene, camera, o = {}) {
@@ -78,7 +79,7 @@ export function drawThree(stage, scene, camera, o = {}) {
     return {x: (v.x * 0.5 + 0.5) * stage.W, y: (1 - (v.y * 0.5 + 0.5)) * stage.H, z: v.z, ok: v.z > -1 && v.z < 1};
   };
   if (alpha <= 0) return {project};
-  const R = rendererFor(stage, rw, rh, ss, hq), res = R.render(scene, camera);
+  const R = rendererFor(stage, rw, rh, ss, hq), res = R.render(scene, camera, {dof: o.dof ?? 1, focus: o.focus ?? null});
   const ctx = stage.ctx, img = ctx.getImageData(rx, ry, rw, rh);
   R.composite(img.data, res, alpha);
   ctx.putImageData(img, rx, ry);
