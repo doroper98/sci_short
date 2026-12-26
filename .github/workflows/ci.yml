@@ -13,6 +13,10 @@ on:
       - "config/youtube.json"
       - "config/instagram.json"
       - "config/daily.json"
+      - "config/pronunciation.json"
+      - "episodes/*/script.json"
+      - "pipeline/narration/ledger.py"
+      - "pipeline/narration/pronounce.py"
       - "config/republish.json"
       - "config/ig_remakes.json"
       - "ig_remakes/**"
@@ -25,6 +29,10 @@ on:
       - "config/youtube.json"
       - "config/instagram.json"
       - "config/daily.json"
+      - "config/pronunciation.json"
+      - "episodes/*/script.json"
+      - "pipeline/narration/ledger.py"
+      - "pipeline/narration/pronounce.py"
       - "config/republish.json"
       - "config/ig_remakes.json"
       - "ig_remakes/**"
@@ -51,6 +59,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: 단위 시험
         run: python -m unittest discover -s tests -v
+      - name: 발음 원장 점검 (알림만 — 빠진 발음이 있어도 실패로 만들지 않음, 2026-12-26)
+        run: python -m pipeline.narration.ledger --all --github
       - name: 예약 업로드 모의 실행 (dry-run, 지금 맡을 예약 목표마다 무엇을 올리고 언제 공개할지)
         run: |
           python -m publish.youtube --daily-next --slot auto --dry-run   # 예약 실행과 같은 경로(2026-11-13 예약 공개)
