@@ -8,6 +8,8 @@
 - lead_sec·tail_sec·scene_lead_sec·default_gap_sec 는 생략하면 1.0·0.8·0.4·0.6.
 - 첫 문장은 '오늘'로 시작하지 않고 '오늘은'을 담지 않는다(opener_problems, 2026-11-17 사용자 "영상 시작할때 \"오늘은\"을 빼자.
   규칙에 넣어"). 형식 검증(validate_script)과 따로 두어 옛 대본도 읽을 수는 있게 하고, 합성(narrate)과 완성본 검사(validate)가 막는다.
+- "opener": "familiar"(선택) = 2026-12-26 뒤에 대본을 쓰는 편. 첫 문장은 아는 것에 빗댄 놀라운 사실(평서문), 둘째 문장이 그
+  편의 물음이고 둘이 합쳐 OPENER_MAX_SYLLABLES 음절 이하여야 한다(familiar_opener_problems). 이 키가 없는 옛 대본은 이 점검을 받지 않는다.
 """
 
 from __future__ import annotations
@@ -19,7 +21,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-TOP_KEYS = {"title", "language", "lead_sec", "tail_sec", "scene_lead_sec", "default_gap_sec", "sentences", "notes"}
+TOP_KEYS = {"title", "language", "lead_sec", "tail_sec", "scene_lead_sec", "default_gap_sec", "sentences", "notes", "opener"}
+OPENER_FAMILIAR = "familiar"
+OPENERS = (OPENER_FAMILIAR,)
+# 시작 두 문장의 발음 음절 합(제작 세션의 제안, 2026-12-26). 45 면 F1 ×1.15 로 물음이 약 7초에 끝난다. 45 를 넘으면 알리고, 50 을
+# 넘으면(약 8초) 막는다.
+OPENER_GOAL_SYLLABLES = 45
+OPENER_MAX_SYLLABLES = 50
 SENTENCE_KEYS = {"id", "scene", "text", "tts", "gap", "notes"}
 DEFAULTS = {"lead_sec": 1.0, "tail_sec": 0.8, "scene_lead_sec": 0.4, "default_gap_sec": 0.6}
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
@@ -49,6 +57,7 @@ class Script:
     scene_lead_sec: float
     default_gap_sec: float
     sentences: tuple[Sentence, ...]
+    opener: Optional[str] = None      # "familiar" = 아는 것에 빗댄 사실 → 물음(2026-12-26). None = 그 전 형식
 
     def gap_of(self, s: Sentence) -> float:
         return self.default_gap_sec if s.gap is None else s.gap
@@ -81,6 +90,9 @@ def validate_script(d: object) -> Script:
         errs.append("title: 비어 있지 않은 문자열")
     if d.get("language") != "ko":
         errs.append(f"language: 'ko' 여야 한다 (지금 {d.get('language')!r})")
+    opener = d.get("opener")
+    if opener is not None and opener not in OPENERS:
+        errs.append(f"opener: 생략하거나 {list(OPENERS)} 가운데 하나 (지금 {opener!r})")
     nums = {k: _num(d.get(k, v), k, errs) for k, v in DEFAULTS.items()}
     sents_raw = d.get("sentences")
     sents: list[Sentence] = []
@@ -123,7 +135,7 @@ def validate_script(d: object) -> Script:
             prev = s.scene
     if errs:
         raise ScriptError(errs)
-    return Script(title=title.strip(), language="ko", sentences=tuple(sents), **nums)  # type: ignore[arg-type]
+    return Script(title=title.strip(), language="ko", sentences=tuple(sents), opener=opener, **nums)  # type: ignore[arg-type]
 
 
 # 2026-11-17 사용자: "영상 시작할때 \"오늘은\"을 빼자. 규칙에 넣어". 2026-11-13 결정("1,2다 적용해")으로 첫 문장은 이미
@@ -140,7 +152,46 @@ def opener_problems(first_text: str | None, first_tts: str | None = None) -> lis
             continue
         if OPENER_BANNED_START.match(t) or OPENER_BANNED_WORD in t:
             out.append(f"첫 문장 {kind} 에 '오늘은'이 있다({t[:40]!r}) — 영상 시작에 '오늘은'을 쓰지 않는다"
-                       " (2026-11-17 사용자 규칙). 그 편의 물음으로 바로 시작한다(SKILL.md 2단계)")
+                       " (2026-11-17 사용자 규칙). 시작 문장 규칙은 SKILL.md 1·2단계")
+    return out
+
+
+def spoken_syllables(text: str | None) -> int:
+    """발음 음절 수의 어림: 한글 음절 + 숫자 한 글자씩(발음 텍스트 tts 에는 숫자가 없어 정확하다). Pure function."""
+    return len(re.findall(r"[가-힣0-9]", text or ""))
+
+
+def opener_syllables(sentences: list[tuple[str | None, str | None, str | None]]) -> int:
+    """(scene, text, tts) 목록의 첫 두 문장을 읽는 음절 수. Pure function."""
+    return sum(spoken_syllables(tts or text) for _, text, tts in sentences[:2])
+
+
+def is_question(text: str | None) -> bool:
+    """물음표로 끝나는 문장인가(닫는 따옴표·괄호는 무시). Pure function."""
+    return bool(text) and text.strip().rstrip("\"'”’)").endswith("?")
+
+
+# 2026-12-26 사용자: "영상에 가끔 이렇게 너무 밑도 끝도 없는 질문으로 시작하는 영상이 많아." → "그래. 좋아. 만약이 어울리는 곳에는
+# 만약, 그런데가 어울리는 곳은 그런데, 혹시, 어쩌면, 등 다른 다양한 접속사를 쓰면서 시작하되 불친절한걸 좀 친절한 질문으로
+# 시작해도 좋을듯". 순서(평서문 → 물음)와 길이만 기계로 본다. 첫 문장의 대비가
+# 놀라운지, 빗댄 것을 누구나 아는지, 접속사가 어울리는지는 대본 검수가 본다.
+def familiar_opener_problems(sentences: list[tuple[str | None, str | None, str | None]]) -> list[str]:
+    """(scene, text, tts) 목록 → '아는 것에 빗댄 사실 → 물음' 시작의 문제. 문제가 없으면 []. Pure function."""
+    where = '"opener": "familiar"(2026-12-26, SKILL.md 1·2단계)'
+    if len(sentences) < 2:
+        return [f"{where}: 문장이 둘 이상이어야 한다(아는 것에 빗댄 사실 한 문장 + 물음 한 문장)"]
+    (sc1, t1, tts1), (sc2, t2, tts2) = sentences[0], sentences[1]
+    out = []
+    if is_question(t1):
+        out.append(f"{where}: 첫 문장이 물음이다({(t1 or '')[:40]!r}) — 아는 것에 빗댄 놀라운 사실을 평서문으로 먼저 말한다")
+    if not is_question(t2):
+        out.append(f"{where}: 둘째 문장이 물음이 아니다({(t2 or '')[:40]!r}) — 첫 문장 바로 뒤에 그 편의 물음을 둔다")
+    if sc1 != sc2:
+        out.append(f"{where}: 첫 두 문장의 장면이 다르다({sc1!r}, {sc2!r}) — 같은 훅 장면에 둔다")
+    n = opener_syllables(sentences)
+    if n > OPENER_MAX_SYLLABLES:
+        out.append(f"{where}: 시작 두 문장이 {n}음절이다 — {OPENER_MAX_SYLLABLES}음절 이하로 줄여 물음이 약 7초에 끝나게 한다(목표 {OPENER_GOAL_SYLLABLES})")
+    out += [p.replace("첫 문장", "둘째 문장", 1) for p in opener_problems(t2, tts2)]
     return out
 
 
@@ -148,7 +199,10 @@ def script_opener_problems(script: "Script") -> list[str]:
     if not script.sentences:
         return []
     s = script.sentences[0]
-    return opener_problems(s.text, s.tts)
+    out = opener_problems(s.text, s.tts)
+    if script.opener == OPENER_FAMILIAR:
+        out += familiar_opener_problems([(x.scene, x.text, x.tts) for x in script.sentences[:2]])
+    return out
 
 
 def load_script(path: Path) -> Script:

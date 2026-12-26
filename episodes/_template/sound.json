@@ -5,7 +5,7 @@
     {
       "id": "bond",
       "at": {
-        "sentence": "s03",
+        "sentence": "s04",
         "word": "수소 결합"
       },
       "kind": "tick",
@@ -21,7 +21,7 @@
     {
       "id": "float",
       "at": [
-        "s05",
+        "s06",
         0.15
       ],
       "kind": "swell",
