@@ -3,6 +3,7 @@
 import * as K from './kit.mjs';
 import * as W from './world3d.mjs';
 import {plan} from './plan.mjs';
+import {PHOTO, photo} from './photos.mjs';
 import {clamp, lerp, smooth, easeInOut, easeOut, line, rect, withAlpha, rgba} from '../../pipeline/render/index.mjs';
 const {PAL} = K, V = W.vec, PI = Math.PI;
 export const theme = 'film';
@@ -19,12 +20,18 @@ function countdown(stage, t, c, x, y) { for (let i = 0; i < 3; i++) { const a = 
 const floor = (y, r = 3.6, z = 0) => W.cyl(V(0, y - 0.16, z), V(0, y, z), r, FLOOR, {rough: 0.95});
 
 // ---- hook: 반성문을 영어로 하면? → 글로 벌 --------------------------------------------------------------------------------------
+const SH = 0.72;   // 반성문 한 장을 넘기는 간격(초)
 function hook(stage, t, p0, ctx) {
   const p = P(ctx), A = ez(t, p.a1, p.a1 + 0.5), y0 = -1.72;
-  W.view({yaw: -6 + 2.2 * t, pitch: 13, at: [540, 985], dist: 20}); W.reset(); floor(y0, 3.3);
-  // 원고지에 반성문이 채워지고, 지구본이 돈다. 답이 나오면 둘이 나란히 앞으로 나온다
-  W.globe(V(lerp(1.35, 1.32, A), lerp(-0.02, 0.12, A), lerp(-0.7, 0.1, A)), lerp(0.92, 1.02, A), 100 + 62 * t);
-  const e = W.sheet(V(lerp(-0.95, -1.32, A), -0.02, 0.25), lerp(0.92, 0.94, A), [-0.2, 0.32, 0.03], 0.46 + 0.17 * t);
+  W.view({yaw: -6 + 2.2 * t, pitch: 18, at: [540, 960], dist: 20}); W.reset(); floor(y0, 3.5);
+  // 반성문은 한 장으로 끝나지 않는다: 다 쓴 장이 앞 바닥으로 떨어져 쌓이고 새 장이 올라온다. 지구본이 돈다. 답이 나오면 둘이 나란히 앞으로 나온다
+  W.globe(V(lerp(1.35, 1.32, A), lerp(-0.02, 0.12, A), lerp(-0.7, 0.1, A)), lerp(0.92, 1.02, A), 100 + 74 * t);
+  const last = Math.max(1, Math.floor((p.a1 - 0.35) / SH)), k = Math.min(last, Math.floor(t / SH)), u = t / SH - k, C0 = V(lerp(-0.95, -1.32, A), -0.02, 0.25), s0 = lerp(1.06, 0.94, A), R0 = [-0.2, 0.32, 0.03];
+  const fall = i => { const q = clamp((t - i * SH) / 0.62), e = easeInOut(q), [x, z, rz] = [[-0.95, 1.5, 0.35], [0.75, 1.75, -0.4], [-0.05, 1.3, 0.12], [-1.2, 1.0, -0.2]][(i - 1) % 4]; return W.sheet(V(lerp(C0.x, x, e), lerp(C0.y, y0 + 0.03 + 0.035 * i, e * e) + 0.55 * Math.sin(PI * e), lerp(C0.z, z, e) + 1.6 * Math.sin(PI * e)), lerp(s0, 0.8, e), [lerp(R0[0], -PI / 2, e), lerp(R0[1], 0, e), lerp(R0[2], rz, e)], 1); };
+  for (let i = 1; i <= k; i++) fall(i);
+  const rise = k ? easeOut(clamp((t - k * SH - 0.1) / 0.45)) : 1, ink = k === last ? Math.min(0.9, 0.12 + 0.3 * u) : lerp(k ? 0.1 : 0.4, 1, clamp(u / 0.92));
+  const e = W.sheet(V(C0.x, lerp(C0.y - 0.9, C0.y, rise), lerp(C0.z - 0.9, C0.z, rise)), s0 * lerp(0.7, 1, rise), R0, ink);
+  const lift = k ? Math.sin(PI * clamp(u / 0.62)) : 0; e.add(V(1.0, 0.3, 1.5).multiplyScalar(lift));   // 장을 넘기는 동안 연필은 비켜 있다
   W.pencil(e, 0.98, V(1.0 + 0.05 * Math.sin(t * 23), 1, 0.62 + 0.05 * Math.sin(t * 17)));
   W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]});
   const m = ez(t, p.q1 - 0.15, p.q1 + 0.12);
@@ -47,16 +54,19 @@ function rain(stage, t, p0, ctx) {
 }
 
 // ---- sea: 새우 대 고래 → 새우는 깡, 고래는 밥 ----------------------------------------------------------------------------------------
+// 답이 나오면 모형 둘은 위로 물러나고, 사용자가 준 두 제품 사진(원본 그대로)이 말에 맞춰 앞에 놓인다: "깡" → 새우깡, "밥" → 고래밥
 function sea(stage, t, p0, ctx) {
-  const p = P(ctx), A = ez(t, p.bb - 0.45, p.bb + 0.25), B = ez(t, p.a3, p.a3 + 0.5), sway = Math.sin(t * 2.1);
-  W.view({yaw: lerp(8, 0, B) - 0.4 * (t - p.w0), pitch: 11, at: [540, 930], dist: 20}); W.reset(); floor(-2.05, 3.5);
+  const p = P(ctx), A = ez(t, p.bb - 0.45, p.bb + 0.25), B = ez(t, p.a3, p.a3 + 0.5), D = ez(t, p.kk - 0.45, p.kk + 0.15), sway = Math.sin(t * 2.1);
+  W.view({yaw: lerp(8, 0, B) - 0.4 * (t - p.w0), pitch: 11, at: [540, lerp(930, 640, D)], dist: lerp(20, 26, D)}); W.reset(); floor(lerp(-2.05, -3.95, D), lerp(3.5, 4.3, D));
   const push = 0.12 * Math.max(0, Math.sin(t * 5.2)) * (1 - B);
-  W.shrimp(V(lerp(-1.42, -1.38, B) + push, lerp(-0.35, 0.02, B) + 0.05 * sway, 0.2), lerp(0.62, 0.86, B), PI - 0.3, -0.05 * sway);
-  if (A > 0.01) W.bowl(V(1.34, lerp(-3.4, -1.18, A), 0), 0.86);
-  W.whale(V(lerp(1.2, 1.26, A) - push, lerp(0.15 - 0.05 * sway, -0.02, A), 0), lerp(0.58, 0.48, A), 0.36, lerp(0.03 * sway, 0.1, A));
+  W.shrimp(V(lerp(lerp(-1.42, -1.5, B), -1.95, D) + push, lerp(lerp(-0.35, 0.02, B), 0.06, D) + 0.05 * sway, 0.2), lerp(lerp(0.62, 0.82, B), 0.76, D), PI - 0.3, -0.05 * sway);
+  if (A > 0.01) W.bowl(V(1.72, lerp(-2.6, -0.56, A), 0), 0.72 * lerp(0.6, 1, A));
+  W.whale(V(lerp(lerp(1.2, 1.38, B), 1.72, D) - push, lerp(0.15 - 0.05 * sway, 0.33, A), 0), lerp(0.58, 0.44, A), 0.36, lerp(0.03 * sway, 0.1, A));
   W.draw(stage, {rect: [0, 280, 1080, 1260], feather: [60, 300]});
-  big(stage, '새우랑 고래랑 싸우면', 540, 372, 66, PAL.ink, 1 - up(t, p.a3 - 0.3, 0.3)); big(stage, '누가 이길까?', 540, 486, 104, PAL.warm, 1 - up(t, p.a3 - 0.3, 0.3)); big(stage, 'VS', 540, 640, 62, PAL.muted, 1 - up(t, p.a3 - 0.3, 0.3));
-  big(stage, '새우 승', 540, 420, 120, PAL.warm, win(t, p.a3, p.kk - 0.1, 0.2)); const k = pop(t, p.kk), b = pop(t, p.bb); if (k > 0) big(stage, '깡', 292, 455, 210 * k, PAL.warm); if (b > 0) big(stage, '밥', 788, 455, 210 * b, PAL.ink);
+  const q = 1 - up(t, p.a3 - 0.3, 0.3); big(stage, '새우랑 고래랑 싸우면', 540, 372, 66, PAL.ink, q); big(stage, '누가 이길까?', 540, 486, 104, PAL.warm, q); big(stage, 'VS', 540, 640, 62, PAL.muted, q);
+  big(stage, '새우 승', 540, 420, 120, PAL.warm, win(t, p.a3, p.kk - 0.3, 0.2)); const k = pop(t, p.kk), b = pop(t, p.bb);
+  photo(stage, PHOTO.shrimp, 266, 1236, 440, k); photo(stage, PHOTO.whale, 772, 1236, 366, b);
+  if (k > 0) big(stage, '깡', 266, 384, 158 * k, PAL.warm); if (b > 0) big(stage, '밥', 772, 384, 158 * b, PAL.ink);
 }
 
 // ---- 나이대 다섯 말과 마이크 ------------------------------------------------------------------------------------------------------
@@ -151,7 +161,7 @@ function young(stage, t, p0, ctx) {
   const y1 = podium(-1.42, 0, lerp(0.42, 1.15, a)), y2 = podium(1.42, 0, 0.42), k = 1 + 0; for (const [x, y, c, s] of [[-1.42, y1, COOL, 1], [1.42, y2, WARM, 1]]) { W.pawn(V(x - 0.38, y, -0.2), 1.42, c); W.mic(V(x + 0.62, y + 0.1, 0.35), 0.86, 0.42, 0.1); }
   const f = (t * 0.9) % 1; for (const [x, y, n] of [[-1.42, y1, 3], [1.42, y2, a > 0.5 ? 1 : 3]]) for (let q0 = 0; q0 < n; q0++) { const q = (f + q0 / n) % 1, L = []; for (let j = 0; j <= 20; j++) { const th = lerp(0.3, 0.95, j / 20) * PI; L.push(V(x + 0.05 + Math.cos(th) * (0.3 + 0.7 * q), y + 1.5 + Math.sin(th) * (0.3 + 0.55 * q), 0.4)); } W.glowTube(L, 0.024, '#FF9A4A', Math.sin(PI * q)); }
   W.draw(stage, {rect: [0, 330, 1080, 1130], feather: [50, 200]}); tag(stage, V(-1.42, -1.95, 1.1), '청년', 1, {dy: 0, size: 42, color: PAL.cool}); tag(stage, V(1.42, -1.95, 1.1), '노년', 1, {dy: 0, size: 42, color: PAL.warm});
-  K.headList(stage, t, [[p.y0, '2026년 프랑스, 101명', '청년도 노년도 좋아한다'], [p.y19b - 0.1, '말장난을 직접 한다는 점수', '오히려 청년이 높다']]); K.notePlate(stage, '받침대 높이는 순서만 보여 줌', 540, 1222, {size: 27, alpha: a});
+  K.headList(stage, t, [[p.y0, '2026년 프랑스, 101명', '청년도 말장난을 좋아한다'], [p.y19b - 0.1, '말장난을 직접 한다는 점수', '오히려 청년이 높다']]); K.notePlate(stage, '받침대 높이는 순서만 보여 줌', 540, 1222, {size: 27, alpha: a});
 }
 
 // ---- slice: 한 시점에 잘라 본 것이라 나이와 세대를 가를 수 없다 -------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 // 아재개그 — 3D 무대(AGENTS.md '무대는 반드시 three.js 3D 로 짓는다'). 카메라와 색 도구는 123 시공간 world3d.mjs 에서 옮겨 왔다.
 // 이 편의 물체: 지구본, 원고지와 연필, 비구름·체중계·줄자, 새우, 고래, 밥그릇, 말(체스 말 꼴의 사람), 뇌, 점수 그래프 판, 바나나 껍질, 마이크.
-// 가수의 얼굴이나 과자 포장·상표는 그리지 않는다. 글자는 2D(scenes.mjs). 빛나는 것(glowMat): 소리와 뜻의 신호, 활발해진 뇌 자리.
+// 가수의 얼굴은 그리지 않는다. 과자 포장은 모형으로 만들지 않고, 사용자가 준 제품 사진 두 장을 2D 로 그대로 얹는다(photos.mjs). 글자는 2D(scenes.mjs). 빛나는 것(glowMat): 소리와 뜻의 신호, 활발해진 뇌 자리.
 import {createRequire} from 'node:module'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
 import {THREE, drawThree, mat, glowMat} from '../../pipeline/render/three3d.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -117,8 +117,9 @@ const SHRIMP = pool(() => { const G = new THREE.Group(), A = lin('#E8763A'), B =
     G.add(new THREE.Mesh(thin([[-1.64, 0.36, 0.1 * s], [-2.05, 0.42, 0.2 * s], [-2.42, 0.72, 0.3 * s], [-2.55, 1.08, 0.35 * s]], 0.026, 0.006, C, 50), vmat(0.45)));
     G.add(new THREE.Mesh(surf(16, 16, (u, v) => { const L = 0.62 * v, w = 0.13 * Math.sin(Math.PI * Math.pow(v, 0.8)); return {p: [-1.58 - L, 0.38 - 0.10 * v + 0.05 * Math.cos((u - 0.5) * 3), s * 0.18 + (u - 0.5) * 2 * w * 0.6 + s * 0.1 * v], c: mixc(A, B, v)}; }), vmat(0.45)));
     // 걷는 다리 다섯, 배다리 다섯
-    for (let i = 0; i < 5; i++) { const x = -1.15 + i * 0.24, l = 1 - 0.06 * i; G.add(new THREE.Mesh(thin([[x, 0.28, 0.2 * s], [x - 0.16, -0.12 * l, 0.42 * s], [x - 0.05, -0.55 * l, 0.5 * s], [x - 0.24, -0.98 * l, 0.44 * s]], 0.05, 0.014, mixc(A, B, 0.35), 36), vmat(0.45))); }
-    for (let i = 0; i < 5; i++) { const q = 0.43 + i * 0.095, c = back.getPointAt(q), t = back.getTangentAt(q), n = vec(-t.y, t.x, 0).multiplyScalar(-1), r = rad(q) * 0.85; const a = c.clone().addScaledVector(n, r), b = a.clone().addScaledVector(n, 0.3).addScaledVector(t, 0.12); G.add(new THREE.Mesh(thin([[a.x, a.y, 0.12 * s], [(a.x + b.x) / 2 + 0.01, (a.y + b.y) / 2, 0.2 * s], [b.x, b.y, 0.2 * s]], 0.07, 0.03, mixc(A, B, 0.5), 16), vmat(0.5))); } }
+    // 걷는 다리는 머리가슴 배 쪽 껍데기 안에서 시작한다(뿌리를 등 곡선에서 계산 — 허공에 뜨지 않게)
+    for (let i = 0; i < 5; i++) { const q = 0.09 + i * 0.056, c = back.getPointAt(q), n = back.getTangentAt(q), r = rad(q) * 0.52, x = c.x + n.y * r, y = c.y - n.x * r, l = 1 - 0.06 * i; G.add(new THREE.Mesh(thin([[x, y, 0.17 * s], [x - 0.1, y - 0.3, 0.3 * s], [x - 0.16, -0.14 * l, 0.42 * s], [x - 0.05, -0.55 * l, 0.5 * s], [x - 0.24, -0.98 * l, 0.44 * s]], 0.062, 0.014, mixc(A, B, 0.35), 44), vmat(0.45))); }
+    for (let i = 0; i < 5; i++) { const q = 0.43 + i * 0.095, c = back.getPointAt(q), t = back.getTangentAt(q), n = vec(-t.y, t.x, 0).multiplyScalar(-1), r = rad(q) * 0.55; const a = c.clone().addScaledVector(n, r), b = a.clone().addScaledVector(n, 0.42).addScaledVector(t, 0.12); G.add(new THREE.Mesh(thin([[a.x, a.y, 0.12 * s], [(a.x + b.x) / 2 + 0.01, (a.y + b.y) / 2, 0.2 * s], [b.x, b.y, 0.2 * s]], 0.07, 0.03, mixc(A, B, 0.5), 16), vmat(0.5))); } }
   // 꼬리 부채
   const e = back.getPointAt(1), t = back.getTangentAt(1), ang = Math.atan2(t.y, t.x); for (const [o, L, z] of [[0, 0.62, 0], [0.42, 0.66, 0.16], [-0.42, 0.66, -0.16], [0.8, 0.56, 0.26], [-0.8, 0.56, -0.26]]) { const g = surf(20, 24, (u, v) => { const w = 0.17 * Math.pow(Math.sin(Math.PI * Math.pow(clamp(v, 0.02, 0.995), 0.75)), 0.7), x = L * v, y = (u - 0.5) * 2 * w, ca = Math.cos(ang), sa = Math.sin(ang), zz = Math.sin(o) * x + y * Math.cos(o), xx = Math.cos(o) * x - y * Math.sin(o); return {p: [e.x + ca * xx, e.y + sa * xx, zz + 0.02 * Math.cos((u - 0.5) * 9)], c: mixc(A, v > 0.8 ? C : B, v > 0.8 ? (v - 0.8) / 0.2 : 0.4 * v)}; }); G.add(new THREE.Mesh(g, vmat(0.42))); }
   return G; });
