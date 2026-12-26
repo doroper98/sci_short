@@ -1593,6 +1593,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 두 줄 \"아무도 당기지 않는데 / 사과는 왜 떨어질까?\", 그 아래 가장 큰 주황 주제어 \"시공간\". 뒤에는 지구 쪽으로 휜 3차원 격자와 떨어지는 사과. 답은 쓰지 않음)",
       "hdr": "finals/123-spacetime/hdr/spacetime.hdr.mp4",
       "hdr_bytes": 48023110
+    },
+    {
+      "number": 124,
+      "slug": "dad-joke",
+      "title": "아재개그에는 정말 아재들만 웃을까 — 아재개그",
+      "status": "final",
+      "folder": "finals/124-dad-joke",
+      "video": "finals/124-dad-joke/dad-joke.mp4",
+      "duration_sec": 145.7,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 26049232,
+      "sha256": "78ec240cd597be82eb4eb7d69813b2670d919ff43c4004317a6e1fdee41c716d",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/dad-joke",
+      "upload_info": "finals/124-dad-joke/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"반성문을 영어로 하면?\", 그 아래 가장 큰 주황 주제어 \"아재개그\". 뒤에는 원고지와 지구본. 답은 쓰지 않음)",
+      "hdr": "finals/124-dad-joke/hdr/dad-joke.hdr.mp4",
+      "hdr_bytes": 20202073
     }
   ],
   "legacy": [
