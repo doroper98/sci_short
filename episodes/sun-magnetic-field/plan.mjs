@@ -22,9 +22,9 @@ export function plan(tl) {
 export function sounds(p) {
   const ev = [], add = (id, at, kind, params, means) => ev.push({id, at: +at.toFixed(3), kind, params, means});
   const flip = (id, at, g = -25) => { add(id + 'a', at, 'tone', {freq: 392, dur: 0.9, glide_to: 262, gain_db: g, attack: 0.05, release: 0.35}, '한 극이 뒤바뀐다'); add(id + 'b', at + 0.12, 'tone', {freq: 262, dur: 0.9, glide_to: 392, gain_db: g - 2, attack: 0.05, release: 0.35}, '반대쪽 극도 뒤바뀐다'); };
-  add('h_wind', 0.0, 'whoosh', {dur: 1.7, f_start: 190, f_end: 520, q: 1.1, gain_db: -23}, '자기력선이 빠르게 감긴다(첫 소리)');
-  add('h_tone', 0.02, 'tone', {freq: 175, dur: 1.6, glide_to: 392, gain_db: -26, attack: 0.02, release: 0.3}, '감길수록 높아지는 음');
-  flip('h_flip', 1.5, -24); add('h_again', 2.9, 'whoosh', {dur: 0.8, f_start: 460, f_end: 180, q: 1.2, gain_db: -29}, '되감아 처음 모습으로');
+  add('h_wind', 0.0, 'whoosh', {dur: 1.2, f_start: 190, f_end: 520, q: 1.1, gain_db: -23}, '자기력선이 빠르게 감긴다(첫 소리)');
+  add('h_tone', 0.02, 'tone', {freq: 175, dur: 1.1, glide_to: 392, gain_db: -26, attack: 0.02, release: 0.3}, '감길수록 높아지는 음');
+  add('h_spot', 1.15, 'tick', {freq: 330, decay: 0.25, gain_db: -22}, '흑점이 솟는다'); flip('h_flip', 1.5, -24); add('h_again', 2.8, 'whoosh', {dur: 0.8, f_start: 180, f_end: 420, q: 1.2, gain_db: -29}, '겉이 다시 비쳐 속의 곧은 선이 보인다');
   // spin
   add('a_turn', p.a0 + 0.2, 'whoosh', {dur: 2.0, f_start: 170, f_end: 260, q: 1.1, gain_db: -30}, '태양이 돈다');
   add('a_eq', p.aEq, 'tick', {freq: 392, decay: 0.16, gain_db: -22}, '적도의 표시'); add('a_pole', p.aPole, 'tick', {freq: 262, decay: 0.16, gain_db: -22}, '극 가까이의 표시');
@@ -40,7 +40,7 @@ export function sounds(p) {
   add('d_block', p.dBlock, 'tone', {freq: 262, dur: 1.0, glide_to: 165, gain_db: -26, attack: 0.05, release: 0.4}, '올라오던 열이 막힌다');
   add('d_n', p.dN, 'tick', {freq: 392, decay: 0.18, gain_db: -22}, 'N극'); add('d_s', p.dS, 'tick', {freq: 294, decay: 0.18, gain_db: -22}, 'S극');
   // belt
-  for (let k = 0; k < 6; k++) add('e_sp' + k, p.e14 + 0.4 + k * (p.e14e - p.e14 - 0.6) / 6, 'tick', {freq: 440 - k * 30, decay: 0.09, gain_db: -24}, '흑점 짝이 생긴다(적도에 가까울수록 낮은 음)');
+  for (let k = 0; k < 6; k++) add('e_sp' + k, p.e14 + 0.3 + Math.sqrt((k + 0.2) / 6) * (p.e14e - p.e14 - 0.4), 'tick', {freq: 440 - k * 30, decay: 0.09, gain_db: -24}, '흑점 짝이 생긴다(적도에 가까울수록 낮은 음)');
   add('e_lead', p.eLead, 'tick', {freq: 392, decay: 0.16, gain_db: -23}, '앞서 도는 흑점'); add('e_trail', p.eTrail, 'tick', {freq: 294, decay: 0.16, gain_db: -23}, '뒤따르는 흑점');
   // flip
   add('f_go', p.fGo, 'whoosh', {dur: 3.0, f_start: 190, f_end: 360, q: 1.1, gain_db: -27}, '자기장이 극으로 옮겨 간다'); add('f_erase', p.fErase, 'tone', {freq: 330, dur: 1.3, glide_to: 196, gain_db: -28, attack: 0.1, release: 0.5}, '극의 자기장이 약해진다'); flip('f_flip', p.fFlip + 0.1);
