@@ -56,8 +56,8 @@ class ValidateOpenerRowTest(unittest.TestCase):
             self.assertEqual(va.opener_row(tl)[1], "PASS", d)
 
 
-GOOD = [{"id": "s01", "scene": "hook", "text": "국에 소금을 넣으면, 짠맛이 국물 전체로 퍼집니다."},
-        {"id": "s02", "scene": "hook", "text": "반대로 반도체의 이온 주입은, 어떻게 불순물을 정한 깊이에 모아 넣을까요?"}]
+GOOD = [{"id": "s01", "scene": "hook", "text": "총알보다 수백 배 빠른 원자가, 칩에 박히면 바로 멈춥니다."},
+        {"id": "s02", "scene": "hook", "text": "혹시 이온 주입은, 멈출 깊이까지 정할 수 있을까요?"}]
 
 
 def _script(sents: list[dict], **top) -> ss.Script:
@@ -65,7 +65,7 @@ def _script(sents: list[dict], **top) -> ss.Script:
 
 
 class FamiliarOpenerTest(unittest.TestCase):
-    """2026-12-26 사용자: "불친절한걸 좀 친절한 질문으로 시작해도 좋을듯" — 아는 장면(평서문) → 물음. "opener": "familiar" 인 대본만 본다."""
+    """2026-12-26 사용자: "불친절한걸 좀 친절한 질문으로 시작해도 좋을듯" — 아는 것에 빗댄 사실(평서문) → 짧은 물음. "opener": "familiar" 인 대본만 본다."""
 
     def test_familiar_then_question_passes(self) -> None:
         self.assertEqual(ss.script_opener_problems(_script(GOOD, opener="familiar")), [])
@@ -81,6 +81,17 @@ class FamiliarOpenerTest(unittest.TestCase):
         self.assertTrue(ss.script_opener_problems(_script(split, opener="familiar")))
         today = [GOOD[0], {**GOOD[1], "text": "그럼 오늘은 무엇을 알아볼까요?"}]
         self.assertTrue(any("둘째 문장" in p for p in ss.script_opener_problems(_script(today, opener="familiar"))))
+
+    def test_length(self) -> None:
+        """합쳐 45음절이 목표(넘으면 WARN), 50음절을 넘으면 막는다. 발음 텍스트(tts)로 센다."""
+        self.assertEqual(ss.opener_syllables([("hook", x["text"], None) for x in GOOD]), 43)
+        self.assertEqual(ss.opener_syllables([("hook", "11년", "십일년"), ("hook", "왜?", None)]), 4)
+        mid = [GOOD[0], {**GOOD[1], "text": "혹시 이온 주입은, 멈출 깊이까지 마음대로 정할 수 있을까요?"}]                 # 47
+        self.assertEqual(ss.script_opener_problems(_script(mid, opener="familiar")), [])
+        self.assertEqual(va.familiar_row({"opener": "familiar", "sentences": mid})[1], "WARN")
+        long = [GOOD[0], {**GOOD[1], "text": "혹시 이온 주입은, 원자가 멈출 깊이까지 우리 마음대로 정할 수 있을까요?"}]
+        self.assertTrue(any("음절" in p for p in ss.script_opener_problems(_script(long, opener="familiar"))))
+        self.assertEqual(va.familiar_row({"opener": "familiar", "sentences": long})[1], "FAIL")
 
     def test_unknown_opener_value_is_a_script_error(self) -> None:
         with self.assertRaises(ss.ScriptError):

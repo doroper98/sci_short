@@ -144,19 +144,25 @@ def opener_row(tl: dict | None) -> tuple[str, str, str]:
     return (OPENER_CHECK, "PASS", repr((s0.get("text") or "")[:40]))
 
 
-FAMILIAR_CHECK = "시작: 아는 장면 → 물음"
+FAMILIAR_CHECK = "시작: 아는 것에 빗댄 사실 → 물음"
 
 
 def familiar_row(tl: dict | None) -> tuple[str, str, str] | None:
-    """timeline 의 opener 가 "familiar"(2026-12-26 뒤에 쓴 대본)이면 첫 두 문장의 순서를 본다. 그 표시가 없는 옛 편은 None
+    """timeline 의 opener 가 "familiar"(2026-12-26 뒤에 쓴 대본)이면 첫 두 문장의 순서와 길이를 본다. 그 표시가 없는 옛 편은 None
     (행을 만들지 않는다). Pure function."""
     if (tl or {}).get("opener") != narr_schema.OPENER_FAMILIAR:
         return None
     sents = tl.get("sentences") or []
-    probs = narr_schema.familiar_opener_problems([(s.get("scene"), s.get("text"), s.get("tts")) for s in sents[:2]])
+    two = [(s.get("scene"), s.get("text"), s.get("tts")) for s in sents[:2]]
+    probs = narr_schema.familiar_opener_problems(two)
     if probs:
         return (FAMILIAR_CHECK, "FAIL", probs[0])
-    return (FAMILIAR_CHECK, "PASS", " → ".join(repr((s.get("text") or "")[:24]) for s in sents[:2]))
+    n = narr_schema.opener_syllables(two)
+    end = sents[1].get("end")
+    detail = f"{n}음절" + (f", 물음이 {float(end):.1f}초에 끝남" if end is not None else "")
+    if n > narr_schema.OPENER_GOAL_SYLLABLES:
+        return (FAMILIAR_CHECK, "WARN", f"{detail} — 목표 {narr_schema.OPENER_GOAL_SYLLABLES}음절 이하(물음이 약 7초에 끝남)")
+    return (FAMILIAR_CHECK, "PASS", detail)
 
 
 FM_CHECK = "첫 순간 (1초·2초 화면 변화, 첫 소리)"

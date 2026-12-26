@@ -56,10 +56,10 @@ EXPERIMENTS = {
     # 기준선·목표는 9-5 판정 잣대(14편 합산 48.0%, 편별 38.8~61.2%, 목표 60%). 문턱 값은 제작 세션의 제안이다.
     "result_first": {"title": "결과 먼저 — 첫 2초에 가장 크게 움직이는 장면", "since": "2026-11-17", "min_views": 300, "need": 4,
                      "baseline_pct": 48.0, "baseline_range": "38.8~61.2%", "target_pct": 60.0},
-    # 2026-12-26 사용자: "그래. 좋아. … 불친절한걸 좀 친절한 질문으로 시작해도 좋을듯". 누구나 아는 장면 한 문장을 앞에 둔 편 대
-    # 물음으로 바로 시작한 편(opener 실험의 새 형식과 같은 무리). 첫 네 편이 반도체 5~8편이라 같은 시리즈 1~4편을 따로 견준다.
-    "familiar": {"title": "아는 장면 먼저 — 아는 장면 한 문장 뒤의 물음 대 물음으로 바로 시작", "since": "2026-12-26",
-                 "min_views": 300, "need": 4, "same_series": (101, 102, 103, 104), "same_series_name": "같은 시리즈(반도체 1~4편, 물음으로 바로)"},
+    # 2026-12-26 사용자: "그래. 좋아. … 불친절한걸 좀 친절한 질문으로 시작해도 좋을듯". 아는 것에 빗댄 놀라운 사실 한 문장 뒤에 물음을 둔다.
+    # 첫 네 편이 모두 반도체라, 주제가 섞이지 않게 같은 시리즈 앞 네 편(물음으로 바로 시작)하고만 견준다.
+    "familiar": {"title": "새 시작 문장 — 아는 것에 빗댄 놀라운 사실 뒤의 물음(반도체 5~8편 대 1~4편)", "min_views": 300, "need": 4,
+                 "test": (105, 106, 107, 108), "same_series": (101, 102, 103, 104)},
 }
 
 # 깊은 측정(2026-11-16, 9-4 방안 4). 편당 질의 3개라 편 수를 묶는다.
@@ -97,7 +97,7 @@ class Episode:
     number: int | None
     slug: str
     title: str
-    opener: str = "?"          # today(오늘은 ~ 알아볼까요?) · question · familiar(아는 장면 → 물음) · ?
+    opener: str = "?"          # today(오늘은 ~ 알아볼까요?) · question · familiar(아는 것에 빗댄 사실 → 물음) · ?
     duration_sec: float | None = None
 
 
@@ -143,14 +143,6 @@ def classify_opener(text: str) -> str:
     return "?"
 
 
-def classify_opening(texts: list[str]) -> str:
-    """첫 두 문장 → 시작 형식. 첫 문장이 물음이 아니고 둘째가 물음이면 familiar(2026-12-26 형식)."""
-    first = classify_opener(texts[0]) if texts else "?"
-    if first == "?" and len(texts) > 1 and texts[1].strip().endswith("?"):
-        return "familiar"
-    return first
-
-
 def load_episodes(finals: Path) -> tuple[dict[str, Episode], dict[str, Episode]]:
     """(video_id → 편, 정규화 제목 → 편)."""
     by_vid: dict[str, Episode] = {}
@@ -169,7 +161,9 @@ def load_episodes(finals: Path) -> tuple[dict[str, Episode], dict[str, Episode]]
         if tl.is_file():
             try:
                 t = json.loads(tl.read_text(encoding="utf-8"))
-                ep.opener = classify_opening([s.get("text") or s.get("display") or "" for s in t["sentences"][:2]] or [""])
+                first = t["sentences"][0]
+                ep.opener = ("familiar" if t.get("opener") == "familiar"          # 대본이 새 형식이라고 적은 편(2026-12-26)
+                             else classify_opener(first.get("text") or first.get("display") or ""))
                 ep.duration_sec = float(t.get("duration") or 0) or None
             except (ValueError, KeyError, IndexError):
                 pass
@@ -722,34 +716,27 @@ def result_first_md(pub: list[VideoRow], fm: dict[str, dict[str, Any]], has_a: b
 
 
 def familiar_md(pub: list[VideoRow], has_a: bool) -> list[str]:
-    """실험 '아는 장면 먼저'(2026-12-26): 아는 장면 → 물음으로 여는 편 대 물음으로 바로 여는 편, 넘기지 않고 본 비율로."""
+    """실험 '새 시작 문장'(2026-12-26): 반도체 5~8편(빗댄 사실 → 물음) 대 같은 시리즈 1~4편(물음으로 바로), 넘기지 않고 본 비율로."""
     e = EXPERIMENTS["familiar"]
     vw = lambda r: _a_views(r) if has_a else r.views
-    new_all = [r for r in pub if r.episode and r.opener == "familiar" and r.published >= e["since"]]
-    new = [r for r in new_all if vw(r) >= e["min_views"]]
-    old = [r for r in pub if r.episode and r.opener == "question" and r.published >= EXPERIMENTS["opener"]["since"]
-           and vw(r) >= e["min_views"]]
-    series = [r for r in old if r.number in e["same_series"]]
+    test = [r for r in pub if r.episode and r.number in e["test"] and r.opener == "familiar"]
+    base = [r for r in pub if r.episode and r.number in e["same_series"]]
+    new, old = ([r for r in g if vw(r) >= e["min_views"]] for g in (test, base))
     gh = "| 무리 | 편 수 | 조회수 중앙값 |" + (" 평균 시청 비율 중앙값 | 참여 조회 비율 중앙값 |" if has_a else "")
     gs = "|---|---|---|" + ("---|---|" if has_a else "")
     out = ["", f"### {e['title']}", "",
-           f"2026-12-26 사용자 결정으로 {e['since']} 뒤에 대본을 쓰는 편은 누구나 아는 장면이나 사실을 한 문장 말한 뒤에 물음을 둡니다. "
-           f"조회수 {e['min_views']:,}회 이상만 셉니다.", "", gh, gs,
-           group_line("아는 장면 먼저", new, has_a), group_line("물음으로 바로 시작", old, has_a),
-           group_line(e["same_series_name"], series, has_a), ""]
-    if len(new_all) > len(new):
-        out.append(f"> 조회수가 아직 모자라 세지 않은 편 {len(new_all) - len(new)}편: "
-                   + ", ".join(r.episode or r.video_id for r in new_all if r not in new) + ".")
-    en, eo, es = (_median([x for x in map(_eng, g) if x is not None]) for g in (new, old, series))
+           "2026-12-26 사용자 결정으로, 새로 쓰는 대본은 아는 것에 빗댄 놀라운 사실을 한 문장 말한 뒤에 짧게 묻습니다. "
+           f"네 편이 모두 반도체라 같은 시리즈의 앞 네 편하고만 견줍니다. 조회수 {e['min_views']:,}회 이상만 셉니다.", "", gh, gs,
+           group_line("새 시작 문장(반도체 5~8편)", new, has_a), group_line("물음으로 바로(반도체 1~4편)", old, has_a), ""]
+    small = [r for r in test + base if vw(r) < e["min_views"]]
+    if small:
+        out.append(f"> 조회수가 모자라 세지 않은 편 {len(small)}편: " + ", ".join(r.episode or r.video_id for r in small) + ".")
+    en, eo = (_median([x for x in map(_eng, g) if x is not None]) for g in (new, old))
     if has_a and len(new) >= e["need"] and en is not None and eo is not None:
-        line = (f"> 아는 장면 먼저 {len(new)}편이 모였습니다. 넘기지 않고 본 비율 중앙값 {100 * en:.1f}%, 물음으로 바로 시작한 편과 "
-                f"차이 {100 * (en - eo):+.1f}%p")
-        if es is not None:
-            line += f", 같은 시리즈 앞 편과 차이 {100 * (en - es):+.1f}%p"
-        out.append(line + ". 물음으로 바로 시작한 편끼리도 이 비율이 크게 흩어져(2026-12-21 보고서 33~71%) 네 편으로는 방향만 봅니다. "
-                   "이 결과를 사용자에게 알리고 계속할지 묻습니다.")
+        out.append(f"> 새 시작 문장 {len(new)}편이 모였습니다. 넘기지 않고 본 비율 중앙값 {100 * en:.1f}%, 반도체 1~4편({len(old)}편)과 차이 "
+                   f"{100 * (en - eo):+.1f}%p. 편마다 크게 흩어지는 값이라 네 편으로는 방향만 봅니다. 이 결과를 사용자에게 알리고 계속할지 묻습니다.")
     else:
-        out.append(f"> 아는 장면 먼저 편이 아직 {len(new)}편입니다. {e['need']}편부터 견줍니다"
+        out.append(f"> 새 시작 문장 편이 아직 {len(new)}편입니다. {e['need']}편부터 견줍니다"
                    + ("." if has_a else "(분석 API 자료가 있어야 참여 조회 비율이 나옵니다)."))
     return out
 
@@ -922,7 +909,7 @@ def build_report(today: dt.date, ch: dict[str, Any], rows: list[VideoRow], *, ha
         delta = r.views - prev_views[r.video_id] if r.video_id in prev_views else None
         title = HASHTAG_RE.sub("", r.title).strip().replace("|", "·")[:34]
         line = (f"| {r.episode or '?'} | {title} | {r.published} | {r.duration_sec}초 | "
-                f"{ {'today': '오늘은', 'question': '질문', 'familiar': '아는 장면'}.get(r.opener, '?') } | {r.views:,} | "
+                f"{ {'today': '오늘은', 'question': '질문', 'familiar': '빗댄 사실'}.get(r.opener, '?') } | {r.views:,} | "
                 f"{'—' if delta is None else f'{delta:+,}'} |")
         if has_a:
             a = r.a_total
