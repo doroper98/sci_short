@@ -36,6 +36,7 @@ export function sounds(p) {
   // brain
   add('b_two', p.b0 + 0.3, 'tone', {freq: 262, dur: 1.2, gain_db: -29, attack: 0.1, release: 0.5}, '뜻이 뇌로 들어간다'); add('b_one', p.b10b, 'tone', {freq: 330, dur: 0.8, glide_to: 196, gain_db: -26, attack: 0.03, release: 0.4}, '한 뜻만 남는다');
   add('b_both', p.b11b - 0.2, 'swell', {freqs: [262, 392], dur: 1.4, gain_db: -25}, '두 뜻이 함께 켜진다'); add('b_hot', p.b12b - 0.2, 'swell', {freqs: [196, 294, 392], dur: 1.6, gain_db: -26}, '뜻을 고르는 곳이 활발해진다'); add('b_deep', p.b13b - 0.3, 'swell', {freqs: [147, 220, 330], dur: 1.7, gain_db: -25}, '보상에 반응하는 곳이 활발해진다');
+  for (let i = 0; i < 11; i++) add('g_p' + i, p.g0 + 1.25 + i * 0.42, 'tick', {freq: 220 + i * 14, decay: 0.06, gain_db: -27}, '나이대별로 답할 사람들이 선다');
   // age: 점 열한 개가 차례로 찍힌다(높이 = 점수)
   const N = 11, dots = (id, t0, t1, f) => { for (let k = 0; k < N; k++) add(id + k, t0 + (t1 - t0) * invEase(k / (N - 1)), 'tick', {freq: f(k), decay: 0.07, gain_db: -25}, '점수 점'); };
   dots('g_r', p.g15 - 0.1, p.g15e - 0.6, k => 262 + k * 16 + (k > 7 ? 60 : 0)); dots('g_n', p.g16 - 0.1, p.g16e - 0.8, k => 330 - k * 13);

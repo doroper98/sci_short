@@ -23,8 +23,8 @@ const floor = (y, r = 3.6, z = 0) => W.cyl(V(0, y - 0.16, z), V(0, y, z), r, FLO
 function hook(stage, t, p0, ctx) {
   const p = P(ctx), A = ez(t, p.a1, p.a1 + 0.5), y0 = -1.72;
   W.view({yaw: -6 + 2.2 * t, pitch: 18, at: [540, 960], dist: 20}); W.reset(); floor(y0, 3.5);
-  // 반성문은 한 장으로 끝나지 않는다: 다 쓴 장이 앞 바닥으로 떨어져 쌓이고 새 장이 올라온다. 지구본이 돈다. 답이 나오면 둘이 나란히 앞으로 나온다
-  W.globe(V(lerp(1.35, 1.32, A), lerp(-0.02, 0.12, A), lerp(-0.7, 0.1, A)), lerp(0.92, 1.02, A), 100 + 74 * t);
+  // 반성문은 한 장으로 끝나지 않는다: 다 쓴 장이 앞 바닥으로 떨어져 쌓이고 새 장이 올라온다. 지구본이 돈다. 답이 나오면 둘이 나란히 선다
+  const G = ez(t, p.c1[0] - 0.15, p.c1[0] + 0.45); W.globe(V(1.35, lerp(-0.02, 0.28, G), lerp(-0.7, 0.1, G)), lerp(0.92, 1.15, G), 100 + 74 * t);   // 답을 세는 동안 지구본이 앞으로 나온다
   const last = Math.max(1, Math.floor((p.a1 - 0.35) / SH)), k = Math.min(last, Math.floor(t / SH)), u = t / SH - k, C0 = V(lerp(-0.95, -1.32, A), -0.02, 0.25), s0 = lerp(1.06, 0.94, A), R0 = [-0.2, 0.32, 0.03];
   const fall = i => { const q = clamp((t - i * SH) / 0.62), e = easeInOut(q), [x, z, rz] = [[-0.95, 1.5, 0.35], [0.75, 1.75, -0.4], [-0.05, 1.3, 0.12], [-1.2, 1.0, -0.2]][(i - 1) % 4]; return W.sheet(V(lerp(C0.x, x, e), lerp(C0.y, y0 + 0.03 + 0.035 * i, e * e) + 0.55 * Math.sin(PI * e), lerp(C0.z, z, e) + 1.6 * Math.sin(PI * e)), lerp(s0, 0.8, e), [lerp(R0[0], -PI / 2, e), lerp(R0[1], 0, e), lerp(R0[2], rz, e)], 1); };
   for (let i = 1; i <= k; i++) fall(i);
@@ -127,6 +127,8 @@ function age(stage, t, p0, ctx) {
   W.view({yaw: -13 + 0.35 * (t - p.g0), pitch: 7, at: [555, 850], dist: 20}); W.reset(); W.plate(V(0.08, 0.1, -0.16), [5.2, 3.75, 0.14], '#2A2D35', {rough: 0.9});
   for (let v = 22; v <= 30; v += 2) W.box(V(0.1, Y(v), -0.07), [4.7, 0.014, 0.012], '#565B66'); for (const a of [20, 30, 40, 50]) W.box(V(X(a), 0.2, -0.07), [0.012, 3.3, 0.012], '#3D414B');
   const jump = win(t, p.g15b - 0.1, p.g16 - 0.1); if (jump > 0.02) W.box(V((X(38) + X(43)) / 2, 0.2, -0.075), [X(43) - X(38) + 0.2, 3.3, 0.02], '#5A3A26');
+  // 조사에 답한 사람들: 나이 순서로 선 말 열한 개(나이대 열한 무리). 농담을 듣고 차례로 웃는다. 곡선이 그려지기 전에 물러난다
+  const gone = 1 - ez(t, p.g15 - 0.6, p.g15 - 0.05); if (gone > 0.02) MID.forEach((a, i) => { const s = pop(t, p.g0 + 1.2 + i * 0.42, 0.4) * gone; if (s > 0.02) W.pawn(V(X(a), Y(22) + 0.02 + 0.22 * up(t, p.g14b + 1.6, 0.8) * Math.max(0, Math.sin(t * 6.2 - i * 0.75)) * (0.55 + 0.45 * ((i * 5) % 7) / 6), 0.34), (i < 7 ? 0.6 : 0.78) * s, mix3(COOL, WARM, i / 10)); });
   const curve = (D, q, c, z) => { if (q < 0.02) return; const n = q * (MID.length - 1), L = []; for (let i = 0; i <= n; i++) L.push(V(X(MID[i]), Y(D[i]), z)); const k = Math.floor(n), f = n - k; if (f > 0.02 && k < 10) L.push(V(lerp(X(MID[k]), X(MID[k + 1]), f), lerp(Y(D[k]), Y(D[k + 1]), f), z)); if (L.length > 1) for (let i = 1; i < L.length; i++) W.cyl(L[i - 1], L[i], 0.036, c, {rough: 0.5}); for (let i = 0; i <= n; i++) W.ball(L[i], 0.092, c, {rough: 0.4}); };
   curve(NON, a2, COOL, 0.1); curve(RES, a1, WARM, 0.16); W.draw(stage, {rect: [0, 330, 1080, 1130], feather: [50, 200]});
   for (const a of [20, 30, 40, 50]) { const [x, y] = W.project(V(X(a), Y(22), 0)); K.uText(stage, a + '세', x, y + 38, {size: 32, weight: 500, color: PAL.muted, align: 'center', ...K.so}); } for (const v of [24, 26, 28]) { const [x, y] = W.project(V(X(14), Y(v), 0)); K.uText(stage, String(v), x - 30, y, {size: 30, weight: 500, color: PAL.muted, align: 'right', ...K.so}); }
