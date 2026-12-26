@@ -116,3 +116,16 @@ test('wordStart: a word the pronunciation ledger respelled is found by its norma
   close(t2.wordStart('s01', '결정이'), 1 + 3 * 0.1);
   assert.throws(() => t2.wordStart('s01', '물질'), /not found/);
 });
+
+test('wordStart: every word the ledger respells is found by its normal spelling (꼭짓점 ↔ 꼭찌쩜, #348 review)', async () => {
+  const {Timeline} = await import('../timeline.mjs');
+  const fs = await import('node:fs');
+  const {words} = JSON.parse(fs.readFileSync(new URL('../../../config/pronunciation.json', import.meta.url), 'utf8'));
+  for (const {write, say} of words) {
+    const tts = `그 ${say}의 자리`;
+    const chars = [...tts].map((c, k) => ({c, start: 1 + k * 0.1, end: 1.1 + k * 0.1}));
+    const t2 = new Timeline({schema_version: 1, duration: 6, scenes: [{id: 'a', start: 0, end: 6, sentence_ids: ['s01']}],
+      sentences: [{id: 's01', scene: 'a', text: tts, tts, start: 1, end: 5, chars}], captions: []});
+    close(t2.wordStart('s01', `${write}의`), 1.2);
+  }
+});
