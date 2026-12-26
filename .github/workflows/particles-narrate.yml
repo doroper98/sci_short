@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: [proton-mass, hydrogen-molecule, molecule-double-slit, atom-empty-space]
+        slug: [emc2-variants]
     env:
       SLUG: ${{ matrix.slug }}
       PYTHONUTF8: "1"
