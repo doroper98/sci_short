@@ -20,4 +20,4 @@ HDR 판(2026-11-15): 빛나는 것(에너지·신호)은 `scenes.mjs` 에서 `li
 
 자세한 순서와 API는 [pipeline/README.md](../../pipeline/README.md).
 
-이 편에서 더한 파일: `model.mjs`(차등 자전·감김·흑점 수의 모양·극의 극성), `plan.mjs`(시각표 하나와 소리 사건), `world3d.mjs`(three.js 무대: 태양 겉면, 잘라 연 태양, 자기력선, 흑점 고리, 표면 덩어리, 나침반), `kit.mjs`(머리글·포스터·이름표·맺음), `make_sound.mjs`(sound.json 을 만듦 — 손으로 고치지 않음), `tools/`(정지화면·구간 렌더·이어 붙이기·미리보기 시각표).
+이 편에서 더한 파일: `model.mjs`(차등 자전·감김·흑점 수의 모양·극의 극성), `plan.mjs`(시각표 하나와 소리 사건), `world3d.mjs`(three.js 무대: 태양 겉면, 비쳐 보이는 태양, 자기력선, 흑점 고리, 표면 덩어리, 나침반), `kit.mjs`(머리글·포스터·이름표·맺음), `make_sound.mjs`(sound.json 을 만듦 — 손으로 고치지 않음), `tools/`(정지화면·구간 렌더·이어 붙이기·미리보기 시각표).

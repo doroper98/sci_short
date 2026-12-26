@@ -78,7 +78,7 @@
   },
   {
    "id": "a_turn",
-   "at": 9.198,
+   "at": 9.482,
    "kind": "whoosh",
    "params": {
     "dur": 2,
@@ -91,7 +91,7 @@
   },
   {
    "id": "a_eq",
-   "at": 18.723,
+   "at": 18,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -102,7 +102,7 @@
   },
   {
    "id": "a_pole",
-   "at": 20.133,
+   "at": 19.41,
    "kind": "tick",
    "params": {
     "freq": 262,
@@ -113,7 +113,7 @@
   },
   {
    "id": "a_lap",
-   "at": 28.472,
+   "at": 26.905,
    "kind": "tick",
    "params": {
     "freq": 523,
@@ -126,7 +126,7 @@
   },
   {
    "id": "b_both",
-   "at": 33.441,
+   "at": 31.673,
    "kind": "whoosh",
    "params": {
     "dur": 1.4,
@@ -139,7 +139,7 @@
   },
   {
    "id": "b_pull",
-   "at": 36.96,
+   "at": 34.992,
    "kind": "tone",
    "params": {
     "freq": 220,
@@ -153,11 +153,11 @@
   },
   {
    "id": "c_wind",
-   "at": 46.362,
+   "at": 43.368,
    "kind": "tone",
    "params": {
     "freq": 165,
-    "dur": 8.397999999999996,
+    "dur": 7.713999999999999,
     "glide_to": 392,
     "gain_db": -27,
     "attack": 0.4,
@@ -167,10 +167,10 @@
   },
   {
    "id": "c_air",
-   "at": 46.362,
+   "at": 43.368,
    "kind": "whoosh",
    "params": {
-    "dur": 4.890999999999998,
+    "dur": 4.207000000000001,
     "f_start": 180,
     "f_end": 460,
     "q": 1.1,
@@ -180,7 +180,7 @@
   },
   {
    "id": "d_up",
-   "at": 59.663,
+   "at": 55.179,
    "kind": "whoosh",
    "params": {
     "dur": 1.8,
@@ -193,7 +193,7 @@
   },
   {
    "id": "d_out",
-   "at": 61.274,
+   "at": 56.789,
    "kind": "tick",
    "params": {
     "freq": 330,
@@ -204,7 +204,7 @@
   },
   {
    "id": "d_block",
-   "at": 68.384,
+   "at": 63.699,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -218,7 +218,7 @@
   },
   {
    "id": "d_n",
-   "at": 74.201,
+   "at": 70.888,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -229,7 +229,7 @@
   },
   {
    "id": "d_s",
-   "at": 75.008,
+   "at": 71.372,
    "kind": "tick",
    "params": {
     "freq": 294,
@@ -239,21 +239,8 @@
    "means": "S극"
   },
   {
-   "id": "d_hale",
-   "at": 78.427,
-   "kind": "tone",
-   "params": {
-    "freq": 262,
-    "dur": 1.2,
-    "gain_db": -30,
-    "attack": 0.1,
-    "release": 0.6
-   },
-   "means": "1908년"
-  },
-  {
    "id": "e_sp0",
-   "at": 86.054,
+   "at": 74.846,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -264,7 +251,7 @@
   },
   {
    "id": "e_sp1",
-   "at": 87.184,
+   "at": 75.707,
    "kind": "tick",
    "params": {
     "freq": 410,
@@ -275,7 +262,7 @@
   },
   {
    "id": "e_sp2",
-   "at": 88.313,
+   "at": 76.568,
    "kind": "tick",
    "params": {
     "freq": 380,
@@ -286,7 +273,7 @@
   },
   {
    "id": "e_sp3",
-   "at": 89.443,
+   "at": 77.429,
    "kind": "tick",
    "params": {
     "freq": 350,
@@ -297,7 +284,7 @@
   },
   {
    "id": "e_sp4",
-   "at": 90.573,
+   "at": 78.29,
    "kind": "tick",
    "params": {
     "freq": 320,
@@ -308,7 +295,7 @@
   },
   {
    "id": "e_sp5",
-   "at": 91.702,
+   "at": 79.151,
    "kind": "tick",
    "params": {
     "freq": 290,
@@ -319,7 +306,7 @@
   },
   {
    "id": "e_lead",
-   "at": 95.665,
+   "at": 82.645,
    "kind": "tick",
    "params": {
     "freq": 392,
@@ -330,7 +317,7 @@
   },
   {
    "id": "e_trail",
-   "at": 97.397,
+   "at": 84.377,
    "kind": "tick",
    "params": {
     "freq": 294,
@@ -341,7 +328,7 @@
   },
   {
    "id": "f_go",
-   "at": 103.417,
+   "at": 90.64,
    "kind": "whoosh",
    "params": {
     "dur": 3,
@@ -354,7 +341,7 @@
   },
   {
    "id": "f_erase",
-   "at": 110.728,
+   "at": 98.234,
    "kind": "tone",
    "params": {
     "freq": 330,
@@ -368,7 +355,7 @@
   },
   {
    "id": "f_flipa",
-   "at": 111.957,
+   "at": 99.463,
    "kind": "tone",
    "params": {
     "freq": 392,
@@ -382,7 +369,7 @@
   },
   {
    "id": "f_flipb",
-   "at": 112.077,
+   "at": 99.583,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -396,7 +383,7 @@
   },
   {
    "id": "g_wind",
-   "at": 115.247,
+   "at": 102.554,
    "kind": "tone",
    "params": {
     "freq": 175,
@@ -410,7 +397,7 @@
   },
   {
    "id": "g_bars",
-   "at": 121.857,
+   "at": 108.48,
    "kind": "whoosh",
    "params": {
     "dur": 1.4,
@@ -423,7 +410,7 @@
   },
   {
    "id": "g_max",
-   "at": 125.242,
+   "at": 110.897,
    "kind": "tick",
    "params": {
     "freq": 440,
@@ -434,7 +421,7 @@
   },
   {
    "id": "g_flipa",
-   "at": 129.045,
+   "at": 114.5,
    "kind": "tone",
    "params": {
     "freq": 392,
@@ -448,7 +435,7 @@
   },
   {
    "id": "g_flipb",
-   "at": 129.165,
+   "at": 114.62,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -462,7 +449,7 @@
   },
   {
    "id": "g_two",
-   "at": 135.749,
+   "at": 120.036,
    "kind": "whoosh",
    "params": {
     "dur": 1.2,
@@ -475,7 +462,7 @@
   },
   {
    "id": "g_22",
-   "at": 139.379,
+   "at": 123.666,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -489,7 +476,7 @@
   },
   {
    "id": "h_deep",
-   "at": 143.876,
+   "at": 127.418,
    "kind": "tone",
    "params": {
     "freq": 147,
@@ -502,7 +489,7 @@
   },
   {
    "id": "h_top",
-   "at": 145.776,
+   "at": 129.318,
    "kind": "tone",
    "params": {
     "freq": 294,
@@ -515,7 +502,7 @@
   },
   {
    "id": "z_wind",
-   "at": 150.002,
+   "at": 133.444,
    "kind": "tone",
    "params": {
     "freq": 175,
@@ -529,7 +516,7 @@
   },
   {
    "id": "z_up",
-   "at": 153.145,
+   "at": 136.587,
    "kind": "tick",
    "params": {
     "freq": 330,
@@ -540,7 +527,7 @@
   },
   {
    "id": "z_flipa",
-   "at": 155.855,
+   "at": 140.261,
    "kind": "tone",
    "params": {
     "freq": 392,
@@ -554,7 +541,7 @@
   },
   {
    "id": "z_flipb",
-   "at": 155.975,
+   "at": 140.381,
    "kind": "tone",
    "params": {
     "freq": 262,
@@ -568,7 +555,7 @@
   },
   {
    "id": "z_end",
-   "at": 157.388,
+   "at": 142.559,
    "kind": "tone",
    "params": {
     "freq": 196,

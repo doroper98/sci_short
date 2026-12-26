@@ -14,26 +14,27 @@ export const look = {background: {cx: 0.5, cy: 0.42}};
 export const events = [];
 const P = ctx => plan(ctx.tl), up = (t, a, d = 0.5) => smooth((t - a) / d), win = (t, a, b, d = 0.4) => up(t, a, d) * (1 - up(t, b, d)), ez = (t, a, b) => easeInOut(clamp((t - a) / Math.max(1e-6, b - a)));
 const POL0 = -1;
-const FULL = [0, 0, 1080, 1920], NOTE_Y = 1222, CUT = 0.96;
+const FULL = [0, 0, 1080, 1920], NOTE_Y = 1222;
 
 /** 자막 자리와 머리글 자리를 눌러 글이 읽히게(투명해지는 띠) */
 function scrim(stage, top = 1, bot = 1) { const c = stage.ctx, band = (y0, y1, y2, y3, a) => { if (a < 0.01) return; const g = c.createLinearGradient(0, y0, 0, y3), L = y3 - y0; for (const [y, k] of [[y0, 0], [(y0 + y1) / 2, 0.42], [y1, 0.84], [y2, 0.84], [(y2 + y3) / 2, 0.42], [y3, 0]]) g.addColorStop((y - y0) / L, `rgba(24,23,27,${k * a})`); c.fillStyle = g; c.fillRect(0, y0, 1080, L); }; band(150, 285, 395, 450, top); band(1100, 1275, 1400, 1640, bot); }
 const lab = (stage, v, s, a, o = {}) => { const [x, y] = W.project(v); K.tagBox(stage, s, x + (o.dx || 0), y + (o.dy || 0), {alpha: a, size: o.size || 32, color: o.color || PAL.border, ink: o.ink}); };
 /** 극의 이름표: pol(+1 = 북쪽이 N). 뒤바뀌는 동안 약해졌다가 반대 이름으로 나온다 */
 function poles(stage, pol, a = 1, o = {}) { const k = Math.abs(pol), s = pol >= 0, vis = a * smooth((k - 0.12) / 0.35), r = W.RS * (o.s ?? 1), c = o.c ?? V(0, 0, 0); for (const [y, n, dy] of [[1, s, -44], [-1, !s, 44]]) lab(stage, V(0, y * r, 0).add(c), n ? 'N극' : 'S극', vis, {dx: o.dx ?? 0, dy: dy + (y > 0 ? o.dyN ?? 0 : o.dyS ?? 0), size: o.size ?? 36, color: n ? W.NC : W.SC, ink: n ? '#FFC9A3' : '#BFE0FF'}); }
-/** 잘라 연 태양과 그 속의 감기는 선 */
-function cutStage(stage, T, pol, o = {}) { W.halo(stage, o.c, o.s); W.outerLines((o.out ?? 1) * Math.abs(pol), {cut: CUT, ry: o.ry, rot: 0.2 + (o.ry ?? 0), c: o.c, s: o.s}); W.cutSun({cut: CUT, cap: [pol, -pol], flow: o.flow ?? 0, band: o.band, ry: o.ry, c: o.c, s: o.s, spots: o.spots}); W.windLines(T, {rf: o.rf ?? 0.735, rot: (o.rot ?? 0) + (o.ry ?? 0), c: o.c, s: o.s, a: o.la ?? 1, w: o.w}); }
+/** 속이 비쳐 보이는 태양과 그 속에 감기는 선 */
+const FRONT = 1.25;
+function glassStage(stage, T, pol, o = {}) { W.halo(stage, o.c, o.s); W.outerLines((o.out ?? 1) * Math.abs(pol), {cut: FRONT, rot: 0.2, c: o.c, s: o.s}); W.glassSun({cap: [pol, -pol], ry: o.ry, c: o.c, s: o.s, rl: o.rl}); W.windLines(T, {rf: o.rl, rot: (o.rot ?? 0) + (o.ry ?? 0), c: o.c, s: o.s, a: o.la ?? 1, w: o.w}); }
 function meter(stage, rows, a, y0) { if (a < 0.01) return; const c = stage.ctx, h = 26 + rows.length * 52, x0 = 220, w = 640; withAlpha(c, a, () => { K.unlitRect(stage, x0, y0, w, h, 1); rect(c, x0, y0, w, h, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); rows.forEach(([name, val, color], i) => { const y = y0 + 40 + i * 52; stage.text(name, x0 + 32, y, {size: 32, weight: 500, color: PAL.muted}); stage.text(val, x0 + w - 32, y, {role: 'display', size: 38, weight: 700, color: color || PAL.ink, align: 'right'}); }); }); }
 
-// ---- hook: 나침반은 그대로, 잘라 연 태양 속에서는 선이 감기고 두 극이 뒤바뀐다(결과 먼저) → 되감아 처음으로 -------------------------------------
+// ---- hook: 나침반은 그대로, 비쳐 보이는 태양 속에서는 선이 감기고 두 극이 뒤바뀐다(결과 먼저) → 되감아 처음으로 -------------------------------------
 function hook(stage, t, p0, ctx) {
   const p = P(ctx), t1 = 2.9, t2 = 3.7, T1 = 50 + 290 * smooth(t / 2.1) , T = t < t1 ? T1 : t < t2 ? 340 * (1 - ez(t, t1, t2)) : 210 * ez(t, t2, p.hookEnd + 1.5);
   const f = x => 1 - 2 * smooth((x - 1.35) / 0.95), pol = t < t1 ? f(t) : t < t2 ? lerp(-1, 1, ez(t, t1, t2)) : 1;
-  W.view({yaw: -4 + 1.6 * t, pitch: 11, dist: 24, at: [570, 1030], fov: 36}); W.reset(); cutStage(stage, T, pol, {flow: t, rot: 0.3});
-  const c = W.atPx(172, 1056, 15.5); W.compass(c, 0.70, 0.42 * Math.exp(-t * 1.9) * Math.cos(t * 7.5));
+  W.view({yaw: -4 + 1.6 * t, pitch: 11, dist: 20.4, at: [612, 1072], fov: 36}); W.reset(); glassStage(stage, T, pol, {rot: 0.3});
+  const c = W.atPx(150, 1010, 13); W.compass(c, 0.50, 0.42 * Math.exp(-t * 1.9) * Math.cos(t * 7.5));
   W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage, ez(t, ...p.morph), 1);
-  poles(stage, pol, 1, {dx: 290, dyN: 150, dyS: -140});
-  { const [x, y] = [172, 1056 - 168]; K.tagBox(stage, '북쪽', x, y, {size: 28, alpha: 1}); }
+  poles(stage, pol, 1, {dx: 330, dyN: 150, dyS: -190}); K.tagBox(stage, '태양 속', 214, 764, {size: 30, alpha: 1});
+  { const [x, y] = [150, 1010 - 148]; K.tagBox(stage, '북쪽', x, y, {size: 28, alpha: 1}); }
   K.posterTitle(stage, ez(t, ...p.morph), 1);
 }
 
@@ -71,13 +72,12 @@ function freeze(stage, t, p0, ctx) {
   K.headList(stage, t, [[p.b0, '전기가 잘 통하는 플라스마', '자기장이 붙들린 듯 함께'], [p.b7 - 0.2, '플라스마가 앞서 나가면', '자기력선도 끌려가 늘어난다']]);
 }
 
-// ---- wind: 잘라 연 태양 속에서 감긴다 ----------------------------------------------------------------------------------------------
+// ---- wind: 비쳐 보이는 태양 속에서 감긴다 ----------------------------------------------------------------------------------------------
 function wind(stage, t, p0, ctx) {
   const p = P(ctx), T = M.TW * clamp((t - p.cGo + 0.2) / (p.windEnd - 0.9 - p.cGo + 0.2)) ** 1.15;
-  W.view({yaw: -7 + 14 * ez(t, p.c0, p.windEnd), pitch: 13 + 3 * Math.sin((t - p.c0) * 0.25), dist: 21.5, at: [540, 790], fov: 36}); W.reset(); cutStage(stage, T, POL0, {flow: t, rot: 0.3 + 0.03 * (t - p.c0)});
-  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); poles(stage, POL0, 1, {dx: 262, dyN: 112, dyS: -168});
-  meter(stage, [['감긴 지', T < 15 ? '0개월' : '약 ' + Math.round(T / 30.4) + '개월'], ['자기장의 세기(위도 35도)', '처음의 ' + (M.gain(35 * D, T) < 9.95 ? M.gain(35 * D, T).toFixed(1) : Math.round(M.gain(35 * D, T))) + '배', '#FFB483']], up(t, p.c0 + 0.5, 0.5), 1094);
-  K.headList(stage, t, [[p.c0, '태양 속을 열어 보면', '남북으로 뻗은 자기력선'], [p.cGo - 0.3, '앞서가는 적도에 끌려', '여러 겹 감긴다'], [p.c9 - 0.2, '촘촘해질수록', '자기장이 세진다']]);
+  W.view({yaw: -7 + 14 * ez(t, p.c0, p.windEnd), pitch: 13 + 3 * Math.sin((t - p.c0) * 0.25), dist: 17.4, at: [540, 846], fov: 36}); W.reset(); glassStage(stage, T, POL0, {rot: 0.3 + 0.03 * (t - p.c0)});
+  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); poles(stage, POL0, 1, {dx: 350, dyN: 150, dyS: -190}); K.tagBox(stage, '태양 속', 168, 560, {size: 34, alpha: up(t, p.c0 + 0.3, 0.5)}); K.notePlate(stage, '단순하게 그린 모형', 540, NOTE_Y + 14, {alpha: up(t, p.c0 + 0.6, 0.5), size: 28});
+  K.headList(stage, t, [[p.c0, '태양 속을 들여다보면', '남북으로 뻗은 자기력선'], [p.cGo - 0.3, '앞서가는 적도에 끌려', '여러 겹 감긴다'], [p.c9 - 0.2, '촘촘해질수록', '자기장이 세진다']]);
 }
 
 // ---- rise: 표면 덩어리. 다발이 떠올라 고리가 되고, 두 자리가 식어 흑점이 된다 ------------------------------------------------------------------------
@@ -95,7 +95,7 @@ function rise(stage, t, p0, ctx) {
   W.draw(stage, {rect: FULL, dof: 0.12}); scrim(stage);
   lab(stage, V(-2.75, 0, zf), '표면', win(t, p.d0 + 0.4, p.d12 - 1), {dy: -44, size: 30}); lab(stage, V(-2.6, -TB.d, 0.2), '자기장 다발', win(t, p.d10 + 0.2, p.d11 - 0.2), {dy: 62, dx: 30, size: 30}); lab(stage, V(0, -2.55, 0.1), '막힌 열', win(t, p.dBlock + 0.3, p.d12 - 1), {size: 30, color: PAL.warm});
   if (out) { lab(stage, V(-x0, 0, 0.5), 'N극', up(t, p.dN - 0.1, 0.35), {dy: 78, dx: -26, size: 38, color: W.NC, ink: '#FFC9A3'}); lab(stage, V(x0, 0, 0.5), 'S극', up(t, p.dS - 0.1, 0.35), {dy: 78, dx: 26, size: 38, color: W.SC, ink: '#BFE0FF'}); }
-  K.headList(stage, t, [[p.d0, '표면 아래에서', '센 자기장 다발이 떠오른다'], [p.d11 - 0.2, '올라오던 열이 막혀', '식고 어두워진 자리'], [p.d12 - 0.2, '이것이 흑점', 'N극과 S극의 짝'], [p.d13 - 0.2, '1908년 헤일', '흑점에서 자기장을 찾다']]);
+  K.headList(stage, t, [[p.d0, '표면 아래에서', '센 자기장 다발이 떠오른다'], [p.d11 - 0.2, '올라오던 열이 막혀', '식고 어두워진 자리'], [p.d12 - 0.2, '이것이 흑점', 'N극과 S극의 짝']]);
 }
 
 // ---- belt: 흑점이 생기는 자리의 이동, 짝의 기울기 -------------------------------------------------------------------------------------
@@ -124,12 +124,12 @@ function patches(q, pol, kk = 1) { const o = []; for (const {q: b, d} of FP) { c
 function flip(stage, t, p0, ctx) {
   const p = P(ctx), q = clamp((t - p.f16 - 1.0) / (p.f17e + 0.5 - p.f16 - 1.0)) ** 0.85, sp = 1 - ez(t, p.f16 + 0.2, p.f16 + 2.0), kk = ez(t, p.f0 + 0.3, p.f16 + 1.2);
   const pol = POL0 * (t < p.f17 + 0.5 ? 1 - 0.1 * ez(t, p.fGo + 1, p.f17 + 0.5) : t < p.fFlip - 0.1 ? lerp(0.9, 0.0, ez(t, p.f17 + 0.5, p.fFlip - 0.1)) : lerp(0.0, -1, ez(t, p.fFlip - 0.1, p.f17e + 0.5)));
-  W.view({yaw: -8 + 1.1 * (t - p.f0), pitch: 24, dist: 22.5, at: [540, 790], fov: 36}); W.reset(); W.halo(stage); const L = FP.map(b => ({q: b.q, a: sp})).filter(x => x.a > 0.02);
+  W.view({yaw: -8 + 1.1 * (t - p.f0), pitch: 4, dist: 23.4, at: [540, 768], fov: 36}); W.reset(); W.halo(stage); const L = FP.map(b => ({q: b.q, a: sp})).filter(x => x.a > 0.02);
   W.outerLines(0.8 * Math.abs(pol)); W.sun({spots: drawPairs(L), blobs: patches(q, POL0, kk), cap: [pol, -pol]});
   const fl = win(t, p.fGo - 0.4, p.f17 + 0.3, 0.6); if (fl > 0.02) for (const [i, lo] of [-52, -17, 18, 53].entries()) for (const g of [1]) { const u = (t * 0.2 + i * 0.27 + (g < 0 ? 0.5 : 0)) % 1, la = lerp(26, 50, u) * D * g; W.flow(la - 9 * D * g, la, lo * D, 0.9 * fl * smooth(u / 0.2) * (1 - smooth((u - 0.8) / 0.2))); }
-  W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage); poles(stage, pol, 1, {dx: 262, dyN: 100, dyS: -160}); if (fl > 0.02) lab(stage, W.onSun(50 * D, -5 * D), '표면의 느린 흐름', fl, {dy: 0, size: 28});
-  { const a = up(t, p.f0 + 0.6, 0.5), x0 = 240, w = 600, y = 1118, c = stage.ctx; withAlpha(c, a, () => { K.unlitRect(stage, x0 - 30, y - 22, w + 60, 118, 1); rect(c, x0 - 30, y - 22, w + 60, 118, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); stage.text('북극의 자기장', 540, y + 10, {size: 30, weight: 500, color: PAL.muted, align: 'center'}); stage.text('S', x0 + 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#A9D2FA', align: 'center'}); stage.text('N', x0 + w - 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#FFB483', align: 'center'}); rect(c, x0 + 40, y + 52, w - 80, 20, 8, '#2B2C31'); const m = 540, d = pol * (w / 2 - 44); if (Math.abs(d) > 1) rect(c, Math.min(m, m + d), y + 52, Math.abs(d), 20, 6, pol > 0 ? W.NC : W.SC); line(c, [[m, y + 44], [m, y + 80]], PAL.ink, 3); }); }
-  K.headList(stage, t, [[p.f0, '흑점이 흩어지면', '뒤쪽 자기장이 극으로'], [p.f17 - 0.2, '반대 방향의 자기장이', '극을 지우고 뒤바꾼다']]);
+  W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage); poles(stage, pol, 1, {dx: 250, dyN: 76, dyS: -76}); if (fl > 0.02) K.tagBox(stage, '표면의 느린 흐름', 176, 560, {alpha: fl, size: 28});
+  { const a = up(t, p.f0 + 0.6, 0.5), x0 = 240, w = 600, y = 1144, c = stage.ctx; withAlpha(c, a, () => { K.unlitRect(stage, x0 - 30, y - 22, w + 60, 118, 1); rect(c, x0 - 30, y - 22, w + 60, 118, 14, rgba('#141416', 0.86), rgba(PAL.border, 0.9), 2); stage.text('북극의 자기장', 540, y + 10, {size: 30, weight: 500, color: PAL.muted, align: 'center'}); stage.text('S', x0 + 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#A9D2FA', align: 'center'}); stage.text('N', x0 + w - 4, y + 62, {role: 'display', size: 34, weight: 700, color: '#FFB483', align: 'center'}); rect(c, x0 + 40, y + 52, w - 80, 20, 8, '#2B2C31'); const m = 540, d = pol * (w / 2 - 44); if (Math.abs(d) > 1) rect(c, Math.min(m, m + d), y + 52, Math.abs(d), 20, 6, pol > 0 ? W.NC : W.SC); line(c, [[m, y + 44], [m, y + 80]], PAL.ink, 3); }); }
+  K.headList(stage, t, [[p.f0, '흑점이 흩어지면', '뒤따르던 자기장이 극으로'], [p.f17 - 0.2, '반대 방향의 자기장이', '극을 지우고 뒤바꾼다']]);
 }
 
 // ---- cycle: 다시 감긴다 → 흑점 수의 막대판과 극성의 띠 ----------------------------------------------------------------------------------
@@ -138,21 +138,21 @@ function cycle(stage, t, p0, ctx) {
   const p = P(ctx), g = ez(t, p.g18e + 0.05, p.g19 + 1.0), c = V(0, lerp(0, 1.12, g), 0), s = lerp(1, 0.50, g), ry = Math.PI * ez(t, p.g18e - 0.05, p.g19 + 0.5), span = 1 + ez(t, p.g21 - 0.3, p.g21 + 1.0);
   const u = t < p.g19 ? 0 : t < p.g21 ? M.uMax * ez(t, p.g19 + 0.2, p.gMax + 0.2) + 0.07 * ez(t, p.g24 - 0.5, p.g24 + 1.6) : lerp(M.uMax + 0.07, 2, ez(t, p.g21 + 0.3, p.cycleEnd - 0.5)), pol = ry < 3.1 ? 1 : M.polar(u);
   W.view({yaw: lerp(-6 + 1.2 * (t - p.g0), 0, g), pitch: lerp(14, 9, g), dist: 21.5, at: [540, 800], fov: 36}); W.reset();
-  if (ry < 3.1) cutStage(stage, 330 * ez(t, p.g18 + 0.5, p.g18e + 0.2), 1, {flow: t, rot: 0.3, ry, c, s, out: 1 - g * 0.4});
+  if (ry < 3.1) glassStage(stage, 330 * ez(t, p.g18 + 0.5, p.g18e + 0.2), 1, {rot: 0.3, ry, c, s, out: 1 - g * 0.4});
   else { const n = M.spots(u % 1), L = BELT.map((b, i) => ({q: {...b.q}, i})).map(({q, i}) => { const la = M.beltLat(u % 1) + (rnd(i, 4) - 0.5) * 16; return {q: pairOf(Math.max(5, la) * D, (-66 + 132 * ((i * 0.38 + 0.2) % 1)) * D, i % 2 ? -1 : 1, (3.0 + 1.6 * rnd(i, 3)) * D), a: smooth((n - (i + 0.4) / 18) / 0.07)}; }).filter(x => x.a > 0.02); W.halo(stage, c, s); W.outerLines(0.75 * Math.abs(pol), {c, s}); W.sun({c, s, cap: [pol, -pol], spots: L.flatMap(({q, a}) => [{...q.lead, a}, {...q.trail, a}])}); }
   const X0 = -3.05, XW = 6.4, Y0 = -2.35, HB = 1.62; const gg = smooth((g - 0.60) / 0.40); if (gg > 0.02) { const N = NB * 2; W.box(V(X0 + XW / 2, Y0 - 0.06, 0), [XW + 0.35, 0.05 * gg, 0.9 * gg], '#26272C', {a: 1});
     for (let i = 0; i < N; i++) { const uu = (i + 0.5) / NB, x = X0 + uu / span * XW, bw = XW / NB / span * 0.74; if (x > X0 + XW + 0.01) continue; const h = Math.max(0.015, M.spots(uu % 1) * HB) * smooth(gg * 2.2 - (uu / span) * 1.2), past = uu <= u + 0.02; W.box(V(x, Y0 + h / 2, 0), [bw, h, 0.42], past ? '#D9CDB8' : '#6B6862'); const pv = M.polar(uu), cl = pv > 0 ? mix('#4A4A4E', W.NC, clamp(Math.abs(pv) * 1.2)) : mix('#4A4A4E', W.SC, clamp(Math.abs(pv) * 1.2)); W.box(V(x, Y0 - 0.30, 0.25), [XW / NB / span * 1.01, 0.20 * gg, 0.3 * gg], cl); }
     const xc = X0 + u / span * XW; if (gg > 0.9) { W.cyl(V(xc, Y0 - 0.5, 0.45), V(xc, Y0 + HB + 0.25, 0.45), 0.022, '#F1EDE6'); W.ball(V(xc, Y0 + HB + 0.25, 0.45), 0.075, '#F1EDE6'); } }
   W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage); poles(stage, pol, 1, {dx: lerp(235, 200, g), dyN: lerp(92, 74, g), dyS: lerp(-72, -66, g), c, s, size: 34});
   const ga = smooth((g - 0.9) / 0.1); if (ga > 0.02) { const xAt = q => W.project(V(X0 + q / span * XW, Y0 + HB, 0))[0]; lab(stage, V(X0, Y0 + HB, 0), '흑점 수(대략)', ga, {dx: 120, dy: -6, size: 28}); const m1 = win(t, p.gMax - 0.1, p.g20 - 0.2), m2 = win(t, p.g24 - 0.2, p.g21 - 0.2); lab(stage, V(X0 + M.uMax * XW, Y0 + HB, 0), '가장 많은 무렵', m1, {dx: 214, dy: -42, size: 30, color: W.NC}); lab(stage, V(X0 + M.uMax * XW, Y0 + HB, 0), '2024년 무렵', m2, {dx: 214, dy: -42, size: 32, color: W.NC}); const y = W.project(V(0, Y0 - 0.62, 0.4))[1]; K.uText(stage, span < 1.5 ? '한 차례 약 11년' : '온전한 한 주기 약 22년', 540, y + 26, {size: 32, weight: 700, color: PAL.ink, align: 'center', ...K.so, alpha: 1}); const sy = W.project(V(0, Y0 - 0.30, 0.42))[1]; for (const [q, n] of [[0.2, 'N'], [0.72, 'S'], [1.2, 'S'], [1.75, 'N']]) { const x = xAt(q); if (q < span - 0.1) stage.text(n, x, sy, {role: 'display', size: 26, weight: 700, color: '#FFFFFF', align: 'center'}); } K.uText(stage, '북극', xAt(0) - 6, sy, {size: 26, weight: 700, color: PAL.ink, align: 'right', ...K.so}); }
-  K.headList(stage, t, [[p.g0, '뒤바뀐 자기장은', '다시 감기기 시작한다'], [p.g19 - 0.2, '주기의 끝이 아니라', '흑점이 가장 많을 때'], [p.g20 - 0.2, '가장 최근은', '2024년 무렵'], [p.g21 - 0.2, '두 번 뒤바뀌어 제자리로', '약 22년']]);
+  K.headList(stage, t, [[p.g0, '뒤바뀐 자기장은', '다시 감기기 시작한다'], [p.g19 - 0.2, '흑점이 사라질 때가 아니라', '흑점이 가장 많을 때'], [p.g20 - 0.2, '가장 최근은', '2024년 무렵'], [p.g21 - 0.2, '두 번 뒤바뀌어 제자리로', '약 22년']]);
 }
 
 // ---- depth: 어디에서 감기는가 -------------------------------------------------------------------------------------------------------
 function depth(stage, t, p0, ctx) {
-  const p = P(ctx), k = ez(t, p.hDeep - 0.5, p.hDeep + 0.5), a0 = up(t, p.hDeep - 2.2, 0.6);
-  W.view({yaw: -6 + 1.4 * (t - p.h0), pitch: 13, dist: 21.5, at: [540, 800], fov: 36}); W.reset(); const pr = {cut: CUT, cap: [1, -1], flow: t}; W.outerLines(0.8, {cut: CUT}); W.cutSun({...pr, band: [lerp(0.72, 0.90, k), lerp(0.80, 1.0, k), a0]}); W.windLines(200, {rf: lerp(0.735, 0.955, k), rot: 0.3 + 0.05 * (t - p.h0)});
-  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); K.tagBox(stage, '깊은 바닥 쪽?', 540, 1130, {alpha: a0 * (1 - smooth(k * 2)), size: 36, color: PAL.warm}); K.tagBox(stage, '겉면 가까이?', 540, 1130, {alpha: smooth(k * 2 - 1), size: 36, color: PAL.warm});
+  const p = P(ctx), k = ez(t, p.hDeep - 0.5, p.hDeep + 0.7), a0 = up(t, p.hDeep - 2.2, 0.6);
+  W.view({yaw: -6 + 1.4 * (t - p.h0), pitch: 13, dist: 18.6, at: [540, 830], fov: 36}); W.reset(); glassStage(stage, 200, 1, {rl: lerp(0.70, 0.95, k), rot: 0.3 + 0.05 * (t - p.h0), out: 0.8});
+  W.draw(stage, {rect: FULL, dof: 0.1}); scrim(stage); K.tagBox(stage, '깊은 바닥 쪽?', 540, 1218, {alpha: a0 * (1 - smooth(k * 2)), size: 36, color: PAL.warm}); K.tagBox(stage, '겉면 가까이?', 540, 1218, {alpha: smooth(k * 2 - 1), size: 36, color: PAL.warm});
   K.headList(stage, t, [[p.h0, '단순하게 그린 모형', '어디에서 감길까? 아직 연구 중']]);
 }
 
@@ -160,7 +160,7 @@ function depth(stage, t, p0, ctx) {
 function close(stage, t, p0, ctx) {
   const p = P(ctx), ry = Math.PI * ez(t, p.zUp - 0.9, p.zUp + 0.8), T = 50 + 290 * ez(t, p.z0, p.zUp - 0.4), q = clamp((t - p.zUp - 1.0) / (p.zFlip + 3.0 - p.zUp - 1.0)) ** 0.85, pol = lerp(1, -1, ez(t, p.zFlip + 0.6, p.zFlip + 2.6)), at = [540, 880];
   W.view({yaw: -5 + 1.0 * (t - p.z0), pitch: 18, dist: 22, at, fov: 36}); W.reset();
-  if (ry < 3.1) cutStage(stage, T, 1, {flow: t, rot: 0.3, ry}); else { const sp = 1 - ez(t, p.zUp + 1.6, p.zFlip + 1.0), L = FP.map(b => ({q: b.q, a: sp * ez(t, p.zUp + 0.6, p.zUp + 1.2)})).filter(x => x.a > 0.02); W.halo(stage); W.outerLines(0.8 * Math.abs(pol)); W.sun({spots: drawPairs(L), blobs: patches(q, 1, ez(t, p.zUp + 0.8, p.zUp + 1.6)), cap: [pol, -pol]}); }
+  if (ry < 3.1) glassStage(stage, T, 1, {rot: 0.3, ry}); else { const sp = 1 - ez(t, p.zUp + 1.6, p.zFlip + 1.0), L = FP.map(b => ({q: b.q, a: sp * ez(t, p.zUp + 0.6, p.zUp + 1.2)})).filter(x => x.a > 0.02); W.halo(stage); W.outerLines(0.8 * Math.abs(pol)); W.sun({spots: drawPairs(L), blobs: patches(q, 1, ez(t, p.zUp + 0.8, p.zUp + 1.6)), cap: [pol, -pol]}); }
   W.draw(stage, {rect: FULL, dof: 0.08}); scrim(stage, 0, 1); poles(stage, pol, 1, {dx: 240, dyN: 92, dyS: -72}); K.closing(stage, up(t, p.z0 + 0.3, 0.6), up(t, p.zUp, 0.5));
 }
 export const scenes = {hook, spin, freeze, wind, rise, belt, flip, cycle, depth, close};

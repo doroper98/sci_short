@@ -1,5 +1,5 @@
 // 125 태양 자기장 — 3D 무대. 카메라·색·선 묶음(Ribbons)은 123 시공간 world3d.mjs 에서 옮겨 왔고, 이 편의 물체를 더했다:
-// 태양 겉면(낟알무늬·흑점·극성 색), 잘라 연 태양(겉껍질 + 단면 + 속 공), 감기는 자기력선, 흑점 고리, 표면 덩어리, 나침반, 막대판.
+// 태양 겉면(낟알무늬·흑점·극성 색), 속이 비쳐 보이는 태양(겉층 + 속 공), 감기는 자기력선, 흑점 고리, 표면 덩어리, 나침반, 막대판.
 // 빛나는 것(glowMat → HDR 빛 지도): 속에서 올라오는 열, 표면의 흐름에 실린 자기장의 자취. 태양 겉면·선·흑점은 무광.
 import {THREE, drawThree, mat, glowMat, flatMat} from '../../pipeline/render/three3d.mjs';
 import * as M from './model.mjs';
@@ -98,27 +98,26 @@ export const noise3 = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y),
 function cells(x, y, z) { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z); let a = 9, b = 9; for (let p = -1; p < 2; p++) for (let q = -1; q < 2; q++) for (let r = -1; r < 2; r++) { const I = i + p, J = j + q, K = k + r, dx = I + hash(I, J, K) - x, dy = J + hash(I + 57, J, K) - y, dz = K + hash(I, J + 91, K) - z, d = dx * dx + dy * dy + dz * dz; if (d < a) { b = a; a = d; } else if (d < b) b = d; } return Math.min(1, (Math.sqrt(b) - Math.sqrt(a)) * 2.6); }
 const rampOf = (stops, n = 256) => Array.from({length: n}, (_, i) => { const q = i / (n - 1); let k = 0; while (k < stops.length - 2 && q > stops[k + 1][0]) k++; const [a, ca] = stops[k], [b, cb] = stops[k + 1], f = clamp((q - a) / (b - a)), A = hex3(ca), B = hex3(cb); return inkRGB(A.map((v, j) => lerp(v, B[j], f))); });
 export const SUNR = rampOf([[0, '#3A1D10'], [0.22, '#7A4320'], [0.5, '#C07C3C'], [0.78, '#EBBC74'], [1, '#FBE6BC']]);       // 가장자리 → 가운데(가장자리일수록 어둡고 붉다)
-const INNR = rampOf([[0, '#1C1518'], [0.5, '#3B2A2A'], [1, '#5A403A']]);                                   // 속 공
-const CUTR = rampOf([[0, '#4A2F2A'], [0.45, '#7A4B38'], [0.8, '#A8735046'.slice(0, 7)], [1, '#D8B78C']]);     // 대류층 단면(바닥 → 겉)
+const INNR = rampOf([[0, '#1E100D'], [0.5, '#432016'], [1, '#64301D']]);                                   // 속 공
 export const NC = '#E8722E', SC = '#4E9BE8';                                                              // N극(밖으로) = 난색, S극(안으로) = 한색
 const N_INK = ink(NC), S_INK = ink(SC), UMB = ink('#1D1210'), PEN = ink('#6E4C38');
 
 const NU = 720, NV = 360;
-function shellGeo(cut) {                                                       // cut = 잘라 낸 반각(라디안, 0 = 온전한 공). 카메라 쪽(+z)이 열린다
+function shellGeo(cut, back) {                                                       // cut = 잘라 낸 반각(라디안, 0 = 온전한 공). 카메라 쪽(+z)이 열린다
   const pos = [], lat = [], lon = [], gr = [], idx = [], a0 = cut, a1 = 2 * Math.PI - cut;
   for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const la = Math.PI * (0.5 - j / NV), lo = lerp(a0, a1, i / NU), v = onSun(la, lo, 1); pos.push(v.x * RS, v.y * RS, v.z * RS); lat.push(la); lon.push(lo); gr.push(cells(v.x * 27 + 60, v.y * 27 + 60, v.z * 27 + 60) * 0.7 + noise3(v.x * 5 + 20, v.y * 5 + 20, v.z * 5 + 20) * 0.5); }
-  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + NU + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + NU + 1; if (back) idx.push(a, a + 1, b, a + 1, b + 1, b); else idx.push(a, b, a + 1, a + 1, b, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map(v => v / RS), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3)); g.setIndex(idx);
   const m = flatMat('#ffffff'); m.vertexColors = true; m.side = THREE.FrontSide; const G = group(), mesh = new THREE.Mesh(g, m); G.add(mesh);
   return {G, mesh, g, lat: Float32Array.from(lat), lon: Float32Array.from(lon), gr: Float32Array.from(gr), a0, a1, mag: new Float32Array(lat.length), dark: new Float32Array(lat.length)};
 }
-const SHELLS = new Map(), shellFor = cut => { const k = cut.toFixed(3); if (!SHELLS.has(k)) SHELLS.set(k, shellGeo(cut)); return SHELLS.get(k); };
+const SHELLS = new Map(), shellFor = (cut, back) => { const k = cut.toFixed(3) + (back ? 'b' : ''); if (!SHELLS.has(k)) SHELLS.set(k, shellGeo(cut, back)); return SHELLS.get(k); };
 /**
  * 태양 겉면. o.cut 반각(라디안), o.spin = 돌아간 각(라디안, 온전한 공만), o.spots = [{lat, lon, r, a}] (lon 은 돌기 전 태양 경도),
  * o.blobs = [{lat, lon, sa, so, k}] 극성 얼룩(k > 0 = N), o.cap = [북, 남] 극의 자기장(−1..1), o.c 중심, o.s 배율
  */
 export function sun(o = {}) {
-  const S = shellFor(o.cut ?? 0), {lat, lon, gr, mag, dark} = S, C = S.g.attributes.color, P0 = S.g.attributes.position, n = lat.length, spin = o.spin ?? 0, c = o.c ?? vec(0, 0, 0), s = o.s ?? 1; use(S.G);
+  const S = shellFor(0, o.back), {lat, lon, gr, mag, dark} = S, C = S.g.attributes.color, P0 = S.g.attributes.position, n = lat.length, spin = o.spin ?? 0, c = o.c ?? vec(0, 0, 0), s = o.s ?? 1; use(S.G);
   S.mesh.position.copy(c); S.mesh.scale.setScalar(s); S.mesh.rotation.set(0, spin, 0); S.mesh.updateMatrixWorld(true);
   mag.fill(0); dark.fill(0);
   const near = (la, dla, f) => { const j0 = Math.max(0, Math.floor((0.5 - (la + dla) / Math.PI) * NV)), j1 = Math.min(NV, Math.ceil((0.5 - (la - dla) / Math.PI) * NV)); for (let j = j0; j <= j1; j++) for (let i = 0, k = j * (NU + 1); i <= NU; i++, k++) f(k); };
@@ -128,7 +127,7 @@ export function sun(o = {}) {
   if (o.cap) for (const [sg, v] of [[1, o.cap[0]], [-1, o.cap[1]]]) near(sg * Math.PI / 2, 42 * D2R, k => { const la = Math.abs(lat[k]) / D2R + (gr[k] - 0.6) * 7; mag[k] += v * smooth((la - 58) / 13); });
   // 가장자리 어두워짐: 카메라에서 본 각
   const cx = cam.position.x - c.x, cy = cam.position.y - c.y, cz = cam.position.z - c.z, cs = Math.cos(spin), sn = Math.sin(spin), arr = C.array, q0 = P0.array, kb = o.bright ?? 1, kt = o.tint ?? 0.85;
-  for (let k = 0; k < n; k++) { const x0 = q0[k * 3], y = q0[k * 3 + 1], z0 = q0[k * 3 + 2], x = x0 * cs + z0 * sn, z = -x0 * sn + z0 * cs, dx = cx - x * s, dy = cy - y * s, dz = cz - z * s, mu = Math.max(0, (dx * x + dy * y + dz * z) / (Math.hypot(dx, dy, dz) * RS));
+  for (let k = 0; k < n; k++) { const x0 = q0[k * 3], y = q0[k * 3 + 1], z0 = q0[k * 3 + 2], x = x0 * cs + z0 * sn, z = -x0 * sn + z0 * cs, dx = cx - x * s, dy = cy - y * s, dz = cz - z * s, mu0 = (dx * x + dy * y + dz * z) / (Math.hypot(dx, dy, dz) * RS), mu = o.back ? Math.abs(mu0) : Math.max(0, mu0);
     const e = clamp((0.06 + 0.90 * Math.pow(mu, 0.80)) * (0.84 + 0.20 * gr[k]) * kb), T = SUNR[(e * 255) | 0]; let r = T[0], g = T[1], b = T[2]; const m = mag[k];
     if (m > 0.02 || m < -0.02) { const w = Math.min(1, Math.abs(m)) * kt * smooth((Math.abs(m) + (gr[k] - 0.6) * 0.25) / 0.45), I = m > 0 ? N_INK : S_INK, l = 0.35 + 0.75 * e; r = lerp(r, I[0] * l, w); g = lerp(g, I[1] * l, w); b = lerp(b, I[2] * l, w); }
     const d = dark[k]; if (d > 0.01) { const I = d > 0.5 ? UMB : PEN, w = d > 0.5 ? 1 : d * 2, w2 = d > 0.5 ? smooth((d - 0.5) / 0.4) : 0; const pr = PEN[0] * (0.5 + 0.6 * e), pg = PEN[1] * (0.5 + 0.6 * e), pb = PEN[2] * (0.5 + 0.6 * e); r = lerp(lerp(r, pr, w), UMB[0], w2); g = lerp(lerp(g, pg, w), UMB[1], w2); b = lerp(lerp(b, pb, w), UMB[2], w2); }
@@ -136,28 +135,31 @@ export function sun(o = {}) {
   C.needsUpdate = true;
 }
 
-// ---- 잘라 연 면(대류층 단면) + 속 공 ----
-export const RC = 0.72;                                             // 대류층 바닥(반지름의 0.72 — 태양 지진학)
-const NR = 60, NT = 260;
-function faceGeo() { const G = group(), out = []; for (const sg of [-1, 1]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((NR + 1) * (NT + 1) * 3), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array((NR + 1) * (NT + 1) * 3), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array((NR + 1) * (NT + 1) * 3), 3)); const idx = []; for (let j = 0; j < NT; j++) for (let i = 0; i < NR; i++) { const a = j * (NR + 1) + i, b = a + NR + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); } g.setIndex(idx); const m = flatMat('#ffffff'); m.vertexColors = true; m.side = THREE.DoubleSide; const mesh = new THREE.Mesh(g, m); G.add(mesh); out.push({g, mesh, sg}); } return {G, out}; }
-const FACE = faceGeo(), CORE = (() => { const G = group(), g = new THREE.SphereGeometry(1, 160, 100), p = g.attributes.position, c = new Float32Array(p.count * 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = flatMat('#ffffff'); m.vertexColors = true; m.side = THREE.FrontSide; const mesh = new THREE.Mesh(g, m); G.add(mesh); return {G, mesh, g}; })();
-/** 잘라 연 태양: 겉껍질 + 단면 + 속 공. band = [안쪽 비율, 바깥 비율, 세기] 로 단면의 한 층을 밝힌다 */
-export function cutSun(o = {}) {
-  const cut = o.cut ?? 1.12, c = o.c ?? vec(0, 0, 0), s = o.s ?? 1; const ry = o.ry ?? 0; sun({...o, spin: ry, cut}); use(FACE.G); use(CORE.G);
-  for (const {g, mesh, sg} of FACE.out) { const P = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color.array, lo = sg * cut; if (g.userData.cut !== cut) { g.userData.cut = cut; let k = 0; for (let j = 0; j <= NT; j++) for (let i = 0; i <= NR; i++, k += 3) { const v = onSun(Math.PI * (0.5 - j / NT), lo, RS * lerp(RC, 1, i / NR)); P[k] = v.x; P[k + 1] = v.y; P[k + 2] = v.z; N[k + 2] = 1; } }
-    let k = 0; const tt = o.flow ?? 0; for (let j = 0; j <= NT; j++) for (let i = 0; i <= NR; i++, k += 3) { const q = i / NR, th = j / NT * Math.PI, w = noise3(q * 4 + 8 + sg, th * 9 + 5, tt * 0.35 + 3), T = CUTR[(clamp(q * 0.86 + (w - 0.5) * 0.30) * 255) | 0]; let f = 0.9; if (o.band) { const r = lerp(RC, 1, q); f = 0.55 + (o.band[2] ?? 1) * 0.9 * smooth((r - o.band[0]) / 0.02) * (1 - smooth((r - o.band[1]) / 0.02)); } C[k] = T[0] * f; C[k + 1] = T[1] * f; C[k + 2] = T[2] * f; }
-    mesh.position.copy(c); mesh.scale.setScalar(s); mesh.rotation.set(0, ry, 0); g.attributes.color.needsUpdate = true; }
-  { const p = CORE.g.attributes.position.array, C = CORE.g.attributes.color.array, cx = cam.position.x - c.x, cy = cam.position.y - c.y, cz = cam.position.z - c.z, L = Math.hypot(cx, cy, cz); for (let k = 0; k < p.length; k += 3) { const mu = Math.max(0, (p[k] * cx + p[k + 1] * cy + p[k + 2] * cz) / L), w = noise3(p[k] * 3 + 9, p[k + 1] * 3 + 9, p[k + 2] * 3 + 9), T = INNR[(clamp(0.05 + 0.85 * mu * mu + 0.16 * (w - 0.5)) * 255) | 0]; C[k] = T[0]; C[k + 1] = T[1]; C[k + 2] = T[2]; } CORE.g.attributes.color.needsUpdate = true; CORE.mesh.position.copy(c); CORE.mesh.scale.setScalar(RS * RC * 0.995 * s); }
+// ---- 속이 비쳐 보이는 태양: 겉층의 뒤쪽 반구(가장자리 고리로 보인다) + 속 공(그 위에 자기력선이 감긴다) ----
+// 겉층의 앞쪽은 속 공의 색에 비스듬할수록 짙게 섞는다(유리처럼 가운데는 비치고 가장자리는 겉면 색). 렌더러에 정점 투명도가 없어 색으로 만든다.
+export const RL = 0.84;                                             // 선이 감기는 깊이(보기 좋게 고른 값 — 실제 깊이는 다툼이 있다: s22)
+const CORE = (() => { const G = group(), NA = 420, NB = 210, pos = [], gr = [], w = [], idx = []; for (let j = 0; j <= NB; j++) for (let i = 0; i <= NA; i++) { const v = onSun(Math.PI * (0.5 - j / NB), i / NA * 2 * Math.PI, 1); pos.push(v.x, v.y, v.z); gr.push(cells(v.x * 27 + 60, v.y * 27 + 60, v.z * 27 + 60) * 0.7 + noise3(v.x * 5 + 20, v.y * 5 + 20, v.z * 5 + 20) * 0.5); w.push(noise3(v.x * 3 + 9, v.y * 3 + 9, v.z * 3 + 9)); }
+  for (let j = 0; j < NB; j++) for (let i = 0; i < NA; i++) { const a = j * (NA + 1) + i, b = a + NA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.slice(), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3)); g.setIndex(idx); const m = flatMat('#ffffff'); m.vertexColors = true; m.side = THREE.FrontSide; const mesh = new THREE.Mesh(g, m); G.add(mesh); return {G, mesh, g, gr, w}; })();
+/** o.cap [북, 남], o.rl 속 공의 반지름 비율, o.ry 돌아간 각, o.glass 겉층의 짙기 배수 */
+export function glassSun(o = {}) {
+  const c = o.c ?? vec(0, 0, 0), s = o.s ?? 1, ry = o.ry ?? 0, rl = o.rl ?? RL, R = RS * rl * 0.995 * s, gk = o.glass ?? 1; sun({...o, spin: ry, back: true}); use(CORE.G);
+  const p = CORE.g.attributes.position.array, C = CORE.g.attributes.color.array, cs = Math.cos(ry), sn = Math.sin(ry), px = cam.position.x - c.x, py = cam.position.y - c.y, pz = cam.position.z - c.z;
+  for (let k = 0, i = 0; k < p.length; k += 3, i++) { const x = p[k] * cs + p[k + 2] * sn, y = p[k + 1], z = -p[k] * sn + p[k + 2] * cs, dx = px - x * R, dy = py - y * R, dz = pz - z * R, mu = Math.max(0, (dx * x + dy * y + dz * z) / Math.hypot(dx, dy, dz)), ms = Math.sqrt(1 - rl * rl * (1 - mu * mu)), g = CORE.gr[i];
+    const T = INNR[(clamp(0.10 + 0.80 * mu + 0.22 * (CORE.w[i] - 0.5)) * 255) | 0], U = SUNR[(clamp((0.06 + 0.9 * Math.pow(ms, 0.8)) * (0.84 + 0.2 * g)) * 255) | 0], A = clamp((0.07 + 0.80 * smooth((0.80 - ms) / 0.26)) * gk) * (0.75 + 0.35 * g); let r = lerp(T[0], U[0], A), q = lerp(T[1], U[1], A), b = lerp(T[2], U[2], A);
+    if (o.cap) { const la = Math.asin(clamp(y, -1, 1)) / D2R, v = o.cap[y > 0 ? 0 : 1], w = 0.62 * Math.min(1, Math.abs(v)) * smooth((Math.abs(la) + (g - 0.6) * 7 - 58) / 13); if (w > 0.004) { const I = v > 0 ? N_INK : S_INK, l = 0.35 + 0.5 * mu; r = lerp(r, I[0] * l, w); q = lerp(q, I[1] * l, w); b = lerp(b, I[2] * l, w); } }
+    C[k] = r; C[k + 1] = q; C[k + 2] = b; }
+  CORE.g.attributes.color.needsUpdate = true; CORE.mesh.position.copy(c); CORE.mesh.rotation.set(0, ry, 0); CORE.mesh.scale.setScalar(R);
 }
 
 // ---- 감기는 자기력선(속) ----
 export const FIELD = '#F3EADB', FIELDLOW = '#A89C94';
 /** n 가닥, T 일 동안 감김. rf = 놓인 깊이(반지름 비율), rot = 전체 돌아간 각 */
 export function windLines(T, o = {}) {
-  const n = o.n ?? 6, r = (o.rf ?? 0.735) * RS * (o.s ?? 1), c = o.c ?? vec(0, 0, 0), rot = o.rot ?? 0, a = o.a ?? 1, w = o.w ?? 2.3, LM = 87 * D2R, R1 = ramp(o.color ?? FIELD), g0 = M.gain(35 * D2R, M.TW);
+  const n = o.n ?? 7, r = (o.rf ?? RL) * RS * (o.s ?? 1), c = o.c ?? vec(0, 0, 0), rot = o.rot ?? 0, a = o.a ?? 1, w = o.w ?? 2.8, LM = 87 * D2R, R1 = ramp(o.color ?? FIELD), g0 = M.gain(35 * D2R, M.TW);
   const tot = Math.abs(M.shear(0, T) - M.shear(LM, T)), N = Math.round(120 + tot * 46);
   const L = []; let len = 0, pl = -LM; for (let i = 0; i <= N; i++) { const q = i / N * 2 - 1, la = LM * q; L.push(la); }
-  for (let m = 0; m < n; m++) { const ph = rot + m / n * 2 * Math.PI; let P = null, pa = 0; for (let i = 0; i <= N; i++) { const la = L[i], lo = ph + M.shear(la, T), v = onSun(la, lo, r), k = M.gain(la, T) / g0, mu = Math.max(0, -(v.x * FWD.x + v.y * FWD.y + v.z * FWD.z) / r), al = a * lerp(0.12, 1, smooth(mu / 0.62)) * clamp(0.40 + 0.6 * smooth(k * 1.25)) * lerp(1, 0.10, smooth((Math.abs(la) / D2R - 50) / 26)); v.add(c); if (P) lines.seg(P.x, P.y, P.z, v.x, v.y, v.z, w * lerp(1, 1.25, smooth(k)), R1[Math.round(clamp(pa) * 64)], R1[Math.round(clamp(al) * 64)]); P = v; pa = al; } }
+  for (let m = 0; m < n; m++) { const ph = rot + m / n * 2 * Math.PI; let P = null, pa = 0; for (let i = 0; i <= N; i++) { const la = L[i], lo = ph + M.shear(la, T), v = onSun(la, lo, r), k = M.gain(la, T) / g0, mu = Math.max(0, -(v.x * FWD.x + v.y * FWD.y + v.z * FWD.z) / r), al = a * lerp(0.12, 1, smooth(mu / 0.8)) * clamp(0.40 + 0.6 * smooth(k * 1.25)) * lerp(1, 0.10, smooth((Math.abs(la) / D2R - 44) / 28)); v.add(c); if (P) lines.seg(P.x, P.y, P.z, v.x, v.y, v.z, w * lerp(1, 1.25, smooth(k)), R1[Math.round(clamp(pa) * 64)], R1[Math.round(clamp(al) * 64)]); P = v; pa = al; } }
 }
 /** 겉의 큰 자기력선: 쌍극자 r = L cos²λ. pol = 북극의 극성(+1 N), 세기 a. 겉면(반지름 1)에서 나와 멀리서 스러진다 */
 export function outerLines(a, o = {}) { if (a < 0.02) return; const c = o.c ?? vec(0, 0, 0), s = (o.s ?? 1) * RS, n = o.n ?? 8, rot = o.rot ?? 0.2; for (const Lm of o.L ?? [3.4, 6]) { const l0 = Math.acos(Math.sqrt(1 / Lm)); for (let m = 0; m < n; m++) { const lo = rot + (m + (Lm > 4 ? 0.5 : 0)) / n * 2 * Math.PI, P = [], A = []; { let d = (lo - (o.ry ?? 0)) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; if (o.cut && Math.abs(d) < o.cut + 0.06) continue; } for (let i = 0; i <= 90; i++) { const la = l0 * (1 - i / 45), r = Lm * Math.cos(la) ** 2; P.push(onSun(la, lo, r * s).add(c)); A.push(a * 0.8 * (1 - smooth((r - 1.0) / 1.25))); } polyline(P, o.w ?? 2.4, o.color ?? FIELD, q => A[Math.round(q * 90)]); } } }
