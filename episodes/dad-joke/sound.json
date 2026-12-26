@@ -1,0 +1,1013 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_pen",
+   "at": 0,
+   "kind": "noise",
+   "params": {
+    "dur": 0.66,
+    "low": 300,
+    "high": 690,
+    "attack": 0.02,
+    "release": 0.15,
+    "gain_db": -27
+   },
+   "means": "연필로 쓴다(첫 소리)"
+  },
+  {
+   "id": "h_flip1",
+   "at": 0.72,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.55,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반성문 한 장이 떨어진다"
+  },
+  {
+   "id": "h_land1",
+   "at": 1.3,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "종이가 바닥에 닿는다"
+  },
+  {
+   "id": "h_flip2",
+   "at": 1.44,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.55,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반성문 한 장이 떨어진다"
+  },
+  {
+   "id": "h_c0",
+   "at": 1.5,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 3"
+  },
+  {
+   "id": "h_land2",
+   "at": 2.02,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "종이가 바닥에 닿는다"
+  },
+  {
+   "id": "h_flip3",
+   "at": 2.16,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.55,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반성문 한 장이 떨어진다"
+  },
+  {
+   "id": "h_c1",
+   "at": 2.5,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 2"
+  },
+  {
+   "id": "h_land3",
+   "at": 2.74,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "종이가 바닥에 닿는다"
+  },
+  {
+   "id": "h_flip4",
+   "at": 2.88,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.55,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반성문 한 장이 떨어진다"
+  },
+  {
+   "id": "h_land4",
+   "at": 3.46,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "종이가 바닥에 닿는다"
+  },
+  {
+   "id": "h_c2",
+   "at": 3.5,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 1"
+  },
+  {
+   "id": "h_flip5",
+   "at": 3.6,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.55,
+    "f_start": 480,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -24
+   },
+   "means": "반성문 한 장이 떨어진다"
+  },
+  {
+   "id": "h_land5",
+   "at": 4.18,
+   "kind": "tick",
+   "params": {
+    "freq": 131,
+    "decay": 0.09,
+    "gain_db": -26
+   },
+   "means": "종이가 바닥에 닿는다"
+  },
+  {
+   "id": "h_hita",
+   "at": 4.58,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.32,
+    "gain_db": -17
+   },
+   "means": "답이 나온다"
+  },
+  {
+   "id": "h_hitb",
+   "at": 4.8,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.36,
+    "gain_db": -18
+   },
+   "means": "두 낱말이 갈라진다"
+  },
+  {
+   "id": "r_rain",
+   "at": 6.09,
+   "kind": "noise",
+   "params": {
+    "dur": 4.621,
+    "low": 260,
+    "high": 680,
+    "attack": 0.25,
+    "release": 0.3,
+    "gain_db": -31
+   },
+   "means": "비가 내린다"
+  },
+  {
+   "id": "r_c0",
+   "at": 7.711,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 3"
+  },
+  {
+   "id": "r_c1",
+   "at": 8.711,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 2"
+  },
+  {
+   "id": "r_c2",
+   "at": 9.711,
+   "kind": "tick",
+   "params": {
+    "freq": 440,
+    "decay": 0.13,
+    "gain_db": -21
+   },
+   "means": "초읽기 1"
+  },
+  {
+   "id": "r_hita",
+   "at": 10.791,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.32,
+    "gain_db": -17
+   },
+   "means": "답이 나온다"
+  },
+  {
+   "id": "r_hitb",
+   "at": 11.011,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.36,
+    "gain_db": -18
+   },
+   "means": "두 낱말이 갈라진다"
+  },
+  {
+   "id": "r_sit",
+   "at": 11.111,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "glide_to": 131,
+    "gain_db": -23,
+    "attack": 0.02,
+    "release": 0.3
+   },
+   "means": "구름이 체중계에 앉아 바늘이 올라간다"
+  },
+  {
+   "id": "s_push0",
+   "at": 12.949,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "새우와 고래가 맞선다"
+  },
+  {
+   "id": "s_push1",
+   "at": 13.569,
+   "kind": "tick",
+   "params": {
+    "freq": 147,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "새우와 고래가 맞선다"
+  },
+  {
+   "id": "s_push2",
+   "at": 14.189,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.12,
+    "gain_db": -23
+   },
+   "means": "새우와 고래가 맞선다"
+  },
+  {
+   "id": "s_win",
+   "at": 15.837,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.6,
+    "glide_to": 392,
+    "gain_db": -23,
+    "attack": 0.02,
+    "release": 0.3
+   },
+   "means": "새우 승"
+  },
+  {
+   "id": "s_kk",
+   "at": 17.194,
+   "kind": "tick",
+   "params": {
+    "freq": 175,
+    "decay": 0.34,
+    "gain_db": -16
+   },
+   "means": "\"깡\" 과 새우깡"
+  },
+  {
+   "id": "s_bowl",
+   "at": 17.939,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.5,
+    "f_start": 180,
+    "f_end": 440,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "밥그릇이 올라온다"
+  },
+  {
+   "id": "s_bb",
+   "at": 18.339,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.38,
+    "gain_db": -16
+   },
+   "means": "\"밥\" 과 고래밥"
+  },
+  {
+   "id": "k_wave",
+   "at": 21.094,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.1,
+    "glide_to": 262,
+    "gain_db": -27,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "개그가 다섯 나이대로 퍼진다"
+  },
+  {
+   "id": "k_two",
+   "at": 22.776,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.16,
+    "gain_db": -23,
+    "repeat": 2,
+    "interval": 0.16
+   },
+   "means": "40대와 50대에만 불이 켜져 있다"
+  },
+  {
+   "id": "l_in",
+   "at": 25.292,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.4,
+    "gain_db": -27,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "한 소리"
+  },
+  {
+   "id": "l_up",
+   "at": 30.715,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 392,
+    "gain_db": -25,
+    "attack": 0.04,
+    "release": 0.4
+   },
+   "means": "첫째 뜻: 세계적"
+  },
+  {
+   "id": "l_dn",
+   "at": 32.694,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 0.9,
+    "glide_to": 175,
+    "gain_db": -25,
+    "attack": 0.04,
+    "release": 0.4
+   },
+   "means": "둘째 뜻: 글로 받는 벌"
+  },
+  {
+   "id": "b_two",
+   "at": 36.104,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.2,
+    "gain_db": -29,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "뜻이 뇌로 들어간다"
+  },
+  {
+   "id": "b_one",
+   "at": 40.402,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 0.8,
+    "glide_to": 196,
+    "gain_db": -26,
+    "attack": 0.03,
+    "release": 0.4
+   },
+   "means": "한 뜻만 남는다"
+  },
+  {
+   "id": "b_both",
+   "at": 45.878,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     262,
+     392
+    ],
+    "dur": 1.4,
+    "gain_db": -25
+   },
+   "means": "두 뜻이 함께 켜진다"
+  },
+  {
+   "id": "b_hot",
+   "at": 54.676,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     196,
+     294,
+     392
+    ],
+    "dur": 1.6,
+    "gain_db": -26
+   },
+   "means": "뜻을 고르는 곳이 활발해진다"
+  },
+  {
+   "id": "b_deep",
+   "at": 60.74,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     147,
+     220,
+     330
+    ],
+    "dur": 1.7,
+    "gain_db": -25
+   },
+   "means": "보상에 반응하는 곳이 활발해진다"
+  },
+  {
+   "id": "g_p0",
+   "at": 66.957,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p1",
+   "at": 67.377,
+   "kind": "tick",
+   "params": {
+    "freq": 234,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p2",
+   "at": 67.797,
+   "kind": "tick",
+   "params": {
+    "freq": 248,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p3",
+   "at": 68.217,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p4",
+   "at": 68.637,
+   "kind": "tick",
+   "params": {
+    "freq": 276,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p5",
+   "at": 69.057,
+   "kind": "tick",
+   "params": {
+    "freq": 290,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p6",
+   "at": 69.477,
+   "kind": "tick",
+   "params": {
+    "freq": 304,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p7",
+   "at": 69.897,
+   "kind": "tick",
+   "params": {
+    "freq": 318,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p8",
+   "at": 70.317,
+   "kind": "tick",
+   "params": {
+    "freq": 332,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p9",
+   "at": 70.737,
+   "kind": "tick",
+   "params": {
+    "freq": 346,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_p10",
+   "at": 71.157,
+   "kind": "tick",
+   "params": {
+    "freq": 360,
+    "decay": 0.06,
+    "gain_db": -27
+   },
+   "means": "나이대별로 답할 사람들이 선다"
+  },
+  {
+   "id": "g_r0",
+   "at": 81.965,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r1",
+   "at": 84.242,
+   "kind": "tick",
+   "params": {
+    "freq": 278,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r2",
+   "at": 84.834,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r3",
+   "at": 85.249,
+   "kind": "tick",
+   "params": {
+    "freq": 310,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r4",
+   "at": 85.579,
+   "kind": "tick",
+   "params": {
+    "freq": 326,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r5",
+   "at": 85.858,
+   "kind": "tick",
+   "params": {
+    "freq": 342,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r6",
+   "at": 86.138,
+   "kind": "tick",
+   "params": {
+    "freq": 358,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r7",
+   "at": 86.468,
+   "kind": "tick",
+   "params": {
+    "freq": 374,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r8",
+   "at": 86.883,
+   "kind": "tick",
+   "params": {
+    "freq": 450,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r9",
+   "at": 87.475,
+   "kind": "tick",
+   "params": {
+    "freq": 466,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_r10",
+   "at": 89.752,
+   "kind": "tick",
+   "params": {
+    "freq": 482,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n0",
+   "at": 91.152,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n1",
+   "at": 92.715,
+   "kind": "tick",
+   "params": {
+    "freq": 317,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n2",
+   "at": 93.122,
+   "kind": "tick",
+   "params": {
+    "freq": 304,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n3",
+   "at": 93.407,
+   "kind": "tick",
+   "params": {
+    "freq": 291,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n4",
+   "at": 93.634,
+   "kind": "tick",
+   "params": {
+    "freq": 278,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n5",
+   "at": 93.825,
+   "kind": "tick",
+   "params": {
+    "freq": 265,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n6",
+   "at": 94.017,
+   "kind": "tick",
+   "params": {
+    "freq": 252,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n7",
+   "at": 94.244,
+   "kind": "tick",
+   "params": {
+    "freq": 239,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n8",
+   "at": 94.529,
+   "kind": "tick",
+   "params": {
+    "freq": 226,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n9",
+   "at": 94.936,
+   "kind": "tick",
+   "params": {
+    "freq": 213,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "g_n10",
+   "at": 96.499,
+   "kind": "tick",
+   "params": {
+    "freq": 200,
+    "decay": 0.07,
+    "gain_db": -25
+   },
+   "means": "점수 점"
+  },
+  {
+   "id": "c_a",
+   "at": 100.934,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.2,
+    "gain_db": -21
+   },
+   "means": "10대: 비언어 유머"
+  },
+  {
+   "id": "c_b",
+   "at": 103.356,
+   "kind": "tick",
+   "params": {
+    "freq": 220,
+    "decay": 0.24,
+    "gain_db": -21
+   },
+   "means": "40대 이상: 말로 웃기는 유머"
+  },
+  {
+   "id": "d_up",
+   "at": 111.352,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.9,
+    "glide_to": 330,
+    "gain_db": -25,
+    "attack": 0.04,
+    "release": 0.4
+   },
+   "means": "아빠와 아이가 앞으로 나온다"
+  },
+  {
+   "id": "y_up",
+   "at": 122.021,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.9429999999999978,
+    "glide_to": 392,
+    "gain_db": -25,
+    "attack": 0.06,
+    "release": 0.4
+   },
+   "means": "청년의 받침대가 올라간다"
+  },
+  {
+   "id": "z_cut",
+   "at": 126.412,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 460,
+    "f_end": 200,
+    "q": 1.2,
+    "gain_db": -26
+   },
+   "means": "한 시점의 단면이 놓인다"
+  },
+  {
+   "id": "z_q1",
+   "at": 130.629,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "나이가 들어서?"
+  },
+  {
+   "id": "z_q2",
+   "at": 131.771,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "그 세대라서?"
+  },
+  {
+   "id": "e_wave",
+   "at": 136.028,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.1,
+    "glide_to": 262,
+    "gain_db": -28,
+    "attack": 0.05,
+    "release": 0.5
+   },
+   "means": "개그가 퍼진다"
+  },
+  {
+   "id": "e_on0",
+   "at": 140.336,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.24,
+    "gain_db": -23
+   },
+   "means": "나머지 나이대에도 불이 켜진다"
+  },
+  {
+   "id": "e_on1",
+   "at": 140.456,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.24,
+    "gain_db": -23
+   },
+   "means": "나머지 나이대에도 불이 켜진다"
+  },
+  {
+   "id": "e_on2",
+   "at": 140.576,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.24,
+    "gain_db": -23
+   },
+   "means": "나머지 나이대에도 불이 켜진다"
+  },
+  {
+   "id": "e_end",
+   "at": 143.463,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 2,
+    "gain_db": -32,
+    "attack": 0.5,
+    "release": 1
+   },
+   "means": "맺음"
+  }
+ ]
+}
