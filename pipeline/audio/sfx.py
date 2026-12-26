@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -86,6 +87,21 @@ def resolve_at(at, tl: dict) -> float:
     raise ValueError(f'time reference "{at}": edge must be start|end|mid')
 
 
+@lru_cache(maxsize=1)
+def _ledger_says() -> tuple[tuple[str, str], ...]:
+    """발음 원장(config/pronunciation.json)의 낱말 (write, say), 긴 것부터. 파일이 없으면 ()."""
+    f = Path(__file__).resolve().parents[2] / "config" / "pronunciation.json"
+    words = json.loads(f.read_text(encoding="utf-8")).get("words", []) if f.is_file() else []
+    return tuple(sorted(((w["write"], w["say"]) for w in words), key=lambda ab: -len(ab[0])))
+
+
+def _plain(s: str) -> str:
+    s = s.replace("쩜", "점")
+    for write, say in _ledger_says():          # 글자 수가 같아 자리가 어긋나지 않는다
+        s = s.replace(say, write)
+    return s
+
+
 def word_start(sent: dict, word: str) -> float:
     chars = sent.get("chars") or []
     joined = "".join(c["c"] for c in chars)
@@ -94,6 +110,8 @@ def word_start(sent: dict, word: str) -> float:
         return chars[i]["start"]
     ns = [c for c in chars if c["c"].strip()]
     j = "".join(c["c"] for c in ns).find(word.replace(" ", ""))
+    if j < 0:                                  # 발음 원장이 저절로 바꾼 낱말('결정' ↔ '결쩡')과 쩜/점 — timeline.mjs wordStart 와 같게
+        j = _plain("".join(c["c"] for c in ns)).find(_plain(word.replace(" ", "")))
     if j < 0:
         raise ValueError(f'word "{word}" not found in chars of {sent["id"]}')
     return ns[j]["start"]
