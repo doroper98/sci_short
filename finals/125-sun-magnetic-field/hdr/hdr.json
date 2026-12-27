@@ -1,0 +1,29 @@
+{
+  "file": "sun-magnetic-field.hdr.mp4",
+  "bytes": 21489693,
+  "sha256": "70e84edfdbb06acfce992083a2096a7c4dc0acd22ff33cffd1594be99350a69f",
+  "created": "2026-12-26T23:52:56+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 140.3,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4209,
+  "lit_frames": 204,
+  "sdr_white_code": 573,
+  "peak_code": 755,
+  "peak_nits_estimate": 1404,
+  "encode_seconds": 190.4,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
