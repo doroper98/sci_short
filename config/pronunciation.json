@@ -217,11 +217,11 @@
     {"write": "N극", "say": "엔극", "kind": "로마자 이름", "evidence": "used", "basis": "자석의 극. 글자 이름으로 읽음", "added": "2026-12-27", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["sun-magnetic-field:s12"]}]},
     {"write": "S극", "say": "에스극", "kind": "로마자 이름", "evidence": "used", "basis": "자석의 극. 글자 이름으로 읽음", "added": "2026-12-27", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["sun-magnetic-field:s12"]}]},
     {"write": "한 바퀴 · 한 번 · 석 달", "say": "한바퀴 · 한번 · 석달", "kind": "쉼과 끊어 읽기", "evidence": "used", "basis": "수사와 단위를 붙여 적어 가운데에서 끊기지 않게 함(125 태양 자기장)", "added": "2026-12-27", "seen_by_hand": true, "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["sun-magnetic-field:s04", "sun-magnetic-field:s05", "sun-magnetic-field:s17", "sun-magnetic-field:s20"]}]},
-    {"write": "18층", "say": "열려덜층", "kind": "아직 분류 안 함", "evidence": "used", "added": "2026-12-28", "basis": "chopstick-arms s01 의 대본에서 저절로 옮김. 표준 발음 확인 전", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s01"]}]},
-    {"write": "붙인", "say": "부친", "kind": "아직 분류 안 함", "evidence": "used", "added": "2026-12-28", "basis": "chopstick-arms p03 의 대본에서 저절로 옮김. 표준 발음 확인 전", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:p03"]}]},
-    {"write": "곳은", "say": "꼬슨", "kind": "아직 분류 안 함", "evidence": "used", "added": "2026-12-28", "basis": "chopstick-arms s16 의 대본에서 저절로 옮김. 표준 발음 확인 전", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
-    {"write": "앞날개", "say": "암날개", "kind": "아직 분류 안 함", "evidence": "used", "added": "2026-12-28", "basis": "chopstick-arms s16 의 대본에서 저절로 옮김. 표준 발음 확인 전", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
-    {"write": "양옆으로", "say": "양녀프로", "kind": "아직 분류 안 함", "evidence": "used", "added": "2026-12-28", "basis": "chopstick-arms s16 의 대본에서 저절로 옮김. 표준 발음 확인 전", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]}
+    {"write": "18층", "say": "열려덜층", "kind": "숫자의 소리", "evidence": "used", "added": "2026-12-28", "basis": "고유어 수사 + 단위. ㄴ 첨가와 유음화(열여덟 → [열려덜], 제29항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s01"]}]},
+    {"write": "붙인", "say": "부친", "kind": "닮은 소리", "evidence": "used", "added": "2026-12-28", "basis": "ㅌ 받침 + 이(제17항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:p03"]}]},
+    {"write": "곳은", "say": "꼬슨", "kind": "ㄹ 받침 뒤 된소리", "evidence": "used", "after": "ㄹ", "added": "2026-12-28", "basis": "-ㄹ 곳(제27항). 받칠 곳", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
+    {"write": "앞날개", "say": "암날개", "kind": "닮은 소리", "evidence": "used", "added": "2026-12-28", "basis": "ㅍ + ㄴ(제18항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
+    {"write": "양옆으로", "say": "양녀프로", "kind": "ㄴ 첨가", "evidence": "used", "added": "2026-12-28", "basis": "양 + 옆(제29항), 받침 이어 읽기(제13항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]}
   ],
   "doubtful": [
     {"write": "E=mc²", "options": ["이 는, 엠씨제곱", "이는 엠씨제곱"], "why": "YK님 지적대로 앞의 것이 맞음. 이미 공개된 20 원자폭탄 편은 \"이는 엠씨제곱입니다\"로 붙여 적음", "suggest": "이 는, 엠씨제곱", "seen": {"이 는, 엠씨제곱": ["proton-mass:s09"], "이는 엠씨제곱": ["atomic-bomb:s07"]}},
