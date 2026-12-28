@@ -109,13 +109,13 @@ export function headList(stage, t, L, a = 1) {
 }
 
 // ---------------------------------------------------------------------------------------------------
-// 포스터(0초 = 썸네일): 흰 물음 두 줄, 그 아래 주제어(젓가락 팔)가 가장 크게. 답은 쓰지 않는다.
+// 포스터(0초 = 썸네일): 흰 물음 한 줄, 그 아래(로켓을 가리지 않게 y 600 위에서 끝난다) 주제어(젓가락 팔)가 가장 크게. 답은 쓰지 않는다.
 // ---------------------------------------------------------------------------------------------------
-export const POSTER = {q: ['떨어지는 로켓을', '어떻게 잡을까?'], head: '젓가락 팔', a: '젓가락 팔', qy: 336, ay: 588, QS: 72, AS: 190};
+export const POSTER = {q: ['떨어지는 로켓을 어떻게 잡을까?'], head: '젓가락 팔', a: '젓가락 팔', qy: 330, ay: 480, QS: 64, AS: 190};
 // 2026-12-14 사용자("규칙 넣고 둘 다 고쳐"): 줄어든 머리글은 주제어만. 큰 주제어가 머리글 자리로 줄어 올라가 흰 머리글이 되고
 // 훅 장면 끝까지 머문다(hold = 머리글의 남은 밝기).
 export function posterTitle(stage, q, hold = 1) {
-  const c = stage.ctx, yTop = POSTER.qy - 60, yBot = POSTER.ay + POSTER.AS * 0.55 + 40;
+  const c = stage.ctx, yTop = POSTER.qy - 60, yBot = POSTER.ay + POSTER.AS * 0.5 + 16;
   if (q < 1) unlitRect(stage, 0, yTop, W, yBot - yTop, 1);
   if (q < 1) withAlpha(c, 1 - q, () => midBand(c, yTop, yBot, 0.74));
   const sh = 'rgba(0,0,0,0.92)', aTwo = 1 - smooth((q - 0.05) / 0.4), e = smooth(q), aHead = smooth((q - 0.7) / 0.3) * hold;

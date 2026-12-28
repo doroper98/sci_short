@@ -21,13 +21,16 @@ function force(stage, x, y, len, col, a = 1, w = 22) { if (a <= 0.01 || Math.abs
 /** 계기판: 켜진 엔진 수와 점화 뒤 시간 */
 function panel(stage, eng, sec, a, x = 250, y = 1118) { if (a <= 0.01) return; const c = stage.ctx, w = 330, h = 116; withAlpha(c, a, () => { K.unlitRect(stage, x - w / 2, y - h / 2, w, h, 1); rect(c, x - w / 2, y - h / 2, w, h, 14, rgba('#141416', 0.88), rgba(PAL.border, 0.95), 2); stage.text('켜진 엔진', x - w / 2 + 24, y - 25, {size: 28, weight: 500, color: PAL.muted}); for (let i = 0; i < 3; i++) { const on = clamp(eng[i]); circle(c, x + 52 + i * 42, y - 25, 14, '#2A2A2D', '#66635E', 2); if (on > 0.02) circle(c, x + 52 + i * 42, y - 25, 14, rgba(FORCE, on)); } stage.text('점화 뒤', x - w / 2 + 24, y + 28, {size: 28, weight: 500, color: PAL.muted}); stage.text('약 ' + sec + '초', x + w / 2 - 24, y + 28, {role: 'display', weight: 700, size: 36, color: PAL.ink, align: 'right'}); }); }
 
-// ---- hook(결과 먼저): 내려와 멈추고, 팔이 닫히고, 불꽃이 꺼진다(약 2초) → 되감아 다시 높은 곳에서 ------------------------------------------------
+// ---- hook(결과 먼저): 내려와 멈추고, 팔이 닫히고, 불꽃이 꺼진다(약 2초) → 컷 → 물음: 높은 곳에서 떨어지는 로켓 ------------------------------------------------
 function hook(stage, t, p0, ctx) {
-  const p = P(ctx), back = ez(t, 2.75, 3.6), h1 = 22 * (1 - clamp(t / 1.62)) ** 1.8, h2 = lerp(62, 5, out(t, 3.6, p.hookEnd + 1.0, 1.7)), h = t < 2.75 ? h1 : t < 3.6 ? lerp(0, 62, back) : h2;
-  const phi = t < 2.75 ? OPEN * (1 - ez(t, 0.75, 1.62)) : OPEN * back, off = 1 - up(t, 1.68, 0.35), e = t < 2.75 ? [off, clamp(1 - up(t, 0.8, 0.3)), 0] : [back, back * (1 - up(t, p.hookEnd - 1.2, 0.4)), 0];
-  W.show({}); W.pose({h, phi, dip: t < 2.75 ? 0.35 * Math.exp(-(t - 1.62) * 2.5) * Math.sin(clamp(t - 1.62, 0, 9) * 6) * (t > 1.62) : 0, eng: e, t});
-  W.view({yaw: 37 - 3.4 * Math.min(t, 2.6) - 1.0 * Math.max(0, t - 2.6), pitch: -7, target: V(-6, 88, 0), at: [540, 985], dist: lerp(322, 272, ez(t, 0, 2.4)), fov: 30}); W.draw(stage); scrim(stage, ez(t, ...p.morph), 0.8);
-  K.posterTitle(stage, ez(t, ...p.morph), 1);
+  const p = P(ctx), a = t < p.cut, q = ez(t, ...p.morph); W.show({});
+  if (a) { // 첫 컷: 한 번 내려와 받아 안기고 그대로 머문다(다시 올라가지 않는다)
+    const off = 1 - up(t, 1.68, 0.35); W.pose({h: 21.5 * (1 - clamp(t / 1.62)) ** 1.8, phi: OPEN * (1 - ez(t, 0.75, 1.62)), dip: t > 1.62 ? 0.35 * Math.exp(-(t - 1.62) * 2.5) * Math.sin((t - 1.62) * 6) : 0, eng: [off, clamp(1 - up(t, 0.8, 0.3)), 0], t});
+    W.view({yaw: 40 - 5.2 * Math.min(t, 2.6) - 1.4 * Math.max(0, t - 2.6), pitch: -6, target: V(-6, 88, 0), at: [540, 990], dist: lerp(392, 338, ez(t, 0, 2.1)), fov: 30});
+  } else { // 둘째 컷(물음): 다른 자리에서 본, 아직 높은 곳에서 떨어지는 로켓. 두 팔은 벌어져 있다
+    const u = clamp((t - p.cut) / (p.hookEnd - p.cut)); W.pose({h: lerp(33, 20, out(u, 0, 1, 1.35)), phi: OPEN, eng: [1, 1, 0], t}); W.view({yaw: 50 - 6 * u, pitch: -18, target: V(-3, 92, 0), at: [540, 1160], dist: 304, fov: 30});
+  }
+  W.draw(stage); scrim(stage, q, 0.8); K.posterTitle(stage, q, 1);
 }
 // ---- tower: 탑 전체 → 다리 없는 바닥 → 젓가락처럼 벌어지고 오므라드는 팔 ----------------------------------------------------------------------
 function tower(stage, t, p0, ctx) {

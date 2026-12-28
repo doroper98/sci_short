@@ -4,7 +4,7 @@ export function plan(tl) {
   if (CACHE && CACHE.tl === tl) return CACHE.p;
   const w = (s, x, off = 0) => tl.wordStart(s, x) + off, S = id => tl.sentence(id).start, E = id => tl.sentence(id).end, sc = id => tl.scenes.find(x => x.id === id);
   const p = {
-    morph: [E('s02') - 0.4, E('s02') + 0.5], hookEnd: sc('hook').end,
+    morph: [E('s02') - 0.4, E('s02') + 0.5], hookEnd: sc('hook').end, cut: S('s02') - 0.12,
     t0: sc('tower').start, t4: S('s04') - 0.35, tLeg: w('s04', '착륙'), t5: S('s05') - 0.35, tName: w('s05', '젓가락'), towerEnd: sc('tower').end,
     f0: sc('force').start, fGrab: w('s06', '낚아챈다'), f7: S('s07') - 0.4, fFall: w('s07', '떨어지는'), fHit: w('s07', '멈춰'), fSix: w('s07', '여섯'), f8: S('s08') - 0.4, fStop: w('s08', '멈추고'), fTake: w('s08', '받아'), forceEnd: sc('force').end,
     b0: sc('fall').start, bAir: w('s09', '넓은'), b10: S('s10') - 0.4, bLit: w('s10', '엔진'), bUp: w('s10', '몸을'), fallEnd: sc('fall').end,
