@@ -8,4 +8,4 @@
 - 모형만: `node episodes/chopstick-arms/tools/shot.mjs '[{"out":"a.jpg","pose":{},"view":{…}}]'`
 - 구간 렌더와 잇기: `tools/render_part.mjs`, `tools/join_parts.sh`
 
-상태(2026-12-28): 스틸과 소리 없는 미리보기까지. 목소리, 소리(`sound.json` 은 빈 자리), 전체 렌더, 발음 원장은 사용자가 모습을 고른 뒤.
+상태(2026-12-28): 사용자가 "실제 팔만으로 완성"을 골라 목소리(F1 ×1.15, 134.1초)와 소리, 전체 렌더를 만듦. 완성본은 사용자가 본 뒤 `finals/` 와 대기열에 넣는다.
