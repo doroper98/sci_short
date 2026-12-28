@@ -1,0 +1,44 @@
+# 126 젓가락 팔 내레이션만 만든다 — 이 분기에서만 돈다. 목소리를 받은 뒤 이 파일과 narration-ci 는 지운다. 올리기·main 과 상관없음.
+name: chopstick-narrate
+on:
+  push:
+    branches: [claude/mechazilla-catch-arm-ampfdx]
+    paths: ["episodes/chopstick-arms/script.json", ".github/workflows/chopstick-narrate.yml"]
+permissions:
+  contents: write
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SLUG: chopstick-arms
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pipeline
+            config
+            episodes/chopstick-arms
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: narration-models-v1
+      - run: |
+          python -m venv ~/.venv-scishort
+          ~/.venv-scishort/bin/pip install -q -r pipeline/narration/requirements.txt
+      - run: ~/.venv-scishort/bin/python pipeline/narration/fetch_assets.py --all
+      - run: ~/.venv-scishort/bin/python pipeline/narration/narrate.py --script episodes/$SLUG/script.json --out outputs/$SLUG/narration
+      - name: 내레이션을 이 분기에 커밋
+        run: |
+          d=episodes/$SLUG/narration-ci; mkdir -p $d
+          cp outputs/$SLUG/narration/captions.srt outputs/$SLUG/narration/narration.wav outputs/$SLUG/narration/*.json $d/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $d
+          git commit -m "표준 내레이션 $SLUG (Actions 합성), 병합 전에 지움"
+          for i in 1 2 3; do git pull --rebase origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && exit 0; sleep 5; done; exit 1
