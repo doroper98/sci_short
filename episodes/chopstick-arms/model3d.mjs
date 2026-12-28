@@ -158,15 +158,22 @@ export function buildShip() {
   // 날개: 앞면(타일) 짙고 뒷면은 강판. 뿌리에는 길쭉한 덮개
   const flap = (pts, th) => { const sh = new THREE.Shape(); pts.forEach(([u, v], i) => sh[i ? 'lineTo' : 'moveTo'](u, v)); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, {depth: th, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 3}); g.translate(0, 0, -th / 2); return g; };
   const flaps = [];
-  const wing = (s, kind, y0, ps, tilt, pts, th, fair) => { const lee = new Geo(), wind = new Geo(), geo = flap(pts, th), pos = geo.attributes.position, nor = geo.attributes.normal; geo.translate(0.15, 0, 0);
+  // 뿌리 덮개(고정): 동체 곡면에서 솟아 접철 축까지 매끈하게 이어지고, 코 쪽으로 길게 스러진다(공개 사진의 앞날개 앞쪽 덮개처럼). 축은 곧고 동체는 볼록하므로 축을 동체 밖 off 만큼에 둔다.
+  const root = (s, ps, yA, yB, yBot, yTip, off, wB, wL) => { const rA = hullR(yA) + off, rB = hullR(yB) + off, rh = y => rA + (rB - rA) * (y - yA) / (yB - yA), NYr = 90, NQ = 34, p = [], ix = [];
+    const crest = y => y < yA ? Math.max(0, rh(yA) - hullR(yA)) * smooth((y - yBot) / (yA - yBot)) : y <= yB ? rh(y) - hullR(y) : (rh(yB) - hullR(yB)) * Math.pow(1 - (y - yB) / (yTip - yB), 2) * (1 + 2 * (y - yB) / (yTip - yB));
+    for (let j = 0; j <= NYr; j++) { const y = lerp(yBot, yTip, j / NYr), h = crest(y), k = lerp(0.3, 1, Math.pow(clamp(h / off), 0.6)), r = hullR(y); for (let i = 0; i <= NQ; i++) { const q = i / NQ * 2 - 1, b = Math.pow(1 - q * q, 1.7), th = ps + s * (q < 0 ? q * wB : q * wL) * k / r, R = r + h * b - 0.09 * (1 - b); p.push(R * Math.cos(th), y, R * Math.sin(th)); } }
+    for (let j = 0; j < NYr; j++) for (let i = 0; i < NQ; i++) { const a = j * (NQ + 1) + i, c = a + NQ + 1; if (s > 0) ix.push(a, c, a + 1, a + 1, c, c + 1); else ix.push(a, a + 1, c, a + 1, c + 1, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const A = V(rA * Math.cos(ps), yA, rA * Math.sin(ps)), B = V(rB * Math.cos(ps), yB, rB * Math.sin(ps)); return {g, A, dir: B.clone().sub(A).normalize(), L: A.distanceTo(B)}; };
+  const wing = (s, kind, ps, hinge, pts, th) => { const lee = new Geo(), wind = new Geo(), geo = flap(pts, th), pos = geo.attributes.position, nor = geo.attributes.normal, H0 = root(s, ps, ...hinge);
     for (let t = 0; t < pos.count; t += 3) { const L = [0, 1, 2].every(i => nor.getZ(t + i) * s < -0.9), T = L ? lee : wind, b = T.p.length / 3; for (let i = 0; i < 3; i++) { T.p.push(pos.getX(t + i), pos.getY(t + i), pos.getZ(t + i)); T.n.push(nor.getX(t + i), nor.getY(t + i), nor.getZ(t + i)); T.c.push(...T.rgb(L ? COL.steel : COL.flap, L ? 0.86 : 1)); } T.i.push(b, b + 1, b + 2); }
-    const [u1] = pts.reduce((m, q) => q[0] > m[0] ? q : m), yb = pts[0][1], yt = pts[pts.length - 1][1]; for (let i = 1; i < 4; i++) lee.box(u1 * 0.92, 0.1, 0.06, u1 * 0.5, lerp(yb + 0.8, yt * 0.62, i / 4), -s * (th / 2 + 0.13), COL.weld);   // 강판 쪽 보강 띠
-    const r0 = hullR(Math.max(0, y0)) - 0.1, G = new THREE.Group(), H = new THREE.Group(); G.position.set(r0 * Math.cos(ps), y0, r0 * Math.sin(ps)); G.setRotationFromAxisAngle(V(-Math.sin(ps), 0, Math.cos(ps)), -tilt); H.add(lee.mesh(MAT.hull), wind.mesh(MAT.tile)); G.add(H); G3.add(G);
-    const fg = new Geo(); _m.compose(V(0, fair[0], 0), new THREE.Quaternion(), V(fair[2], fair[1], fair[2])); fg.add(FAIR, _m, COL.flap); G.add(fg.mesh(MAT.tile)); flaps.push({s, kind, set(q) { H.rotation.y = -s * lerp(kind === 'aft' ? 96 : 104, kind === 'aft' ? 134 : 134, q) * D2R; }}); };
-  const FAIR = new THREE.SphereGeometry(1, 20, 16);
+    const [u1] = pts.reduce((m, q) => q[0] > m[0] ? q : m), yb = pts[0][1], yt = pts[pts.length - 1][1]; for (let i = 1; i < 4; i++) lee.box(u1 * 0.86, 0.1, 0.06, u1 * 0.53, lerp(yb + 0.8, yt * 0.62, i / 4), -s * (th / 2 + 0.13), COL.weld);   // 강판 쪽 보강 띠
+    const G = new THREE.Group(), H = new THREE.Group(), rb = th / 2 + 0.13; G.position.copy(H0.A); G.quaternion.setFromUnitVectors(V(0, 1, 0), H0.dir); H.add(lee.mesh(MAT.hull), wind.mesh(MAT.tile)); G.add(H); G3.add(G);
+    { const fg = new Geo(); fg.at(new THREE.CylinderGeometry(rb, rb, H0.L, 28), 0, H0.L / 2, 0, COL.flap); for (const y of [0, H0.L]) fg.at(new THREE.SphereGeometry(rb, 24, 14), 0, y, 0, COL.flap); G.add(fg.mesh(MAT.tile)); }   // 접철 통: 어느 각도로 접혀도 날개 뿌리가 이 안에 있다
+    { const cg = new Geo(); cg.at(H0.g, 0, 0, 0, COL.flap); G3.add(cg.mesh(MAT.tile)); }
+    flaps.push({s, kind, set(q) { H.rotation.y = -s * lerp(kind === 'aft' ? 96 : 104, 134, q) * D2R; }}); };
   for (const s of [1, -1]) {
-    wing(s, 'aft', 0, s * 104 * D2R, 0, [[0, 0.9], [4.1, 1.5], [4.5, 2.3], [4.5, 8.6], [0, 14.2]], 0.5, [7.4, 7.3, 0.72]);
-    { const y0 = 38.7, tilt = Math.atan2(hullR(y0) - hullR(y0 + 7.6), 7.6); wing(s, 'fwd', y0, s * 116 * D2R, tilt, [[0, 0], [3.3, 0.25], [3.8, 0.9], [3.8, 3.3], [0, 7.7]], 0.42, [3.8, 4.2, 0.62]); }
+    wing(s, 'aft', s * 104 * D2R, [0.95, 13.4, 0.02, 18.5, 0.55, 1.9, 1.2], [[0, 0], [4.0, 0.55], [4.5, 1.35], [4.5, 7.7], [0, 12.45]], 0.5);
+    wing(s, 'fwd', s * 116 * D2R, [38.75, 45.0, 37.7, 49.6, 0.62, 2.3, 1.1], [[0, 0], [3.4, 0.25], [3.9, 0.9], [3.9, 3.1], [0, 6.35]], 0.42);
     // 포획 돌기: 앞날개 바로 아래 양옆. 화면에서 찾기 쉽게 주황색(실제 색이 아님)
     const zc = s * (P.R + 0.45); dark.box(1.5, 0.3, 0.12, 0, P.pinY + 0.55, s * (P.R + 0.04), COL.car); }
   const pins = new Geo(); for (const s of [1, -1]) { pins.box(0.92, 0.42, 1.18, 0, P.pinY + 0.21, s * (P.R + 0.5), COL.pin); pins.box(0.7, 0.5, 0.7, 0, P.pinY + 0.62, s * (P.R + 0.25), COL.pin, 0, 0.8); }
