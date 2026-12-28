@@ -9,7 +9,7 @@ const K = 15, NS = 110, NC = 40, NW = 26, NX = NC + 2 * NW + 1;
 const h2 = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); }, vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return lerp(lerp(h2(i, j), h2(i + 1, j), a), lerp(h2(i, j + 1), h2(i + 1, j + 1), a), b); };
 const fbm = (x, y) => 0.55 * vn(x, y) + 0.3 * vn(x * 2.1 + 7, y * 2.1 + 3) + 0.15 * vn(x * 4.3 + 1, y * 4.3 + 9);
 /** 반폭(날개가 펴진 자리에서는 넓다) */
-export const halfW = y => { const r = hullR(clamp(y, 0, P.H - 0.02)); return Math.max(r, P.R * (y < 20 ? 1 : 0.6) + 3.4 * ss(-0.5, 2, y) * (1 - ss(8.5, 14.5, y)), r + 3.0 * ss(38.4, 39.6, y) * (1 - ss(42, 46.6, y))); };
+export const halfW = y => { const r = hullR(clamp(y, 0, P.H - 0.02)); return Math.max(r, r + 1.4 * (1 - ss(3, 17, y)), r + 0.6 * ss(30, 41.5, y) * (1 - ss(41.5, 49.5, y))); };
 const CK = [[0, '#FFF0DC'], [0.12, '#FFC2B4'], [0.28, '#FF7FA0'], [0.45, '#F8488A'], [0.62, '#D42C7E'], [0.8, '#8E2482'], [1, '#3A1E72']].map(([u, c]) => [u, new THREE.Color(c)]);
 const colAt = u => { let i = 0; while (i < CK.length - 2 && u > CK[i + 1][0]) i++; return CK[i][1].clone().lerp(CK[i + 1][1], clamp((u - CK[i][0]) / (CK[i + 1][0] - CK[i][0]))); };
 export function buildPlasma() {
