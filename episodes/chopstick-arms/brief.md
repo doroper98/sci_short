@@ -22,6 +22,9 @@
 | s04 | "Saves mass and cost of legs"(일론 머스크, 부스터를 두고 한 말, 2020-12-30). 위쪽 기체에도 착륙 다리가 없고 탑이 받는다 | space.com/spacex-starship-super-heavy-landing-plans |
 | s05 | SpaceX 글이 팔을 "chopsticks"라고 부른다 | spacex.com/updates#starship-v3, 16차 비행 페이지 |
 | s07 | 1 m 만에 세우면 팔이 받는 힘 ÷ 무게 = 1 + v²/(2gd) = 1 + 100/(2 × 9.81 × 1) = 6.1. **가정한 계산**이다(실제 포획 속도와 정지 거리는 공개된 값을 찾지 못함) | 직접 계산(고른 감속) |
+| p00·p01 | 플라스마는 대기권에 들어서며 높은 하늘에서 생긴다. 16차 비행: 진입 22:10:01, 소리의 빠르기쯤(transonic) 22:29:07, 착륙 연소 22:31:51 → 배로 떨어지는 느린 구간(s09)보다 훨씬 앞. 분홍빛은 SpaceX 공개 사진(updates 머리 사진)의 색: 기체에 붙은 쪽은 희고 바깥은 분홍·자줏빛 | spacex.com/launches/starship-flight-16, spacex.com/updates |
+| p02 | "The high heating … is caused by a high-pressure bow wave in front of the ship … the atmosphere is rapidly compressed by a factor of 50 to 100 … Because of this rapid compression the gas is heated to high temperatures, as high as 6000 K or more." / "a high-pressure shock wave forms in front of the spacecraft … its orbital energy is transferred into the air, heating it to a plasma"(스타링크 위성의 진입을 두고 한 설명) | nasa.gov/ames/…/thermophysics-facilities-faq, spacex.com/updates |
+| p03 | "the hot shock-heated gas bears only on the underbelly of the Shuttle"(우주왕복선 설명). 스타십도 타일이 있는 배 쪽으로 들어온다. 등 쪽도 뜨거워지지만 훨씬 덜하다 | 같은 NASA 글, spacex.com/vehicles/starship |
 | s09 | "bellyflop maneuver down towards the tower" | spacex.com/updates#starship-catch |
 | s10, s12, s13 | "ignite its three sea-level Raptor engines and flip itself vertical while stowing its flaps … down-select to two Raptor engines and maneuver between the tower's mechanical arms, before down-selecting to a single engine as it comes to a near hover" | 같은 글 |
 | s13, s14 | 거의 제자리에 떠 있으려면 미는 힘이 무게와 거의 같아야 한다(뉴턴의 제1·2법칙) | 물리, near hover 는 위 글 |
@@ -31,7 +34,7 @@
 | s20 | "a late-reentry option to send Starship into the Gulf of America if any of its systems or the tower itself encounter an issue" | spacex.com/updates#starship-catch |
 
 s09~s17 은 15차 비행 전에 쓴 계획 설명이지만, 16차 비행의 시간표(3→2→1기, 연소 종료와 포획)와 맞는다.
-**확인하지 못한 것**: 포획 순간의 실제 속도, 기체의 무게, 팔이 닫히는 데 걸리는 시간, 받침 레일의 완충 구조, 팔과 탑의 정확한 치수. 대본에 쓰지 않았고 화면에도 숫자로 적지 않는다.
+**확인하지 못한 것**: 스타십이 대기권에 들어올 때의 정확한 받음각(그림은 어림, 숫자로 적지 않음), 포획 순간의 실제 속도, 기체의 무게, 팔이 닫히는 데 걸리는 시간, 받침 레일의 완충 구조, 팔과 탑의 정확한 치수. 대본에 쓰지 않았고 화면에도 숫자로 적지 않는다.
 
 ## 모델에서 고친 것 (원본: 사용자의 아티팩트 "Catch arm comparison", 2026-11-17)
 
@@ -63,6 +66,7 @@ s09~s17 은 15차 비행 전에 쓴 계획 설명이지만, 16차 비행의 시�
 | hook (s01·s02) | 로켓이 내려와 멈춤 → 팔이 닫힘 → 불꽃이 꺼짐 → 컷 → 높은 곳에서 떨어지는 로켓(물음) | 떨어지는 로켓 ↔ 멈춘 팔 |
 | tower (s03~s05) | 시점이 탑을 돌아 팔로 → 팔이 벌어졌다 오므라듦 | 높이 자 52 m |
 | force (s06~s08) | 빠르게 떨어진 로켓이 팔을 누름 → 받치는 힘이 무게의 여섯 배 / 먼저 멈춘 로켓은 무게만큼만 | 힘 화살표의 길이 1 ↔ 6 |
+| entry (p00~p03) | 다가오는 공기 획이 기체 앞에서 느려지고 촘촘해짐 → 달아올라 분홍빛 층 → 어깨를 돌아 뒤로 흐름. 2026-12-28 사용자: "배로 공기를 밀다 장면에 플라즈마가 나오는 씬도 추가해줘." 시간 순서대로 s09 앞에 따로 둔다 | 다가오는 공기(차가운 색) ↔ 눌린 공기(분홍) |
 | fall (s09·s10) | 누운 몸이 공기를 밀어 냄 → 느려짐 → 엔진 셋 → 몸이 섬 | 공기의 흐름, 엔진 3 |
 | burn (s11~s14) | 엔진 3 → 2 → 1, 미는 힘 화살표가 짧아져 무게와 같아짐 → 내려오는 속도가 0 가까이 | 미는 힘 ↔ 무게, 켜진 엔진 수, 점화 뒤 시간 |
 | grip (s15~s17) | 두 팔이 닫힘 → 돌기가 받침에 닿음 → 마지막 불꽃이 꺼짐 | 벌어진 팔 ↔ 닫힌 팔 |
@@ -70,10 +74,12 @@ s09~s17 은 15차 비행 전에 쓴 계획 설명이지만, 16차 비행의 시�
 | sea (s20) | 길이 갈라짐: 탑 ↔ 바다 | 두 갈래 길 |
 | close (s21·s22) | 팔에 안겨 매달린 로켓 | — |
 
-빛나는 것은 엔진의 불꽃뿐이다(에너지). 힘 화살표는 무광이다.
+빛나는 것은 엔진의 불꽃과 플라스마, 지구 가장자리의 옅은 공기층뿐이다(에너지와 햇빛). 힘 화살표는 무광이다.
 시간: 움직임은 설명에 맞춰 줄이거나 늘였다. 실제 시각은 '점화 뒤 약 N초' 계기로만 적는다.
 
 ## 대본 검수(Fable, 2026-12-28)
 
 반영: s07('만에' → '안에서', 까닭이 드러나게 '버텨야 합니다'), s17('받침' → '받침대'), s19(12월 비행의 값임을 밝힘), s20(내려오는 길에 정한다는 것), 발음 s01·s16.
 s03 의 '이천이십육년'은 원장의 귀로 확인할 것(십육년/심늉년)에 있어 음성을 만들 때 견줘 정한다. s04 '착륙'도 그때 듣는 쪽으로 확인한다.
+
+2차(플라스마 장면, 2026-12-28): p00 을 넣어 시간이 앞으로 돌아감을 알리고, p02 '때문이 아니라' → '때문이라기보다'(두 출처는 압축이 까닭이라고만 한다), p03 '배로' → '배 쪽이', s20 '다만'. s09·s20 은 길이를 맞추려고 줄였다.

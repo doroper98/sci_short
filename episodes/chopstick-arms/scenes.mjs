@@ -53,12 +53,24 @@ function forceScene(stage, t, p0, ctx) {
   if (t > p.f7 && t < p.f8) K.notePlate(stage, '초속 10 m를 1 m 안에서 세운다고 가정한 계산', 540, 1178, {alpha: win(t, p.f7 + 0.4, p.f8, 0.4), size: 27});
   K.headList(stage, t, [[p.f0, '흔한 생각', '팔이 낚아챈다?'], [p.f7, '만약 팔 힘으로 세운다면', '무게의 약 6배를 버텨야 한다'], [p.f8, '실제 순서', '로켓이 먼저 멈춘다']]);
 }
+// ---- entry: 대기권에 들어서며 앞의 공기를 세게 누른다 → 눌린 공기가 달아올라 플라스마 → 타일을 두른 배가 막는다 ------------------------------------
+function entry(stage, t, p0, ctx) {
+  const p = P(ctx), s = t - p.e0, q = ez(t, p.e0, p.entryEnd), g = lerp(0.12, 1, up(t, p.e0 + 0.5, Math.max(0.8, p.ePla - p.e0)));
+  W.show({tower: false, site: false, link: false, arms: false}); W.pose({h: 0.5 * Math.sin(s * 0.8), tz: (-37 + 1.2 * Math.sin(s * 0.7)) * D, fold: 0.08 + 0.05 * Math.sin(s * 1.9)});
+  const c = W.body(V(0, 26, 0)); W.view({yaw: lerp(12, 30, q), pitch: -4, target: c, at: [lerp(600, 560, q), 800], dist: lerp(284, 226, q), fov: 30});
+  W.M.earth.visible = true; W.M.earth.position.set(-60 - s * 2, W.S.position.y - 100, -300); W.glowPlasma(g * (0.96 + 0.04 * Math.sin(t * 21)), s); W.air(true, s, 0.85); W.draw(stage); scrim(stage);
+  const pt = (y, x, z = 0) => W.body(V(W.hullR(y) + x, y, z));
+  lead(stage, pt(24, 2.4), '눌린 공기', win(t, p.eAir - 0.2, p.e3 + 0.1, 0.35), 150, 150, {color: '#FF8FAE', size: 36});
+  lead(stage, W.body(V(3.3, 13, 3.2)), '방열 타일', up(t, p.eTile - 0.1, 0.35), 230, 150, {size: 36});
+  K.notePlate(stage, '플라스마: 전자가 떨어져 나온 뜨거운 기체', 540, 1190, {alpha: win(t, p.ePla, p.eAir - 0.1, 0.4), size: 30});
+  K.headList(stage, t, [[p.e0, '대기권에 들어서면', '플라스마에 휩싸인다'], [p.e2, '빛나는 까닭', '앞에서 세게 눌린 공기'], [p.e3, '뜨거운 쪽은 배', '타일로 막아 낸다']]);
+}
 // ---- fall: 배로 떨어지며 공기를 민다 → 엔진 셋 → 몸을 세운다 --------------------------------------------------------------------------------
 function fall(stage, t, p0, ctx) {
   const p = P(ctx);
-  if (t < p.b10) { const s = t - p.b0, bob = 0.8 * Math.sin(s * 0.9); W.show({tower: false, site: false, link: false, arms: false}); W.pose({h: bob, tz: -90 * D + 0.03 * Math.sin(s * 1.1), fold: 0.12 + 0.08 * Math.sin(s * 1.7)}); const c = V(-W.P.pinY + 26, RAIL + bob, 0); W.view({yaw: lerp(34, 24, ez(t, p.b0, p.b10)), pitch: -16, target: c, at: [560, 790], dist: 205, fov: 30}); W.flow(true, c, s, lerp(0.7, 1, up(t, p.bAir, 0.5))); W.draw(stage); scrim(stage); lead(stage, V(-6, RAIL - 4, 3), '방열 타일을 두른 배', win(t, p.b0 + 0.6, p.bAir - 0.1, 0.3), 130, 170); tag(stage, V(8, RAIL - 15, 0), '밀려나는 공기', up(t, p.bAir + 0.15, 0.4), {color: '#7FA6BF', dy: 120}); }
+  if (t < p.b10) { const s = t - p.b0, bob = 0.8 * Math.sin(s * 0.9); W.show({tower: false, site: false, link: false, arms: false}); W.pose({h: bob, tz: -90 * D + 0.03 * Math.sin(s * 1.1), fold: 0.12 + 0.08 * Math.sin(s * 1.7)}); const c = V(-W.P.pinY + 26, RAIL + bob, 0); W.view({yaw: lerp(34, 24, ez(t, p.b0, p.b10)), pitch: -16, target: c, at: [560, 790], dist: 205, fov: 30}); W.flow(true, c, s, lerp(0.7, 1, up(t, p.bAir, 0.5))); W.draw(stage); scrim(stage); tag(stage, V(8, RAIL - 15, 0), '밀려나는 공기', up(t, p.bAir + 0.15, 0.4), {color: '#7FA6BF', dy: 120}); }
   else { const lit = up(t, p.bLit, 0.35), r = ez(t, p.bUp - 0.35, p.bUp + 1.9), q = ez(t, p.b10, p.fallEnd + 0.5), x = lerp(54, 20, ez(t, p.b10, p.fallEnd + 0.3)); W.show({}); W.pose({h: lerp(66, 44, q), x, tz: -90 * D * (1 - r) + 0.07 * Math.sin(r * Math.PI), phi: OPEN, eng: [lit, lit, lit], fold: r, t}); W.view({yaw: 12, pitch: -4, target: V(16, 132, 0), at: [540, 800], dist: 400, fov: 30}); W.draw(stage); scrim(stage); panel(stage, [lit, lit, lit], 0, up(t, p.bLit - 0.1, 0.35), 830, 1118); }
-  K.headList(stage, t, [[p.b0, '돌아오는 길', '배로 공기를 민다'], [p.b10, '탑 가까이에서', '엔진 3개로 몸을 세운다']]);
+  K.headList(stage, t, [[p.b0, '훨씬 느려진 뒤', '배로 공기를 민다'], [p.b10, '탑 가까이에서', '엔진 3개로 몸을 세운다']]);
 }
 // ---- burn: 엔진 3 → 2 → 1. 미는 힘이 무게와 같아진다 ------------------------------------------------------------------------------------------
 const secAt = (t, p) => t < p.nTwo ? lerp(2, 10, clamp((t - p.n0) / (p.nTwo - p.n0))) : t < p.nOne ? lerp(10, 17, clamp((t - p.nTwo) / (p.nOne - p.nTwo))) : 17;
@@ -103,4 +115,4 @@ function sea(stage, t, p0, ctx) {
 }
 // ---- close: 두 팔에 안긴 로켓 ------------------------------------------------------------------------------------------------------------------
 function close(stage, t, p0, ctx) { const p = P(ctx), s = t - p.z0; W.show({}); W.pose({dip: 0.22}); W.view({yaw: 40 - s * 2.4, pitch: lerp(-9, -4, ez(t, p.z0, p.end)), target: V(-5, 80, 0), at: [540, 915], dist: lerp(228, 246, ez(t, p.z0, p.end)), fov: 30}); W.draw(stage); scrim(stage, 1); K.closing(stage, up(t, p.z0 + 0.2, 0.5), up(t, p.z22, 0.5)); }
-export const scenes = {hook, tower, force: forceScene, fall, burn, grip, hand, sea, close};
+export const scenes = {hook, tower, force: forceScene, entry, fall, burn, grip, hand, sea, close};
