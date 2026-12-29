@@ -107,7 +107,7 @@ export function headList(stage, t, L, a = 1) {
 // 답은 쓰지 않는다. 포스터가 접히면 주제어만 머리글 자리로 줄어 올라간다(2026-12-14 규칙), 키커 자리는 시리즈 이름.
 // ---------------------------------------------------------------------------------------------------
 export const SERIES = '반도체 공정 5 of 8';
-export const POSTER = {q: ['머리카락의 수만분의 1', '어떻게 고르게 쌓을까?'], head: '증착', a: '증착', n: '5 of 8', qy: 318, ay: 530, QS: 58, AS: 140};
+export const POSTER = {q: ['머리카락의 수만분의 1인 막', '어떻게 고르게 쌓을까?'], head: '증착', a: '증착', n: '5 of 8', qy: 318, ay: 530, QS: 58, AS: 140};
 export function posterTitle(stage, q, hold = 1) {
   const c = stage.ctx, NS = Math.round(POSTER.QS * 0.85), ny = POSTER.ay + POSTER.AS * 0.5 + NS * 0.9, yTop = POSTER.qy - 60, yBot = ny + NS * 0.6 + 30;
   if (q < 1) unlitRect(stage, 0, yTop, W, yBot - yTop, 1);

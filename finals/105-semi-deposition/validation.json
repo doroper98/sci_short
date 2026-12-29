@@ -1,8 +1,8 @@
 {
   "file": "semi-deposition.mp4",
-  "bytes": 20419520,
-  "sha256": "f053eba289fbb955fc2601322b7c1deaef0afe7c258ac84f6e7ef32d28d3e524",
-  "created": "2026-12-29T12:51:16+00:00",
+  "bytes": 20662115,
+  "sha256": "0042896d44a8a6e21d99fc9617340810440089f9d9ea87894c965cd9d68dd046",
+  "created": "2026-12-29T13:18:27+00:00",
   "title": "원자 몇 층 두께의 막을 어떻게 고르게 쌓을까 — 반도체 공정 5 of 8",
   "timeline_duration": 164.18,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2521600,
         "duration": "164.166667",
-        "bit_rate": "788614",
+        "bit_rate": "800436",
         "bits_per_raw_sample": "8",
         "nb_frames": "4925",
         "extradata_size": 50,
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "164.180000",
-      "size": "20419520",
-      "bit_rate": "994982",
+      "size": "20662115",
+      "bit_rate": "1006803",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -214,9 +214,9 @@
       "1.0": 17.2,
       "1.5": 22.8,
       "2.0": 23.2,
-      "3.0": 23.6
+      "3.0": 23.5
     },
-    "luma0_pct": 23.0,
+    "luma0_pct": 23.2,
     "first_sound_sec": 0.0,
     "pass": true
   },

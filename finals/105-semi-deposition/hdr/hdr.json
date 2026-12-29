@@ -1,8 +1,8 @@
 {
   "file": "semi-deposition.hdr.mp4",
-  "bytes": 15920938,
-  "sha256": "6e934327b1563ca438e645a3a65a77045b124ae14ccefd7a3433c1146fb4800b",
-  "created": "2026-12-29T12:55:19+00:00",
+  "bytes": 15952805,
+  "sha256": "12abc4392d92dadaef5c680a7704ed36b0c651e1bcd0d878b7d18eac4fd9d2eb",
+  "created": "2026-12-29T13:22:18+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -24,6 +24,6 @@
   "sdr_white_code": 573,
   "peak_code": 771,
   "peak_nits_estimate": 1659,
-  "encode_seconds": 192.1,
+  "encode_seconds": 182.5,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }
