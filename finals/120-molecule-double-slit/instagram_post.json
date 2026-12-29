@@ -1,0 +1,28 @@
+{
+ "media_id": "18123200906321964",
+ "permalink": "https://www.instagram.com/reel/Dhgh-cph2ie/",
+ "posted_at": "2026-12-28T22:04:15+00:00",
+ "ig_user_id": "17841457693338876",
+ "username": "_scishorts",
+ "video_file": "molecule-double-slit.mp4",
+ "video_bytes": 30379927,
+ "video_md5": "0449ce55332a7184a63718a1ccd329a6",
+ "caption_chars": 391,
+ "hashtags": [
+  "#이중슬릿",
+  "#양자역학",
+  "#분자",
+  "#파동",
+  "#과학"
+ ],
+ "container_id": "17995260968923112",
+ "shortcode": "Dhgh-cph2ie",
+ "transfer": "url",
+ "ai_label": true,
+ "number": 120,
+ "slug": "molecule-double-slit",
+ "status": "posted",
+ "note": "",
+ "source": "api",
+ "schema_version": 1
+}

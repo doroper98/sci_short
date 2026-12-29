@@ -1,0 +1,29 @@
+{
+  "file": "chopstick-arms.hdr.mp4",
+  "bytes": 35854313,
+  "sha256": "c506c9b0a41a9c76b4fc40b38cf9889d7f2f2b9b73f678307d702de15d6e6021",
+  "created": "2026-12-29T01:16:51+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 141.333,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4240,
+  "lit_frames": 1737,
+  "sdr_white_code": 573,
+  "peak_code": 736,
+  "peak_nits_estimate": 1151,
+  "encode_seconds": 229.7,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}
