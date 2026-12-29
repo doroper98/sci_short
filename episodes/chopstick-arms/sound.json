@@ -1,0 +1,782 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 기본음·잡음 대역 700 Hz 아래, 음악 없음.",
+ "ambient": {
+  "enabled": false
+ },
+ "music": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "h_eng",
+   "at": 0,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.8,
+      1
+     ],
+     [
+      1.1,
+      0.7
+     ],
+     [
+      1.68,
+      0.6
+     ],
+     [
+      2.05,
+      0
+     ]
+    ],
+    "gain_db": -17,
+    "fade": 0.08
+   },
+   "means": "내려오는 로켓의 엔진"
+  },
+  {
+   "id": "h_arm",
+   "at": 0.75,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.95,
+    "f_start": 170,
+    "f_end": 420,
+    "q": 1.2,
+    "gain_db": -25
+   },
+   "means": "두 팔이 닫힌다"
+  },
+  {
+   "id": "h_catch",
+   "at": 1.62,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -17
+   },
+   "means": "돌기가 받침대에 닿는다"
+  },
+  {
+   "id": "h_eng2",
+   "at": 3.873,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0.35
+     ],
+     [
+      3.813,
+      0.5
+     ],
+     [
+      4.313,
+      0
+     ]
+    ],
+    "gain_db": -24,
+    "fade": 0.08
+   },
+   "means": "아직 떨어지는 로켓의 엔진"
+  },
+  {
+   "id": "t_turn",
+   "at": 8.386,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.2,
+    "f_start": 160,
+    "f_end": 260,
+    "q": 1.1,
+    "gain_db": -31
+   },
+   "means": "탑 전체를 본다"
+  },
+  {
+   "id": "t_len",
+   "at": 10.586,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 0.9,
+    "glide_to": 330,
+    "gain_db": -28,
+    "attack": 0.05,
+    "release": 0.3
+   },
+   "means": "기체의 길이를 잰다"
+  },
+  {
+   "id": "t_leg",
+   "at": 17.144,
+   "kind": "tick",
+   "params": {
+    "freq": 294,
+    "decay": 0.2,
+    "gain_db": -23
+   },
+   "means": "착륙 다리가 없는 바닥"
+  },
+  {
+   "id": "t_down",
+   "at": 24.042,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 2.193999999999999,
+    "glide_to": 220,
+    "gain_db": -29,
+    "attack": 0.15,
+    "release": 0.3
+   },
+   "means": "위쪽 로켓을 내려놓는다"
+  },
+  {
+   "id": "t_stack",
+   "at": 26.236,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -20
+   },
+   "means": "두 로켓이 하나로 쌓인다"
+  },
+  {
+   "id": "t_arm",
+   "at": 28.632,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.5,
+    "glide_to": 330,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "두 팔이 벌어진다"
+  },
+  {
+   "id": "t_arm2",
+   "at": 30.282,
+   "kind": "tone",
+   "params": {
+    "freq": 330,
+    "dur": 1.5,
+    "glide_to": 220,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "두 팔이 오므라든다"
+  },
+  {
+   "id": "f_fall",
+   "at": 32.458,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 3.2139999999999915,
+    "glide_to": 220,
+    "gain_db": -29,
+    "attack": 0.15,
+    "release": 0.3
+   },
+   "means": "로켓이 떨어진다"
+  },
+  {
+   "id": "f_grab",
+   "at": 35.672,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -19
+   },
+   "means": "팔이 낚아챈다(흔한 생각)"
+  },
+  {
+   "id": "f_fall2",
+   "at": 38.196,
+   "kind": "tone",
+   "params": {
+    "freq": 392,
+    "dur": 3.6539999999999964,
+    "glide_to": 196,
+    "gain_db": -29,
+    "attack": 0.15,
+    "release": 0.2
+   },
+   "means": "초속 10 m로 떨어진다"
+  },
+  {
+   "id": "f_hit",
+   "at": 41.85,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -13
+   },
+   "means": "팔이 무게의 약 6배를 받는다"
+  },
+  {
+   "id": "f_eng",
+   "at": 47.262,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0.8
+     ],
+     [
+      2.537,
+      1
+     ],
+     [
+      4.464,
+      0.7
+     ],
+     [
+      4.914,
+      0
+     ]
+    ],
+    "gain_db": -22,
+    "fade": 0.08
+   },
+   "means": "로켓이 엔진으로 스스로 멈춘다"
+  },
+  {
+   "id": "f_take",
+   "at": 51.726,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -23
+   },
+   "means": "거의 멈춘 로켓을 받는다"
+  },
+  {
+   "id": "e_air",
+   "at": 52.715,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      4.648,
+      0.7
+     ],
+     [
+      9.818,
+      1
+     ],
+     [
+      12.799,
+      0.9
+     ],
+     [
+      15.866,
+      0.7
+     ],
+     [
+      16.266,
+      0
+     ]
+    ],
+    "gain_db": -23,
+    "fade": 0.08
+   },
+   "means": "앞의 공기를 세게 누른다"
+  },
+  {
+   "id": "e_glow",
+   "at": 57.163,
+   "kind": "swell",
+   "params": {
+    "freqs": [
+     147,
+     220,
+     294
+    ],
+    "dur": 2.6,
+    "attack": 0.4,
+    "cutoff": 700,
+    "gain_db": -26
+   },
+   "means": "플라스마가 빛나기 시작한다"
+  },
+  {
+   "id": "e_press",
+   "at": 62.533,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.4,
+    "glide_to": 392,
+    "gain_db": -27,
+    "attack": 0.1,
+    "release": 0.4
+   },
+   "means": "눌린 공기가 뜨거워진다"
+  },
+  {
+   "id": "e_tile",
+   "at": 66.417,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.22,
+    "gain_db": -22
+   },
+   "means": "방열 타일"
+  },
+  {
+   "id": "b_air",
+   "at": 69.081,
+   "kind": "whoosh",
+   "params": {
+    "dur": 4.542999999999995,
+    "f_start": 180,
+    "f_end": 300,
+    "q": 1,
+    "gain_db": -25
+   },
+   "means": "넓은 배로 공기를 민다"
+  },
+  {
+   "id": "b_eng",
+   "at": 75.217,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      3.45,
+      0.85
+     ]
+    ],
+    "gain_db": -18,
+    "fade": 0.08
+   },
+   "means": "엔진 세 개를 켠다"
+  },
+  {
+   "id": "b_up",
+   "at": 76.188,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.8,
+    "f_start": 170,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "몸을 세운다"
+  },
+  {
+   "id": "n_eng",
+   "at": 78.587,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      0.85
+     ],
+     [
+      6.956,
+      0.85
+     ],
+     [
+      7.306,
+      0.55
+     ],
+     [
+      11.767,
+      0.55
+     ],
+     [
+      12.117,
+      0.3
+     ],
+     [
+      22.311,
+      0.3
+     ]
+    ],
+    "gain_db": -20,
+    "fade": 0.08
+   },
+   "means": "켜진 엔진 수를 따라 작아진다"
+  },
+  {
+   "id": "n_two",
+   "at": 85.543,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.2,
+    "gain_db": -22
+   },
+   "means": "엔진 둘"
+  },
+  {
+   "id": "n_one",
+   "at": 90.354,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.2,
+    "gain_db": -22
+   },
+   "means": "엔진 하나"
+  },
+  {
+   "id": "n_eqa",
+   "at": 93.164,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.4,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.6
+   },
+   "means": "무게"
+  },
+  {
+   "id": "n_eqb",
+   "at": 93.164,
+   "kind": "tone",
+   "params": {
+    "freq": 349,
+    "dur": 1.4,
+    "glide_to": 262,
+    "gain_db": -27,
+    "attack": 0.05,
+    "release": 0.6
+   },
+   "means": "미는 힘이 무게와 같아진다"
+  },
+  {
+   "id": "g_eng",
+   "at": 100.818,
+   "kind": "env_noise",
+   "params": {
+    "low": 70,
+    "high": 420,
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      0.3
+     ],
+     [
+      14.312,
+      0.3
+     ],
+     [
+      14.712,
+      0
+     ]
+    ],
+    "gain_db": -20,
+    "fade": 0.08
+   },
+   "means": "마지막 엔진이 꺼진다"
+  },
+  {
+   "id": "g_close",
+   "at": 102.192,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.4,
+    "f_start": 170,
+    "f_end": 440,
+    "q": 1.2,
+    "gain_db": -23
+   },
+   "means": "두 팔이 닫힌다"
+  },
+  {
+   "id": "g_pin",
+   "at": 107.956,
+   "kind": "tick",
+   "params": {
+    "freq": 392,
+    "decay": 0.2,
+    "gain_db": -22,
+    "repeat": 2,
+    "interval": 0.18
+   },
+   "means": "돌기 두 개"
+  },
+  {
+   "id": "g_touch",
+   "at": 112.064,
+   "kind": "custom",
+   "params": {
+    "layers": [
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 147,
+       "decay": 0.16,
+       "click": 0.5
+      }
+     },
+     {
+      "kind": "tick",
+      "params": {
+       "freq": 311,
+       "decay": 0.09,
+       "click": 0.2,
+       "gain_db": -8
+      },
+      "offset": 0.03
+     }
+    ],
+    "gain_db": -14
+   },
+   "means": "돌기가 받침대에 닿는다"
+  },
+  {
+   "id": "w_pin",
+   "at": 119.451,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.2,
+    "gain_db": -23
+   },
+   "means": "무게가 돌기로"
+  },
+  {
+   "id": "w_arm",
+   "at": 120.072,
+   "kind": "tone",
+   "params": {
+    "freq": 294,
+    "dur": 0.8,
+    "glide_to": 220,
+    "gain_db": -26,
+    "attack": 0.05,
+    "release": 0.3
+   },
+   "means": "팔을 지난다"
+  },
+  {
+   "id": "w_tower",
+   "at": 120.834,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 1.2,
+    "glide_to": 147,
+    "gain_db": -25,
+    "attack": 0.05,
+    "release": 0.4
+   },
+   "means": "탑으로 내려간다"
+  },
+  {
+   "id": "w_run",
+   "at": 123.031,
+   "kind": "tone",
+   "params": {
+    "freq": 175,
+    "dur": 4.155000000000001,
+    "glide_to": 330,
+    "gain_db": -29,
+    "attack": 0.2,
+    "release": 0.4
+   },
+   "means": "점화부터 포획까지의 막대가 찬다"
+  },
+  {
+   "id": "s_bad",
+   "at": 129.76,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.24,
+    "gain_db": -21,
+    "repeat": 2,
+    "interval": 0.2
+   },
+   "means": "문제가 보인다"
+  },
+  {
+   "id": "s_turn",
+   "at": 131.168,
+   "kind": "whoosh",
+   "params": {
+    "dur": 2.4,
+    "f_start": 360,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -25
+   },
+   "means": "바다로 방향을 돌린다"
+  },
+  {
+   "id": "z_hold",
+   "at": 137.707,
+   "kind": "tone",
+   "params": {
+    "freq": 262,
+    "dur": 1.6,
+    "glide_to": 196,
+    "gain_db": -29,
+    "attack": 0.1,
+    "release": 0.7
+   },
+   "means": "두 팔이 받아 든다"
+  },
+  {
+   "id": "z_end",
+   "at": 139.328,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.8,
+    "gain_db": -32,
+    "attack": 0.5,
+    "release": 0.9
+   },
+   "means": "맺음"
+  }
+ ]
+}
