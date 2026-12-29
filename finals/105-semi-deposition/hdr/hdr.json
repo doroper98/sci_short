@@ -1,0 +1,29 @@
+{
+  "file": "semi-deposition.hdr.mp4",
+  "bytes": 15920938,
+  "sha256": "6e934327b1563ca438e645a3a65a77045b124ae14ccefd7a3433c1146fb4800b",
+  "created": "2026-12-29T12:55:19+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 164.18,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 4925,
+  "lit_frames": 1134,
+  "sdr_white_code": 573,
+  "peak_code": 771,
+  "peak_nits_estimate": 1659,
+  "encode_seconds": 192.1,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

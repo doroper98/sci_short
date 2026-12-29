@@ -162,4 +162,18 @@ Fable 대본 검수 반영(2026-12-29) — 25문장 중 20문장을 고침(필�
 
 ## 검증 메모
 
-- (렌더 뒤 적는다) 무대 3D: drawThree 로 그린 장면 N / 전체 장면 M
+무대 3D: drawThree 로 그린 장면 9 / 전체 장면 9
+
+- 음성(2026-12-29): `narrate.py` — 164.18초, 24문장 832음절(쉼을 뺀 발화 6.06음절/초), MMS 정렬 평균 0.920 · 최소 0.876(s16), 그다음 s08 0.882 · s14 0.884 · s21 0.885. `degraded: false`, 문장 끝 하강 23/24(s02 물음 제외). 합성 약 10분.
+- 렌더: `tools/render_part.mjs` 네 구간 병렬(각 1,232 프레임, 약 38분) → 첫 순간 2.0초 19.3%(문턱 20%)라 hook 웨이퍼를 키우고(r 440 → 495) 첫 구간을 네 조각(p00~p03)으로 다시 렌더 → `tools/join_parts.sh`(시작 프레임 순 7조각, 다시 인코딩 없음) → `SKIP_NARRATE=1 run.sh sfx mix finish hdr validate`(앞에 `render.mjs --stills`).
+- 완성본: SDR 20.4 MB(crf 22), HDR 15.9 MB(빛 지도 프레임 1,134/4,925, 가장 밝은 코드 771 ≈ 1,659 nit 어림). −14.03 LUFS, TP −1.36. 배경음악 기본곡(내레이션보다 22.5 dB 낮음, 음악만 0.8초 −8 dB).
+- `validate.py --hdr require`: **31/31 PASS**. 위쪽 화면(y < 280) 글자 없음. 시작 문장 43음절, 물음이 7.8초에 끝남.
+- `python -m pipeline.first_moment finals/105-semi-deposition/semi-deposition.mp4`: 통과 — 0.5초 2.1% · 1.0초 17.2% · 1.5초 22.8% · 2.0초 23.2% · 3.0초 23.6%, 첫 소리 0.00초.
+- `sfx --events-check`: 사건 124개, 차이 없음(종료 코드 0), 최고 0.033.
+- `python -m publish.youtube finals/105-semi-deposition --dry-run`: 설명 3,647 B · 태그 25개 · HDR(HEVC 10비트 PQ) · 비공개 · 합성표시 True.
+- `python -m publish.instagram finals/105-semi-deposition --dry-run`: 캡션 565자 · 해시태그 5개 · AI 표시 True.
+- `python3 -m publish.youtube --daily-next --slot auto --dry-run`: 다음 목표(12-30 07:00)는 이미 올라가 있어 고르는 편 없음. `config/daily.json` 은 고치지 않음.
+- `python3 -m unittest discover -s tests`: 345 OK. `pipeline/render` `npm test`: 40 통과.
+- `pipeline/catalog.py`: 이 checkout 에서 다른 편 날짜·순서가 바뀌어, 105 항목과 합계 줄만 남김.
+- 직접 본 정지화면: 렌더 전 장면마다(고칠 때마다), 완성 SDR 에서 0 · 0.5 · 1 · 1.5 · 2 · 3 · 5.2 · 8.3 · 9.3초와 0~162초 3초 간격 55장, 0초 프레임. 숫자·단위 줄바꿈(자막 '두께 약 2나노미터로', '0.1나노미터 이하라,') 확인.
+- 하지 않은 것: 직접 청취(음악 포함), 휴대전화 재생, HDR 화면, 처음부터 끝까지 이어 보기.
