@@ -30,6 +30,8 @@ node_modules/
 /assets/music/*.wav
 /assets/music/*.m4a
 /assets/music/*.flac
+# 기본 배경음악은 Git 에 넣는다(CC BY 4.0, 2026-12-29) — 밤 제작이 언제나 찾게
+!/assets/music/sb_lifeinsilico.mp3
 
 # Generated (AI) clips: binaries fetched via pipeline/genvideo, provenance JSON is tracked
 /assets/generated/**/*.mp4

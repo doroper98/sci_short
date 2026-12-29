@@ -86,7 +86,7 @@ node pipeline/render/thumbnail.mjs $S --t 96.5 --main "제목" --sub "부제" [-
 $PY pipeline/audio/sfx.py --sound episodes/$S/sound.json --timeline $O/narration/timeline.json --out $O/sfx.wav \
     --ambient-out $O/ambient.wav --events-check $O/events.json [--no-music]
 $PY pipeline/audio/mix.py --narration $O/narration/narration.wav --sfx $O/sfx.wav [--ambient $O/ambient.wav] \
-    --timeline $O/narration/timeline.json --out $O/mix.wav [--music assets/music/x.mp3 --music-credit "…" --music-under-db 12 --music-duck-db 6] [--ambient-duck-db 12 --sfx-duck-db 6 --pre 0.25 --post 0.3]
+    --timeline $O/narration/timeline.json --out $O/mix.wav [--music assets/music/x.mp3 --music-credit "…" --music-under-db 22.5 --music-duck-db 0] [--ambient-duck-db 12 --sfx-duck-db 6 --pre 0.25 --post 0.3]
 $PY pipeline/audio/finish.py --visual $O/visual.mp4 --mix $O/mix.wav --timeline $O/narration/timeline.json \
     --captions-srt $O/narration/captions.srt --out $O/final/$S.mp4 --title "…" [--max-sec 180] [--allow-degraded]
 python3 pipeline/validate.py $O [--max-sec 180] [--allow-static-open "까닭"]
@@ -109,7 +109,7 @@ python3 -m unittest tests.test_first_moment -v                          # 첫 �
 - `sfx.py` 이벤트 종류에 `env_noise`(진폭 표 `[t, amp]`를 따르는 대역 잡음: 바람 세기 등)와 `chirp`가 있습니다: `points: [[t_rel, f_hz, amp], …]`로 진동수·진폭이 조각별 선형, 위상 연속인 음. 물리 모형의 진동수 표를 그대로 소리로 바꿀 때 씁니다(중력파 에피소드의 처프). 표는 장면 코드에서 내보내므로 대본이 바뀌면 다시 내보낸 뒤 `sfx`를 돌립니다.
 - 자막 배경판은 기본적으로 **없음**(글자 그림자만). 배경이 복잡한 장면에서만 `captionLayout`에 `{plate: true}`(각진 판) 또는 `{plate: 'round'}`를 준다.
 - `mix.py`: 내레이션 피크 0.8, 문장 구간(앞 0.25 s 하강, 뒤 0.3 s 회복)에 ambient −12 dB·sfx −6 dB 덕킹, 마스터 피크 ≤ 0.97, 48 kHz 스테레오 float. loudnorm 측정값을 출력.
-- **배경음악**: `sound.json`의 `music` 블록(`{"id": "zabriskie_patriarch", "under_db": 12, "duck_db": 6}`)을 `run.sh`가 `pipeline/audio/resolve_music.py`로 `assets/music/registry.json`과 대조(해시 불일치·파일 없음이면 중단)한 뒤 `mix.py --music … --music-credit …`에 넘깁니다. 음악은 4 s 크로스페이드 루프, 1.2 s 페이드인·4 s 페이드아웃, 말할 때 `duck_db`만큼 더 내리고, **말하는 동안 음악 RMS가 내레이션 RMS보다 `under_db` 아래**가 되도록 자동 스케일합니다(osint_generator 최종 영상 실측 약 −12 dB). 표기 문구는 `mix-report.json` → `validation.json`에 기록되며 엔드카드·설명란에 넣어야 합니다. `NO_MUSIC=1`로 생략. 파일 받기와 권리는 [assets/music/README.md](../assets/music/README.md).
+- **배경음악**: 새 편은 `config/music.json` 의 기본곡을 깝니다(2026-12-29 사용자 결정). `run.sh`가 `pipeline/audio/resolve_music.py`로 곡을 정하고(편의 `sound.json` `music` 블록 → 기본값, 규칙은 `pipeline/audio/music_policy.py`) `assets/music/registry.json`과 대조(해시 불일치·파일 없음이면 중단)한 뒤 `mix.py --music … --music-credit …`에 넘깁니다. `mix.py`는 곡의 큰 부분과 작은 부분을 느리게(8초 창, 최대 ±6 dB) 고르게 맞추고, 1.2 s 페이드인·4 s 페이드아웃을 주고, **말하는 동안 음악 RMS가 내레이션 RMS보다 `under_db` 아래**가 되도록 스케일합니다. 말 사이에서 올리지 않습니다(`duck_db` 0). 10초 구간마다의 크기를 `mix-report.json` → `validation.json`에 적고 `validate.py` 가 범위(20.5~24.5 dB)를 봅니다. 표기 문구는 mp4 의 copyright 태그에도 들어가며, `publish/` 가 설명·캡션에 자동으로 넣습니다. 권리는 [assets/music/README.md](../assets/music/README.md).
 - `finish.py` 기본 loudness 목표는 osint_generator 최종 믹스와 같은 **−14 LUFS / TP −1.5 / LRA 11**입니다(이전 −16/−1.5/9). AAC 인코딩 뒤 TP가 0.1~0.2 dB 넘칠 수 있습니다.
 - `finish.py`: loudnorm 2-pass(−16 LUFS, −1.5 dBTP, LRA 9), 영상 copy, AAC 192k 48 kHz, `language=kor`, `-t duration`, faststart, 전체 디코드 확인, `<stem>.srt` 복사, `validation.json`.
   `duration > --max-sec`(기본 180) 또는 `degraded`(허용 플래그 없음)이면 exit 2.

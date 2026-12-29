@@ -5,13 +5,15 @@ follows the same clock as the picture: gain falls over `--pre` seconds before ea
 down until its end, and recovers over `--post` seconds. Overlapping spans merge.
 
   python pipeline/audio/mix.py --narration outputs/<slug>/narration/narration.wav --sfx outputs/<slug>/sfx.wav \
-      [--music assets/music/<file>.mp3 --music-credit "…" --music-under-db 12 --music-duck-db 6] \
+      [--music assets/music/<file>.mp3 --music-credit "…" --music-under-db 22.5 --music-duck-db 0] \
       [--ambient outputs/<slug>/ambient.wav] --timeline outputs/<slug>/narration/timeline.json --out outputs/<slug>/mix.wav \
       [--ambient-duck-db 12] [--sfx-duck-db 6] [--pre 0.25] [--post 0.3] [--narration-peak 0.8] [--master-peak 0.97]
 
-Music (a licensed track file) is looped with a crossfade, faded in/out, ducked under speech by --music-duck-db, and then
-scaled so that its RMS *during speech* sits --music-under-db below the narration RMS (osint_generator's final mixes measured
-about −12 dB; audio_qa music_under_narration_db). The credit text is carried into mix-report.json → validation.json.
+Music (a licensed track file) is looped with a crossfade, evened out by a slow gain (--music-level-db, so quiet and loud parts of
+the track sit at one height), faded in/out, and then scaled so that its RMS *during speech* sits --music-under-db below the
+narration RMS. The defaults follow osint_generator (very low, one height from start to end, not raised between sentences:
+music_under_narration_db −24.5…−20.5, duck 0) and 2026-12-29 user "응 기본으로 깔아 … osint 채널 참고 해바"; run.sh passes the values
+of config/music.json. The credit text is carried into mix-report.json → validation.json → the upload descriptions.
 
 Prints a loudness summary measured by ffmpeg loudnorm (analysis only; finish.py normalises).
 """
@@ -71,7 +73,26 @@ def loop_to(x: np.ndarray, n: int, xfade_sec: float) -> np.ndarray:
     return x[:n]
 
 
-def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0) -> np.ndarray:
+def running_rms(x: np.ndarray, win_sec: float) -> np.ndarray:
+    """Centred running RMS of a stereo signal (shorter windows at both ends)."""
+    p = np.concatenate([[0.0], np.cumsum(np.mean(x ** 2, axis=1))])
+    n, h = len(x), max(1, int(win_sec * SR / 2))
+    i = np.arange(n)
+    a, b = np.maximum(i - h, 0), np.minimum(i + h, n)
+    return np.sqrt(np.maximum(p[b] - p[a], 0) / (b - a))
+
+
+def level_music(x: np.ndarray, max_db: float, win_sec: float = 8.0) -> np.ndarray:
+    """Slow gain (±max_db at most) that brings each stretch of the track to the RMS of the whole: one height from start to end."""
+    if max_db <= 0:
+        return x
+    env = running_rms(x, win_sec)
+    ref = float(np.sqrt(np.mean(x ** 2)))
+    lim = 10 ** (max_db / 20)
+    return x * np.clip(ref / np.maximum(env, 1e-9), 1 / lim, lim)[:, None]
+
+
+def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0, level_db=6.0) -> np.ndarray:
     x, sr = sf.read(str(path), dtype="float64", always_2d=True)
     if sr != SR:
         g = gcd(sr, SR)
@@ -79,7 +100,7 @@ def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0
     if x.shape[1] == 1:
         x = np.repeat(x, 2, axis=1)
     x = x[int(max(0.0, start_sec) * SR):]
-    x = loop_to(x, n, xfade)
+    x = level_music(loop_to(x, n, xfade), level_db)
     pk = float(np.max(np.abs(x))) or 1.0
     x = x / pk
     fi, fo = int(fade_in * SR), int(fade_out * SR)
@@ -102,8 +123,8 @@ def loudness(path) -> dict:
 
 
 def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_duck_db=6.0, pre=0.25, post=0.3,
-        narration_peak=0.8, master_peak=0.97, quiet=False, music=None, music_credit=None, music_under_db=12.0,
-        music_duck_db=6.0, music_start_sec=0.0, music_fade_in=1.2, music_fade_out=4.0, music_loop_xfade=4.0) -> dict:
+        narration_peak=0.8, master_peak=0.97, quiet=False, music=None, music_credit=None, music_under_db=22.5,
+        music_duck_db=0.0, music_start_sec=0.0, music_fade_in=1.2, music_fade_out=4.0, music_loop_xfade=4.0, music_level_db=6.0) -> dict:
     tl = json.loads(Path(timeline).read_text())
     n = round(float(tl["duration"]) * SR)
     v = load(narration, n, stereo=False)[:, 0]
@@ -120,17 +141,21 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
     rms = lambda x: float(np.sqrt(np.mean(x ** 2))) if x.size else 0.0
     mus = np.zeros((n, 2)); music_info = None
     if music and Path(music).exists():
-        raw_m = load_music(music, n, music_start_sec, music_fade_in, music_fade_out, music_loop_xfade)
+        raw_m = load_music(music, n, music_start_sec, music_fade_in, music_fade_out, music_loop_xfade, music_level_db)
         g_m = 10 ** (-music_duck_db * d / 20)
         ducked = raw_m * g_m[:, None]
         narr_rms = rms(v[speech]) if speech.any() else rms(v)
         in_speech = rms(ducked[speech]) if speech.any() else rms(ducked)
         gain = (narr_rms * 10 ** (-music_under_db / 20) / in_speech) if in_speech > 0 else 0.0
         mus = ducked * gain
+        # the height of the music in 10 s stretches (fades left out), against the narration RMS: is it one height, is any part too loud?
+        body = mus[round(music_fade_in * SR): max(n - round(music_fade_out * SR), 1)]
+        st = [20 * np.log10(max(rms(body[i:i + 10 * SR]), 1e-9) / max(narr_rms, 1e-9)) for i in range(0, max(len(body) - 5 * SR, 1), 5 * SR)]
         music_info = {"file": str(music), "sha1": hashlib.sha1(Path(music).read_bytes()).hexdigest(), "credit": music_credit,
                       "gain_applied": gain, "under_db_target": music_under_db, "duck_db": music_duck_db,
                       "start_sec": music_start_sec, "fade_in": music_fade_in, "fade_out": music_fade_out,
                       "measured_under_narration_db": (20 * np.log10(rms(mus[speech]) / narr_rms) if speech.any() and narr_rms > 0 and rms(mus[speech]) > 0 else None),
+                      "stretch_db": {"loudest": max(st), "quietest": min(st)}, "level_db": music_level_db,
                       "rms_outside_speech": rms(mus[d <= 0.001])}
     elif music:
         raise SystemExit(f"music file not found: {music}  (see assets/music/README.md)")
@@ -155,7 +180,7 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
         print(f"  bed RMS in speech {rep['bed_rms_in_speech']:.5f} / outside {rep['bed_rms_outside_speech']:.5f}")
         if music_info:
             mu = music_info["measured_under_narration_db"]
-            print(f"  music: {Path(music).name}  under narration {mu:.1f} dB (target -{music_under_db})  duck {music_duck_db} dB  credit: {music_credit or 'MISSING'}")
+            print(f"  music: {Path(music).name}  under narration {mu:.1f} dB (target -{music_under_db})  10 s stretches {music_info['stretch_db']['quietest']:.1f} … {music_info['stretch_db']['loudest']:.1f} dB  duck {music_duck_db} dB  credit: {music_credit or 'MISSING'}")
         print(f"  loudness (pre-master): I {L.get('input_i')} LUFS  TP {L.get('input_tp')} dBTP  LRA {L.get('input_lra')} LU")
     Path(out).with_name("mix-report.json").write_text(json.dumps(rep, indent=2) + "\n")
     return rep
@@ -172,8 +197,9 @@ def main() -> int:
     ap.add_argument("--sfx-duck-db", type=float, default=6.0)
     ap.add_argument("--music", default=None, help="licensed music file (assets/music/…); looped, faded, ducked under speech")
     ap.add_argument("--music-credit", default=None, help="attribution text (CC BY etc.), recorded in mix-report/validation")
-    ap.add_argument("--music-under-db", type=float, default=12.0, help="music RMS during speech sits this far below narration RMS")
-    ap.add_argument("--music-duck-db", type=float, default=6.0, help="extra duck depth inside speech vs outside")
+    ap.add_argument("--music-under-db", type=float, default=22.5, help="music RMS during speech sits this far below narration RMS")
+    ap.add_argument("--music-level-db", type=float, default=6.0, help="slow gain (at most ± this) that evens out quiet and loud parts of the track; 0 = off")
+    ap.add_argument("--music-duck-db", type=float, default=0.0, help="extra duck depth inside speech vs outside")
     ap.add_argument("--music-start-sec", type=float, default=0.0)
     ap.add_argument("--music-fade-in", type=float, default=1.2)
     ap.add_argument("--music-fade-out", type=float, default=4.0)
@@ -188,7 +214,8 @@ def main() -> int:
         return 2
     mix(a.narration, a.sfx, a.timeline, a.out, a.ambient, a.ambient_duck_db, a.sfx_duck_db, a.pre, a.post, a.narration_peak, a.master_peak,
         music=a.music, music_credit=a.music_credit, music_under_db=a.music_under_db, music_duck_db=a.music_duck_db,
-        music_start_sec=a.music_start_sec, music_fade_in=a.music_fade_in, music_fade_out=a.music_fade_out, music_loop_xfade=a.music_loop_xfade)
+        music_start_sec=a.music_start_sec, music_fade_in=a.music_fade_in, music_fade_out=a.music_fade_out, music_loop_xfade=a.music_loop_xfade,
+        music_level_db=a.music_level_db)
     return 0
 
 
