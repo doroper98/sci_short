@@ -1,4 +1,4 @@
-// 126 젓가락 팔 — 모형의 기하. YK님의 "Catch arm comparison"(2026-11-17, build.js·sim.js)에서 출발해 이어 고쳤다.
+// 126 메카질라 — 모형의 기하. YK님의 "Catch arm comparison"(2026-11-17, build.js·sim.js)에서 출발해 이어 고쳤다.
 // 이어받은 것: 미터 단위, 좌표(원점 = 받는 자리 중심선, +x = 탑에서 멀어지는 쪽), 탑·팔·기체의 배치 값(P), 육각 타일, 암 로컬 좌표(+X = 팔 길이, y = 0 이 레일 윗면).
 // 고친 것(까닭은 brief.md '모델에서 고친 것'): 깊은 상자 트러스 팔, 열린 캐리지, 각재 K 브레이스 탑과 외장판, 연결 팔, 낮은 발사대, 둥근 코끝, 입체 타일과 톱니 경계,
 //   용접 띠가 있는 강판, 뿌리 덮개가 있는 날개, 엔진 3 + 3, 포획 돌기. 회사 로고·글자는 넣지 않는다.
@@ -86,9 +86,28 @@ export function buildCarriage() {
     _m.compose(V(px, -3.8, s * pz), new THREE.Quaternion(), V(0.62, 12.4, 0.62)); g.add(UC24, _m, COL.armHi); for (const y of L) { _m.compose(V(px, y, s * pz), new THREE.Quaternion(), V(1.25, 1.7, 1.25)); g.add(UC24, _m, c); }
     // 팔을 여닫는 전기 구동기
     g.tube([X + o + 0.4, -3.4, s * 2.4], [px + 2.2, -3.4, s * (pz - 1.4)], 0.42, COL.armHi); g.tube([X + o + 0.4, -3.4, s * 2.4], [lerp(X + o + 0.4, px + 2.2, 0.55), -3.4, s * lerp(2.4, pz - 1.4, 0.55)], 0.66, COL.car); }
-  // 매다는 줄
-  for (const z of [-3, -2.2, 2.2, 3]) g.tube([X + P.half + 2.4, 1.2, z], [X + P.half + 2.4, P.towerH - P.yRail - 0.6, z], 0.1, COL.pad);
   return g.mesh(MAT.steelwork);
+}
+/** 캐리지를 매다는 줄: 길이 1 로 만들어 두고 자세에 맞춰 늘인다(캐리지에서 탑 꼭대기까지) */
+export function buildRopes() { const g = new Geo(); for (const z of [-3, -2.2, 2.2, 3]) g.tube([P.towerX + P.half + 2.4, 0, z], [P.towerX + P.half + 2.4, 1, z], 0.1, COL.pad); return g.mesh(MAT.steelwork); }
+
+// ---- 아래쪽 로켓(슈퍼 헤비): 높이 72 m, 지름 9 m(회사 기체 페이지). 탑이 두 로켓을 쌓는 장면에만 나온다. 바닥 = y 0 ----
+export const BOOST = {H: 72, base: 13.0};
+export function buildBooster() {
+  const G = new THREE.Group(), g = new Geo(), d = new Geo(), H = BOOST.H, R = P.R, yT = H - 3.6, RH = 1.83, nps = 72;
+  for (let k = 0; k * RH < yT; k++) { const y0 = k * RH, y1 = Math.min(yT, y0 + RH), rows = [y0, y0 + 0.07, (y0 + y1) / 2, y1]; for (let j = 0; j < 4; j++) for (let i = 0; i <= nps; i++) { const ps = i / nps * 2 * Math.PI, pn = Math.floor(ps / (Math.PI / 6)), n = V(Math.cos(ps) + 0.012 * (rnd(k * 29 + pn, 3) - 0.5), 0.05 * (rnd(k, 4) - 0.5), Math.sin(ps)).normalize(); g.p.push(R * Math.cos(ps), rows[j], R * Math.sin(ps)); g.n.push(n.x, n.y, n.z); g.c.push(...g.rgb(j < 1 ? COL.weld : COL.steel, 0.9 + 0.1 * rnd(k, 6))); }
+    const b = g.p.length / 3 - 4 * (nps + 1); for (let j = 0; j < 3; j++) for (let i = 0; i < nps; i++) { const a = b + j * (nps + 1) + i, c = a + nps + 1; g.i.push(a, c, a + 1, a + 1, c, c + 1); } }
+  // 꼭대기: 위 기체의 불길이 빠져나가는 열린 격자 고리
+  const ring = (y, h, r1 = R, r0 = R - 0.5) => g.at(new THREE.LatheGeometry([[r0, 0], [r1, 0], [r1, h], [r0, h], [r0, 0]].map(q => new THREE.Vector2(...q)), 64), 0, y, 0, COL.weld);
+  ring(yT, 0.45); ring(H - 0.5, 0.5); const nT = 20, at = (i, y) => [(R - 0.25) * Math.cos(i / nT * 2 * Math.PI), y, (R - 0.25) * Math.sin(i / nT * 2 * Math.PI)]; for (let i = 0; i < nT; i++) { g.beam(at(i, yT + 0.4), at(i + 0.5, H - 0.45), 0.24, 0.24, COL.weld); g.beam(at(i + 1, yT + 0.4), at(i + 0.5, H - 0.45), 0.24, 0.24, COL.weld); }
+  d.at(new THREE.SphereGeometry(R - 0.3, 40, 12, 0, 2 * Math.PI, 0, Math.PI / 2).scale(1, 0.5, 1), 0, yT - 0.1, 0, COL.dark);
+  // 격자 날개 셋(내려올 때 방향을 잡는 날개)
+  for (const a of [0, 90, 270]) { const f = new Geo(), W = 5.4, L = 4.6, n = 7, h = 1.0, y = H - 10.5, c = COL.flap; for (let i = 0; i <= n; i++) { f.box(0.13, h, W, R + 0.9 + L * i / n, y, 0, c); f.box(L, h, 0.13, R + 0.9 + L / 2, y, -W / 2 + W * i / n, c); } for (const s of [-1, 1]) f.box(L + 0.2, h + 0.2, 0.22, R + 0.9 + L / 2, y, s * W / 2, COL.tile); f.box(0.24, h + 0.2, W, R + 0.9 + L, y, 0, COL.tile); f.box(1.6, 1.5, 1.7, R + 0.4, y, 0, COL.weld); const m = f.mesh(MAT.tile); m.rotation.y = a * D2R; G.add(m); }
+  // 아래쪽 옆 덮개 넷과 세로 배관 덮개
+  for (const a of [50, 130, 230, 310]) { const c = Math.cos(a * D2R), s = Math.sin(a * D2R); g.tube([(R + 0.2) * c, 1.5, (R + 0.2) * s], [(R + 0.2) * c, 19, (R + 0.2) * s], 0.75, COL.steel, 0.92); g.ball(0.75, (R + 0.2) * c, 19, (R + 0.2) * s, COL.steel, 0.92); }
+  g.tube([(R + 0.12) * Math.cos(2.9), 20, (R + 0.12) * Math.sin(2.9)], [(R + 0.12) * Math.cos(2.9), yT - 2, (R + 0.12) * Math.sin(2.9)], 0.24, COL.steel);
+  d.at(new THREE.CylinderGeometry(R - 0.1, R - 0.1, 0.3, 48), 0, 0.2, 0, COL.dark);
+  G.add(g.mesh(MAT.hull), d.mesh(MAT.matte)); return G;
 }
 
 // ---- 팔(암 로컬: +X = 길이, y = 0 이 레일 윗면, s = 어느 쪽 팔) -------------------------------------------------------------------

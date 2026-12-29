@@ -1,4 +1,4 @@
-// 126 젓가락 팔 — sound.json 을 같은 시계(plan.mjs)에서 만든다. 손으로 고치지 말 것.
+// 126 메카질라 — sound.json 을 같은 시계(plan.mjs)에서 만든다. 손으로 고치지 말 것.
 //   node episodes/chopstick-arms/make_sound.mjs [--timeline F]
 // 모두 합성한 설명용 소리(녹음 아님 — 낮은 엔진 잡음·바람 소리·오르내리는 설명용 음·작은 톡 소리). 기본음·잡음 대역 700 Hz 아래, 음악 없음.
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath, pathToFileURL} from 'node:url';

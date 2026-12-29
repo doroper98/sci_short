@@ -1,11 +1,11 @@
-// 126 젓가락 팔 — 같은 시계. 장면(scenes.mjs)과 소리(make_sound.mjs)가 이 시각표 하나를 쓴다.
+// 126 메카질라 — 같은 시계. 장면(scenes.mjs)과 소리(make_sound.mjs)가 이 시각표 하나를 쓴다.
 let CACHE = null;
 export function plan(tl) {
   if (CACHE && CACHE.tl === tl) return CACHE.p;
   const w = (s, x, off = 0) => tl.wordStart(s, x) + off, S = id => tl.sentence(id).start, E = id => tl.sentence(id).end, sc = id => tl.scenes.find(x => x.id === id);
   const p = {
     morph: [E('s02') - 0.4, E('s02') + 0.5], hookEnd: sc('hook').end, cut: S('s02') - 0.12,
-    t0: sc('tower').start, t4: S('s04') - 0.35, tLeg: w('s04', '창뉵'), t5: S('s05') - 0.35, tName: w('s05', '젓가락'), towerEnd: sc('tower').end,
+    t0: sc('tower').start, t4: S('s04') - 0.35, tLeg: w('s04', '창뉵'), tN: S('s05n') - 0.35, tNick: w('s05n', '메카질라는'), tDoc: w('s05n', '미국'), tStack: w('s05n', '합치는'), tInt: w('s05n', '통합'), t5: S('s05') - 0.35, tName: w('s05', '젓가락'), towerEnd: sc('tower').end,
     f0: sc('force').start, fGrab: w('s06', '낚아챈다'), f7: S('s07') - 0.4, fFall: w('s07', '떨어지는'), fHit: w('s07', '멈춰'), fSix: w('s07', '여섯'), f8: S('s08') - 0.4, fStop: w('s08', '멈추고'), fTake: w('s08', '받아'), forceEnd: sc('force').end,
     e0: sc('entry').start, ePla: w('p01', '분홍빛'), e2: S('p02') - 0.3, eAir: w('p02', '눌린'), e3: S('p03') - 0.3, eTile: w('p03', '타일을'), entryEnd: sc('entry').end,
     b0: sc('fall').start, bAir: w('s09', '널븐'), b10: S('s10') - 0.4, bLit: w('s10', '엔진'), bUp: w('s10', '몸을'), fallEnd: sc('fall').end,
@@ -29,7 +29,7 @@ export function sounds(p) {
   engine('h_eng2', [[p.cut, 0.35], [p.hookEnd - 0.5, 0.5], [p.hookEnd, 0]], -24, '아직 떨어지는 로켓의 엔진');
   // tower
   add('t_turn', p.t0 + 0.2, 'whoosh', {dur: 2.2, f_start: 160, f_end: 260, q: 1.1, gain_db: -31}, '탑 전체를 본다'); add('t_len', p.t0 + 2.4, 'tone', {freq: 196, dur: 0.9, glide_to: 330, gain_db: -28, attack: 0.05, release: 0.3}, '기체의 길이를 잰다');
-  add('t_leg', p.tLeg, 'tick', {freq: 294, decay: 0.2, gain_db: -23}, '착륙 다리가 없는 바닥'); add('t_arm', p.t5 + 0.1, 'tone', {freq: 220, dur: 1.5, glide_to: 330, gain_db: -28, attack: 0.1, release: 0.4}, '두 팔이 벌어진다'); add('t_arm2', p.t5 + 1.75, 'tone', {freq: 330, dur: 1.5, glide_to: 220, gain_db: -28, attack: 0.1, release: 0.4}, '두 팔이 오므라든다');
+  add('t_leg', p.tLeg, 'tick', {freq: 294, decay: 0.2, gain_db: -23}, '착륙 다리가 없는 바닥'); add('t_down', p.tDoc, 'tone', {freq: 294, dur: Math.max(1, p.tStack + 0.35 - p.tDoc), glide_to: 220, gain_db: -29, attack: 0.15, release: 0.3}, '위쪽 로켓을 내려놓는다'); clank('t_stack', p.tStack + 0.35, -20, '두 로켓이 하나로 쌓인다'); add('t_arm', p.t5 + 0.1, 'tone', {freq: 220, dur: 1.5, glide_to: 330, gain_db: -28, attack: 0.1, release: 0.4}, '두 팔이 벌어진다'); add('t_arm2', p.t5 + 1.75, 'tone', {freq: 330, dur: 1.5, glide_to: 220, gain_db: -28, attack: 0.1, release: 0.4}, '두 팔이 오므라든다');
   // force
   add('f_fall', p.f0 + 0.2, 'tone', {freq: 392, dur: Math.max(1, p.fGrab + 0.3 - p.f0), glide_to: 220, gain_db: -29, attack: 0.15, release: 0.3}, '로켓이 떨어진다'); clank('f_grab', p.fGrab + 0.5, -19, '팔이 낚아챈다(흔한 생각)');
   add('f_fall2', p.f7 + 0.6, 'tone', {freq: 392, dur: Math.max(1, p.fHit - p.f7 - 0.25), glide_to: 196, gain_db: -29, attack: 0.15, release: 0.2}, '초속 10 m로 떨어진다'); clank('f_hit', p.fHit + 0.35, -13, '팔이 무게의 약 6배를 받는다');

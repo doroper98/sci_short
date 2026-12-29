@@ -1,4 +1,4 @@
-// 126 젓가락 팔 — 장면. 시각은 모두 plan.mjs(같은 시계)에서 온다. 무대는 모두 three.js 3D(world3d.mjs), 2D 는 글·계기·힘 화살표·자막뿐.
+// 126 메카질라 — 장면. 시각은 모두 plan.mjs(같은 시계)에서 온다. 무대는 모두 three.js 3D(world3d.mjs), 2D 는 글·계기·힘 화살표·자막뿐.
 // 사슬: 로켓이 공기와 엔진으로 느려진다 → 엔진을 줄여 미는 힘 ≈ 무게 → 거의 제자리 → 두 팔이 닫힌다 → 돌기가 받침대에 닿는다 → 엔진이 꺼진다 → 무게가 탑으로 옮겨 간다.
 import * as K from './kit.mjs';
 import * as W from './world3d.mjs';
@@ -21,6 +21,8 @@ function force(stage, x, y, len, col, a = 1, w = 22) { if (a <= 0.01 || Math.abs
 /** 계기판: 켜진 엔진 수와 점화 뒤 시간 */
 function panel(stage, eng, sec, a, x = 250, y = 1118) { if (a <= 0.01) return; const c = stage.ctx, w = 330, h = 116; withAlpha(c, a, () => { K.unlitRect(stage, x - w / 2, y - h / 2, w, h, 1); rect(c, x - w / 2, y - h / 2, w, h, 14, rgba('#141416', 0.88), rgba(PAL.border, 0.95), 2); stage.text('켜진 엔진', x - w / 2 + 24, y - 25, {size: 28, weight: 500, color: PAL.muted}); for (let i = 0; i < 3; i++) { const on = clamp(eng[i]); circle(c, x + 52 + i * 42, y - 25, 14, '#2A2A2D', '#66635E', 2); if (on > 0.02) circle(c, x + 52 + i * 42, y - 25, 14, rgba(FORCE, on)); } stage.text('점화 뒤', x - w / 2 + 24, y + 28, {size: 28, weight: 500, color: PAL.muted}); stage.text('약 ' + sec + '초', x + w / 2 - 24, y + 28, {role: 'display', weight: 700, size: 36, color: PAL.ink, align: 'right'}); }); }
 
+/** 이름 카드: 작은 갈래말 위, 큰 이름, (있으면) 원어 */
+function nameCard(stage, x, y, kind, name, a, col, sub) { if (a <= 0.01) return; const c = stage.ctx, w = 400, h = sub ? 190 : 146, y0 = y - 73; withAlpha(c, a, () => { K.unlitRect(stage, x - w / 2, y0, w, h, 1); rect(c, x - w / 2, y0, w, h, 14, rgba('#141416', 0.88), rgba(col, 0.95), 2.5); stage.text(kind, x, y0 + 38, {size: 30, weight: 500, color: PAL.muted, align: 'center'}); stage.text(name, x, y0 + 94, {role: 'display', weight: 700, size: 60, color: PAL.ink, align: 'center'}); if (sub) stage.text(sub, x, y0 + 155, {size: 32, weight: 500, color: PAL.muted, align: 'center'}); }); }
 // ---- hook(결과 먼저): 내려와 멈추고, 팔이 닫히고, 불꽃이 꺼진다(약 2초) → 컷 → 물음: 높은 곳에서 떨어지는 로켓 ------------------------------------------------
 function hook(stage, t, p0, ctx) {
   const p = P(ctx), a = t < p.cut, q = ez(t, ...p.morph); W.show({});
@@ -32,14 +34,17 @@ function hook(stage, t, p0, ctx) {
   }
   W.draw(stage); scrim(stage, q, 0.8); K.posterTitle(stage, q, 1);
 }
-// ---- tower: 탑 전체 → 다리 없는 바닥 → 젓가락처럼 벌어지고 오므라드는 팔 ----------------------------------------------------------------------
+// ---- tower: 탑 전체 → 다리 없는 바닥 → 이름(두 로켓을 쌓는 탑) → 젓가락처럼 벌어지고 오므라드는 팔 ----------------------------------------------------------------------
 function tower(stage, t, p0, ctx) {
   const p = P(ctx);
   if (t < p.t4) { const q = ez(t, p.t0, p.t4 + 0.6); W.show({}); W.pose({}); W.view({yaw: lerp(52, 30, q), pitch: lerp(9, 3, q), target: V(-9, 84, 0), at: [540, lerp(735, 760, q)], dist: lerp(500, 330, q), fov: 30}); W.draw(stage); scrim(stage);
     const a = up(t, p.t0 + 2.4, 0.5), c = stage.ctx, y0 = RAIL - W.P.pinY, A = W.project(V(10.5, y0, 0)), B = W.project(V(10.5, y0 + 52, 0)); if (a > 0.01) { withAlpha(c, a, () => { for (const [col, w] of [['rgba(8,8,10,0.85)', 9], ['#EDE7DB', 4]]) { line(c, [A, [lerp(A[0], B[0], up(t, p.t0 + 2.4, 0.9)), lerp(A[1], B[1], up(t, p.t0 + 2.4, 0.9))]], col, w); for (const q of [A, B]) line(c, [[q[0] - 16, q[1]], [q[0] + 16, q[1]]], col, w); } }); K.tagBox(stage, '52 m', (A[0] + B[0]) / 2 + 78, (A[1] + B[1]) / 2, {alpha: a, size: 38}); } }
-  else if (t < p.t5) { const q = ez(t, p.t4, p.t5 + 0.4); W.show({}); W.pose({}); W.view({yaw: lerp(52, 38, q), pitch: -22, target: V(0, 62, 0), at: [540, 850], dist: lerp(112, 98, q), fov: 30}); W.draw(stage); scrim(stage); lead(stage, V(4.2, RAIL - W.P.pinY + 0.2, 1.4), '착륙 다리 없음', up(t, p.tLeg, 0.4), 190, 150, {size: 36}); }
+  else if (t < p.tN) { const q = ez(t, p.t4, p.tN + 0.4); W.show({}); W.pose({}); W.view({yaw: lerp(52, 38, q), pitch: -22, target: V(0, 62, 0), at: [540, 850], dist: lerp(112, 98, q), fov: 30}); W.draw(stage); scrim(stage); lead(stage, V(4.2, RAIL - W.P.pinY + 0.2, 1.4), '착륙 다리 없음', up(t, p.tLeg, 0.4), 190, 150, {size: 36}); }
+  else if (t < p.t5) { // 이름: 탑이 위쪽 로켓을 들어 아래쪽 로켓 위에 쌓는다
+    const top = W.BOOST.base + W.BOOST.H + W.P.pinY, q = ez(t, p.tN, p.t5 + 0.3), k = ez(t, p.tDoc - 0.2, p.tStack + 0.35); W.show({booster: true}); W.pose({rail: top + 9.5 * (1 - k)}); W.view({yaw: lerp(40, 30, q), pitch: 5, target: V(-6, 76, 0), at: [430, 845], dist: lerp(632, 604, q), fov: 30}); W.draw(stage); scrim(stage);
+    const T = V(W.P.towerX, 0, 0), a1 = up(t, p.tNick - 0.05, 0.35), a2 = up(t, p.tDoc + 0.1, 0.35); nameCard(stage, 800, 560, '별명', '메카질라', a1, PAL.warm); nameCard(stage, 800, 745, '미국 연방항공청 서류', '통합 타워', a2, PAL.border, 'Integration Tower'); }
   else { const s = t - p.t5, phi = OPEN * (0.5 - 0.5 * Math.cos(clamp(s / 3.4) * 2 * Math.PI)); W.show({}); W.pose({ship: false, phi}); W.view({yaw: 84 - s * 2.4, pitch: 44, target: V(-3, RAIL, 0), at: [540, 790], dist: 150, fov: 30}); W.draw(stage); scrim(stage); }
-  K.headList(stage, t, [[p.t0, '2026년 11월 첫 성공', '탑이 받아 낸 로켓'], [p.t4, '무거운 다리를 없앤 대신', '내려앉는 일은 탑이 맡는다'], [p.t5, '두 개의 긴 팔', '별명은 젓가락']]);
+  K.headList(stage, t, [[p.t0, '2026년 11월 첫 성공', '탑이 받아 낸 로켓'], [p.t4, '무거운 다리를 없앤 대신', '내려앉는 일은 탑이 맡는다'], [p.tN, '별명과 서류 속 이름', '이 탑을 부르는 이름'], [p.t5, '두 개의 긴 팔', '별명은 젓가락']]);
 }
 // ---- force: 만약 떨어지는 로켓을 팔 힘으로 세운다면 ↔ 먼저 멈춘 로켓을 받는다면 -----------------------------------------------------------------
 function forceScene(stage, t, p0, ctx) {

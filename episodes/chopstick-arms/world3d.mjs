@@ -1,26 +1,28 @@
-// 126 젓가락 팔 — 3D 무대: model3d.mjs 의 모형을 놓고 자세와 카메라를 정한다. 길이는 모두 미터이고 그릴 때만 U 배로 줄인다(렌더러의 AO·그림자 크기에 맞춤).
+// 126 메카질라 — 3D 무대: model3d.mjs 의 모형을 놓고 자세와 카메라를 정한다. 길이는 모두 미터이고 그릴 때만 U 배로 줄인다(렌더러의 AO·그림자 크기에 맞춤).
 import {THREE, drawThree, mat, flatMat, glowMat} from '../../pipeline/render/three3d.mjs';
 import * as B from './model3d.mjs';
 import * as PL from './plasma3d.mjs';
-export const {P, V, D2R, hullR} = B, U = 0.25;
+export const {P, V, D2R, hullR, BOOST} = B, U = 0.25;
 export const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.05, 400), root = new THREE.Group(); root.scale.setScalar(U); scene.add(root);
 const add = m => (root.add(m), m), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-export const M = {tower: add(B.buildTower()), site: add(B.buildSite()), carriage: add(B.buildCarriage()), link: add(B.buildLinkArm()), arms: [1, -1].map(s => { const a = add(B.buildArm(s)); a.userData.s = s; return a; })};
+export const M = {tower: add(B.buildTower()), site: add(B.buildSite()), carriage: add(B.buildCarriage()), ropes: add(B.buildRopes()), booster: add(B.buildBooster()), link: add(B.buildLinkArm()), arms: [1, -1].map(s => { const a = add(B.buildArm(s)); a.userData.s = s; return a; })};
 const ship = B.buildShip(); export const S = add(ship.group); export const hull = ship;
 export const flames = B.ENG.map(e => { const f = B.buildFlame(); f.position.set(e[0], -0.2, e[1]); S.add(f); return f; });
 export const plasma = PL.buildPlasma(); S.add(plasma);
+M.booster.position.y = B.BOOST.base; M.booster.visible = false;
 M.link.position.set(P.towerX + 2, 66, -(P.half + 1.2)); M.link.rotation.y = 62 * D2R;
 /** 자세: h = 돌기가 레일 위로 뜬 높이[m], phi = 팔 벌림[rad], dip = 레일이 눌린 양, x·z·tilt = 기체의 어긋남, eng = 엔진 셋의 세기 0~1, t = 불꽃이 떨리는 시계 */
 export function pose({h = 0, phi = 0, dip = 0, x = 0, z = 0, tx = 0, tz = 0, eng = [0, 0, 0], t = 0, rail = P.yRail, ship: on = true, phis = null, fold = 1} = {}) {
-  const y = rail - dip; M.carriage.position.y = y; for (const a of M.arms) { const s = a.userData.s; a.position.set(P.pivotX, y, s * P.pivotZ); a.rotation.y = -s * (phis ? phis[s > 0 ? 0 : 1] : phi); }
+  const y = rail - dip; M.carriage.position.y = y; M.ropes.position.y = y + 1.2; M.ropes.scale.y = P.towerH - 1.8 - y; for (const a of M.arms) { const s = a.userData.s; a.position.set(P.pivotX, y, s * P.pivotZ); a.rotation.y = -s * (phis ? phis[s > 0 ? 0 : 1] : phi); }
   ship.flaps.forEach(f => f.set(fold)); S.visible = on; const py = y + h; S.rotation.set(tx, 0, tz); const off = V(0, P.pinY, 0).applyEuler(S.rotation); S.position.set(x - off.x, py - off.y, z - off.z);
   flames.forEach((f, i) => { const e = clamp(eng[i]); f.visible = e > 0.01; const w = 1 + 0.05 * Math.sin(t * 47 + i * 2) + 0.035 * Math.sin(t * 83 + i); f.scale.set(0.6 + 0.4 * e, (0.35 + 0.65 * e) * w, 0.6 + 0.4 * e); f.userData.parts.forEach((m, k) => { m.material.opacity = m.userData.o * Math.min(1, e * 1.6); }); f.userData.dm.forEach((m, k) => { m.position.y = -[1.6, 3.3, 5.0, 6.6][k] * (1 + 0.03 * Math.sin(t * 61 + k)); }); });
 }
 let PXK = 1, DIST = 100;
 const RIGHT = V(1, 0, 0), UP = V(0, 1, 0);
 /** 카메라: target 을 화면 자리 at 에 둔 채 yaw(0 = +z 쪽에서, 90 = +x 쪽에서)·pitch 로 본다. 길이는 미터 */
+// 멀리서 볼 때는 가까운 면을 당겨 깊이 값의 정밀도를 지킨다(타일과 강판이 0.02 m 차이라 멀면 점점이 섞였다)
 export function view({yaw = 0, pitch = 0, target = V(0, 0, 0), at = [540, 800], dist = 100, fov = 30, roll = 0} = {}) {
-  cam.fov = fov; if (cam.view) cam.clearViewOffset(); cam.aspect = 1080 / 1920; cam.updateProjectionMatrix(); PXK = 2 * Math.tan(fov / 2 * D2R) / 1920; DIST = dist;
+  cam.fov = fov; cam.near = dist > 280 ? dist * U * 0.4 : 0.05; if (cam.view) cam.clearViewOffset(); cam.aspect = 1080 / 1920; cam.updateProjectionMatrix(); PXK = 2 * Math.tan(fov / 2 * D2R) / 1920; DIST = dist;
   const dir = V(Math.sin(yaw * D2R) * Math.cos(pitch * D2R), Math.sin(pitch * D2R), Math.cos(yaw * D2R) * Math.cos(pitch * D2R)), T = target.clone().multiplyScalar(U), d = dist * U;
   cam.position.copy(T).addScaledVector(dir, d); cam.up.set(0, 1, 0); if (pitch > 88) cam.up.set(-1, 0, 0); cam.lookAt(T); cam.updateMatrixWorld(true);
   RIGHT.setFromMatrixColumn(cam.matrixWorld, 0); UP.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(RIGHT, -(at[0] - 540) * PXK * d).addScaledVector(UP, (at[1] - 960) * PXK * d); cam.updateMatrixWorld(true);
@@ -52,7 +54,7 @@ M.sea = add((() => { // 받침 원판과 같은 모양의 바다 원판: 물결�
   const base = pos.length / 3; for (let i = 0; i < N; i++) { const o = (K * N + i) * 3; pos.push(pos[o], pos[o + 1], pos[o + 2], pos[o], -9, pos[o + 2]); const A = base + i * 2, B = base + ((i + 1) % N) * 2; ix.push(A, B, A + 1, B, B + 1, A + 1); }
   const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setIndex(ix); b.computeVertexNormals(); g.add(new THREE.Mesh(b, mat('#0A2230', {roughness: 0.6, side: THREE.DoubleSide}))); return g; })()); M.sea.position.set(156, -2.5, 0); M.sea.visible = false;
 /** 보일 것 고르기 */
-export function show({tower = true, site = true, link = true, arms = true, sea = false} = {}) { M.tower.visible = M.carriage.visible = tower; M.arms.forEach(a => { a.visible = arms; }); M.site.visible = site; M.link.visible = link; M.sea.visible = sea; flowMesh.visible = false; M.earth.visible = false; plasma.visible = false; airMesh.visible = false; }
+export function show({tower = true, site = true, link = true, arms = true, sea = false, booster = false} = {}) { M.tower.visible = M.carriage.visible = M.ropes.visible = tower; M.booster.visible = booster; M.arms.forEach(a => { a.visible = arms; }); M.site.visible = site; M.link.visible = link; M.sea.visible = sea; flowMesh.visible = false; M.earth.visible = false; plasma.visible = false; airMesh.visible = false; }
 
 // ---- 대기권 진입: 다가오는 공기(짧은 획)와 지구의 가장자리 ----
 /** 기체 좌표의 점을 세계로(미터) */

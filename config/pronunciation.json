@@ -222,7 +222,9 @@
     {"write": "곳은", "say": "꼬슨", "kind": "ㄹ 받침 뒤 된소리", "evidence": "used", "after": "ㄹ", "added": "2026-12-28", "basis": "-ㄹ 곳(제27항). 받칠 곳", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
     {"write": "앞날개", "say": "암날개", "kind": "닮은 소리", "evidence": "used", "added": "2026-12-28", "basis": "ㅍ + ㄴ(제18항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
     {"write": "양옆으로", "say": "양녀프로", "kind": "ㄴ 첨가", "evidence": "used", "added": "2026-12-28", "basis": "양 + 옆(제29항), 받침 이어 읽기(제13항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s16"]}]},
-    {"write": "착륙", "say": "창뉵", "kind": "닮은 소리", "evidence": "rule", "added": "2026-12-28", "basis": "받침 ㄱ 뒤의 ㄹ 이 ㄴ 으로, 다시 ㄱ 이 ㅇ 으로 바뀜(제19·18항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s04"]}]}
+    {"write": "착륙", "say": "창뉵", "kind": "닮은 소리", "evidence": "rule", "added": "2026-12-28", "basis": "받침 ㄱ 뒤의 ㄹ 이 ㄴ 으로, 다시 ㄱ 이 ㅇ 으로 바뀜(제19·18항)", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["chopstick-arms:s04"]}]},
+    {"write": "메카질라", "say": "메카질라", "kind": "바꾸지 않는 것", "evidence": "used", "added": "2026-12-29", "basis": "Mechazilla. 적은 대로 네 글자로 읽게 둠. 소리는 아직 귀로 확인받지 못함", "seen": []},
+    {"write": "통합 타워", "say": "통합 타워", "kind": "바꾸지 않는 것", "evidence": "used", "added": "2026-12-29", "basis": "Integration Tower 를 옮긴 말. 적은 대로 읽게 둠([통ː합]). 소리는 아직 귀로 확인받지 못함", "seen": []}
   ],
   "doubtful": [
     {"write": "E=mc²", "options": ["이 는, 엠씨제곱", "이는 엠씨제곱"], "why": "YK님 지적대로 앞의 것이 맞음. 이미 공개된 20 원자폭탄 편은 \"이는 엠씨제곱입니다\"로 붙여 적음", "suggest": "이 는, 엠씨제곱", "seen": {"이 는, 엠씨제곱": ["proton-mass:s09"], "이는 엠씨제곱": ["atomic-bomb:s07"]}},
