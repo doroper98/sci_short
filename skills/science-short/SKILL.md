@@ -17,7 +17,7 @@ description: 어떤 과학·공학 주제든 약 1시간 안에 최대 180초 �
 | 2. 대본 | 10 | `script.json` | 합니다체, 700~800음절(상한 860 — F1 ×1.15 기준, 2026-12-06), 문장마다 scene id, 숫자·단위에 `tts` |
 | 3. 음성 | 5 | `outputs/<slug>/narration/` | `timeline.json`의 `degraded: false`, 길이 ≤ 180초 |
 | 4. 장면 | 20 | `scenes.mjs`, 검토 정지화면 | 각 비트에서 움직이는 것이 있고 자막이 현상을 가리지 않는다 |
-| 5. 소리·렌더 | 8 | `sound.json`, `visual.mp4`, `mix.wav` | 사건마다 소리, 음악은 핵심 비교에서 비움 |
+| 5. 소리·렌더 | 8 | `sound.json`, `visual.mp4`, `mix.wav` | 사건마다 소리, 음악은 `run.sh mix` 가 자동으로 깖 |
 | 6. 마감·검증 | 7 | `<slug>.mp4`, `captions.srt`, `validation.json`, `validate.json` | `validate.py` PASS(첫 순간 점검 포함), 정지화면 육안 확인 |
 
 음성이 먼저, 화면은 실제 음성 길이에 맞춘다. 화면을 먼저 만들고 음성을 끼워 넣지 않는다.
@@ -173,12 +173,13 @@ node episodes/<slug>/render.mjs --stills     # 장면 시작·중간·사건 시
 ### 5. 소리와 렌더
 
 `sound.json`에 사건을 문장 id 기준 시각으로 적는다. 발생 시각과 도착 시각이 다르면 모형에서 계산한다.
-배경음악은 기본 꺼짐이다. 쓰려면 `sound.json`의 `music` 블록에서 `enabled: true`(`assets/music/registry.json`의 id, CC BY 4.0 표기 필수). 각주·출처 줄은 화면에 넣지 않고 `brief.md`와 전달 README에 적는다. 화면 표기는 LIGO 같은 고유명사의 원어 표기를 쓴다.
+배경음악은 **기본으로 깔린다**(2026-12-29 사용자: "응 기본으로 깔아. 출처만 적어도 된데"). `run.sh mix` 가 `config/music.json` 의 곡을 아주 낮은 한 높이로 넣으므로 `sound.json` 에 쓸 것은 없다. 앞 편에서 복사해 온 `"music": {"enabled": false}` 는 까닭(`reason`)이 없으면 무시된다. 음원이 없어 `mix` 가 멈추면 `git checkout origin/main -- assets/music/sb_lifeinsilico.mp3` 로 되살린다. `NO_MUSIC=1` 로 넘기지 않는다(`validate` 가 FAIL). 끝내 못 찾으면 `HANDOFF.md` 와 PR 본문 첫 줄에 적는다. 음악의 출처 문구는 올릴 때 자동으로 붙으므로 `upload.md` 에 쓰지 않는다.
+각주·출처 줄은 화면에 넣지 않고 `brief.md`와 전달 README에 적는다. 화면 표기는 LIGO 같은 고유명사의 원어 표기를 쓴다.
 
 ```bash
 node episodes/<slug>/render.mjs --video        # visual.mp4 와 함께 빛 지도 gain.mp4·gain.json 을 쓴다(HDR 판의 재료)
 python pipeline/audio/sfx.py  --sound episodes/<slug>/sound.json --timeline outputs/<slug>/narration/timeline.json --out outputs/<slug>/sfx.wav
-python pipeline/audio/mix.py  --narration outputs/<slug>/narration/narration.wav --sfx outputs/<slug>/sfx.wav --timeline outputs/<slug>/narration/timeline.json --out outputs/<slug>/mix.wav
+SKIP_NARRATE=1 episodes/<slug>/run.sh mix      # 내레이션 + 설명용 소리 + 기본 배경음악
 ```
 
 ### 6. 마감과 검증

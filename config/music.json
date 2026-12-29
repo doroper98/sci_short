@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "_decision": "2026-12-29 사용자: \"배경음은 이걸로 해 이재\"(Life in Silico 파일과 함께) → \"응 기본으로 깔아. 출처만 적어도 된데. osint 채널 참고 해바\". 2026-10-31 의 '음악 없음' 결정을 대신한다. 새로 만드는 모든 편에 이 곡을 깐다. 이미 만든 편은 그대로 둔다.",
+  "_level": "소리 크기는 osint_generator 의 표준을 따른다(그 저장소의 사용자 결정 2026-11-17: \"아예 아주 낮게 죽여놔. 나레이션의 사이사이에 볼륨을 키우는 노력을 기울일 필요 없어\"). 내레이션 구간의 음악 RMS 는 내레이션보다 20.5~24.5 dB 낮아야 하고(range_db), 말 사이에서도 올리지 않는다(duck_db 0). 22.5 는 그 가운데 값이다(제작 세션의 제안).",
+  "default": {
+    "id": "life_in_silico",
+    "under_db": 22.5,
+    "duck_db": 0,
+    "start_sec": 0
+  },
+  "range_db": [20.5, 24.5],
+  "_made_before": "이 결정 전에 완성한 편(finals/ 와 ig_remakes/, 2026-12-29 기준). 다시 만들어도 음악을 넣지 않는다. 새 편을 여기에 더하지 않는다. 새 편에서 음악을 빼려면 그 편 sound.json 에 {\"music\": {\"enabled\": false, \"reason\": \"<사용자가 정한 까닭>\"}} 를 쓴다.",
+  "made_before": [
+    "3d-printer", "absolute-zero", "accretion-disk", "asphalt-concrete", "atom-empty-space", "atom-model", "atomic-bomb", "aurora", "axial-precession", "brain-synapse", "chopstick-arms", "clouds", "cold-vaccine", "constellation-drift", "dad-joke", "data-center", "eddington-limit", "el-nino-la-nina", "electric-current", "ev-battery", "fission-fusion", "galaxy-ripple", "gamma-ray-burst", "geminids", "gene-scissors", "global-winds", "gpt-generative", "gpt-image", "gpt-pretrained", "gpt-transformer", "gpu-compute", "gravitational-waves", "gravity-time", "gravity-time-remake", "hbm", "heartbeat-ecg", "hydrogen-bomb", "hydrogen-molecule", "immortal-jellyfish", "lagrange-points", "ligo-how-it-works", "log-scale", "low-band-radar", "messenger-send", "molecule-double-slit", "mushroom-cloud", "mushroom-wind", "nuclear-bomb", "orbit-altitudes", "orbit-altitudes-remake", "phone-location", "piezo-igniter", "powder-metallurgy", "precession", "primary-colors", "proton-mass", "quantum-jump", "quantum-tunneling", "quasar", "radar", "rain-sensor", "ram-memory", "reusable-rocket", "rocket-spiral", "rods-from-god", "route-finding", "salt-dissolving", "sar", "seasons", "seismic-waves", "semi-etch", "semi-oxidation", "semi-photo", "semi-wafer", "snowflake-growth", "space-photo-color", "spacetime", "submarine-detection", "sun-magnetic-field", "superfluid-helium", "tail-stability", "telescope-types", "temperature-scales", "tides", "towed-array-sonar", "traffic-jam", "tsunami", "twinkle", "typhoon-track", "uv-sunburn", "water-molecule", "wavelength", "weather-radar"
+  ]
+}

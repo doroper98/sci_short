@@ -4,7 +4,8 @@
       --timeline outputs/<slug>/narration/timeline.json --captions-srt outputs/<slug>/narration/captions.srt \
       --out outputs/<slug>/final/<slug>.mp4 --title "…" [--max-sec 180] [--allow-degraded] [--lufs -14 --tp -1.5 --lra 11]  (defaults follow osint_generator final mixes)
 
-Refuses (exit 2) when the timeline is longer than --max-sec, or marked degraded without --allow-degraded.
+Refuses (exit 2) when the timeline is longer than --max-sec, marked degraded without --allow-degraded, or when the mix has
+music without its licence credit. The credit is also written into the MP4 (copyright tag).
 Captions are burned into the picture by the renderer; the SRT is copied next to the MP4 as <stem>.srt
 (no selectable subtitle track, so captions are never shown twice).
 """
@@ -18,6 +19,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import music_policy  # noqa: E402
 
 
 def run(cmd, **kw):
@@ -66,6 +70,14 @@ def main() -> int:
             print(f"missing input: {f}", file=sys.stderr)
             return 2
 
+    mix_report = Path(a.mix).with_name("mix-report.json")
+    music = json.loads(mix_report.read_text()).get("music") if mix_report.exists() else None
+    try:
+        credit = music_policy.check_credit(music)
+    except music_policy.MusicError as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 2
+
     vprobe = probe(a.visual)
     vdur = float(vprobe["format"]["duration"])
     if vdur + 1 / 30 < dur - 0.05:
@@ -79,7 +91,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-y", "-v", "warning", "-i", a.visual, "-i", a.mix, "-map", "0:v:0", "-map", "1:a:0",
          "-c:v", "copy", "-af", filt, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-         "-metadata:s:a:0", "language=kor", "-metadata", f"title={a.title}", "-t", f"{dur:.3f}",
+         "-metadata:s:a:0", "language=kor", "-metadata", f"title={a.title}", *(["-metadata", f"copyright={credit}"] if credit else []), "-t", f"{dur:.3f}",
          "-movflags", "+faststart", str(out)])
     run(["ffmpeg", "-v", "error", "-i", str(out), "-map", "0:v", "-map", "0:a", "-f", "null", "-"])  # full decode
     final_probe = probe(out)
@@ -87,8 +99,6 @@ def main() -> int:
     srt_out = out.with_suffix(".srt")
     shutil.copyfile(a.captions_srt, srt_out)
     sents = tl.get("sentences", [])
-    mix_report = Path(a.mix).with_name("mix-report.json")
-    music = json.loads(mix_report.read_text()).get("music") if mix_report.exists() else None
     report = {
         "file": out.name, "bytes": out.stat().st_size, "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -99,7 +109,7 @@ def main() -> int:
         "voice": tl.get("voice"), "degraded": bool(tl.get("degraded")), "allow_degraded_used": bool(a.allow_degraded and tl.get("degraded")),
         "alignment_sources": sorted({(s.get("alignment") or {}).get("source") or "unknown" for s in sents}),
         "final_fall_applied": sum(1 for s in sents if (s.get("final_fall") or {}).get("applied")),
-        "music": music, "music_credit_required": bool(music) and not (music or {}).get("credit"),
+        "music": music,
         "captions_srt": srt_out.name, "captions_delivery": "burned into picture; sidecar SRT; no subtitle track",
         "verification": {
             "full_decode": "passed",
@@ -111,7 +121,7 @@ def main() -> int:
     out.with_name("validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(f"final: {out}  ({report['bytes']} bytes)")
     if music:
-        print(f"  music: {Path(music['file']).name} — credit: {music.get('credit') or 'MISSING: add attribution to the description/end card'}")
+        print(f"  music: {Path(music['file']).name} — credit: {credit} (유튜브 설명·인스타·틱톡 캡션에 자동으로 들어감)")
     print(f"  audio in  I {stats['input_i']} LUFS TP {stats['input_tp']}  →  encoded I {encoded.get('input_i')} TP {encoded.get('input_tp')}")
     print(f"  validation: {out.with_name('validation.json')}")
     return 0

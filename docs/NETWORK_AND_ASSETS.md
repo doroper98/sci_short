@@ -43,7 +43,7 @@
 
 - **torch 설치**: `pipeline/narration/README.md` 의 "휠을 손으로 받아 설치" 우회가 더는 필요 없습니다. `pip install -r pipeline/narration/requirements.txt` 한 줄로 끝납니다. 그 우회 절차는 제한 환경을 위해 문서에 남겨 둡니다.
 - **Supertonic 원본**: `fetch_assets.py --source hf` 로 허깅페이스에서 직접 받을 수 있습니다. 기본값은 여전히 GitHub 미러(`--source github`)이며, 둘 다 같은 8개 파일이고 해시로 대조합니다.
-- **배경음악**: `assets/music/registry.json` 의 archive.org URL 을 이제 받을 수 있습니다. 다만 **배경음악 기본 꺼짐은 2026-10-31 사용자 결정이며 그대로입니다.** 받을 수 있다는 것과 쓴다는 것은 다릅니다.
+- **배경음악**: 새 편의 기본곡은 Git 에 있어 내려받을 것이 없습니다(`assets/music/sb_lifeinsilico.mp3`, 2026-12-29 사용자 결정으로 기본 켜짐). 다른 곡은 `assets/music/registry.json` 의 주소에서 받습니다.
 - **유튜브 업로드**: 업로드·토큰 엔드포인트가 닿습니다. 비밀값만 있으면 이 환경에서 실제 비공개 업로드를 시험할 수 있습니다(`docs/YOUTUBE_AUTO_UPLOAD.md`).
 
 ## 2026-11-12 — MMS 가중치 호스트의 인증서 만료와 대체 경로

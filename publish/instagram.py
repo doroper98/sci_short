@@ -53,7 +53,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from publish.youtube import (DEFAULT_FINALS, DEFAULT_REPUBLISH, MB, REPO, RETRY_STATUS, UPLOAD_MD_NAME, Response, Transport,
-                             TransportError, UploadError, _parse_time, _rel, episode_dirs, load_env_file, load_episode, load_meta, md5_file,
+                             TransportError, UploadError, _parse_time, _rel, add_music_credit, episode_dirs, insert_before_hashtags, load_env_file, load_episode, load_meta, md5_file,
                              morning_numbers, parse_dir_name, parse_upload_md, republish_pending, republished, urllib_transport)
 from publish.youtube import read_record as youtube_record
 
@@ -168,21 +168,10 @@ def parse_instagram_caption(text: str) -> str:
     raise UploadError(f"{UPLOAD_MD_NAME} 에 '인스타그램(릴스) 설명' 블록이 없습니다(finals/INSTAGRAM.md 규칙)")
 
 
-HASHTAG_LINE_RE = re.compile(r"^(#[^\s#]+\s*)+$")
-
-
 def add_youtube_link(caption: str, link: str | None) -> str:
     """설명 끝의 해시태그 줄 바로 앞에 유튜브 프로필 링크 한 줄을 넣는다(2026-11-08 사용자: "설명 마지막 태그 전에
     유튜브 프로필 링크를 달아. Youtube : https://www.youtube.com/@Shortform_science 이렇게."). 이미 있으면 그대로."""
-    if not link or link in caption:
-        return caption
-    lines = caption.rstrip().splitlines()
-    i = len(lines)
-    while i > 0 and HASHTAG_LINE_RE.match(lines[i - 1].strip()):
-        i -= 1
-    head = "\n".join(lines[:i]).rstrip()
-    tags = "\n".join(lines[i:])
-    return f"{head}\n\n{link}" + (f"\n\n{tags}" if tags else "")
+    return insert_before_hashtags(caption, link)
 
 
 def validate_caption(caption: str, cfg: IgConfig) -> list[str]:
@@ -596,7 +585,7 @@ def process_episode(dir_: Path, cfg: IgConfig, *, dry_run: bool, auto: bool = Fa
             return res
         # meta.json instagram_youtube_link=false: 그 편만 유튜브 링크 줄 없이 게시(2026-12-23 사용자, 69 양자 터널링: "그 줄은 빼 줘"). 기본은 그대로 붙인다
         link = None if ep.meta.get("instagram_youtube_link") is False else cfg.youtube_link
-        caption = add_youtube_link(parse_instagram_caption(text), link)
+        caption = add_youtube_link(add_music_credit(parse_instagram_caption(text), ep), link)
         errs = validate_caption(caption, cfg)
         probe = probe_reel(ep.video)
         verrs, vwarns = check_reel(ep.video, probe)

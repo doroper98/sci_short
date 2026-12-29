@@ -16,6 +16,7 @@
 기록: finals/<ep>/tiktok_offer.json(안내한 날·영상 md5·설명). 안내한 편은 다시 고르지 않는다(게시 여부는 사람이 한다 —
 다시 안내받으려면 기록 파일을 지운다). meta.json 의 tiktok: false 인 편은 고르지 않는다.
 설명: upload.md 의 '틱톡 설명' 블록이 있으면 그것, 없으면 '인스타그램(릴스) 설명'(해시태그 5개 이내, AI 안내 금지 규칙 같음).
+배경음악이 든 편은 출처 문구가 해시태그 앞에 자동으로 들어간다(publish/youtube.py add_music_credit).
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ from typing import Any
 from publish.instagram import (DEFAULT_MAX_LEAD_HOURS, FRESH_HOURS, IgConfig, fresh_on_youtube, held_for_youtube, on_youtube,
                                order_new_first, parse_instagram_caption, validate_caption)
 from publish.instagram import load_config as load_ig_config
-from publish.youtube import (DEFAULT_FINALS, REPO, UploadError, _rel, episode_dirs, load_episode, load_meta,
+from publish.youtube import (DEFAULT_FINALS, REPO, UploadError, _rel, add_music_credit, episode_dirs, load_episode, load_meta,
                              md5_file, morning_numbers, parse_dir_name, parse_upload_md, probe_video)
 
 DEFAULT_CONFIG = REPO / "config" / "tiktok.json"
@@ -175,7 +176,7 @@ def tt_next(cfg: TtConfig, finals: Path, *, prefer: list[Path] | None = None, dr
         ep = load_episode(d, caption=False, thumbnail=False)
         text = ep.upload_md.read_text(encoding="utf-8")
         title = parse_upload_md(text)["title"]
-        caption = parse_tiktok_caption(text)
+        caption = add_music_credit(parse_tiktok_caption(text), ep)
         errs = check_caption(caption, cfg)
         if errs:
             raise UploadError("설명 검사 실패: " + "; ".join(errs))

@@ -219,3 +219,21 @@ def test_word_start_finds_every_ledger_word_by_normal_spelling():
     for w in words:
         sent = {"id": "s01", "chars": [{"c": c, "start": k * 0.1} for k, c in enumerate(f"그 {w['say']}의 자리")]}
         assert abs(word_start(sent, w["write"] + "의") - 0.2) < 1e-9, w["write"]
+
+
+def test_music_is_evened_out_to_one_height(tmp_path):
+    """A track that swings 12 dB ends up within ~2 dB, under the narration by the default, and is not raised between sentences."""
+    sr = mixmod.SR; n = sr * 60
+    t = np.arange(n) / sr
+    voice = np.where((t % 6) < 4, np.sin(2 * np.pi * 180 * t) * 0.6, 0.0)
+    sf.write(tmp_path / "n.wav", voice, sr)
+    swing = 10 ** (-6 * (1 + np.sin(2 * np.pi * t / 60)) / 20)
+    sf.write(tmp_path / "m.wav", np.stack([np.sin(2 * np.pi * 330 * t) * swing] * 2, 1) * 0.9, sr)
+    (tmp_path / "tl.json").write_text(json.dumps({"duration": 60.0, "sentences": [{"start": 6.0 * i, "end": 6.0 * i + 4} for i in range(10)]}))
+    run = lambda lv: mixmod.mix(tmp_path / "n.wav", None, tmp_path / "tl.json", tmp_path / "mix.wav", music=tmp_path / "m.wav",
+                                music_credit="c", music_level_db=lv, quiet=True)["music"]
+    m, raw = run(6.0), run(0.0)
+    spread = lambda x: x["stretch_db"]["loudest"] - x["stretch_db"]["quietest"]
+    assert spread(raw) > 8 and spread(m) < 2
+    assert m["measured_under_narration_db"] == pytest.approx(-22.5, abs=0.3)
+    assert m["duck_db"] == 0

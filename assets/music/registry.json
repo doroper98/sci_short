@@ -1,7 +1,22 @@
 {
   "schema_version": 1,
-  "note": "배경음악 권리 기록. 파일은 Git에 넣지 않고 assets/music/에 둔다. sha1이 다르면 쓰지 않는다. 사용 시 attribution을 엔드카드 또는 설명란에 넣는다.",
+  "note": "배경음악 권리 기록. 파일은 assets/music/ 에 둔다. in_git 이 true 인 곡만 Git 에 있다. sha1이 다르면 쓰지 않는다. attribution 은 publish/ 가 유튜브 설명·인스타·틱톡 캡션에 자동으로 넣는다(pipeline/audio/music_policy.py).",
   "tracks": {
+    "life_in_silico": {
+      "file": "sb_lifeinsilico.mp3",
+      "name": "Life in Silico",
+      "author": "Scott Buckley",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.scottbuckley.com.au/library/life-in-silico/",
+      "attribution": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+      "sha1": "7cd405cd08f57f0dd315f66268c9d98aa351338d",
+      "sha256": "63c98d71edb0071e143fc68b529cedac43b3f3eb9ebf9737b9f701d610db8f86",
+      "duration_sec": 236.314,
+      "in_git": true,
+      "available_here": true,
+      "note": "새 편의 기본 배경음악(config/music.json, 2026-12-29 사용자 결정). 사용자가 올린 파일 그대로다. attribution 은 작곡가가 곡 페이지에 지정한 문구이며, 유튜브 설명란에 없으면 저작권 신고가 들어올 수 있다. 상업적 이용 가능. CC BY 4.0 이 재배포를 허용해 Git 에 넣었다(밤 제작 환경에서 작곡가 사이트가 막혀 있어도 찾게)."
+    },
     "zabriskie_patriarch": {
       "file": "zabriskie-patriarch.mp3",
       "name": "The Life and Death of a Certain K. Zabriskie, Patriarch",

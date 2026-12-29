@@ -1,7 +1,7 @@
 """Automatic checks on a finished episode output directory (standard library + ffprobe only).
 
   python pipeline/validate.py outputs/<slug> [--mp4 F] [--srt F] [--timeline F] [--max-sec 180] [--hdr auto|require|skip]
-                               [--allow-static-open "<까닭>"] [--allow-top-text "<까닭>"]
+                               [--allow-static-open "<까닭>"] [--allow-top-text "<까닭>"] [--allow-no-music "<까닭>"]
 
 Expected layout (what run.sh produces):
   outputs/<slug>/narration/timeline.json      outputs/<slug>/stills/contact-sheet.jpg
@@ -28,6 +28,11 @@ for TOP_TEXT_MIN_SEC or longer is a FAIL. No layout.json (rendered before this r
 (or env ALLOW_TOP_TEXT) turns the FAIL into a WARN and records the reason as "top_zone_waiver". The result is written as
 "top_zone" into validate.json and into final/validation.json.
 
+Music (2026-12-29 user "응 기본으로 깔아"): every episode made after that decision carries the background music of config/music.json.
+No music, a missing or altered licence credit, or music outside range_db is a FAIL. Opting out needs a reason, in sound.json
+({"music": {"enabled": false, "reason": "…"}}) or --allow-no-music "<까닭>" (env ALLOW_NO_MUSIC); it is recorded as "music_waiver".
+Episodes made before the decision get no row.
+
 Prints a PASS/WARN/FAIL table and writes <dir>/validate.json. Exit 1 if any FAIL.
 These are functional checks. They do not replace watching the video and listening on a phone.
 """
@@ -49,6 +54,10 @@ try:
     from pipeline.narration import script_schema as narr_schema
 except ImportError:          # python pipeline/validate.py: pipeline/ is on sys.path → narration/ is importable as a package
     from narration import script_schema as narr_schema
+try:
+    from pipeline.audio import music_policy
+except ImportError:          # python pipeline/validate.py
+    from audio import music_policy
 
 CAPTION_SIZE_PX, CAPTION_MAX_WIDTH_PX = 44, 840  # width + maxChars wrap; keep in sync with pipeline/render/captions.mjs CAPTION_DEFAULTS
 MAX_LINES, MAX_LINE_CHARS = 2, 22
@@ -210,6 +219,27 @@ def top_zone_row(layout: dict | None, waiver: str | None, min_sec: float = TOP_T
     return (TOP_CHECK, "FAIL", f"{detail} — 글자를 y {limit} 아래로 내리거나, 불가능하면 --allow-top-text \"까닭\""), summary
 
 
+def music_row(slug: str, music: dict | None, waiver: str | None, cfg: dict, tracks: dict) -> tuple[str, str, str] | None:
+    """배경음악 점검 — 새 편에 음악이 있는지, 출처 문구가 맞는지, 크기가 config/music.json range_db 안인지. 옛 편(음악 없음)은 줄 없음."""
+    name = "배경음악"
+    if not music:
+        if not music_policy.is_new(slug, cfg):
+            return None
+        if waiver:
+            return name, "WARN", f"음악 없음 — {waiver}"
+        return name, "FAIL", "새 편인데 음악이 없음 — run.sh mix finish 를 다시(NO_MUSIC 없이). 뺄 까닭이 있으면 sound.json music.reason 또는 --allow-no-music"
+    try:
+        credit = music_policy.check_credit(music, tracks)
+    except music_policy.MusicError as e:
+        return name, "FAIL", str(e)
+    lo, hi = cfg["range_db"]
+    under = music.get("measured_under_narration_db")
+    loud = (music.get("stretch_db") or {}).get("loudest")
+    detail = f"내레이션보다 {-under:.1f} dB 낮음 · 가장 큰 10초 {-loud:.1f} dB 낮음 · {credit}" if None not in (under, loud) else "크기 기록 없음"
+    ok = None not in (under, loud) and lo - 0.1 <= -under <= hi + 0.1 and -loud >= lo - 0.1
+    return name, "PASS" if ok else "FAIL", detail + ("" if ok else f" (기준 {lo}~{hi} dB 아래)")
+
+
 def record_extra(path: Path, **kv) -> None:
     """finish.py 의 validation.json 에 값을 더한다. 파일이 없으면 아무것도 하지 않는다."""
     if not path.exists():
@@ -242,11 +272,15 @@ def main() -> int:
                     help="첫 순간 점검을 못 넘어도 FAIL 로 치지 않는다(까닭을 validate.json·validation.json 에 적음). 환경 변수 ALLOW_STATIC_OPEN 도 같다")
     ap.add_argument("--allow-top-text", metavar="까닭", default=os.environ.get("ALLOW_TOP_TEXT") or None,
                     help="위쪽 화면 영역(y < 280)에 글자가 있어도 FAIL 로 치지 않는다(까닭을 validate.json·validation.json 에 적음). 환경 변수 ALLOW_TOP_TEXT 도 같다")
+    ap.add_argument("--allow-no-music", metavar="까닭", default=os.environ.get("ALLOW_NO_MUSIC") or None,
+                    help="새 편에 배경음악이 없어도 FAIL 로 치지 않는다(까닭을 validation.json music_waiver 에 적음). 환경 변수 ALLOW_NO_MUSIC 도 같다")
     a = ap.parse_args()
     if a.allow_static_open is not None and not a.allow_static_open.strip():
         ap.error("--allow-static-open 에는 까닭을 적어야 합니다")
     if a.allow_top_text is not None and not a.allow_top_text.strip():
         ap.error("--allow-top-text 에는 까닭을 적어야 합니다")
+    if a.allow_no_music is not None and not a.allow_no_music.strip():
+        ap.error("--allow-no-music 에는 까닭을 적어야 합니다")
     d = a.dir
     rows: list[tuple[str, str, str]] = []
     add = lambda name, ok, detail, warn=False: rows.append((name, "PASS" if ok else ("WARN" if warn else "FAIL"), detail))
@@ -331,6 +365,18 @@ def main() -> int:
         hpr = (json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(hp)]))
                if hp.exists() else None)
         rows += hdr_rows(hpr, duration, str(hp), slug)
+
+    if vj and vj.exists():
+        try:
+            block = json.loads((music_policy.ROOT / "episodes" / slug / "sound.json").read_text(encoding="utf-8")).get("music")
+        except (OSError, ValueError):
+            block = None
+        music = json.loads(vj.read_text(encoding="utf-8")).get("music")
+        waiver = None if music else a.allow_no_music or music_policy.opt_out_reason(block)
+        mrow = music_row(slug, music, waiver, music_policy.load_config(), music_policy.load_tracks())
+        if mrow:
+            rows.append(mrow)
+            record_extra(vj, music_waiver=waiver)
 
     fm, fm_err = None, None
     if mp4 and mp4.exists():

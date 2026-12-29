@@ -51,11 +51,6 @@
     ]
   },
   "music": {
-    "id": "zabriskie_patriarch",
-    "enabled": false,
-    "under_db": 12,
-    "duck_db": 6,
-    "start_sec": 0,
-    "note": "기본 꺼짐(2026-10-31 사용자 결정). 켜려면 enabled true. assets/music/registry.json 의 id. NO_MUSIC=1 이면 생략"
+    "note": "새 편은 모두 config/music.json 의 기본곡을 깐다(2026-12-29 사용자 결정: \"응 기본으로 깔아\"). 이 블록은 비워 둔다. 출처는 올릴 때 자동으로 들어간다. 사용자가 이 편의 음악을 빼라고 했을 때만 enabled false 와 reason(까닭)을 함께 쓴다"
   }
 }

@@ -56,6 +56,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from pipeline.audio import music_policy
+
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = REPO / "config" / "youtube.json"
 DEFAULT_FINALS = REPO / "finals"
@@ -383,6 +385,32 @@ class Metadata:
         }
 
 
+HASHTAG_LINE_RE = re.compile(r"^(#[^\s#]+\s*)+$")
+
+
+def insert_before_hashtags(text: str, line: str | None) -> str:
+    """글 끝의 해시태그 줄 바로 앞에 한 줄을 넣는다(앞뒤로 빈 줄). 이미 있으면 그대로."""
+    if not line or line in text:
+        return text
+    lines = text.rstrip().splitlines()
+    i = len(lines)
+    while i > 0 and HASHTAG_LINE_RE.match(lines[i - 1].strip()):
+        i -= 1
+    head = "\n".join(lines[:i]).rstrip()
+    tags = "\n".join(lines[i:])
+    return f"{head}\n\n{line}" + (f"\n\n{tags}" if tags else "")
+
+
+def add_music_credit(text: str, ep: Episode) -> str:
+    """배경음악이 든 완성본이면 출처 문구를 넣는다(2026-12-29 사용자: "응 기본으로 깔아. 출처만 적어도 된데"). 음악이 없는 편은 글을
+    그대로 둔다. 음악은 있는데 문구가 없거나 등록된 것과 다르면 올리지 않는다."""
+    try:
+        credit = music_policy.credit_for(ep.dir, ep.video)
+    except ValueError as e:
+        raise UploadError(str(e)) from None
+    return text if not credit or credit in text else insert_before_hashtags(text, music_policy.CREDIT_LABEL + credit)
+
+
 def _nbytes(s: str) -> int:
     return len(s.encode("utf-8"))
 
@@ -409,7 +437,7 @@ def build_metadata(ep: Episode, cfg: Config, *, synthetic: bool | None = None,
         tg = tg.strip()
         if tg and tg not in tags:
             tags.append(tg)
-    return Metadata(title=info["title"], description=info["description"], tags=tags,
+    return Metadata(title=info["title"], description=add_music_credit(info["description"], ep), tags=tags,
                     category_id=str(ep.meta.get("category_id", cfg.category_id)),
                     default_language=cfg.default_language, contains_synthetic_media=syn, made_for_kids=kids)
 
@@ -1101,6 +1129,9 @@ def process_episode(dir_: Path, cfg: Config, *, dry_run: bool, send: Transport |
             res["publish_at"] = publish_at
         if slot_key is not None:
             res["slot_key"] = slot_key
+        no_music = music_policy.missing_music_note(ep.dir, ep.slug)
+        if no_music:
+            res["warnings"].append(no_music)
         errs = validate_metadata(meta)
         video = upload_file(ep, cfg)
         hdr = video is not ep.video
