@@ -6,7 +6,7 @@
   "commit": "131db0097a547a3fd0742488540eedc229017073"
  },
  "script": "/home/runner/work/sci_short/sci_short/episodes/superstring/script.json",
- "script_sha256": "0ba4e55f6972380809c2541385d692461fa20adaecc6fe336fb9e85555d5de05",
+ "script_sha256": "c9c75d3f38e2fc8456eb97f0fc9e9c92d6293d0f79979f71e2d996aaf6428ae2",
  "voice_reference": {
   "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
   "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
@@ -74,62 +74,62 @@
   "uroman": "1.3.1.1"
  },
  "timings_sec": {
-  "synth_sec": 373.34,
-  "align_sec": 26.72,
-  "prosody_trim_sec": 29.83,
-  "total": 432.22
+  "synth_sec": 567.27,
+  "align_sec": 38.5,
+  "prosody_trim_sec": 42.9,
+  "total": 651.63
  },
  "caption_warnings": [],
  "sentences": [
   {
    "id": "s01",
-   "tts": "오십년 넘께 연구했지만, 실험 증거가 하나도 없는 이론이 있습니다.",
+   "tts": "당신의 몸도, 별삗도, 떨리는 끈일찌 모릅니다.",
    "tts_source": "explicit",
-   "synth_fingerprint": "823e6ab6403d3caff21d2f57d6aecf20a06d9c02671e4e9e8cad1d2a375678e9",
-   "seed": 449824288697456027,
+   "synth_fingerprint": "dd3f00450e4732422a66a2140b3fb47b1297c4202a7038304df26399b53f0897",
+   "seed": 8352001679655624824,
    "chunks": [
-    "오십년 넘께 연구했지만, 실험 증거가 하나도 없는 이론이 있습니다."
+    "당신의 몸도, 별삗도, 떨리는 끈일찌 모릅니다."
    ],
-   "raw_mp3_sha256": "9c025810963cc27ba9c4e93c36ff1a635ae386afd292da3ab3098bda360fad97",
+   "raw_mp3_sha256": "dbd8784e78bed5629e548e2effa7be58988f4225a42e8f11b0f505c4ef2eca53",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.8588,
-    "elapsed_ms": 5618,
+    "score_mean": 0.9358,
+    "elapsed_ms": 7685,
     "cached": false
    },
    "final_fall_raw_axis": {
     "applied": true,
     "reason": null,
     "region_sec": [
-     4.145,
-     4.89
+     2.835,
+     3.58
     ],
     "semitones": 6.0,
-    "f0_start_hz": 190.04,
-    "f0_end_hz": 133.01,
-    "octave_fixed_n": 52
+    "f0_start_hz": 169.21,
+    "f0_end_hz": 134.84,
+    "octave_fixed_n": 38
    },
-   "processing_fingerprint": "ecc6f2a577bb8254a2b0703501b55b66527ed749127de8df0ffe4bf76aaddc5b",
-   "npy_sha256": "1c2db7bfe53c51ac84e52b5c8024b5060bb4c5436eabab9413975c5c3f41680d",
-   "trim_offset": 0.42131519274376417,
-   "duration": 4.300113378684808
+   "processing_fingerprint": "ed4e7355f02503da4e8933889e7a78aeb255828367e000fc995aa198875af786",
+   "npy_sha256": "6fd0122d2045be2520e46439ee2a03a918f22fa7ac5327bb0d315e428b7620c1",
+   "trim_offset": 0.57578231292517,
+   "duration": 2.8509297052154197
   },
   {
    "id": "s02",
-   "tts": "그런데 왜, 초끈이론을 놓지 못할까요?",
+   "tts": "그런데 초끈이론은, 왜 아직 증거가 하나도 없을까요?",
    "tts_source": "auto",
-   "synth_fingerprint": "09fa6b21471db94fedacc6430604ebec617068a8eaa0bcf7845e3f5abe173f3a",
-   "seed": 16490232020933802066,
+   "synth_fingerprint": "d2ebf46aff13cd5f41a4ac669ab39a002eab3229c9733b7961d12eae48788dec",
+   "seed": 18313040287640846441,
    "chunks": [
-    "그런데 왜, 초끈이론을 놓지 못할까요?"
+    "그런데 초끈이론은, 왜 아직 증거가 하나도 없을까요?"
    ],
-   "raw_mp3_sha256": "27b0c1e93988bdd18959d3c1b90fd90f50fab98aaa20d666f526e5df3bb88a25",
+   "raw_mp3_sha256": "069d7cc2c809360ea51a071d82417c9011099ef67805cc60ccca0d5ba7cd66bf",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.768,
-    "elapsed_ms": 493,
+    "score_mean": 0.8979,
+    "elapsed_ms": 827,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -141,10 +141,10 @@
     "f0_end_hz": null,
     "octave_fixed_n": null
    },
-   "processing_fingerprint": "3d58fb2d8694261fde6f60e4a74beb774bdf181d8492e7b5b1a48a5c81c8f81b",
-   "npy_sha256": "e4f68affbbd1d391b1a0a3900a068578ebed75e0cbf68c754aeadc6b678bd35f",
-   "trim_offset": 0.36671201814058957,
-   "duration": 2.2113832199546484
+   "processing_fingerprint": "13106b2708cbec343de8f737d5863045dd39a5c91a38f360de368006dd9349c0",
+   "npy_sha256": "0901586e77548f100ef71e52855effbf62eb3d5692c2048101c3a1eae3329759",
+   "trim_offset": 0.5641043083900227,
+   "duration": 2.934761904761905
   },
   {
    "id": "s03",
@@ -160,7 +160,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9562,
-    "elapsed_ms": 824,
+    "elapsed_ms": 1105,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -194,7 +194,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9509,
-    "elapsed_ms": 378,
+    "elapsed_ms": 527,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -228,7 +228,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9753,
-    "elapsed_ms": 628,
+    "elapsed_ms": 872,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -262,7 +262,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.953,
-    "elapsed_ms": 581,
+    "elapsed_ms": 748,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -296,7 +296,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9444,
-    "elapsed_ms": 843,
+    "elapsed_ms": 1151,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -330,7 +330,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9164,
-    "elapsed_ms": 671,
+    "elapsed_ms": 931,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -364,7 +364,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9823,
-    "elapsed_ms": 707,
+    "elapsed_ms": 931,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -398,7 +398,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8854,
-    "elapsed_ms": 1116,
+    "elapsed_ms": 1535,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -432,7 +432,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9319,
-    "elapsed_ms": 791,
+    "elapsed_ms": 1075,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -466,7 +466,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9405,
-    "elapsed_ms": 785,
+    "elapsed_ms": 1232,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -500,7 +500,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9647,
-    "elapsed_ms": 443,
+    "elapsed_ms": 543,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -534,7 +534,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9481,
-    "elapsed_ms": 874,
+    "elapsed_ms": 1208,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -556,37 +556,37 @@
   },
   {
    "id": "s15",
-   "tts": "우리가 아는 것은 공간 셋에 시간 하나이니, 남은 여섯 차원은 아주 작게 말려 있다고 봅니다.",
+   "tts": "우리가 아는 것은 공간 셋에 시간 하나이니, 남은 여섯은 아주 작게 말려 있다고 봅니다.",
    "tts_source": "auto",
-   "synth_fingerprint": "ae852c4ed74a3568a5f7990bbbedc15d20ba71efee9c5f99732e0f7e48a27f44",
-   "seed": 15462011925753684515,
+   "synth_fingerprint": "9547523cfa9262057d9e25c6a7f28ee358d1f7b72505b4c6372f534f3ba5bb1c",
+   "seed": 14058658049014643227,
    "chunks": [
-    "우리가 아는 것은 공간 셋에 시간 하나이니, 남은 여섯 차원은 아주 작게 말려 있다고 봅니다."
+    "우리가 아는 것은 공간 셋에 시간 하나이니, 남은 여섯은 아주 작게 말려 있다고 봅니다."
    ],
-   "raw_mp3_sha256": "ccde709f15087528234ffe6ccd21a241446ce6985effa3b3996b0ffc52390c47",
+   "raw_mp3_sha256": "4069b0ce611ecdf6b5bf724175c45a50597d7d7a84eba66c180d56e8b46a690f",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9748,
-    "elapsed_ms": 988,
+    "score_mean": 0.9824,
+    "elapsed_ms": 1358,
     "cached": false
    },
    "final_fall_raw_axis": {
     "applied": true,
     "reason": null,
     "region_sec": [
-     5.72,
-     6.475
+     5.335,
+     6.1
     ],
     "semitones": 6.0,
-    "f0_start_hz": 177.09,
-    "f0_end_hz": 141.08,
-    "octave_fixed_n": 51
+    "f0_start_hz": 175.69,
+    "f0_end_hz": 127.09,
+    "octave_fixed_n": 44
    },
-   "processing_fingerprint": "21c175c17eb90fb72f2cb06602140533d152b5900827687edb0fcadfae1245d6",
-   "npy_sha256": "a8bd83ee7e4ed65784f8a17a1904c7c0185fe3475bc441197a2dd8a041bbd9bf",
-   "trim_offset": 0.5016326530612245,
-   "duration": 5.830816326530612
+   "processing_fingerprint": "c3ebc1917f040337dcc55e1cd3d464eab4224ed3515dc4e2b8d0bab451d54652",
+   "npy_sha256": "0caff493605969b63676ba088552fd418e15798c0c9e3eaa00dc20e4c32ab5de",
+   "trim_offset": 0.4251020408163265,
+   "duration": 5.511882086167801
   },
   {
    "id": "s16",
@@ -602,7 +602,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9476,
-    "elapsed_ms": 836,
+    "elapsed_ms": 1187,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -624,37 +624,37 @@
   },
   {
    "id": "s17",
-   "tts": "문제는 말리는 방법입니다. 방법마다 입자와 힘이 달라집니다.",
+   "tts": "증거를 찾기 어려운 까닭은, 먼저 말리는 방법에 있습니다. 방법마다 입자와 힘이 달라집니다.",
    "tts_source": "auto",
-   "synth_fingerprint": "56c72607532253f3db4e153b3b9aaba6df6e56fcdc8d834a1b596ec5eed482d7",
-   "seed": 7612507297488998444,
+   "synth_fingerprint": "04458a87cc930ff41d63b09fd456d1ae351007185c04f6f5ac23ac38586ee847",
+   "seed": 11812227521115826034,
    "chunks": [
-    "문제는 말리는 방법입니다. 방법마다 입자와 힘이 달라집니다."
+    "증거를 찾기 어려운 까닭은, 먼저 말리는 방법에 있습니다. 방법마다 입자와 힘이 달라집니다."
    ],
-   "raw_mp3_sha256": "1a4c20add576a0e65dc794ac402eb4aa59b8f16e521595c77783d288ac95ce01",
+   "raw_mp3_sha256": "c8029f8cfe58e26280adbf12f58bdf1a0fb5e6547e92d2caa753ef677351c98d",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9872,
-    "elapsed_ms": 729,
+    "score_mean": 0.9601,
+    "elapsed_ms": 1396,
     "cached": false
    },
    "final_fall_raw_axis": {
     "applied": true,
     "reason": null,
     "region_sec": [
-     3.86,
-     4.505
+     5.96,
+     6.685
     ],
     "semitones": 6.0,
-    "f0_start_hz": 181.39,
-    "f0_end_hz": 135.01,
-    "octave_fixed_n": 9
+    "f0_start_hz": 180.71,
+    "f0_end_hz": 132.71,
+    "octave_fixed_n": 27
    },
-   "processing_fingerprint": "7a0504c0ad3d67c3163cf751493b7eb2d1bd14c43a535bc9beabd9d4b7475e7a",
-   "npy_sha256": "3508b04a532fd289294c4f822a94ee89de6916bdce995f44ad1b23d358c8a29a",
-   "trim_offset": 0.5431065759637188,
-   "duration": 3.9180498866213154
+   "processing_fingerprint": "970595316e25372f20ce6e66c0b83971fc2b98c7a008dc5a3ec7d8ecd02806ca",
+   "npy_sha256": "6ecf33c9d648a51012f12de0375b002ef0687167c77293d7c5a1c25059d40d66",
+   "trim_offset": 0.4314965986394558,
+   "duration": 6.127233560090703
   },
   {
    "id": "s18",
@@ -670,7 +670,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.8135,
-    "elapsed_ms": 755,
+    "elapsed_ms": 1021,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -692,53 +692,53 @@
   },
   {
    "id": "s19",
-   "tts": "그 가운데 어느 것이 우리 우주인지, 아직 아무도 고르지 못했습니다.",
-   "tts_source": "auto",
-   "synth_fingerprint": "9dcbf2dd2e8dcddaa701eb65a27fe827676a83d0d476f7f1b4b34b9634bfbd79",
-   "seed": 5001063586349391720,
+   "tts": "그 가운데 어느 것이 우리 우주인지 고르지 못해, 무엇을 찾아야 할찌도 분명하지 않습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "93056253f544d5e7604e79c39c5080fe92e274e067c2580abf57d340cb21145d",
+   "seed": 14810137245854465318,
    "chunks": [
-    "그 가운데 어느 것이 우리 우주인지, 아직 아무도 고르지 못했습니다."
+    "그 가운데 어느 것이 우리 우주인지 고르지 못해, 무엇을 찾아야 할찌도 분명하지 않습니다."
    ],
-   "raw_mp3_sha256": "5786113fbf011af8799ef123078c1c4cd511b58f77913ecbb9a7715ec7d17fbc",
+   "raw_mp3_sha256": "f241d5133799b2acc370ea8dbb8c7d540ad20668c510d05dd112b4129376bc42",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9853,
-    "elapsed_ms": 721,
+    "score_mean": 0.9557,
+    "elapsed_ms": 1327,
     "cached": false
    },
    "final_fall_raw_axis": {
     "applied": true,
     "reason": null,
     "region_sec": [
-     4.08,
-     4.81
+     5.82,
+     6.6
     ],
     "semitones": 6.0,
-    "f0_start_hz": 194.72,
-    "f0_end_hz": 130.69,
-    "octave_fixed_n": 43
+    "f0_start_hz": 176.39,
+    "f0_end_hz": 126.58,
+    "octave_fixed_n": 27
    },
-   "processing_fingerprint": "71f7cae9abf1a4083ba2a9cf3cebc8438ac6cb995eee74a10d35501ff798ec64",
-   "npy_sha256": "35c23c03425991e58376c71a9009cc6123a56038a9348913b2da8b9c54e4f2e6",
-   "trim_offset": 0.49657596371882085,
-   "duration": 4.1630385487528345
+   "processing_fingerprint": "d112454619e5d63a702010bb8ebf8156b84481cae928834c8e2a9d8fe233f547",
+   "npy_sha256": "0edbf8e2bb88d986ebe08c518fef0af69f54091044748d87e76ff392ee0ff941",
+   "trim_offset": 0.6013151927437642,
+   "duration": 5.845374149659864
   },
   {
    "id": "s20",
-   "tts": "끈은 얼마나 작을까요?",
+   "tts": "크기도 문제입니다. 끈은 얼마나 작을까요?",
    "tts_source": "auto",
-   "synth_fingerprint": "94b8cfee10dfed5d2532ddb82b0cc9d4440a338265619414fa8938f92b226596",
-   "seed": 11187656438814751001,
+   "synth_fingerprint": "187e5a20cabb4c24d405ff34d16c57210e94e4810c472c1ab466ca1e10c73581",
+   "seed": 6871877130757523812,
    "chunks": [
-    "끈은 얼마나 작을까요?"
+    "크기도 문제입니다. 끈은 얼마나 작을까요?"
    ],
-   "raw_mp3_sha256": "8619375423cf18389388bd5bf38c625e4a55f7e953b13e2ce62564be6cef38cc",
+   "raw_mp3_sha256": "beb5eaf34680864b0977699b025811593236c59349b2bb19544409ae211ff8a8",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9689,
-    "elapsed_ms": 325,
+    "score_mean": 0.975,
+    "elapsed_ms": 749,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -750,10 +750,10 @@
     "f0_end_hz": null,
     "octave_fixed_n": null
    },
-   "processing_fingerprint": "2875ab4f2a8d986c0740cabd1d5912f16ba8b4f5075a0cd12c7af2646c8940fc",
-   "npy_sha256": "9022da5beb03a26bbeb19e8b5ecb822b40e11747d854b025b3bf55b0fcf994c8",
-   "trim_offset": 0.3573469387755102,
-   "duration": 1.3883446712018142
+   "processing_fingerprint": "0939ca5615f36c0e6c429008cd27a3b8986c73798021e50582be034c4e22b5c4",
+   "npy_sha256": "5480a16fac3b609a44cbec1a8ae638d493231f560fccc4963524e6332863355b",
+   "trim_offset": 0.4712698412698413,
+   "duration": 2.577732426303855
   },
   {
    "id": "s21",
@@ -769,7 +769,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9134,
-    "elapsed_ms": 876,
+    "elapsed_ms": 1135,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -803,7 +803,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.949,
-    "elapsed_ms": 884,
+    "elapsed_ms": 1181,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -837,7 +837,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9719,
-    "elapsed_ms": 929,
+    "elapsed_ms": 1231,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -871,7 +871,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9577,
-    "elapsed_ms": 552,
+    "elapsed_ms": 732,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -905,7 +905,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9335,
-    "elapsed_ms": 923,
+    "elapsed_ms": 1236,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -939,7 +939,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9073,
-    "elapsed_ms": 814,
+    "elapsed_ms": 1065,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -972,8 +972,8 @@
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9464,
-    "elapsed_ms": 913,
+    "score_mean": 0.9463,
+    "elapsed_ms": 1250,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -995,40 +995,74 @@
   },
   {
    "id": "s28",
-   "tts": "초끈이론을 놓지 못하는 까닭은, 찾지도 않은 중력이 식에서 저절로 나왔기 때문입니다.",
+   "tts": "끈은 너무 작고 후보는 너무 많아서, 아직 증거가 없습니다.",
    "tts_source": "auto",
-   "synth_fingerprint": "20a2898319e44d27b7c7e7cfda9e3578edbd0cf7bea4029f4a15eb8ad211d536",
-   "seed": 4324246683322822383,
+   "synth_fingerprint": "c509d7f23c74ec4ab8dd3d92dcc0c6a4bad2f59a30e5218f1b921f4229d52bcf",
+   "seed": 18412049172405622247,
    "chunks": [
-    "초끈이론을 놓지 못하는 까닭은, 찾지도 않은 중력이 식에서 저절로 나왔기 때문입니다."
+    "끈은 너무 작고 후보는 너무 많아서, 아직 증거가 없습니다."
    ],
-   "raw_mp3_sha256": "5bcbb5b2dc2d8050d711e402cad8a7ce0021c32ccb2ab21e1186e9b2ae74ef8f",
+   "raw_mp3_sha256": "e62ef54ec5cbf4fa811b9b5156700d7ac6728b80510e8e5da6e3d2519a7d87a3",
    "synth_cached": false,
    "alignment": {
     "source": "mms_forced_alignment",
-    "score_mean": 0.9412,
-    "elapsed_ms": 909,
+    "score_mean": 0.9312,
+    "elapsed_ms": 850,
     "cached": false
    },
    "final_fall_raw_axis": {
     "applied": true,
     "reason": null,
     "region_sec": [
-     5.545,
-     6.215
+     3.425,
+     4.105
     ],
     "semitones": 6.0,
-    "f0_start_hz": 165.0,
-    "f0_end_hz": 136.92,
-    "octave_fixed_n": 45
+    "f0_start_hz": 162.37,
+    "f0_end_hz": 133.47,
+    "octave_fixed_n": 35
    },
-   "processing_fingerprint": "4f7b02b27cb5a6fb6dd1f1c771a83f21da3d9f8a1952611621cf063cecb39204",
-   "npy_sha256": "45c2cb64983bf477714a379bd5ff6f84b8909840125bddd5aac5dee5d1cc925d",
-   "trim_offset": 0.5874603174603175,
-   "duration": 5.524126984126984
+   "processing_fingerprint": "e2fe73d18bef64d06213c2e0fa4d04330fd75207e84a777006b3e107ac6f9889",
+   "npy_sha256": "4ca827a404cf6f660e0ab94201d52818317d7447a61583f5a1624d675e80ed90",
+   "trim_offset": 0.5658956916099773,
+   "duration": 3.4102721088435373
   },
   {
    "id": "s29",
+   "tts": "그런데도 오십년 넘께 놓지 못한 까닭은, 찾지도 않은 중력이 식에서 저절로 나왔기 때문입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "de399adfe351117bf7638d420b17a00bf9a7b3f0ee71cda8003538f1b0bf02cc",
+   "seed": 12407280523650196633,
+   "chunks": [
+    "그런데도 오십년 넘께 놓지 못한 까닭은, 찾지도 않은 중력이 식에서 저절로 나왔기 때문입니다."
+   ],
+   "raw_mp3_sha256": "797618673189cf48cd8914a324e54406391f6722fdc0f230d83ba85e3d78c94a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8956,
+    "elapsed_ms": 1351,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.125,
+     6.77
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 154.28,
+    "f0_end_hz": 123.52,
+    "octave_fixed_n": 28
+   },
+   "processing_fingerprint": "eb85b5f6db5ce08850d47a8eec4e7a5f40d1ffecc15983acb9b2d16afe7afb5b",
+   "npy_sha256": "71e4ec0461634212daa4feed34da73249d29bd48436b51fedb72938cb556f0b9",
+   "trim_offset": 0.529750566893424,
+   "duration": 6.11968253968254
+  },
+  {
+   "id": "s30",
    "tts": "그러나 아무리 아름다운 식이라도, 실험으로 확인되기 전까지는 가설입니다.",
    "tts_source": "auto",
    "synth_fingerprint": "caf60059baa36ee986416a1483252e367353a6237c1c1435d68d78be9fea1199",
@@ -1041,7 +1075,7 @@
    "alignment": {
     "source": "mms_forced_alignment",
     "score_mean": 0.9263,
-    "elapsed_ms": 801,
+    "elapsed_ms": 1054,
     "cached": false
    },
    "final_fall_raw_axis": {
@@ -1063,10 +1097,10 @@
   }
  ],
  "mix": {
-  "peak_before": 0.571045,
-  "gain": 1.400941,
+  "peak_before": 0.472717,
+  "gain": 1.692343,
   "target_peak": 0.8,
   "subtype": "PCM_24",
-  "narration_wav_sha256": "ef2c3f21bf9b90d6e5f42833d2a5e0660ecd769d5abba6d5fb423edb97e27e8f"
+  "narration_wav_sha256": "76fe85cb2e9bf8234ff13cc97841133308f31daa7fd879bc949be48186fd80f4"
  }
 }
