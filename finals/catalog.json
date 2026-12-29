@@ -1631,6 +1631,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"태양은 왜 11년마다 / 남과 북이 뒤바뀔까?\", 그 아래 가장 큰 주황 주제어 \"태양 자기장\". 뒤에는 속이 비쳐 보이는 태양과 나침반. 답은 쓰지 않음)",
       "hdr": "finals/125-sun-magnetic-field/hdr/sun-magnetic-field.hdr.mp4",
       "hdr_bytes": 21489693
+    },
+    {
+      "number": 126,
+      "slug": "chopstick-arms",
+      "title": "떨어지는 로켓을 어떻게 잡을까 — 메카질라",
+      "status": "final",
+      "folder": "finals/126-chopstick-arms",
+      "video": "finals/126-chopstick-arms/chopstick-arms.mp4",
+      "duration_sec": 141.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 43888762,
+      "sha256": "631139317cfdcb1f9742758bf233b68f4d6eef9611e43f7724d13eb5a9459968",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/chopstick-arms",
+      "upload_info": "finals/126-chopstick-arms/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"떨어지는 로켓을 어떻게 잡을까?\", 그 아래 가장 큰 주황 주제어 \"메카질라\". 뒤에는 두 팔 사이로 내려오는 로켓. 답은 쓰지 않음)",
+      "hdr": "finals/126-chopstick-arms/hdr/chopstick-arms.hdr.mp4",
+      "hdr_bytes": 35854313
     }
   ],
   "legacy": [
