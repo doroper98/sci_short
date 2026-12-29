@@ -165,7 +165,7 @@ class OpeningTest(unittest.TestCase):
         self.assertEqual(tpl["lead_sec"], CFG["opening"]["lead_sec"])
 
     def test_validate_row(self) -> None:
-        op = {"first_word_sec": 1.2, "solo_sec": 0.8, "under_narration_db": -4.0}
+        op = {"first_word_sec": 1.2, "solo_sec": 0.8, "under_narration_db": -float(CFG["opening"]["under_db"])}
         st = lambda **o: va.opening_row(_music(opening={**op, **o}), CFG)[1]   # noqa: E731
         self.assertEqual(st(), "PASS")
         self.assertEqual(st(first_word_sec=0.2), "FAIL")
