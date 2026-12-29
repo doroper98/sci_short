@@ -118,7 +118,7 @@ class ResolveTest(unittest.TestCase):
         r = self._run({"enabled": False})
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn(TRACK["file"], r.stdout)
-        self.assertIn("MUSIC_UNDER_DB=22.5\nMUSIC_DUCK_DB=0.0\n", r.stdout)
+        self.assertIn("MUSIC_UNDER_DB=22.5\nMUSIC_DUCK_DB=0.0\nMUSIC_START=0.55\n", r.stdout)
 
     def test_no_music_prints_nothing(self) -> None:
         self.assertEqual(self._run({"enabled": False}, "gravity-time").stdout, "")
@@ -151,6 +151,27 @@ class ValidateRowTest(unittest.TestCase):
         self.assertEqual(self._st("brand-new", _music(credit="Scott Buckley")), "FAIL")
         self.assertEqual(self._st("brand-new", _music(measured_under_narration_db=-12.0)), "FAIL")
         self.assertEqual(self._st("brand-new", _music(stretch_db={"loudest": -18.0, "quietest": -25.0})), "FAIL")
+
+
+class OpeningTest(unittest.TestCase):
+    """2026-12-29 사용자: "영상 시작할때 잠깐은 음악이 들어간다는걸 알 수 있게 하면 좋겠는데?" """
+
+    def test_new_scripts_leave_room_for_the_music(self) -> None:
+        for lead, ok in ((0.2, False), (0.9, False), (1.0, True), (1.2, True), (1.5, True), (2.0, False)):
+            self.assertEqual(mp.opening_problem("brand-new", None, lead, CFG) is None, ok, lead)
+        self.assertIsNone(mp.opening_problem("gravity-time", None, 0.2, CFG))                      # 이미 만든 편
+        self.assertIsNone(mp.opening_problem("brand-new", {"enabled": False, "reason": "사용자"}, 0.2, CFG))
+        tpl = json.loads((ROOT / "episodes/_template/script.json").read_text(encoding="utf-8"))
+        self.assertEqual(tpl["lead_sec"], CFG["opening"]["lead_sec"])
+
+    def test_validate_row(self) -> None:
+        op = {"first_word_sec": 1.2, "solo_sec": 0.8, "under_narration_db": -4.0}
+        st = lambda **o: va.opening_row(_music(opening={**op, **o}), CFG)[1]   # noqa: E731
+        self.assertEqual(st(), "PASS")
+        self.assertEqual(st(first_word_sec=0.2), "FAIL")
+        self.assertEqual(st(under_narration_db=-22.0), "FAIL")
+        self.assertEqual(va.opening_row(_music(), CFG)[1], "FAIL")
+        self.assertIsNone(va.opening_row(None, CFG))
 
 
 class CreditTest(unittest.TestCase):

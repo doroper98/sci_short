@@ -237,3 +237,34 @@ def test_music_is_evened_out_to_one_height(tmp_path):
     assert spread(raw) > 8 and spread(m) < 2
     assert m["measured_under_narration_db"] == pytest.approx(-22.5, abs=0.3)
     assert m["duck_db"] == 0
+
+
+def test_music_opens_before_the_first_word_then_sinks(tmp_path):
+    """Music alone is close to voice level until the first word, and back at the bed 0.4 s after it."""
+    sr = mixmod.SR; n = sr * 20
+    t = np.arange(n) / sr
+    sf.write(tmp_path / "n.wav", np.where((t > 1.2) & (t < 18) & ~((t > 9) & (t < 12)), np.sin(2 * np.pi * 180 * t) * 0.6, 0.0), sr)
+    sf.write(tmp_path / "m.wav", np.stack([np.sin(2 * np.pi * 330 * t)] * 2, 1) * 0.9, sr)
+    op = {"under_db": 4, "ramp_before_sec": 0.4, "ramp_after_sec": 0.4}
+    def run(first):
+        (tmp_path / "tl.json").write_text(json.dumps({"duration": 20.0, "sentences": [{"start": first, "end": 9.0}, {"start": 12.0, "end": 18.0}]}))
+        return mixmod.mix(tmp_path / "n.wav", None, tmp_path / "tl.json", tmp_path / "mix.wav", music=tmp_path / "m.wav",
+                          music_credit="c", music_open=op, quiet=True)["music"]
+    m = run(1.2)
+    assert m["opening"]["under_narration_db"] == pytest.approx(-4, abs=0.05) and m["opening"]["solo_sec"] == pytest.approx(0.8)
+    assert m["measured_under_narration_db"] == pytest.approx(-22.5, abs=0.1) and m["stretch_db"]["loudest"] < -22
+    x, _ = sf.read(tmp_path / "mix.wav")
+    db = lambda a, b: 20 * np.log10(np.sqrt(np.mean(x[round(a * sr):round(b * sr)] ** 2)))
+    assert db(0.1, 0.8) - db(10, 11) == pytest.approx(18.3, abs=0.05)     # -4 vs -22.3: the fade-out lies under the last 2 s of speech, so the rest of the bed is 0.2 dB up
+    assert run(0.2)["opening"] is None                                       # no room: said in mix-report, refused by validate.py
+
+
+def test_shift_lead_moves_everything_but_the_first_scene(tl):
+    sys.path.insert(0, str(ROOT))
+    from pipeline.narration.shift_lead import shift_timeline
+    out = shift_timeline(tl, 0.5)
+    assert out["duration"] == pytest.approx(tl["duration"] + 0.5) and out["lead_sec"] == pytest.approx(tl["lead_sec"] + 0.5)
+    assert out["scenes"][0]["start"] == 0 and out["scenes"][1]["start"] == pytest.approx(tl["scenes"][1]["start"] + 0.5)
+    for k in ("sentences", "captions"):
+        assert all(b["start"] == pytest.approx(a["start"] + 0.5) and b["end"] == pytest.approx(a["end"] + 0.5) for a, b in zip(tl[k], out[k]))
+    assert out["sentences"][0]["chars"][0]["start"] == pytest.approx(tl["sentences"][0]["chars"][0]["start"] + 0.5)

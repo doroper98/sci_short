@@ -105,7 +105,7 @@ class FamiliarOpenerTest(unittest.TestCase):
 
     def test_template_starts_the_new_way(self) -> None:
         sc = ss.load_script(ROOT / "episodes" / "_template" / "script.json")
-        self.assertEqual((sc.opener, sc.lead_sec), ("familiar", 0.2))
+        self.assertEqual((sc.opener, sc.lead_sec), ("familiar", 1.2))
         self.assertEqual(ss.script_opener_problems(sc), [])
 
     def test_existing_finals_and_scripts_are_untouched(self) -> None:

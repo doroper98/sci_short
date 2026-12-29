@@ -14,6 +14,6 @@
   "min_changed_pct": {"1.0": 10, "2.0": 20},
   "_max_first_sound_sec": "통과 문턱: 첫 소리가 이 시각(초) 안. 2026-11-13 사용자 결정(\"1,2다 적용해\")의 '0.3초 안에 소리'를 숫자로 잰 것이다.",
   "max_first_sound_sec": 0.3,
-  "_enforce_lead_sec": "pipeline/validate.py 는 timeline.json 의 lead_sec 가 이 값 이하인 편(새 형식)에서만 통과 못 함을 FAIL 로 친다. 옛 편(lead_sec 0.6·1.0)은 다시 검사해도 WARN 으로 적기만 한다.",
+  "_enforce_lead_sec": "pipeline/validate.py 는 timeline.json 의 lead_sec 가 이 값 이하인 편(새 형식)에서만 통과 못 함을 FAIL 로 친다. 옛 편(lead_sec 0.6·1.0)은 다시 검사해도 WARN 으로 적기만 한다. 2026-12-29 부터 음악으로 여는 편(lead_sec 1.2)은 배경음악이 들어 있는 것으로 알아보고 똑같이 FAIL 로 친다.",
   "enforce_lead_sec": 0.3
 }
