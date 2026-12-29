@@ -120,8 +120,9 @@
 | 124 | 아재개그에는 정말 아재들만 웃을까 — 아재개그 | 145.7초 | [124-dad-joke/](124-dad-joke/) | [upload.md](124-dad-joke/upload.md) | uncommitted |
 | 125 | 태양은 왜 11년마다 남과 북이 뒤바뀔까 — 태양 자기장 | 140.3초 | [125-sun-magnetic-field/](125-sun-magnetic-field/) | [upload.md](125-sun-magnetic-field/upload.md) | uncommitted |
 | 126 | 떨어지는 로켓을 어떻게 잡을까 — 메카질라 | 141.3초 | [126-chopstick-arms/](126-chopstick-arms/) | [upload.md](126-chopstick-arms/upload.md) | uncommitted |
+| 127 | 내 몸도, 별빛도 떨리는 끈일까 — 초끈이론 | 158.3초 | [127-superstring/](127-superstring/) | [upload.md](127-superstring/upload.md) | uncommitted |
 
-합계 91편, 244.4분, 2260 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 92편, 247.1분, 2296 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

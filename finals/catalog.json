@@ -1650,6 +1650,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"떨어지는 로켓을 어떻게 잡을까?\", 그 아래 가장 큰 주황 주제어 \"메카질라\". 뒤에는 두 팔 사이로 내려오는 로켓. 답은 쓰지 않음)",
       "hdr": "finals/126-chopstick-arms/hdr/chopstick-arms.hdr.mp4",
       "hdr_bytes": 35854313
+    },
+    {
+      "number": 127,
+      "slug": "superstring",
+      "title": "내 몸도, 별빛도 떨리는 끈일까 — 초끈이론",
+      "status": "final",
+      "folder": "finals/127-superstring",
+      "video": "finals/127-superstring/superstring.mp4",
+      "duration_sec": 158.3,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 45036524,
+      "sha256": "61074eec79b44060c9bf9f8c4b1b156df1f9e44d2e2a84ae05257144be574c71",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/superstring",
+      "upload_info": "finals/127-superstring/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"내 몸도, 별빛도 / 떨리는 끈일까?\", 그 아래 가장 큰 주황 주제어 \"초끈이론\". 뒤에는 별이 비친 눈동자. 답은 쓰지 않음)",
+      "hdr": "finals/127-superstring/hdr/superstring.hdr.mp4",
+      "hdr_bytes": 45251014
     }
   ],
   "legacy": [
