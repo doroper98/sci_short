@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 
 import numpy as np  # noqa: E402
 
+from pipeline.audio import music_policy  # noqa: E402
 from pipeline.narration import captions as cap  # noqa: E402
 from pipeline.narration import forced_align as fa  # noqa: E402
 from pipeline.narration import prosody, synth  # noqa: E402
@@ -237,12 +238,17 @@ def build(args: argparse.Namespace) -> int:
     opener = script_opener_problems(script)       # 2026-11-17 사용자 규칙: 영상 시작에 '오늘은'을 쓰지 않는다 — 합성 전에 막는다
     if opener:
         raise ScriptError(opener)
+    ep_dir = Path(args.script).resolve().parent   # 2026-12-29 사용자: 시작할 때 음악이 잠깐 들리게 — 새 편은 첫 문장 앞을 비운다
+    if (ep_dir / "sound.json").is_file():
+        lead = music_policy.opening_problem(ep_dir.name, music_policy.sound_block(ep_dir / "sound.json"), script.lead_sec)
+        if lead:
+            raise ScriptError([lead])
     if script.opener is None:                     # 2026-12-26: 새로 쓰는 대본은 '아는 것에 빗댄 사실 → 물음'. 옛 대본은 그대로 통과
         log('알림: 대본에 "opener" 가 없어 2026-12-26 전 형식으로 봅니다. 새로 쓰는 대본이면 "opener": "familiar" 를 적으세요(SKILL.md 2단계)')
     else:
         n = opener_syllables([(s.scene, s.text, s.tts) for s in script.sentences[:2]])
         if n > OPENER_GOAL_SYLLABLES:
-            log(f"경고: 시작 두 문장이 {n}음절입니다. {OPENER_GOAL_SYLLABLES}음절 이하면 물음이 약 7초에 끝납니다(SKILL.md 1단계)")
+            log(f"경고: 시작 두 문장이 {n}음절입니다. {OPENER_GOAL_SYLLABLES}음절 이하면 물음이 약 8초에 끝납니다(SKILL.md 1단계)")
     out = Path(args.out).resolve()
     raw_dir, cor_dir = out / "raw", out / "corrected"
     raw_dir.mkdir(parents=True, exist_ok=True)

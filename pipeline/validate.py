@@ -170,7 +170,7 @@ def familiar_row(tl: dict | None) -> tuple[str, str, str] | None:
     end = sents[1].get("end")
     detail = f"{n}음절" + (f", 물음이 {float(end):.1f}초에 끝남" if end is not None else "")
     if n > narr_schema.OPENER_GOAL_SYLLABLES:
-        return (FAMILIAR_CHECK, "WARN", f"{detail} — 목표 {narr_schema.OPENER_GOAL_SYLLABLES}음절 이하(물음이 약 7초에 끝남)")
+        return (FAMILIAR_CHECK, "WARN", f"{detail} — 목표 {narr_schema.OPENER_GOAL_SYLLABLES}음절 이하(물음이 약 8초에 끝남)")
     return (FAMILIAR_CHECK, "PASS", detail)
 
 
@@ -178,9 +178,10 @@ FM_CHECK = "첫 순간 (1초·2초 화면 변화, 첫 소리)"
 
 
 def first_moment_row(fm: dict | None, lead_sec, waiver: str | None, enforce_lead_sec: float,
-                     error: str | None = None) -> tuple[str, str, str]:
-    """first_moment 결과 → 검사 행. 새 형식(lead_sec ≤ enforce_lead_sec)만 FAIL, 예외 까닭이 있으면 WARN. Pure function."""
-    enforced = lead_sec is not None and float(lead_sec) <= enforce_lead_sec + 1e-9
+                     error: str | None = None, music_opening: bool = False) -> tuple[str, str, str]:
+    """first_moment 결과 → 검사 행. 새 형식(lead_sec ≤ enforce_lead_sec, 또는 2026-12-29 뒤의 음악으로 여는 편)만 FAIL, 예외 까닭이
+    있으면 WARN. Pure function."""
+    enforced = music_opening or (lead_sec is not None and float(lead_sec) <= enforce_lead_sec + 1e-9)
     if fm is None:
         detail = f"재지 못함: {error}"
         ok = False
@@ -217,6 +218,22 @@ def top_zone_row(layout: dict | None, waiver: str | None, min_sec: float = TOP_T
     if waiver:
         return (TOP_CHECK, "WARN", f"{detail} — 예외: {waiver}"), summary
     return (TOP_CHECK, "FAIL", f"{detail} — 글자를 y {limit} 아래로 내리거나, 불가능하면 --allow-top-text \"까닭\""), summary
+
+
+OPENING_CHECK = "시작에 음악이 먼저 들림"
+
+
+def opening_row(music: dict | None, cfg: dict) -> tuple[str, str, str] | None:
+    """2026-12-29 사용자: "영상 시작할때 잠깐은 음악이 들어간다는걸 알 수 있게". 음악이 든 편만 본다. Pure function."""
+    if not music:
+        return None
+    op = music.get("opening")
+    lo, hi = cfg["opening"]["lead_range_sec"]
+    if not op:
+        return OPENING_CHECK, "FAIL", f"첫 문장 앞에 음악이 들릴 자리가 없음 — lead_sec 를 {lo}~{hi} 로(pipeline/narration/shift_lead.py) 바꾸고 mix 부터 다시"
+    first, under = float(op["first_word_sec"]), float(op["under_narration_db"])
+    ok = lo - 0.05 <= first <= hi + 0.05 and abs(under + cfg["opening"]["under_db"]) <= 1
+    return OPENING_CHECK, "PASS" if ok else "FAIL", f"음악만 {float(op['solo_sec']):.1f}초(내레이션보다 {-under:.1f} dB 낮음), 첫 말 {first:.2f}초 (기준 {lo}~{hi}초)"
 
 
 def music_row(slug: str, music: dict | None, waiver: str | None, cfg: dict, tracks: dict) -> tuple[str, str, str] | None:
@@ -366,17 +383,18 @@ def main() -> int:
                if hp.exists() else None)
         rows += hdr_rows(hpr, duration, str(hp), slug)
 
+    music = None
     if vj and vj.exists():
-        try:
-            block = json.loads((music_policy.ROOT / "episodes" / slug / "sound.json").read_text(encoding="utf-8")).get("music")
-        except (OSError, ValueError):
-            block = None
+        block = music_policy.sound_block(music_policy.ROOT / "episodes" / slug / "sound.json")
         music = json.loads(vj.read_text(encoding="utf-8")).get("music")
         waiver = None if music else a.allow_no_music or music_policy.opt_out_reason(block)
         mrow = music_row(slug, music, waiver, music_policy.load_config(), music_policy.load_tracks())
         if mrow:
             rows.append(mrow)
             record_extra(vj, music_waiver=waiver)
+        orow = opening_row(music, music_policy.load_config())
+        if orow:
+            rows.append(orow)
 
     fm, fm_err = None, None
     if mp4 and mp4.exists():
@@ -386,7 +404,7 @@ def main() -> int:
         except (subprocess.CalledProcessError, RuntimeError, ValueError) as e:
             fm_err = str(e)
         rows.append(first_moment_row(fm, tl.get("lead_sec") if tl else None, a.allow_static_open,
-                                     float(fcfg["enforce_lead_sec"]), fm_err))
+                                     float(fcfg["enforce_lead_sec"]), fm_err, music_opening=bool(music)))
         record_first_moment(mp4.with_name("validation.json"), fm, a.allow_static_open)
 
     lp = d / "layout.json"

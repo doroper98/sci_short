@@ -6,9 +6,12 @@
     "id": "life_in_silico",
     "under_db": 22.5,
     "duck_db": 0,
-    "start_sec": 0
+    "start_sec": 0.55
   },
+  "_start_sec": "곡의 맨 앞 0.58초가 무음이라 첫 음 바로 앞에서 시작한다(2026-12-29 파형을 재서 정함).",
   "range_db": [20.5, 24.5],
+  "_opening": "2026-12-29 사용자, 견본을 듣고: \"영상 시작할때 잠깐은 음악이 들어간다는걸 알 수 있게 하면 좋겠는데? 지금은 너무 대본부터 시작아니었너\". 첫 문장 앞 lead_sec 초를 음악에 준다. 그동안 음악은 내레이션보다 under_db 만 낮고, 첫 말 앞 ramp_before_sec 부터 뒤 ramp_after_sec 까지 본문 크기로 내려간다. 수치는 제작 세션의 제안이다. lead_range_sec 를 벗어난 새 편은 narrate.py 와 validate.py 가 막는다(짧으면 음악이 안 들리고, 길면 넘기기 쉽다).",
+  "opening": {"lead_sec": 1.2, "lead_range_sec": [1.0, 1.5], "under_db": 4, "ramp_before_sec": 0.4, "ramp_after_sec": 0.4},
   "_made_before": "이 결정 전에 완성한 편(finals/ 와 ig_remakes/, 2026-12-29 기준). 다시 만들어도 음악을 넣지 않는다. 새 편을 여기에 더하지 않는다. 새 편에서 음악을 빼려면 그 편 sound.json 에 {\"music\": {\"enabled\": false, \"reason\": \"<사용자가 정한 까닭>\"}} 를 쓴다.",
   "made_before": [
     "3d-printer", "absolute-zero", "accretion-disk", "asphalt-concrete", "atom-empty-space", "atom-model", "atomic-bomb", "aurora", "axial-precession", "brain-synapse", "chopstick-arms", "clouds", "cold-vaccine", "constellation-drift", "dad-joke", "data-center", "eddington-limit", "el-nino-la-nina", "electric-current", "ev-battery", "fission-fusion", "galaxy-ripple", "gamma-ray-burst", "geminids", "gene-scissors", "global-winds", "gpt-generative", "gpt-image", "gpt-pretrained", "gpt-transformer", "gpu-compute", "gravitational-waves", "gravity-time", "gravity-time-remake", "hbm", "heartbeat-ecg", "hydrogen-bomb", "hydrogen-molecule", "immortal-jellyfish", "lagrange-points", "ligo-how-it-works", "log-scale", "low-band-radar", "messenger-send", "molecule-double-slit", "mushroom-cloud", "mushroom-wind", "nuclear-bomb", "orbit-altitudes", "orbit-altitudes-remake", "phone-location", "piezo-igniter", "powder-metallurgy", "precession", "primary-colors", "proton-mass", "quantum-jump", "quantum-tunneling", "quasar", "radar", "rain-sensor", "ram-memory", "reusable-rocket", "rocket-spiral", "rods-from-god", "route-finding", "salt-dissolving", "sar", "seasons", "seismic-waves", "semi-etch", "semi-oxidation", "semi-photo", "semi-wafer", "snowflake-growth", "space-photo-color", "spacetime", "submarine-detection", "sun-magnetic-field", "superfluid-helium", "tail-stability", "telescope-types", "temperature-scales", "tides", "towed-array-sonar", "traffic-jam", "tsunami", "twinkle", "typhoon-track", "uv-sunburn", "water-molecule", "wavelength", "weather-radar"

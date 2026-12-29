@@ -1,7 +1,7 @@
 {
   "title": "__TITLE__",
   "language": "ko",
-  "lead_sec": 0.2,
+  "lead_sec": 1.2,
   "opener": "familiar",
   "notes": "예시 대본(얼음은 왜 물에 뜰까). 첫 문장은 아는 것에 빗댄 놀라운 사실(대비나 숫자), 둘째 문장이 그 편의 물음입니다(2026-12-26, SKILL.md 1·2단계). 장면은 문장의 scene 순서로 정해지므로 장면마다 문장이 하나 이상 필요합니다. 표시는 text, 발음이 다르면 tts.",
   "sentences": [

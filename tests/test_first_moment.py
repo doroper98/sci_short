@@ -96,6 +96,7 @@ class ValidateRowTest(unittest.TestCase):
         self.assertEqual((name, st), (va.FM_CHECK, "FAIL"))
         self.assertIn("--allow-static-open", detail)
         self.assertEqual(va.first_moment_row(self.FAILING, 0.3, None, 0.3)[1], "FAIL")
+        self.assertEqual(va.first_moment_row(self.FAILING, 1.2, None, 0.3, music_opening=True)[1], "FAIL")   # 2026-12-29: 음악으로 여는 편
         self.assertEqual(va.first_moment_row(self.FAILING, 1.0, None, 0.3)[1], "WARN")
         self.assertEqual(va.first_moment_row(self.FAILING, 0.6, None, 0.3)[1], "WARN")
         self.assertEqual(va.first_moment_row(self.FAILING, None, None, 0.3)[1], "WARN")

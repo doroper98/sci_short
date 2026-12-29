@@ -57,6 +57,26 @@ def plan(slug: str, block: Any, cfg: dict[str, Any]) -> tuple[dict[str, Any] | N
     return {**base, **own}, "편의 music 블록" if own else "기본곡(config/music.json)"
 
 
+def opening_problem(slug: str, block: Any, lead_sec: float, cfg: dict[str, Any] | None = None) -> str | None:
+    """음악이 깔리는 편의 첫 문장 앞에 음악이 들릴 자리가 있는가(2026-12-29 사용자: "시작할때 잠깐은 음악이 들어간다는걸 알 수 있게")."""
+    cfg = load_config() if cfg is None else cfg
+    if plan(slug, block, cfg)[0] is None:
+        return None
+    lo, hi = cfg["opening"]["lead_range_sec"]
+    if lo - 1e-6 <= float(lead_sec) <= hi + 1e-6:
+        return None
+    return (f"lead_sec {lead_sec} — 새 편은 첫 문장 앞에 음악이 들릴 {lo}~{hi}초를 둔다. script.json 에 \"lead_sec\": {cfg['opening']['lead_sec']} "
+            "(이미 합성했으면 python pipeline/narration/shift_lead.py episodes/<slug>/script.json outputs/<slug>/narration)")
+
+
+def sound_block(sound_json: Path) -> Any:
+    """sound.json 의 music 블록. 파일이 없거나 읽지 못하면 None."""
+    try:
+        return json.loads(sound_json.read_text(encoding="utf-8")).get("music")
+    except (OSError, ValueError):
+        return None
+
+
 def check_credit(music: Any, tracks: dict[str, Any] | None = None) -> str | None:
     """완성본 기록(validation.json 의 music)에서 출처 문구. 음악이 없으면 None, 음악이 있는데 문구가 없거나 등록된 문구와 다르면 MusicError."""
     if not music:
