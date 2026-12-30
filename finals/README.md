@@ -44,6 +44,7 @@
 | 102 | 왜 웨이퍼를 1,000도로 달궈 산화막을 키울까 — 산화막 (반도체 공정 2 of 8) | 164.3초 | [102-semi-oxidation/](102-semi-oxidation/) | [upload.md](102-semi-oxidation/upload.md) | uncommitted |
 | 103 | 193 nm 빛으로 어떻게 40 nm 선을 그릴까 — 포토 공정 (반도체 공정 3 of 8) | 165.6초 | [103-semi-photo/](103-semi-photo/) | [upload.md](103-semi-photo/upload.md) | uncommitted |
 | 104 | 옆은 그대로 두고 어떻게 아래로만 깎을까 — 식각 (반도체 공정 4 of 8) | 166.7초 | [104-semi-etch/](104-semi-etch/) | [upload.md](104-semi-etch/upload.md) | uncommitted |
+| 105 | 머리카락의 수만분의 1, 어떻게 고르게 쌓을까 — 증착 (반도체 공정 5 of 8) | 164.2초 | [105-semi-deposition/](105-semi-deposition/) | [upload.md](105-semi-deposition/upload.md) | uncommitted |
 | 109 | 유전자 가위는 DNA 30억 글자에서 어떻게 한 자리만 자를까 — 유전자 가위 | 149.5초 | [109-gene-scissors/](109-gene-scissors/) | [upload.md](109-gene-scissors/upload.md) | uncommitted |
 | 11 | 에딩턴 한계 — 빛이 별을 밀어낸다 | 171.5초 | [11-eddington-limit/](11-eddington-limit/) | [upload.md](11-eddington-limit/upload.md) | 2026-11-27 |
 | 110 | 다 자란 해파리가 어떻게 다시 어려질까 — 불멸의 해파리 | 148.6초 | [110-immortal-jellyfish/](110-immortal-jellyfish/) | [upload.md](110-immortal-jellyfish/upload.md) | uncommitted |
@@ -122,7 +123,7 @@
 | 126 | 떨어지는 로켓을 어떻게 잡을까 — 메카질라 | 141.3초 | [126-chopstick-arms/](126-chopstick-arms/) | [upload.md](126-chopstick-arms/upload.md) | uncommitted |
 | 127 | 내 몸도, 별빛도 떨리는 끈일까 — 초끈이론 | 158.3초 | [127-superstring/](127-superstring/) | [upload.md](127-superstring/upload.md) | uncommitted |
 
-합계 92편, 247.1분, 2296 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 93편, 249.8분, 2317 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
