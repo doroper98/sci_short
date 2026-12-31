@@ -158,6 +158,22 @@ def test_music_can_leave_before_the_end(tmp_path):
     assert rms(4.5, 5.0) < 0.3 * rms(1.0, 2.5) and rms(2.5, 3.0) > 0.7 * rms(1.0, 2.5)
 
 
+def test_music_bed_is_measured_only_where_it_plays(tmp_path):
+    """Speech after the music has left must not make the audible music louder (Codex review of #370)."""
+    import json, numpy as np, soundfile as sf
+    from pipeline.audio import mix as M
+    sr = M.SR; n = sr * 20
+    t = np.arange(n) / sr
+    sf.write(tmp_path / "n.wav", np.where((t > 1) & (t < 19), np.sin(2 * np.pi * 180 * t) * 0.6, 0.0), sr)
+    sf.write(tmp_path / "m.wav", np.stack([np.sin(2 * np.pi * 330 * t)] * 2, 1) * 0.9, sr)
+    (tmp_path / "tl.json").write_text(json.dumps({"duration": 20.0, "sentences": [{"start": 1.0, "end": 19.0}]}))
+    kw = dict(music=tmp_path / "m.wav", music_credit="test", music_under_db=20.0, music_fade_out=1.0, quiet=True)
+    whole = M.mix(tmp_path / "n.wav", None, tmp_path / "tl.json", tmp_path / "a.wav", **kw)["music"]
+    early = M.mix(tmp_path / "n.wav", None, tmp_path / "tl.json", tmp_path / "b.wav", music_end_sec=5.0, **kw)["music"]
+    assert abs(20 * np.log10(early["gain_applied"] / whole["gain_applied"])) < 0.5
+    assert abs(early["measured_under_narration_db"] + 20.0) < 0.3
+
+
 def test_music_sits_under_narration(tmp_path):
     import json, numpy as np, soundfile as sf
     from pipeline.audio import mix as M
