@@ -230,7 +230,8 @@
     {"write": "얇습니다", "say": "얄씁니다", "kind": "된소리(활용)", "evidence": "rule", "added": "2026-12-29", "basis": "어간 받침 ㄼ 뒤의 ㅅ(제25항) — [얄씀니다]. 쓰는 꼴은 넘습니다→넘씁니다와 같이 적음", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["semi-deposition:s20"]}]},
     {"write": "남습니다", "say": "남씁니다", "kind": "된소리(활용)", "evidence": "rule", "added": "2026-12-29", "basis": "어간 받침 ㅁ 뒤의 ㅅ(제24항) — [남씀니다]. 쓰는 꼴은 넘습니다→넘씁니다와 같이 적음", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["semi-deposition:s12"]}]},
     {"write": "얇아지기", "say": "얄바지기", "kind": "이어 읽기와 겹받침", "evidence": "rule", "added": "2026-12-29", "basis": "겹받침 + 모음(제14항) — [얄바지기]", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["semi-deposition:s13"]}]},
-    {"write": "얇아도", "say": "얄바도", "kind": "이어 읽기와 겹받침", "evidence": "rule", "added": "2026-12-29", "basis": "겹받침 + 모음(제14항) — [얄바도]", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["semi-deposition:s15"]}]}
+    {"write": "얇아도", "say": "얄바도", "kind": "이어 읽기와 겹받침", "evidence": "rule", "added": "2026-12-29", "basis": "겹받침 + 모음(제14항) — [얄바도]", "seen": [{"voice": "supertonic-3 F1 ×1.15", "at": ["semi-deposition:s15"]}]},
+    {"write": "솟는", "say": "손는", "kind": "비음화", "evidence": "rule", "added": "2026-12-31", "basis": "받침 ㅅ 은 ㄴ 앞에서 [ㄴ](표준발음법 제18항). 글자대로 두면 받아쓰기가 \"솥는\"으로 적음", "seen": [{"voice": "아직 합성 전이거나 기록 없음", "at": ["fire-gazing:s08"]}]}
   ],
   "doubtful": [
     {"write": "핀란드", "options": ["필란드", "핀란드"], "why": "표준발음법 제20항(ㄴ이 ㄹ 앞에서 [ㄹ])으로는 [필란드]. 외래어 지명이라 사전의 발음 표시를 확인하지 못함(표준국어대사전이 이 환경에서 열리지 않음). 105 증착 s16 은 \"필란드에서\"로 적음(대본 검수 2026-12-29 의견: 낱말로 올리지 말고 확인 대상으로)", "suggest": "필란드", "seen": {"필란드": ["semi-deposition:s16"], "핀란드": []}},
