@@ -8,6 +8,8 @@
 - lead_sec·tail_sec·scene_lead_sec·default_gap_sec 는 생략하면 1.0·0.8·0.4·0.6.
 - 첫 문장은 '오늘'로 시작하지 않고 '오늘은'을 담지 않는다(opener_problems, 2026-11-17 사용자 "영상 시작할때 \"오늘은\"을 빼자.
   규칙에 넣어"). 형식 검증(validate_script)과 따로 두어 옛 대본도 읽을 수는 있게 하고, 합성(narrate)과 완성본 검사(validate)가 막는다.
+- 문장의 "tone": "soft"(선택) = 맨 끝의 감성 문장(2026-12-31). 맨 끝에 이어진 한두 문장에만 쓸 수 있고, 부드러운 목소리로 읽는다(soft.py).
+  감성적인 마무리를 빼도 되므로 이 표시가 없어도 막지 않는다.
 - "opener": "familiar"(선택) = 2026-12-26 뒤에 대본을 쓰는 편. 첫 문장은 아는 것에 빗댄 놀라운 사실(평서문), 둘째 문장이 그
   편의 물음이고 둘이 합쳐 OPENER_MAX_SYLLABLES 음절 이하여야 한다(familiar_opener_problems). 이 키가 없는 옛 대본은 이 점검을 받지 않는다.
 """
@@ -28,7 +30,9 @@ OPENERS = (OPENER_FAMILIAR,)
 # 넘으면(약 8초) 막는다.
 OPENER_GOAL_SYLLABLES = 45
 OPENER_MAX_SYLLABLES = 50
-SENTENCE_KEYS = {"id", "scene", "text", "tts", "gap", "notes"}
+SENTENCE_KEYS = {"id", "scene", "text", "tts", "gap", "tone", "notes"}
+TONES = ("soft",)
+SOFT_MAX_SENTENCES = 2
 DEFAULTS = {"lead_sec": 1.0, "tail_sec": 0.8, "scene_lead_sec": 0.4, "default_gap_sec": 0.6}
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
@@ -46,6 +50,7 @@ class Sentence:
     text: str
     tts: Optional[str]
     gap: Optional[float]
+    tone: Optional[str] = None        # "soft" = 맨 끝의 감성 문장(2026-12-31)
 
 
 @dataclass(frozen=True)
@@ -121,8 +126,15 @@ def validate_script(d: object) -> Script:
         if tts is not None and (not isinstance(tts, str) or not tts.strip()):
             errs.append(f"{w}.tts: 생략하거나 비어 있지 않은 문자열")
         g = None if gap is None else _num(gap, f"{w}.gap", errs)
+        tone = s.get("tone")
+        if tone is not None and tone not in TONES:
+            errs.append(f"{w}.tone: 생략하거나 {list(TONES)} 가운데 하나 (지금 {tone!r})")
         sents.append(Sentence(str(sid), str(scene), str(text).strip() if isinstance(text, str) else "",
-                              tts.strip() if isinstance(tts, str) else None, g))
+                              tts.strip() if isinstance(tts, str) else None, g, tone if tone in TONES else None))
+    # 감성 문장은 맨 끝에 이어진 한두 문장뿐
+    soft = [k for k, s in enumerate(sents) if s.tone == "soft"]
+    if soft and (len(soft) > SOFT_MAX_SENTENCES or soft != list(range(len(sents) - len(soft), len(sents))) or len(soft) == len(sents)):
+        errs.append(f'"tone": "soft" 는 결론 뒤 맨 끝의 한두 문장에만 쓴다 (지금 {[sents[k].id for k in soft]})')
     # 같은 scene 은 연속
     closed: set[str] = set()
     prev = None
