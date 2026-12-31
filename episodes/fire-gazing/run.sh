@@ -47,7 +47,9 @@ step_mix()      { local amb=() mus=(); [[ -f "$OUT/ambient.wav" && -z "${NO_MUSI
                     if [[ -n "$resolved" ]]; then eval "$resolved"
                       mus=(--music "$MUSIC_FILE" --music-credit "$MUSIC_CREDIT" --music-under-db "$MUSIC_UNDER_DB" --music-duck-db "$MUSIC_DUCK_DB" --music-start-sec "$MUSIC_START"); fi
                   fi
-                  "$PY" pipeline/audio/mix.py --narration "$NAR/narration.wav" --sfx "$OUT/sfx.wav" "${amb[@]}" "${mus[@]}" \
+                  # 마지막 말 뒤에는 불꽃과 타닥 소리만 남긴다: 음악은 끝말이 끝나고 0.6초 안에 사라진다(2026-12-31 사용자 "마지막에 불꽃만 보이는 그런 씬으로")
+                  local end=(--music-end-sec "$("$PY" -c 'import json,sys; print(round(json.load(open(sys.argv[1]))["sentences"][-1]["end"]+0.6,3))' "$NAR/timeline.json")" --music-fade-out 7)
+                  "$PY" pipeline/audio/mix.py --narration "$NAR/narration.wav" --sfx "$OUT/sfx.wav" "${amb[@]}" "${mus[@]}" "${end[@]}" \
                     --timeline "$NAR/timeline.json" --out "$OUT/mix.wav"; }
 step_finish()   { local deg=(); [[ "$ALLOW_DEGRADED" == 1 ]] && deg=(--allow-degraded)
                   "$PY" pipeline/audio/finish.py --visual "$OUT/visual.mp4" --mix "$OUT/mix.wav" --timeline "$NAR/timeline.json" \
