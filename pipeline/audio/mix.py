@@ -167,11 +167,16 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
             speech &= np.arange(n) / SR >= first + ra         # the bed is measured after the opening has sunk
         elif music_open:
             print(f"warning: 첫 문장이 {first:.2f}초에 시작해 음악이 먼저 들릴 자리가 없습니다(script.json lead_sec)", file=sys.stderr)
+        if music_end_sec is not None:                         # the bed is measured where the music plays at full height, not in its silent tail
+            heard = speech & (np.arange(n) < music_end(n, music_end_sec) - round(music_fade_out * SR))
+            speech_m = heard if heard.any() else speech
+        else:
+            speech_m = speech
         raw_m = load_music(music, n, music_start_sec, music_fade_in, music_fade_out, music_loop_xfade, music_level_db, music_end_sec)
         g_m = 10 ** (-music_duck_db * d / 20)
         ducked = raw_m * g_m[:, None]
-        narr_rms = rms(v[speech]) if speech.any() else rms(v)
-        in_speech = rms(ducked[speech]) if speech.any() else rms(ducked)
+        narr_rms = rms(v[speech_m]) if speech_m.any() else rms(v)
+        in_speech = rms(ducked[speech_m]) if speech_m.any() else rms(ducked)
         gain = (narr_rms * 10 ** (-music_under_db / 20) / in_speech) if in_speech > 0 else 0.0
         mus = ducked * gain
         opening = None
@@ -186,7 +191,7 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
         music_info = {"file": str(music), "sha1": hashlib.sha1(Path(music).read_bytes()).hexdigest(), "credit": music_credit,
                       "gain_applied": gain, "under_db_target": music_under_db, "duck_db": music_duck_db,
                       "start_sec": music_start_sec, "fade_in": music_fade_in, "fade_out": music_fade_out, "end_sec": music_end_sec,
-                      "measured_under_narration_db": (20 * np.log10(rms(mus[speech]) / narr_rms) if speech.any() and narr_rms > 0 and rms(mus[speech]) > 0 else None),
+                      "measured_under_narration_db": (20 * np.log10(rms(mus[speech_m]) / narr_rms) if speech_m.any() and narr_rms > 0 and rms(mus[speech_m]) > 0 else None),
                       "stretch_db": {"loudest": max(st), "quietest": min(st)}, "level_db": music_level_db, "opening": opening,
                       "rms_outside_speech": rms(mus[d <= 0.001])}
     elif music:
