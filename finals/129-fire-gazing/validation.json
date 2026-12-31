@@ -1,10 +1,10 @@
 {
   "file": "fire-gazing.mp4",
-  "bytes": 48280279,
-  "sha256": "0a6710cd9e7bd6894268e2fa1964e0b9b312dd71d295bce67be3e99c86163f4b",
-  "created": "2026-12-31T13:17:27+00:00",
+  "bytes": 48098637,
+  "sha256": "70f6195da7e0d2b43695148988713cb5ce292bbc0579fac34270e844724d7d20",
+  "created": "2026-12-31T14:55:41+00:00",
   "title": "불멍에는 왜 끌릴까 — 불꽃과 타닥 소리",
-  "timeline_duration": 154.846,
+  "timeline_duration": 174.835,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -24,7 +24,7 @@
         "film_grain": 0,
         "has_b_frames": 2,
         "pix_fmt": "yuv420p",
-        "level": 40,
+        "level": 50,
         "color_range": "tv",
         "color_space": "bt709",
         "color_transfer": "bt709",
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2378240,
-        "duration": "154.833333",
-        "bit_rate": "2278717",
+        "duration_ts": 2685440,
+        "duration": "174.833333",
+        "bit_rate": "1984801",
         "bits_per_raw_sample": "8",
-        "nb_frames": "4645",
+        "nb_frames": "5245",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 7432608,
-        "duration": "154.846000",
-        "bit_rate": "206944",
-        "nb_frames": "7257",
+        "duration_ts": 8392080,
+        "duration": "174.835000",
+        "bit_rate": "207210",
+        "nb_frames": "8194",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "154.846000",
-      "size": "48280279",
-      "bit_rate": "2494363",
+      "duration": "174.835000",
+      "size": "48098637",
+      "bit_rate": "2200869",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -147,21 +147,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-17.18",
+    "input_i": "-17.35",
     "input_tp": "-1.27",
-    "input_lra": "4.70",
-    "input_thresh": "-27.94",
-    "output_i": "-13.98",
+    "input_lra": "5.60",
+    "input_thresh": "-28.24",
+    "output_i": "-14.22",
     "output_tp": "-1.50",
-    "output_lra": "4.20",
-    "output_thresh": "-24.72",
+    "output_lra": "4.90",
+    "output_thresh": "-25.00",
     "normalization_type": "dynamic",
-    "target_offset": "-0.02"
+    "target_offset": "0.22"
   },
   "encoded_audio": {
-    "input_i": "-14.04",
-    "input_tp": "-0.95",
-    "input_lra": "4.50"
+    "input_i": "-14.10",
+    "input_tp": "-0.96",
+    "input_lra": "5.10"
   },
   "targets": {
     "lufs": -14.0,
@@ -174,30 +174,31 @@
   "alignment_sources": [
     "mms_forced_alignment"
   ],
-  "final_fall_applied": 21,
+  "final_fall_applied": 22,
   "music": {
     "file": "/home/user/sci_short/assets/music/sb_lifeinsilico.mp3",
     "sha1": "7cd405cd08f57f0dd315f66268c9d98aa351338d",
     "credit": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-    "gain_applied": 0.04834712513173209,
+    "gain_applied": 0.04814268343344958,
     "under_db_target": 22.5,
     "duck_db": 0.0,
     "start_sec": 0.55,
     "fade_in": 0.02,
-    "fade_out": 4.0,
+    "fade_out": 7.0,
+    "end_sec": 170.235,
     "measured_under_narration_db": -22.5,
     "stretch_db": {
-      "loudest": -21.917530906128228,
-      "quietest": -22.801259486162504
+      "loudest": -21.858720118872444,
+      "quietest": -22.77259834003196
     },
     "level_db": 6.0,
     "opening": {
       "first_word_sec": 1.2,
       "solo_sec": 0.7999999999999999,
       "under_narration_db": -7.999999999999999,
-      "lift_db": 15.069777329633405
+      "lift_db": 15.010966542377616
     },
-    "rms_outside_speech": 0.012378508178563974
+    "rms_outside_speech": 0.01043069188236473
   },
   "captions_srt": "fire-gazing.srt",
   "captions_delivery": "burned into picture; sidecar SRT; no subtitle track",
@@ -214,7 +215,7 @@
       "1.0": 41.9,
       "1.5": 40.2,
       "2.0": 36.9,
-      "3.0": 37.5
+      "3.0": 37.6
     },
     "luma0_pct": 7.4,
     "first_sound_sec": 0.0,

@@ -19,7 +19,10 @@ for q in pl['win']:
     if i1 < len(y): g *= np.clip((i1 - k) / F, 0, 1)
     for m0, m1 in q.get('mute', []): g *= 1 - np.clip((k / SR - m0) / .12 + .5, 0, 1) * np.clip((m1 - k / SR) / .12 + .5, 0, 1)
     v = np.zeros((len(k), 2)); near = 1.25 if q.get('near') else 1.0; bed = 1.25 if q.get('near') else 1.0
-    v[ok] = P[src[ok]] * near + B[src[ok]] * bed * pl.get('bed', 1.0)
+    gp = gb = 1.0
+    if 'swell' in q:                                      # 마지막 말 뒤: 바탕과 튐을 서서히 키운다(dB)
+        w = q['swell']; u = np.clip((k[ok] / SR - w['a']) / (w['b'] - w['a']), 0, 1)[:, None]; u = u * u * (3 - 2 * u); gp, gb = 10 ** (w['pop'] * u / 20), 10 ** (w['bed'] * u / 20)
+    v[ok] = P[src[ok]] * near * gp + B[src[ok]] * bed * pl.get('bed', 1.0) * gb
     fire[i0:i1] += v * g[:, None]
 for q in pl.get('beds', []):   # 튐 없이 바탕 소리만
     i0, i1 = round(q['a'] * SR), round(q['b'] * SR); s0 = round(q['sim'] * SR); k = np.arange(i1 - i0); g = np.clip(k / (.5 * SR), 0, 1) * np.clip((i1 - i0 - k) / (.3 * SR), 0, 1) * q['level']

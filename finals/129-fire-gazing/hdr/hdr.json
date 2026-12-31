@@ -1,12 +1,12 @@
 {
   "file": "fire-gazing.hdr.mp4",
-  "bytes": 43507505,
-  "sha256": "e332a929eeb91ef339d46826d96f688a9b744324846adf195b1e18fec2b3ffe5",
-  "created": "2026-12-31T13:23:24+00:00",
+  "bytes": 48999382,
+  "sha256": "ddc0bfd8570ae158e54c66bde65b5ca5afa12965f5125f851ab90c7cf768d698",
+  "created": "2026-12-31T15:02:33+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
-  "duration": 154.846,
+  "duration": 174.835,
   "settings": {
     "sdr_white_nits": 203,
     "peak_boost": 4,
@@ -19,11 +19,11 @@
     "max_cll": 812,
     "max_fall": 300
   },
-  "frames": 4645,
-  "lit_frames": 4481,
+  "frames": 5245,
+  "lit_frames": 5081,
   "sdr_white_code": 573,
   "peak_code": 764,
   "peak_nits_estimate": 1542,
-  "encode_seconds": 297.5,
+  "encode_seconds": 348.0,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

@@ -1677,17 +1677,17 @@
       "status": "final",
       "folder": "finals/129-fire-gazing",
       "video": "finals/129-fire-gazing/fire-gazing.mp4",
-      "duration_sec": 154.8,
+      "duration_sec": 174.8,
       "width": 1080,
       "height": 1920,
-      "bytes": 48280279,
-      "sha256": "0a6710cd9e7bd6894268e2fa1964e0b9b312dd71d295bce67be3e99c86163f4b",
+      "bytes": 48098637,
+      "sha256": "70f6195da7e0d2b43695148988713cb5ce292bbc0579fac34270e844724d7d20",
       "video_date": "uncommitted",
       "episode_code": "episodes/fire-gazing",
       "upload_info": "finals/129-fire-gazing/upload.md",
       "thumbnail": "0초 프레임(위에 흰 물음 \"모닥불에 우리는 왜 끌릴까?\", 그 아래 가장 큰 주황 주제어 \"불멍\". 뒤에는 타오르는 장작불. 답은 쓰지 않음)",
       "hdr": "finals/129-fire-gazing/hdr/fire-gazing.hdr.mp4",
-      "hdr_bytes": 43507505
+      "hdr_bytes": 48999382
     }
   ],
   "legacy": [

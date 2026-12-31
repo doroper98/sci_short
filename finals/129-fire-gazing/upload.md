@@ -20,6 +20,8 @@
 
 "왜 끌리는지는 아직 다 밝혀지지 않았습니다. 지금까지의 실험에서는, 불꽃과 타닥 소리가 애쓰지 않아도 주의를 붙들고 몸을 조금 느긋하게 하는 것으로 보입니다"
 
+40만 년 전 그 밤에도, 누군가는 말없이 불을 바라보고 있었을 겁니다. 오늘 밤은 우리도, 타오르는 불꽃을 바라보며 잠시 아무 생각 없이 있어도 괜찮지 않을까요?
+
 사실 출처: Tamakoshi 외(2011, Psychologia), Lynn(2014, Evolutionary Psychology), Clark, Landgraf, Lynn(동료 심사 전 원고, Research Square), Kaplan(1995, 부드러운 매혹), Wiessner(2014, PNAS), Murray, Fessler, Lupfer(2014, 불 경험 설문), 불꽃의 깜빡임 빠르기(arXiv 1803.10400), 영국 자연사박물관(40만 년 전 불 피운 흔적), The Conversation(장작이 타닥거리는 까닭).
 
 불 소리: ESC-10 데이터 모음의 장작불 녹음(K. J. Piczak, CC BY 3.0)을 짧게 떼어 썼습니다. 녹음한 사람: lgarrett, Krisboruff, mystiscool, reinsamba, pcaeldries, dobroide, bogus, Glaneur de sons, andydonaldson6, matucha, amether, skyklan47 (Freesound, CC BY), Everard, sagetyrtle, SoundCollectah, Adam_N, kingsrow, Vurca (Freesound, CC0)
@@ -49,6 +51,10 @@
 시작할 때 혈압이 이미 더 높았던 터라, 소리 덕분이라고 못 박기는 어려워요.
 
 왜 끌리는지는 아직 다 밝혀지지 않았어요.
+
+"40만 년 전 그 밤에도, 누군가는 말없이 불을 바라보고 있었을 겁니다.
+오늘 밤은 우리도, 타오르는 불꽃을 바라보며 잠시 아무 생각 없이 있어도 괜찮지 않을까요?"
+
 여러분은 불멍을 할 때 불꽃과 소리 가운데 어느 쪽에 더 끌리나요?
 
 불 소리: ESC-10 장작불 녹음(K. J. Piczak, CC BY 3.0)

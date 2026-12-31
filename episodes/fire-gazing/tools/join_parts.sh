@@ -5,7 +5,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/outputs/$(basename "$HERE")}"
-mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; P="$OUT/parts"
+mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; P="$OUT/${PARTS:-parts}"
 # 이어 붙이는 순서는 폴더 이름이 아니라 part.json 의 시작 프레임(a) 순서다 — 아래 이어짐 점검과 같은 순서(Codex 지적).
 python3 - "$P" <<'PY'
 import json, sys, glob, os

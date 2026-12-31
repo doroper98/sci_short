@@ -22,7 +22,7 @@ export function plan(tl) {
   const ch = sc('child'); add('child', 'hero', ch.start, ch.end, 47.0, {level: 0.28});
   const cl = sc('close'); add('close', 'close2', cl.start, cl.end, 47.2, {near: 1});
   // 맺음말과 그 뒤: 불꽃만 보인다(2026-12-31 사용자 "마지막에 불꽃만 보이는 그런 씬으로 해서 조금 길게 빼다")
-  const en = sc('ending'); add('ending', 'hero', en.start, tl.duration, 10.4, {level: 1.15});
+  const en = sc('ending'); add('ending', 'hero', en.start, tl.duration, 10.9, {level: 1.15, swell: {a: s('s24').end + 0.1, b: s('s24').end + 1.5, bed: 8, pop: -2}});   // 말이 끝나면 바탕의 불 소리가 앞으로 나오고, 큰 터짐은 놀라지 않게 조금 줄인다
   const fl = sc('flame'), beds = [{a: fl.start, b: fl.end, sim: 14, level: 1.5}];   // 버너 불에는 '타닥'이 없다. 바탕의 '화르르'만
   const v = {
     hook, win, beds, crack, burst, extra: [{t: burst, sim: 36.62, level: 0.6}],   // 물관이 터지는 순간의 '타닥' 하나
@@ -35,6 +35,7 @@ export function plan(tl) {
     night: {who: s('s17').start, day: w('s17', '낮에는'), night: s('s18').start, story: w('s18', '여덟'), guess: s('s19').start},
     child: {hyp: w('s20', '어릴'), data: w('s20', '그런데'), rise: w('s20', '오히려', -0.4)},
     close: {text: s('s21').start + 0.2, last: s('s22').start},
+    ending: {last: s('s24').end},
   };
   cache = {tl, v}; return v;
 }

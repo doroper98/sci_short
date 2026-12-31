@@ -19,7 +19,7 @@ const TXT = {size: 28, weight: 700, color: PAL.ink};
 const show = (stage, ctx, id, t, o = {}) => { const q = P(ctx).win.find(v => v.id === id); return foot(stage, q.clip, simAt(q, t) * 30, o); };
 function shade(stage, y0, y1, k0, k1) { const c = stage.ctx, g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(8,8,10,${k0})`); g.addColorStop(1, `rgba(8,8,10,${k1})`); c.fillStyle = g; c.fillRect(0, y0, 1080, y1 - y0); }
 const zoom = (k, cx, cy) => [cx - cx * k, cy - cy * k, 1080 * k, 1920 * k];
-const capShade = stage => { shade(stage, 1160, 1330, 0, 0.6); shade(stage, 1330, 1650, 0.6, 0); };
+const capShade = (stage, k = 1) => { if (k > 0) { shade(stage, 1160, 1330, 0, 0.6 * k); shade(stage, 1330, 1650, 0.6 * k, 0); } };
 
 function hook(stage, t, p, ctx) {
   const pl = P(ctx), h = pl.hook;
@@ -214,8 +214,8 @@ function close(stage, t, p, ctx) {
   const pl = P(ctx), q = pl.close; show(stage, ctx, 'close', t, {dst: zoom(1.10 - 0.08 * p, 540, 960)}); shade(stage, 0, 620, 0.55, 0); capShade(stage);
   K.closing(stage, fa(t, q.text, 0.5), fa(t, q.last + 0.6, 0.5), fa(t, q.last + 0.9, 0.5));
 }
-/** 맺음말과 그 뒤: 자막 말고는 글이 없다. 불꽃으로 아주 천천히 다가간다 */
-function ending(stage, t, p, ctx) { const u = t - ctx.scene.start, k = 1.12 + 0.014 * u; show(stage, ctx, 'ending', t, {dst: zoom(k, 540, 1080)}); capShade(stage); }
+/** 맺음말과 그 뒤: 자막 말고는 글이 없다. 불꽃으로 아주 천천히 다가가고, 마지막 말이 끝나면 자막 뒤의 어두운 띠도 걷는다 */
+function ending(stage, t, p, ctx) { const u = t - ctx.scene.start, k = 1.12 + 0.014 * u; show(stage, ctx, 'ending', t, {dst: zoom(k, 540, 1080)}); capShade(stage, 1 - ez(t, P(ctx).ending.last + 0.3, P(ctx).ending.last + 2.0)); }
 /** 그 시각에 쓰는 불·구름 그림을 미리 읽는다(render.mjs 가 프레임마다 부른다) */
 export async function prepare(tl, t) {
   const pl = plan(tl), sc = tl.sceneAt(t), need = pl.win.filter(q => t >= q.a - 1e-6 && t <= q.b + 1e-6).map(q => [q.clip, simAt(q, t) * 30]);
