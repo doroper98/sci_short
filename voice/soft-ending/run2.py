@@ -18,7 +18,7 @@ def contour(x, al):          # 끝 다섯 글자마다 f0 가운데값
         v = f0[(t >= a) & (t < b + .02) & g]; r.append([c, round(float(np.median(v)), 1) if len(v) else None])
     last = f0[g][-24:]; return {"chars": r, "last120ms": [round(float(v)) for v in last[::3]]}
 rep = []
-for sid, speed in [("q", 1.05), ("qraw", 1.05), ("qp", .95), ("q", .95)]:
+for sid, speed in [("qp", .95), ("q", .95), ("qraw", .95)]:
     tts = S[sid]; cfg = dataclasses.replace(vc.supertonic, speed=speed)
     for k in range(4):
         w = Path("work2") / f"{sid}_{speed}_{k}"; w.mkdir(parents=True, exist_ok=True); mp3 = w / "a.mp3"
@@ -27,7 +27,7 @@ for sid, speed in [("q", 1.05), ("qraw", 1.05), ("qp", .95), ("q", .95)]:
         for up in (0, 2.5):
             y = raw
             if up:
-                ff = dataclasses.replace(vc.final_fall, semitones=-up, suffix="까요", span_chars=2, curve="linear")
+                ff = dataclasses.replace(vc.final_fall, suffix="까요", span_chars=2, curve="linear"); object.__setattr__(ff, "semitones", -up)
                 y, rec = prosody.final_fall(raw, al, tts, ff)
                 if not rec.applied: print("미적용", sid, k, rec.reason); continue
             a, start = T.trim(y, ref=raw); name = f"{sid}_v{speed}_k{k}_u{up:g}"
