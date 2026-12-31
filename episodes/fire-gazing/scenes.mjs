@@ -40,6 +40,7 @@ function eeg(t, ch, alpha, tones, amp) {
 function brain(stage, t, p, ctx) {
   const pl = P(ctx), b = pl.brain, s3 = ctx.tl.sentence('s03'), s4 = ctx.tl.sentence('s04'), s5 = ctx.tl.sentence('s05'), c = stage.ctx;
   show(stage, ctx, 'brain', t, {dst: zoom(1.0 + 0.035 * p, 700, 1050)});
+  { const c = stage.ctx, g = c.createLinearGradient(84, 0, 142, 0); g.addColorStop(0, 'rgba(6,6,9,1)'); g.addColorStop(1, 'rgba(6,6,9,0)'); c.fillStyle = g; c.fillRect(0, 0, 142, 1080); shade(stage, 1640, 1770, 0, 1); shade(stage, 1770, 1920, 1, 1); }   // 벽난로 입구 모서리와 앞턱은 어둠에 묻는다
   shade(stage, 0, 640, 0.75, 0); capShade(stage);
   K.head(stage, '일본 연구 · 2011'.replace(' · ', ', '), '불을 보는 동안의 뇌파', fa(t, ctx.scene.start + 0.2), fa(t, ctx.scene.start + 0.2));
   const X = 70, Y = 430, WW = 940, HH = 250, aP = fa(t, s3.start + 0.3);
@@ -82,19 +83,19 @@ function soft(stage, t, p, ctx) {
 
 // 폭 50cm 불 ------------------------------------------------------------------------------------------
 let TR = null; const tracers = () => (TR ??= fs.existsSync(path.join(DIR, 'pool_tr.json')) ? JSON.parse(fs.readFileSync(path.join(DIR, 'pool_tr.json'), 'utf8')) : {f: {}, puffs: []});
-/** 영상 시각 → 120 fps 계산 프레임: 처음엔 4배 느리게, s09 부터 실제 빠르기 */
-export const poolFrame = (t, ctx) => { const a = ctx.scene.start, f = P(ctx).flame.fast; const m = Math.min((f - a) * 30, 1236 - (ctx.scene.end - f) * 120); return t < f ? (t - a) / (f - a) * m : m + (t - f) * 120; };   // 계산한 길이에 맞춰 느린 쪽을 아주 조금 줄인다
+/** 영상 시각 → 60 fps 계산 프레임: 처음엔 2배 느리게, s09 부터 실제 빠르기 */
+export const poolFrame = (t, ctx) => { const a = ctx.scene.start, f = P(ctx).flame.fast; const m = Math.min((f - a) * 30, 842 - (ctx.scene.end - f) * 60); return t < f ? (t - a) / (f - a) * m : m + (t - f) * 60; };   // 계산한 길이에 맞춰 느린 쪽을 아주 조금 줄인다
 function flame(stage, t, p, ctx) {
   const pl = P(ctx), q = pl.flame, c = stage.ctx, n = poolFrame(t, ctx), T = tracers();
-  foot(stage, 'pool', n); shade(stage, 0, 430, 0.7, 0); capShade(stage);
+  foot(stage, 'pool', n); shade(stage, 0, 390, 0.94, 0.86); shade(stage, 390, 620, 0.86, 0); capShade(stage);
   const slow = t < q.fast;
-  K.head(stage, slow ? '4배 느리게' : '실제 빠르기', '불꽃이 일렁이는 까닭', fa(t, ctx.scene.start + 0.2) * (slow ? 1 - fa(t, q.fast - 0.3, 0.3) : fa(t, q.fast, 0.3)), fa(t, ctx.scene.start + 0.2));
+  K.head(stage, slow ? '2배 느리게' : '실제 빠르기', '불꽃이 일렁이는 까닭', fa(t, ctx.scene.start + 0.2) * (slow ? 1 - fa(t, q.fast - 0.3, 0.3) : fa(t, q.fast, 0.3)), fa(t, ctx.scene.start + 0.2));
   // 뜨거운 기체: 위로 솟는 화살표
   const up = fa(t, q.hot, 0.5) * (1 - fa(t, q.cold - 0.5, 0.5));
   if (up > 0.01) for (const [x, k] of [[-1, 0], [1, 0.4]]) { const u = ((t * 0.55 + k) % 1), xx = 540 + x * 205, y = 1120 - 330 * u, a = up * Math.sin(Math.PI * u); withAlpha(c, a, () => arrow(c, [xx, y + 150], [xx, y], PAL.warmHi, 9, {head: 30})); }
   K.tagBox(stage, '뜨거워서 가벼운 기체', 540, 470, {size: 32, alpha: up, color: PAL.warm});
   // 찬 공기: 계산한 속도장을 따라 흐르는 자취
-  const ac = fa(t, q.cold - 0.2, 0.6) * (1 - 0.55 * fa(t, q.fast, 0.5)), tr = T.f[Math.round(clamp(n, 0, 1239) / 2) * 2];
+  const ac = fa(t, q.cold - 0.2, 0.6) * (1 - 0.55 * fa(t, q.fast, 0.5)), tr = T.f[Math.round(clamp(n, 0, 843) / 2) * 2];
   if (tr && ac > 0.01) withAlpha(c, ac, () => { for (const [x, y, x1, y1, x2, y2, k] of tr) { c.beginPath(); c.moveTo(x2, y2); c.quadraticCurveTo(x1, y1, x, y); c.strokeStyle = rgba(PAL.cool, 0.20 + 0.5 * k); c.lineWidth = 3 + 2 * k; c.lineCap = 'round'; c.stroke(); circle(c, x, y, 3 + 2.6 * k, rgba(PAL.coolHi, 0.35 + 0.6 * k)); } });
   const la = fa(t, q.cold, 0.4) * (1 - fa(t, q.ring - 0.3, 0.3)); K.tagBox(stage, '찬 공기', 190, 1110, {size: 32, alpha: la, color: PAL.cool}); K.tagBox(stage, '찬 공기', 890, 1110, {size: 32, alpha: la, color: PAL.cool});
   const lr = fa(t, q.ring, 0.4) * (1 - fa(t, q.fast - 0.4, 0.3)), pu = T.puffs.filter(v => v.f <= n).at(-1);
@@ -104,14 +105,15 @@ function flame(stage, t, p, ctx) {
   if (af > 0.01) {
     const sc = 1920 / (2 * Math.tan(18 * Math.PI / 180) * 6.33), w = 0.25 * sc; withAlpha(c, af, () => { line(c, [[540 - w, 1268], [540 + w, 1268]], PAL.ink, 4); line(c, [[540 - w, 1256], [540 - w, 1280]], PAL.ink, 4); line(c, [[540 + w, 1256], [540 + w, 1280]], PAL.ink, 4); });
     K.tagBox(stage, '50 cm', 540, 1230, {size: 26, alpha: af});
-    const f0 = poolFrame(q.fast, ctx), sec = (n - f0) / 120, X = 90, WW = 900, Y = 470, D = Math.max(5, (ctx.scene.end - q.fast)); K.plate(stage, X - 30, Y - 62, WW + 60, 120, af);
+    const f0 = poolFrame(q.fast, ctx), sec = (n - f0) / 60, X = 90, WW = 900, Y = 492, D = Math.max(5, (ctx.scene.end - q.fast)); K.plate(stage, X - 30, Y - 62, WW + 60, 124, af, 0.85);
     withAlpha(c, af, () => {
       for (let i = 0; i <= Math.floor(D); i++) { const x = X + i / D * WW; line(c, [[x, Y + 12], [x, Y + 26]], PAL.muted, 3); stage.text(`${i}초`, x, Y + 44, {size: 22, weight: 700, color: PAL.muted, align: i ? 'center' : 'left'}); }
       line(c, [[X, Y + 12], [X + WW, Y + 12]], 'rgba(255,255,255,0.3)', 3);
-      for (const v of T.puffs) { const s = (v.f - f0) / 120; if (s < 0.05 || s > sec) continue; const k = 1 + 0.9 * Math.exp(-(sec - s) * 7); circle(c, X + s / D * WW, Y - 18, 13 * k, PAL.warmHi); }
+      for (const v of T.puffs) { const s = (v.f - f0) / 60; if (s < 0.05 || s > sec) continue; const k = 1 + 0.9 * Math.exp(-(sec - s) * 7); circle(c, X + s / D * WW, Y - 18, 13 * k, PAL.warmHi); }
       line(c, [[X + clamp(sec / D) * WW, Y - 46], [X + clamp(sec / D) * WW, Y + 12]], PAL.warm, 4);
     });
-    K.bigNumber(stage, '1초에 두 번쯤', 540, 610, {size: 60, alpha: fa(t, q.count, 0.4)});
+    K.plate(stage, 540 - 215, 582, 430, 100, fa(t, q.count, 0.4), 0.88);
+    K.bigNumber(stage, '1초에 두 번쯤', 540, 632, {size: 60, alpha: fa(t, q.count, 0.4)});
   }
 }
 
@@ -171,12 +173,13 @@ function again(stage, t, p, ctx) {
   if (a2 > 0.01) withAlpha(c, a2, () => {   // Clark 외 표: 앞 → 뒤, p
     const D = [['소리만', 123.30, 120.53, '.001', q.only], ['불만', 123.42, 121.13, '.01', q.both - 0.2], ['둘 다', 121.82, 120.20, '.08', q.both + 1.4]], y = v => B - (v - 119.5) / 4.6 * 470;
     for (const v of [120, 122, 124]) { line(c, [[X + 100, y(v)], [X + WW - 40, y(v)]], 'rgba(255,255,255,0.13)', 2); stage.text(String(v), X + 86, y(v), {size: 24, weight: 500, color: PAL.muted, align: 'right'}); }
+    stage.text('수축기 혈압(mmHg), 보기 전과 본 뒤', X + 40, Y + 54, {size: 26, weight: 700, color: PAL.muted, align: 'left'});
     D.forEach(([s, v0, v1, pv, t0], i) => {
       const x = X + 225 + i * 260, a = fa(t, t0 - 0.1), k = ez(t, t0 + 0.2, t0 + 1.2), col = i < 2 ? PAL.warmHi : PAL.bar;
       withAlpha(c, a, () => { line(c, [[x - 62, y(v0)], [lerp(x - 62, x + 62, k), y(lerp(v0, v1, k))]], col, 9); circle(c, x - 62, y(v0), 12, PAL.ink); if (k > 0.98) circle(c, x + 62, y(v1), 13, col); stage.text(s, x, B + 40, {...TXT, size: 32, align: 'center'}); withAlpha(c, k, () => { stage.text(`−${(v0 - v1).toFixed(1)}`, x, y(v0) - 52, {role: 'display', size: 44, weight: 700, color: col, align: 'center'}); stage.text(`p = ${pv}`, x, B + 78, {size: 24, weight: 500, color: PAL.muted, align: 'center'}); }); });
     });
   });
-  K.tagBox(stage, '심사 전 논문', 860, 412 + 82, {size: 28, alpha: fa(t, q.draft, 0.3), color: PAL.cool});
+  K.tagBox(stage, '심사 전 논문', 880, 412 + 92, {size: 28, alpha: fa(t, q.draft, 0.3), color: PAL.cool});
 }
 
 function night(stage, t, p, ctx) {

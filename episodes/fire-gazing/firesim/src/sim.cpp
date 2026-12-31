@@ -140,12 +140,15 @@ int main(int c,char**av){
    if(k>NZ-14)w[q]=max(0.f,w[q]);if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}if(k==0){float x=ox+(i+.5f)*DX,y=oy+(j+.5f)*DX;w[q]=(POOL>0&&x*x+y*y<POOL*POOL)?.05f:0;}}
   // 압력
   Lv&P=mg[0];float idx=1/DX;
+  // 오른쪽·뒤쪽 끝 면의 속도를 따로 둔다: 없으면 그쪽으로는 공기가 들어오지 못해 바람처럼 한쪽으로 쏠린다
+  static V uR,vR;if(POOL>0){if(uR.empty()){uR.assign((size_t)NY*NZ,0.f);vR.assign((size_t)NX*NZ,0.f);}
+   for(int k=0;k<NZ;k++){for(int j=0;j<NY;j++){float&r=uR[(size_t)NY*k+j];float a=u[ID(NX-1,j,k)];r+=min(1.f,h*max(0.f,r))*(a-r);r*=1-dt*6;}for(int i=0;i<NX;i++){float&r=vR[(size_t)NX*k+i];float a=v[ID(i,NY-1,k)];r+=min(1.f,h*max(0.f,r))*(a-r);r*=1-dt*6;}}}
   #pragma omp parallel for schedule(static)
-  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float ur=i<NX-1?u[q+1]:u[q],vr=j<NY-1?v[q+NX]:v[q],wr=k<NZ-1?w[q+(size_t)NX*NY]:w[q];
+  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float ur=i<NX-1?u[q+1]:POOL>0?uR[(size_t)NY*k+j]:u[q],vr=j<NY-1?v[q+NX]:POOL>0?vR[(size_t)NX*k+i]:v[q],wr=k<NZ-1?w[q+(size_t)NX*NY]:w[q];
    float T=Tex(Z[q],Zs);float burn=(Z[q]>Zs*.75f&&Z[q]<Zs*1.5f)?EXPA:0.f;P.r[q]=(ur-u[q]+vr-v[q]+wr-w[q])*idx-(sol[q]>.5f?0:burn*T);}
   for(int it=0;it<NV;it++)vcyc(0,DX*DX);if(PR){resid(P,DX*DX);double a=0,b=0;for(size_t q=0;q<N;q++){a+=P.t[q]*P.t[q];b+=P.r[q]*P.r[q];}printf("res %.4f of %.4f\n",sqrt(a/N),sqrt(b/N));}
   #pragma omp parallel for schedule(static)
-  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float p=P.p[q];u[q]-=(p-(i?P.p[q-1]:-p))*idx;v[q]-=(p-(j?P.p[q-NX]:-p))*idx;if(k)w[q]-=(p-P.p[q-(size_t)NX*NY])*idx;else if(POOL<=0)w[q]=0;if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}}
+  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float p=P.p[q];u[q]-=(p-(i?P.p[q-1]:-p))*idx;v[q]-=(p-(j?P.p[q-NX]:-p))*idx;if(k)w[q]-=(p-P.p[q-(size_t)NX*NY])*idx;else if(POOL<=0)w[q]=0;if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}if(POOL>0){if(i==NX-1)uR[(size_t)NY*k+j]+=2*p*idx;if(j==NY-1)vR[(size_t)NX*k+i]+=2*p*idx;}}
  }
  if(fr>=0){ // 벽돌 저장: Z,S(uint16) + 속도(int8, 4^3 평균)
   char fn[512];snprintf(fn,512,"%s/f%05d.brk",out.c_str(),fr);FILE*f=fopen(fn,"wb");int bx=NX/8,by=NY/8,bz=NZ/8;int hd[4]={NX,NY,NZ,0};float dd=DX;vector<uint8_t> act(bx*by*bz,0);
