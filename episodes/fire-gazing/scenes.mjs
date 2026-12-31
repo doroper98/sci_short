@@ -214,10 +214,12 @@ function close(stage, t, p, ctx) {
   const pl = P(ctx), q = pl.close; show(stage, ctx, 'close', t, {dst: zoom(1.10 - 0.08 * p, 540, 960)}); shade(stage, 0, 620, 0.55, 0); capShade(stage);
   K.closing(stage, fa(t, q.text, 0.5), fa(t, q.last + 0.6, 0.5), fa(t, q.last + 0.9, 0.5));
 }
+/** 맺음말과 그 뒤: 자막 말고는 글이 없다. 불꽃으로 아주 천천히 다가간다 */
+function ending(stage, t, p, ctx) { const u = t - ctx.scene.start, k = 1.12 + 0.014 * u; show(stage, ctx, 'ending', t, {dst: zoom(k, 540, 1080)}); capShade(stage); }
 /** 그 시각에 쓰는 불·구름 그림을 미리 읽는다(render.mjs 가 프레임마다 부른다) */
 export async function prepare(tl, t) {
   const pl = plan(tl), sc = tl.sceneAt(t), need = pl.win.filter(q => t >= q.a - 1e-6 && t <= q.b + 1e-6).map(q => [q.clip, simAt(q, t) * 30]);
   if (sc.id === 'soft') need.push(['cloud', (t - sc.start) * 30]); if (sc.id === 'flame') need.push(['pool', poolFrame(t, {tl, scene: sc})]);
   await prep(need);
 }
-export const scenes = {hook, brain, soft, flame, pop, test, again, night, child, close};
+export const scenes = {hook, brain, soft, flame, pop, test, again, night, child, close, ending};

@@ -18,9 +18,11 @@ export function plan(tl) {
   add('popOut', 'close', crack, po.end, 35.72, {near: 1, level: 1.15});
   const te = sc('test'); add('test', 'hero', te.start, te.end, 38.4, {level: 0.9, mute: [[s('s12').start - 0.25, s('s13').start - 0.15]]});
   const ag = sc('again'); add('again', 'hero', ag.start, ag.end, 40.5, {level: 0.28});
-  const ni = sc('night'); add('night', 'night', ni.start, ni.end, 9.0, {level: 0.7});
+  const ni = sc('night'); add('night', 'night2', ni.start, ni.end, 9.0, {level: 0.7});
   const ch = sc('child'); add('child', 'hero', ch.start, ch.end, 47.0, {level: 0.28});
-  const cl = sc('close'); add('close', 'close2', cl.start, tl.duration, 47.2, {near: 1});
+  const cl = sc('close'); add('close', 'close2', cl.start, cl.end, 47.2, {near: 1});
+  // 맺음말과 그 뒤: 불꽃만 보인다(2026-12-31 사용자 "마지막에 불꽃만 보이는 그런 씬으로 해서 조금 길게 빼다")
+  const en = sc('ending'); add('ending', 'hero', en.start, tl.duration, 10.4, {level: 1.15});
   const fl = sc('flame'), beds = [{a: fl.start, b: fl.end, sim: 14, level: 1.5}];   // 버너 불에는 '타닥'이 없다. 바탕의 '화르르'만
   const v = {
     hook, win, beds, crack, burst, extra: [{t: burst, sim: 36.62, level: 0.6}],   // 물관이 터지는 순간의 '타닥' 하나
