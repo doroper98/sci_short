@@ -96,7 +96,12 @@ def level_music(x: np.ndarray, max_db: float, win_sec: float = 8.0) -> np.ndarra
     return x * np.clip(ref / np.maximum(env, 1e-9), 1 / lim, lim)[:, None]
 
 
-def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0, level_db=6.0) -> np.ndarray:
+def music_end(n: int, end_sec) -> int:
+    """Sample where the music is gone: the end of the video, or `end_sec` (what follows is the scene's own sound alone)."""
+    return n if end_sec is None else min(n, max(1, round(float(end_sec) * SR)))
+
+
+def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0, level_db=6.0, end_sec=None) -> np.ndarray:
     x, sr = sf.read(str(path), dtype="float64", always_2d=True)
     if sr != SR:
         g = gcd(sr, SR)
@@ -111,8 +116,10 @@ def load_music(path, n: int, start_sec=0.0, fade_in=1.2, fade_out=4.0, xfade=4.0
     env = np.ones(n)
     if fi > 0:
         env[:fi] = np.linspace(0, 1, fi)
+    m = music_end(n, end_sec)
+    env[m:] = 0.0
     if fo > 0:
-        env[-fo:] = np.minimum(env[-fo:], np.linspace(1, 0, fo))
+        env[max(m - fo, 0):m] = np.minimum(env[max(m - fo, 0):m], np.linspace(1, 0, fo)[-min(fo, m):])
     return x * env[:, None]
 
 
@@ -135,7 +142,7 @@ def loudness(path) -> dict:
 def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_duck_db=6.0, pre=0.25, post=0.3,
         narration_peak=0.8, master_peak=0.97, quiet=False, music=None, music_credit=None, music_under_db=22.5,
         music_duck_db=0.0, music_start_sec=0.0, music_fade_in=1.2, music_fade_out=4.0, music_loop_xfade=4.0, music_level_db=6.0,
-        music_open: dict | None = None) -> dict:
+        music_open: dict | None = None, music_end_sec: float | None = None) -> dict:
     tl = json.loads(Path(timeline).read_text())
     n = round(float(tl["duration"]) * SR)
     v = load(narration, n, stereo=False)[:, 0]
@@ -160,7 +167,7 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
             speech &= np.arange(n) / SR >= first + ra         # the bed is measured after the opening has sunk
         elif music_open:
             print(f"warning: 첫 문장이 {first:.2f}초에 시작해 음악이 먼저 들릴 자리가 없습니다(script.json lead_sec)", file=sys.stderr)
-        raw_m = load_music(music, n, music_start_sec, music_fade_in, music_fade_out, music_loop_xfade, music_level_db)
+        raw_m = load_music(music, n, music_start_sec, music_fade_in, music_fade_out, music_loop_xfade, music_level_db, music_end_sec)
         g_m = 10 ** (-music_duck_db * d / 20)
         ducked = raw_m * g_m[:, None]
         narr_rms = rms(v[speech]) if speech.any() else rms(v)
@@ -174,11 +181,11 @@ def mix(narration, sfx, timeline, out, ambient=None, ambient_duck_db=12.0, sfx_d
             mus = mus * opening_gain(n, first, lift, rb, ra)[:, None]
             opening = {"first_word_sec": first, "solo_sec": first - rb, "under_narration_db": 20 * np.log10(rms(mus[solo]) / narr_rms), "lift_db": lift}
         # the height of the music in 10 s stretches (fades left out), against the narration RMS: is it one height, is any part too loud?
-        body = mus[round(max(music_fade_in, first + ra if opens else 0) * SR): max(n - round(music_fade_out * SR), 1)]
+        body = mus[round(max(music_fade_in, first + ra if opens else 0) * SR): max(music_end(n, music_end_sec) - round(music_fade_out * SR), 1)]
         st = [20 * np.log10(max(rms(body[i:i + 10 * SR]), 1e-9) / max(narr_rms, 1e-9)) for i in range(0, max(len(body) - 5 * SR, 1), 5 * SR)]
         music_info = {"file": str(music), "sha1": hashlib.sha1(Path(music).read_bytes()).hexdigest(), "credit": music_credit,
                       "gain_applied": gain, "under_db_target": music_under_db, "duck_db": music_duck_db,
-                      "start_sec": music_start_sec, "fade_in": music_fade_in, "fade_out": music_fade_out,
+                      "start_sec": music_start_sec, "fade_in": music_fade_in, "fade_out": music_fade_out, "end_sec": music_end_sec,
                       "measured_under_narration_db": (20 * np.log10(rms(mus[speech]) / narr_rms) if speech.any() and narr_rms > 0 and rms(mus[speech]) > 0 else None),
                       "stretch_db": {"loudest": max(st), "quietest": min(st)}, "level_db": music_level_db, "opening": opening,
                       "rms_outside_speech": rms(mus[d <= 0.001])}
@@ -230,6 +237,7 @@ def main() -> int:
     ap.add_argument("--music-start-sec", type=float, default=0.0)
     ap.add_argument("--music-fade-in", type=float, default=1.2)
     ap.add_argument("--music-fade-out", type=float, default=4.0)
+    ap.add_argument("--music-end-sec", type=float, default=None, help="music has faded out by this time (default: the end of the video)")
     ap.add_argument("--music-loop-xfade", type=float, default=4.0)
     ap.add_argument("--no-music-opening", action="store_true", help="keep the music at bed level before the first word too")
     ap.add_argument("--pre", type=float, default=0.25)
@@ -243,7 +251,8 @@ def main() -> int:
     mix(a.narration, a.sfx, a.timeline, a.out, a.ambient, a.ambient_duck_db, a.sfx_duck_db, a.pre, a.post, a.narration_peak, a.master_peak,
         music=a.music, music_credit=a.music_credit, music_under_db=a.music_under_db, music_duck_db=a.music_duck_db,
         music_start_sec=a.music_start_sec, music_fade_in=a.music_fade_in, music_fade_out=a.music_fade_out, music_loop_xfade=a.music_loop_xfade,
-        music_level_db=a.music_level_db, music_open=None if a.no_music_opening else music_policy.load_config()["opening"])
+        music_level_db=a.music_level_db, music_open=None if a.no_music_opening else music_policy.load_config()["opening"],
+        music_end_sec=a.music_end_sec)
     return 0
 
 

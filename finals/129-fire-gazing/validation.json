@@ -1,0 +1,231 @@
+{
+  "file": "fire-gazing.mp4",
+  "bytes": 48108042,
+  "sha256": "9f800ff476e8155091429674d44bfe6769feccb41ca1f8b071be884a0556132a",
+  "created": "2026-12-31T15:26:09+00:00",
+  "title": "불멍에는 왜 끌릴까 — 불꽃과 타닥 소리",
+  "timeline_duration": 174.835,
+  "max_sec": 180.0,
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 50,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2685440,
+        "duration": "174.833333",
+        "bit_rate": "1984850",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "5245",
+        "extradata_size": 50,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc60.31.102 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 8392080,
+        "duration": "174.835000",
+        "bit_rate": "207591",
+        "nb_frames": "8194",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "kor",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/home/user/sci_short/outputs/fire-gazing/final/fire-gazing.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "174.835000",
+      "size": "48108042",
+      "bit_rate": "2201300",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "title": "불멍에는 왜 끌릴까 — 불꽃과 타닥 소리",
+        "encoder": "Lavf60.16.101",
+        "copyright": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+      }
+    }
+  },
+  "audio_mastering_input": {
+    "input_i": "-17.35",
+    "input_tp": "-1.27",
+    "input_lra": "5.60",
+    "input_thresh": "-28.24",
+    "output_i": "-14.22",
+    "output_tp": "-1.50",
+    "output_lra": "4.90",
+    "output_thresh": "-25.01",
+    "normalization_type": "dynamic",
+    "target_offset": "0.22"
+  },
+  "encoded_audio": {
+    "input_i": "-14.10",
+    "input_tp": "-0.86",
+    "input_lra": "5.10"
+  },
+  "targets": {
+    "lufs": -14.0,
+    "tp": -1.5,
+    "lra": 11.0
+  },
+  "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+  "degraded": false,
+  "allow_degraded_used": false,
+  "alignment_sources": [
+    "mms_forced_alignment"
+  ],
+  "final_fall_applied": 22,
+  "music": {
+    "file": "/home/user/sci_short/assets/music/sb_lifeinsilico.mp3",
+    "sha1": "7cd405cd08f57f0dd315f66268c9d98aa351338d",
+    "credit": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+    "gain_applied": 0.04815177742708064,
+    "under_db_target": 22.5,
+    "duck_db": 0.0,
+    "start_sec": 0.55,
+    "fade_in": 0.02,
+    "fade_out": 7.0,
+    "end_sec": 170.01,
+    "measured_under_narration_db": -22.5,
+    "stretch_db": {
+      "loudest": -21.85889572244136,
+      "quietest": -22.77277394360088
+    },
+    "level_db": 6.0,
+    "opening": {
+      "first_word_sec": 1.2,
+      "solo_sec": 0.7999999999999999,
+      "under_narration_db": -8.000000000000004,
+      "lift_db": 15.011142145946533
+    },
+    "rms_outside_speech": 0.010376985159236463
+  },
+  "captions_srt": "fire-gazing.srt",
+  "captions_delivery": "burned into picture; sidecar SRT; no subtitle track",
+  "verification": {
+    "full_decode": "passed",
+    "direct_listening": "not performed",
+    "physical_phone_playback": "not performed",
+    "visual_review_of_stills": "not recorded by finish.py"
+  },
+  "music_waiver": null,
+  "first_moment": {
+    "changed_pct": {
+      "0.5": 5.9,
+      "1.0": 41.9,
+      "1.5": 40.2,
+      "2.0": 36.9,
+      "3.0": 37.6
+    },
+    "luma0_pct": 7.4,
+    "first_sound_sec": 0.0,
+    "pass": true
+  },
+  "first_moment_waiver": null,
+  "top_zone": {
+    "safe_top": 280,
+    "min_sec": 0.5,
+    "text": []
+  },
+  "top_zone_waiver": null
+}

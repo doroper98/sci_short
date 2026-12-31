@@ -1,0 +1,29 @@
+{
+  "file": "fire-gazing.hdr.mp4",
+  "bytes": 49013391,
+  "sha256": "c7ca6b65b481892c5df98cbf4af0aca0c2726afca69837228137e41fdf5d673c",
+  "created": "2026-12-31T15:33:17+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 174.835,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 5245,
+  "lit_frames": 5081,
+  "sdr_white_code": 573,
+  "peak_code": 764,
+  "peak_nits_estimate": 1542,
+  "encode_seconds": 352.2,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

@@ -1688,6 +1688,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"내 몸도, 별빛도 / 떨리는 끈일까?\", 그 아래 가장 큰 주황 주제어 \"초끈이론\". 뒤에는 별이 비친 눈동자. 답은 쓰지 않음)",
       "hdr": "finals/127-superstring/hdr/superstring.hdr.mp4",
       "hdr_bytes": 45251014
+    },
+    {
+      "number": 129,
+      "slug": "fire-gazing",
+      "title": "모닥불에 우리는 왜 끌릴까 — 불멍",
+      "status": "final",
+      "folder": "finals/129-fire-gazing",
+      "video": "finals/129-fire-gazing/fire-gazing.mp4",
+      "duration_sec": 174.8,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 48108042,
+      "sha256": "9f800ff476e8155091429674d44bfe6769feccb41ca1f8b071be884a0556132a",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/fire-gazing",
+      "upload_info": "finals/129-fire-gazing/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"모닥불에 우리는 왜 끌릴까?\", 그 아래 가장 큰 주황 주제어 \"불멍\". 뒤에는 타오르는 장작불. 답은 쓰지 않음)",
+      "hdr": "finals/129-fire-gazing/hdr/fire-gazing.hdr.mp4",
+      "hdr_bytes": 49013391
     }
   ],
   "legacy": [

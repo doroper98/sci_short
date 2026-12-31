@@ -122,8 +122,9 @@
 | 125 | 태양은 왜 11년마다 남과 북이 뒤바뀔까 — 태양 자기장 | 140.3초 | [125-sun-magnetic-field/](125-sun-magnetic-field/) | [upload.md](125-sun-magnetic-field/upload.md) | uncommitted |
 | 126 | 떨어지는 로켓을 어떻게 잡을까 — 메카질라 | 141.3초 | [126-chopstick-arms/](126-chopstick-arms/) | [upload.md](126-chopstick-arms/upload.md) | uncommitted |
 | 127 | 내 몸도, 별빛도 떨리는 끈일까 — 초끈이론 | 158.3초 | [127-superstring/](127-superstring/) | [upload.md](127-superstring/upload.md) | uncommitted |
+| 129 | 모닥불에 우리는 왜 끌릴까 — 불멍 | 174.8초 | [129-fire-gazing/](129-fire-gazing/) | [upload.md](129-fire-gazing/upload.md) | uncommitted |
 
-합계 93편, 249.8분, 2317 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 94편, 252.7분, 2365 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
