@@ -32,7 +32,7 @@ import numpy as np  # noqa: E402
 from pipeline.audio import music_policy  # noqa: E402
 from pipeline.narration import captions as cap  # noqa: E402
 from pipeline.narration import forced_align as fa  # noqa: E402
-from pipeline.narration import prosody, synth  # noqa: E402
+from pipeline.narration import prosody, soft, synth  # noqa: E402
 from pipeline.narration import trim as trim_mod  # noqa: E402
 from pipeline.narration.pronounce import (  # noqa: E402
     PronounceError, RulebookError, TtsLintError, apply_decimal, apply_rulebook, auto_tts, lint_tts,
@@ -192,14 +192,15 @@ DEGRADED_FF = {"applied": False, "reason": "degraded: --skip-alignment (정렬 �
 
 
 def process_cached(sid: str, mp3: Path, audio_sha: str, tts: str, al: dict | None, vc: VoiceConfig, cor_dir: Path,
-                   degraded: bool) -> tuple[Path, dict, bool]:
+                   degraded: bool, soft_rules=None) -> tuple[Path, dict, bool]:  # noqa: ANN001 — SoftRules | None
     npy = cor_dir / f"{sid}.npy"
     side = cor_dir / f"{sid}.processing.json"
     al_fp = None if al is None else _sha256_json({k: al[k] for k in ("characters", "character_start_times_seconds",
                                                                      "character_end_times_seconds")})
     fp = _sha256_json({"v": PIPELINE_VERSION, "raw_sha256": audio_sha, "tts": tts, "align": al_fp, "degraded": degraded,
                        "final_fall": None if degraded else vc.final_fall.to_dict(),
-                       "trim": [trim_mod.SR, trim_mod.THRESH, trim_mod.PRE_SEC, trim_mod.POST_SEC, trim_mod.FADE_SEC]})
+                       "trim": [trim_mod.SR, trim_mod.THRESH, trim_mod.PRE_SEC, trim_mod.POST_SEC, trim_mod.FADE_SEC],
+                       **({"shelf": [soft_rules.shelf_hz, soft_rules.shelf_db]} if soft_rules else {})})
     old = _read_json(side)
     if old and old.get("fingerprint") == fp and npy.is_file() and sha256_file(npy) == old.get("npy_sha256"):
         return npy, old, True
@@ -215,6 +216,8 @@ def process_cached(sid: str, mp3: Path, audio_sha: str, tts: str, al: dict | Non
             raise NarrateError(f"{sid}: 문장 끝 억양 보정 실패 — {ex}") from ex
         ff = rec.model_dump()
         a, start = trim_mod.trim(y, ref=raw)
+    if soft_rules:                                # 감성 문장: 날카로운 높은음을 깎는다(길이·시각 그대로)
+        a = soft.shelf(a, soft_rules)
     cor_dir.mkdir(parents=True, exist_ok=True)
     np.save(npy, a)
     rec = {"fingerprint": fp, "npy_sha256": sha256_file(npy), "trim_offset": start / SR, "trim_offset_samples": start,
@@ -249,6 +252,11 @@ def build(args: argparse.Namespace) -> int:
         n = opener_syllables([(s.scene, s.text, s.tts) for s in script.sentences[:2]])
         if n > OPENER_GOAL_SYLLABLES:
             log(f"경고: 시작 두 문장이 {n}음절입니다. {OPENER_GOAL_SYLLABLES}음절 이하면 물음이 약 8초에 끝납니다(SKILL.md 1단계)")
+    soft_ids = [s.id for s in script.sentences if soft.is_soft(s)]
+    if soft_ids:
+        if vc.soft is None:
+            raise ScriptError(['"tone": "soft" 를 쓰려면 config/voice-overrides.json 에 soft 값이 있어야 한다'])
+        script = soft.with_gaps(script, vc.soft)
     out = Path(args.out).resolve()
     raw_dir, cor_dir = out / "raw", out / "corrected"
     raw_dir.mkdir(parents=True, exist_ok=True)
@@ -273,8 +281,9 @@ def build(args: argparse.Namespace) -> int:
     rows: dict[str, dict] = {}
     for s in script.sentences:
         tts, src = tts_of[s.id]
+        sv = soft.voice_for(vc) if soft.is_soft(s) else vc      # 맨 끝 감성 문장만 다른 속도·말끝
         t = time.perf_counter()
-        mp3, srec, hit = synth_cached(s.id, tts, vc, mdir, raw_dir)
+        mp3, srec, hit = synth_cached(s.id, tts, sv, mdir, raw_dir)
         timings["synth_sec"] += time.perf_counter() - t
         audio_sha = srec["audio_sha256"]
         al, al_hit = None, None
@@ -283,18 +292,20 @@ def build(args: argparse.Namespace) -> int:
             al, al_hit = align_cached(mp3, tts, audio_sha, model_sha1, vc, mdir)
             timings["align_sec"] += time.perf_counter() - t
         t = time.perf_counter()
-        npy, prec, p_hit = process_cached(s.id, mp3, audio_sha, tts, al, vc, cor_dir, degraded)
+        npy, prec, p_hit = process_cached(s.id, mp3, audio_sha, tts, al, sv, cor_dir, degraded, vc.soft if sv is not vc else None)
         timings["prosody_trim_sec"] += time.perf_counter() - t
         ff = prec["final_fall"]
-        expects = prosody.span_start_index(tts, vc.final_fall) is not None
+        expects = prosody.span_start_index(tts, sv.final_fall) is not None
         if not degraded and expects and not ff["applied"]:
-            raise NarrateError(f"{s.id}: '{vc.final_fall.suffix}' 로 끝나는데 final_fall 이 적용되지 않았다 — {ff['reason']}")
+            raise NarrateError(f"{s.id}: '{sv.final_fall.suffix}' 로 끝나는데 final_fall 이 적용되지 않았다 — {ff['reason']}")
         rows[s.id] = dict(tts=tts, tts_source=src, mp3=mp3, synth=srec, synth_cached=hit, align=al, align_cached=al_hit,
                           npy=npy, proc=prec, proc_cached=p_hit)
         score = f" score {al['score_mean']:.3f}" if al else ""
         log(f"{s.id}: {prec['duration']:.2f}s{score} final_fall={'applied' if ff['applied'] else 'no'}"
             f" (synth {'cache' if hit else 'new'}{'' if degraded else ', align ' + ('cache' if al_hit else 'new')})")
 
+    audio = {k: np.load(r["npy"]).astype(np.float64) for k, r in rows.items()}
+    gain_of = soft.gains(audio, soft_ids, vc.soft) if soft_ids else {}
     placed, duration = place_sentences(script, {k: r["proc"]["duration"] for k, r in rows.items()})
     scenes = scene_bounds(script, placed, duration)
     sent_out, all_cues = [], []
@@ -315,7 +326,8 @@ def build(args: argparse.Namespace) -> int:
         sent_out.append({"id": s.id, "scene": s.scene, "text": s.text, "tts": r["tts"], "start": round(p.start, 3),
                          "end": round(p.end, 3), "gap": p.gap, "chars": chars, "alignment": alignment, "final_fall": ff,
                          "audio": {"raw_mp3": str(r["mp3"].relative_to(out)), "npy": str(r["npy"].relative_to(out)),
-                                   "trim_offset": round(off, 4)}})
+                                   "trim_offset": round(off, 4)},
+                         **({"tone": s.tone, "gain": round(gain_of[s.id], 4)} if s.id in gain_of else {})})
         all_cues += cap.cue_times(s.id, s.text, r["tts"], chars_full, (p.start, p.end), args.max_chars)
     cue_warns = cap.fit_cues(all_cues)
     for w in cue_warns:
@@ -340,6 +352,7 @@ def build(args: argparse.Namespace) -> int:
         "models": {"dir": str(mdir), "supertonic": {"revision": vc.supertonic.revision, "sha1": vc.supertonic.assets},
                    "mms_fa": None if degraded else {"url": vc.alignment.url, "sha1": model_sha1, "min_score": vc.alignment.min_score}},
         "final_fall_rules": None if degraded else vc.final_fall.to_dict(),
+        "soft": asdict(vc.soft) if soft_ids else None,
         "libraries": library_versions(degraded), "alignment_runtime": runtime,
         "timings_sec": {k: round(v, 2) for k, v in timings.items()},
         "caption_warnings": cue_warns,
@@ -368,7 +381,7 @@ def build(args: argparse.Namespace) -> int:
 
     buf = np.zeros(int(round(duration * SR)) + 1, dtype=np.float64)
     for s, p in zip(script.sentences, placed):
-        a = np.load(rows[s.id]["npy"]).astype(np.float64)
+        a = audio[s.id] * gain_of.get(s.id, 1.0)
         i = int(round(p.start * SR))
         buf[i:i + len(a)] += a[: max(0, len(buf) - i)]
     buf = buf[: int(round(duration * SR))]

@@ -136,6 +136,33 @@ class AlignmentConfig:
         return urlparse(self.url).hostname or self.url
 
 
+SOFT_RANGE = {"speed": (0.5, 1.5), "gap_before_sec": (0.0, 5.0), "gap_between_sec": (0.0, 5.0), "fall_semitones": (0.1, 12.0),
+              "gain_db": (-12.0, 0.0), "shelf_hz": (1000.0, 16000.0),
+              "shelf_db": (-12.0, 0.0)}
+
+
+@dataclass(frozen=True)
+class SoftRules:
+    """맨 끝 감성 문장의 목소리(config/voice-overrides.json `soft`, 2026-12-31 사용자 "3+플러스 의문문으로"). 쓰는 곳: soft.py."""
+
+    speed: float
+    gap_before_sec: float
+    gap_between_sec: float
+    fall_semitones: float
+    gain_db: float
+    shelf_hz: float
+    shelf_db: float
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "SoftRules":
+        d = {k: v for k, v in d.items() if not k.startswith("_")}
+        _req(set(d) == set(SOFT_RANGE), f"voice-overrides soft 의 키는 {sorted(SOFT_RANGE)} 여야 한다 (지금 {sorted(d)})")
+        for k, v in d.items():
+            lo, hi = SOFT_RANGE[k]
+            _req(isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi, f"soft.{k} 는 {lo}~{hi} (지금 {v!r})")
+        return cls(**{k: float(v) for k, v in d.items()})
+
+
 @dataclass(frozen=True)
 class VoiceConfig:
     supertonic: SupertonicConfig
@@ -145,6 +172,7 @@ class VoiceConfig:
     source_sha256: str
     overrides: dict = field(default_factory=dict)   # config/voice-overrides.json 에서 적용된 값(사용자 결정)
     overrides_path: str | None = None
+    soft: SoftRules | None = None                   # 감성 문장의 목소리. 없으면 "tone": "soft" 를 쓸 수 없다
 
 
 def load_voice_config(path: Path | None = None, overrides_path: Path | None = None) -> VoiceConfig:
@@ -212,7 +240,8 @@ def apply_overrides(vc: VoiceConfig, path: Path | None = None) -> VoiceConfig:
                 _req(isinstance(v, (int, float)) and 0 < float(v) <= 12, "final_fall.semitones 는 0~12")
                 ff = dataclasses.replace(ff, semitones=float(v))
             applied[f"{sec}.{k}"] = v
-    return dataclasses.replace(vc, supertonic=st, final_fall=ff, overrides=applied, overrides_path=str(op))
+    soft = SoftRules.from_dict(d["soft"]) if d.get("soft") else None
+    return dataclasses.replace(vc, supertonic=st, final_fall=ff, overrides=applied, overrides_path=str(op), soft=soft)
 
 
 def models_dir(arg: str | Path | None = None) -> Path:
