@@ -9,7 +9,7 @@
 
 1. [AGENTS.md](AGENTS.md) — 작업 범위와 이어가기 원칙
 2. [HANDOFF.md](HANDOFF.md) — 현재 상태, 결정 사항, 남은 한계
-3. [에피소드 구성](docs/EPISODE_FLOW.md) — 기원·배경 → 본질 → 메커니즘 → 현상·사례 → 한 줄 결론, 시간 예산과 호흡
+3. [에피소드 구성](docs/EPISODE_FLOW.md) — 기원·배경 → 본질 → 메커니즘 → 현상·사례 → 한 줄 결론 → (감성적인 마무리), 시간 예산과 호흡
 4. [제작 스킬](skills/science-short/SKILL.md) — 주제 지시 후 약 1시간 안에 완성하는 절차
 5. [파이프라인 안내](pipeline/README.md) — 도구, 타임라인 계약, 단계별 실행
 6. [네트워크·자산](docs/NETWORK_AND_ASSETS.md) — 허용해야 할 호스트와 모델·글꼴 출처
