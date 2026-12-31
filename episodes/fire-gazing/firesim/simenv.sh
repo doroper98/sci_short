@@ -1,0 +1,1 @@
+export FUEL=4.6 BUOY=0.95 NTH=.40 EXPA=2.5 NV=1 PV=30

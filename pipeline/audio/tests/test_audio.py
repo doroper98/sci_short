@@ -145,6 +145,19 @@ def test_loop_to_and_load_music(tmp_path):
     assert abs(z[0]).max() < 1e-3 and abs(z[-1]).max() < 1e-3        # faded in and out
 
 
+def test_music_can_leave_before_the_end(tmp_path):
+    """The closing seconds can belong to the scene's own sound: with end_sec the music is gone by then, after its usual fade."""
+    import numpy as np, soundfile as sf
+    from pipeline.audio import mix as M
+    sr = M.SR
+    p = tmp_path / "m.wav"
+    sf.write(p, np.random.default_rng(3).normal(0, 0.1, (sr * 3, 2)), sr)
+    z = M.load_music(p, sr * 8, 0.0, 0.0, 2.0, 1.0, end_sec=5.0)
+    rms = lambda a, b: float(np.sqrt(np.mean(z[round(a * sr):round(b * sr)] ** 2)))
+    assert len(z) == sr * 8 and np.all(z[5 * sr:] == 0)
+    assert rms(4.5, 5.0) < 0.3 * rms(1.0, 2.5) and rms(2.5, 3.0) > 0.7 * rms(1.0, 2.5)
+
+
 def test_music_sits_under_narration(tmp_path):
     import json, numpy as np, soundfile as sf
     from pipeline.audio import mix as M

@@ -121,8 +121,9 @@
 | 124 | 아재개그에는 정말 아재들만 웃을까 — 아재개그 | 145.7초 | [124-dad-joke/](124-dad-joke/) | [upload.md](124-dad-joke/upload.md) | uncommitted |
 | 125 | 태양은 왜 11년마다 남과 북이 뒤바뀔까 — 태양 자기장 | 140.3초 | [125-sun-magnetic-field/](125-sun-magnetic-field/) | [upload.md](125-sun-magnetic-field/upload.md) | uncommitted |
 | 126 | 떨어지는 로켓을 어떻게 잡을까 — 메카질라 | 141.3초 | [126-chopstick-arms/](126-chopstick-arms/) | [upload.md](126-chopstick-arms/upload.md) | uncommitted |
+| 129 | 모닥불에 우리는 왜 끌릴까 — 불멍 | 174.8초 | [129-fire-gazing/](129-fire-gazing/) | [upload.md](129-fire-gazing/upload.md) | uncommitted |
 
-합계 92편, 247.2분, 2281 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 93편, 250.1분, 2320 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
