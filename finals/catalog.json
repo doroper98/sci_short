@@ -1669,6 +1669,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"떨어지는 로켓을 어떻게 잡을까?\", 그 아래 가장 큰 주황 주제어 \"메카질라\". 뒤에는 두 팔 사이로 내려오는 로켓. 답은 쓰지 않음)",
       "hdr": "finals/126-chopstick-arms/hdr/chopstick-arms.hdr.mp4",
       "hdr_bytes": 35854313
+    },
+    {
+      "number": 129,
+      "slug": "fire-gazing",
+      "title": "모닥불에 우리는 왜 끌릴까 — 불멍",
+      "status": "final",
+      "folder": "finals/129-fire-gazing",
+      "video": "finals/129-fire-gazing/fire-gazing.mp4",
+      "duration_sec": 154.8,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 48280279,
+      "sha256": "0a6710cd9e7bd6894268e2fa1964e0b9b312dd71d295bce67be3e99c86163f4b",
+      "video_date": "uncommitted",
+      "episode_code": "episodes/fire-gazing",
+      "upload_info": "finals/129-fire-gazing/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"모닥불에 우리는 왜 끌릴까?\", 그 아래 가장 큰 주황 주제어 \"불멍\". 뒤에는 타오르는 장작불. 답은 쓰지 않음)",
+      "hdr": "finals/129-fire-gazing/hdr/fire-gazing.hdr.mp4",
+      "hdr_bytes": 43507505
     }
   ],
   "legacy": [

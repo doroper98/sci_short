@@ -19,7 +19,7 @@ const TXT = {size: 28, weight: 700, color: PAL.ink};
 const show = (stage, ctx, id, t, o = {}) => { const q = P(ctx).win.find(v => v.id === id); return foot(stage, q.clip, simAt(q, t) * 30, o); };
 function shade(stage, y0, y1, k0, k1) { const c = stage.ctx, g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(8,8,10,${k0})`); g.addColorStop(1, `rgba(8,8,10,${k1})`); c.fillStyle = g; c.fillRect(0, y0, 1080, y1 - y0); }
 const zoom = (k, cx, cy) => [cx - cx * k, cy - cy * k, 1080 * k, 1920 * k];
-const capShade = stage => { shade(stage, 1160, 1330, 0, 0.5); shade(stage, 1330, 1650, 0.5, 0); };
+const capShade = stage => { shade(stage, 1160, 1330, 0, 0.6); shade(stage, 1330, 1650, 0.6, 0); };
 
 function hook(stage, t, p, ctx) {
   const pl = P(ctx), h = pl.hook;
@@ -98,8 +98,9 @@ function flame(stage, t, p, ctx) {
   const ac = fa(t, q.cold - 0.2, 0.6) * (1 - 0.55 * fa(t, q.fast, 0.5)), tr = T.f[Math.round(clamp(n, 0, 843) / 2) * 2];
   if (tr && ac > 0.01) withAlpha(c, ac, () => { for (const [x, y, x1, y1, x2, y2, k] of tr) { c.beginPath(); c.moveTo(x2, y2); c.quadraticCurveTo(x1, y1, x, y); c.strokeStyle = rgba(PAL.cool, 0.20 + 0.5 * k); c.lineWidth = 3 + 2 * k; c.lineCap = 'round'; c.stroke(); circle(c, x, y, 3 + 2.6 * k, rgba(PAL.coolHi, 0.35 + 0.6 * k)); } });
   const la = fa(t, q.cold, 0.4) * (1 - fa(t, q.ring - 0.3, 0.3)); K.tagBox(stage, '찬 공기', 190, 1110, {size: 32, alpha: la, color: PAL.cool}); K.tagBox(stage, '찬 공기', 890, 1110, {size: 32, alpha: la, color: PAL.cool});
-  const lr = fa(t, q.ring, 0.4) * (1 - fa(t, q.fast - 0.4, 0.3)), pu = T.puffs.filter(v => v.f <= n).at(-1);
-  if (pu && lr > 0.01) { const yy = clamp(pu.y0 + (n - pu.f) * pu.dy, 420, 1180); K.tagBox(stage, '고리 소용돌이', 200, yy, {size: 30, alpha: lr, color: PAL.cool}); K.unlitRect(stage, 300, yy - 6, 70, 12, 0); withAlpha(c, lr, () => line(c, [[312, yy], [372, yy]], PAL.coolHi, 4)); }
+  const pu = T.puffs.filter(v => v.f <= n).at(-1), nx = T.puffs.find(v => v.f > n);   // 고리 하나를 따라 올라가다 흐려지고, 다음 고리에서 다시 나타난다
+  const lr = fa(t, q.ring, 0.4) * (1 - fa(t, q.fast - 0.4, 0.3)) * (pu ? smooth((n - pu.f) / 5) : 0) * (nx ? smooth((nx.f - n) / 5) : 1);
+  if (pu && lr > 0.01) { const yy = clamp(pu.y0 + 36 + (n - pu.f) * pu.dy, 470, 1180); K.tagBox(stage, '고리 소용돌이', 200, yy, {size: 30, alpha: lr, color: PAL.cool}); K.unlitRect(stage, 300, yy - 6, 70, 12, 0); withAlpha(c, lr, () => line(c, [[312, yy], [372, yy]], PAL.coolHi, 4)); }
   // 실제 빠르기: 부풀 때마다 센다
   const af = fa(t, q.fast + 0.2, 0.4);
   if (af > 0.01) {
@@ -152,7 +153,7 @@ function test(stage, t, p, ctx) {
   K.bigNumber(stage, '들쭉날쭉', X + 720, Y + 112, {size: 48, alpha: mute * fa(t, q.mute + 1.5, 0.3), color: PAL.coolHi});
   if (on > 0.01) withAlpha(c, on, () => { const k = ez(t, q.drop, q.six + 0.5), y0 = 5, y1 = y0 - 5.9 * 2; line(c, [[xa, yOf(y0)], [xb, yOf(y0)]], 'rgba(255,255,255,0.28)', 3, {dash: [9, 9]}); if (k > 0) line(c, [[xa, yOf(y0)], [lerp(xa, xb, k), yOf(lerp(y0, y1, k))]], PAL.warmHi, 9); circle(c, xa, yOf(y0), 11, PAL.ink); if (k > 0.98) circle(c, xb, yOf(y1), 12, PAL.warmHi); });
   K.note(stage, '60명, 15분', X + 720, Y + 206, {size: 30, alpha: fa(t, q.n, 0.4), color: PAL.ink});
-  K.bigNumber(stage, '−5.9', X + 700, Y + 92, {size: 84, alpha: fa(t, q.six, 0.3)}); K.note(stage, 'mmHg', X + 846, Y + 108, {size: 28, alpha: fa(t, q.six, 0.3)});
+  K.bigNumber(stage, '−5.9', X + 676, Y + 92, {size: 80, alpha: fa(t, q.six, 0.3)}); K.note(stage, 'mmHg', X + 812, Y + 106, {size: 28, alpha: fa(t, q.six, 0.3)});
 }
 
 function again(stage, t, p, ctx) {

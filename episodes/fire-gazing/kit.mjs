@@ -71,7 +71,7 @@ export function midBand(c, y0, y1, k = 0.6) {
 // ---------------------------------------------------------------------------------------------------
 // 머리글: 키커(y 295) + 제목(y 362) — 2026-12-08 위쪽 280 px 규칙
 // ---------------------------------------------------------------------------------------------------
-export const TOP = {kicker: 290, rule: 322, title: 364, band: [258, 412]};
+export const TOP = {kicker: 294, rule: 326, title: 368, band: [258, 412]};
 export function head(stage, kicker, title, aK = 1, aT = 1) {
   const c = stage.ctx;
   if (Math.max(kicker ? aK : 0, title ? aT : 0) > 0.01) unlitRect(stage, 0, TOP.band[0], W, TOP.band[1] - TOP.band[0], 1);

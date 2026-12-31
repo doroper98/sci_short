@@ -24,5 +24,5 @@ async function frame(t) {
 const fps = stage.FPS, total = Math.round(tl.duration * fps), a = +arg('--a', 0), n = Math.min(+arg('--n', total), total - a);
 const out = path.resolve(arg('--out', path.join(root, 'outputs', slug, 'parts', 'p0')));
 fs.mkdirSync(out, {recursive: true});
-await kit.renderVideo({stage, duration: n / fps, start: a / fps, frame, out: path.join(out, 'visual.mp4'), crf: 22});
+await kit.renderVideo({stage, duration: n / fps, start: a / fps, frame, out: path.join(out, 'visual.mp4'), crf: +arg('--crf', 22)});
 fs.writeFileSync(path.join(out, 'part.json'), JSON.stringify({a, n, fps, total}) + '\n');
