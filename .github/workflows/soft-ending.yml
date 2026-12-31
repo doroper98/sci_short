@@ -32,8 +32,8 @@ jobs:
           python -m venv ~/v
           ~/v/bin/pip install -q -r pipeline/narration/requirements.txt
           ~/v/bin/python pipeline/narration/fetch_assets.py --all
-      - run: ~/v/bin/python pipeline/narration/narrate.py --script voice/soft-ending/sample.script.json --out work3 && mkdir -p voice/soft-ending/out3 && cp work3/*.json work3/captions.srt work3/narration.wav voice/soft-ending/out3/
+      - run: ~/v/bin/python pipeline/narration/narrate.py --script voice/soft-ending/sample.script.json --out work3 && mkdir -p voice/soft-ending/out4 && cp work3/*.json work3/captions.srt work3/narration.wav voice/soft-ending/out4/
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voice/soft-ending/out3 && git commit -q -m "부드러운 끝 견본 재료 — 이 분기 전용"
+          git add voice/soft-ending/out4 && git commit -q -m "부드러운 끝 견본 재료 — 이 분기 전용"
           for i in 1 2 3 4 5; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && exit 0; sleep 5; done; exit 1
