@@ -1,8 +1,8 @@
 {
   "file": "fire-gazing.mp4",
-  "bytes": 48098637,
-  "sha256": "70f6195da7e0d2b43695148988713cb5ce292bbc0579fac34270e844724d7d20",
-  "created": "2026-12-31T14:55:41+00:00",
+  "bytes": 48108042,
+  "sha256": "9f800ff476e8155091429674d44bfe6769feccb41ca1f8b071be884a0556132a",
+  "created": "2026-12-31T15:26:09+00:00",
   "title": "불멍에는 왜 끌릴까 — 불꽃과 타닥 소리",
   "timeline_duration": 174.835,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2685440,
         "duration": "174.833333",
-        "bit_rate": "1984801",
+        "bit_rate": "1984850",
         "bits_per_raw_sample": "8",
         "nb_frames": "5245",
         "extradata_size": 50,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 8392080,
         "duration": "174.835000",
-        "bit_rate": "207210",
+        "bit_rate": "207591",
         "nb_frames": "8194",
         "extradata_size": 5,
         "disposition": {
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "174.835000",
-      "size": "48098637",
-      "bit_rate": "2200869",
+      "size": "48108042",
+      "bit_rate": "2201300",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -154,13 +154,13 @@
     "output_i": "-14.22",
     "output_tp": "-1.50",
     "output_lra": "4.90",
-    "output_thresh": "-25.00",
+    "output_thresh": "-25.01",
     "normalization_type": "dynamic",
     "target_offset": "0.22"
   },
   "encoded_audio": {
     "input_i": "-14.10",
-    "input_tp": "-0.96",
+    "input_tp": "-0.86",
     "input_lra": "5.10"
   },
   "targets": {
@@ -179,26 +179,26 @@
     "file": "/home/user/sci_short/assets/music/sb_lifeinsilico.mp3",
     "sha1": "7cd405cd08f57f0dd315f66268c9d98aa351338d",
     "credit": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-    "gain_applied": 0.04814268343344958,
+    "gain_applied": 0.04815177742708064,
     "under_db_target": 22.5,
     "duck_db": 0.0,
     "start_sec": 0.55,
     "fade_in": 0.02,
     "fade_out": 7.0,
-    "end_sec": 170.235,
+    "end_sec": 170.01,
     "measured_under_narration_db": -22.5,
     "stretch_db": {
-      "loudest": -21.858720118872444,
-      "quietest": -22.77259834003196
+      "loudest": -21.85889572244136,
+      "quietest": -22.77277394360088
     },
     "level_db": 6.0,
     "opening": {
       "first_word_sec": 1.2,
       "solo_sec": 0.7999999999999999,
-      "under_narration_db": -7.999999999999999,
-      "lift_db": 15.010966542377616
+      "under_narration_db": -8.000000000000004,
+      "lift_db": 15.011142145946533
     },
-    "rms_outside_speech": 0.01043069188236473
+    "rms_outside_speech": 0.010376985159236463
   },
   "captions_srt": "fire-gazing.srt",
   "captions_delivery": "burned into picture; sidecar SRT; no subtitle track",
