@@ -15,19 +15,29 @@ TEMPLATE = ROOT / "episodes" / "_template" / "script.json"
 
 
 class ClosingRuleTest(unittest.TestCase):
-    def test_template_ends_with_the_warm_line_after_the_conclusion(self) -> None:
+    def test_template_ends_with_the_soft_line_after_the_conclusion(self) -> None:
         sc = ss.load_script(TEMPLATE)
-        conclusion, warm = sc.sentences[-2:]
-        self.assertEqual((conclusion.scene, warm.scene), ("close", "close"))
-        self.assertGreaterEqual(sc.gap_of(conclusion), 1.2)
-        for s in (conclusion, warm):                     # 마지막 문장도 본문과 같은 합니다체
-            self.assertTrue(s.text.endswith("니다."), s.text)
+        self.assertEqual([s.tone for s in sc.sentences[-3:]], [None, "soft", "soft"])
+        self.assertEqual({s.scene for s in sc.sentences[-3:]}, {"close"})
+        self.assertTrue(sc.sentences[-3].text.endswith("니다."))
+        self.assertTrue(sc.sentences[-1].text.endswith("까요?"))      # 마지막은 부드러운 물음이 기본
 
-    def test_script_without_the_warm_line_is_not_blocked(self) -> None:
+    def test_script_without_the_soft_line_is_not_blocked(self) -> None:
         d = json.loads(TEMPLATE.read_text(encoding="utf-8"))
-        d["sentences"] = d["sentences"][:-1]
+        d["sentences"] = d["sentences"][:-2]
         sc = ss.validate_script(d)
         self.assertEqual(ss.script_opener_problems(sc), [])
+
+    def test_soft_is_only_for_the_last_one_or_two_sentences(self) -> None:
+        d = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+        for k in (0, -4):                                             # 본문이나, 끝에 이어지지 않은 자리
+            bad = json.loads(json.dumps(d))
+            bad["sentences"][k]["tone"] = "soft"
+            with self.assertRaises(ss.ScriptError):
+                ss.validate_script(bad)
+        d["sentences"][-1]["tone"] = "whisper"
+        with self.assertRaises(ss.ScriptError):
+            ss.validate_script(d)
 
 
 if __name__ == "__main__":
