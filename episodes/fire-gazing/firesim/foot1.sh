@@ -1,0 +1,4 @@
+# foot1.sh <clip> <plate> <simdir> <spk> <ev> <f0> <f1> <expo> [env…] : 불 영상 → png + 빛 지도 png
+clip=$1; plate=$2; sim=$3; spk=$4; ev=$5; f0=$6; f1=$7; ex=$8; shift 8; F=${FOOT:-/home/user/sci_short/outputs/fire-gazing/foot}; mkdir -p $F/$clip
+WH=$(python3 -c "import struct;h=struct.unpack('2i',open('$plate','rb').read(8));print('%dx%d'%h)")
+env GRAIN=.7 "$@" ./comp $plate $sim $spk $ev $f0 $f1 $ex | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb48le -s $WH -r 30 -i - -filter_complex "[0]scale=1080:1920:flags=lanczos,split[a][b];[a]format=rgb24[v];[b]scale=540:960:flags=area,format=gray,lutyuv=y='255*pow(clip((val/255-.42)/.5,0,1),1.2)'[m];color=white:s=540x960:r=30,format=rgb24[w];[w][m]alphamerge=shortest=1[g]" -map "[v]" -compression_level 1 -start_number $f0 $F/$clip/%05d.png -map "[g]" -compression_level 1 -start_number $f0 $F/$clip/m%05d.png

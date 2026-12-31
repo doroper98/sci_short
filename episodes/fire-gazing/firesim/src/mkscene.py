@@ -15,4 +15,4 @@ for w in want:
             k=np.linalg.norm(p-w)
             if best is None or k<best[0]:best=(k,p)
     out.append(best[1]);print(w,best[1].round(3),round(best[0],3))
-json.dump(dict(cams=dict(hero=dict(eye=[.28,-2.45,.66],target=[.0,0,.375],fov=36.5),close=dict(eye=[-.20,-1.05,.34],target=[-.005,.0,.205],fov=33,fstop=4.,focus=1.0)),ember_gain=900.,ember_groups=6,light_r=R,light_w=10.,lights=[p.round(4).tolist() for p in out]),open('scene/scene.json','w'),indent=1)
+json.dump(dict(cams=dict(hero=dict(eye=[.28,-2.45,.66],target=[.0,0,.375],fov=36.5),close=dict(eye=[-.20,-1.05,.34],target=[-.005,.0,.205],fov=33,fstop=4.,focus=1.0),night=dict(eye=[.10,-4.5,1.30],target=[.0,.1,.60],fov=44,extra='people'),brain=dict(eye=[.30,-3.05,1.36],target=[-.10,-.6,.70],fov=42,extra='hearth',exclude=['stone','ground'],fstop=2.8,focus=1.7)),ember_gain=900.,ember_groups=6,light_r=R,light_w=10.,lights=[p.round(4).tolist() for p in out]),open('scene/scene.json','w'),indent=1)

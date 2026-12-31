@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "notes": "뇌파 실험의 삐 소리만 합성음. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 불 소리는 실제 모닥불 녹음에서 뗀 알갱이를 화면의 튐과 같은 시각에 놓은 것(tools/fire_sound.py, 출처는 brief.md). 배경음악은 config/music.json 기본곡(run.sh mix).",
+ "ambient": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "beep0",
+   "at": 10.679,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep1",
+   "at": 11.699,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep2",
+   "at": 12.719,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep3",
+   "at": 13.739,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep4",
+   "at": 14.759,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep5",
+   "at": 15.779,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep6",
+   "at": 16.799,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep7",
+   "at": 17.819,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  },
+  {
+   "id": "beep8",
+   "at": 18.839,
+   "kind": "tone",
+   "params": {
+    "freq": 620,
+    "dur": 0.16,
+    "wave": "sine",
+    "attack": 0.008,
+    "release": 0.05,
+    "gain_db": -23
+   }
+  }
+ ]
+}

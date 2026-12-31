@@ -3,10 +3,10 @@
 import bpy, numpy as np, json, sys, os, time, math
 from mathutils import Vector, Matrix
 cam,scale,spp=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]); rngs=[int(x) for x in sys.argv[4:6]] if len(sys.argv)>5 else [0,999]
-cfg=json.load(open('scene/scene.json')); c=cfg['cams'][cam]
+cfg=json.load(open(os.environ.get('SCENE','scene/scene.json'))); c=cfg['cams'][cam]
 out=f"plates/{cam}_{int(1080*scale)}"; os.makedirs(out,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
-g=np.load('scene/geo.npz'); names=sorted({k.split('|')[0] for k in g.files})
+gs=[np.load(cfg.get('geo','scene/geo.npz'))]+([np.load(f"scene/{c['extra']}.npz")] if c.get('extra') else []); names=sorted((k.split('|')[0],i) for i,z in enumerate(gs) for k in z.files if k.endswith('|V') and not (i==0 and any(k.startswith(e) for e in c.get('exclude',[]))))
 def bbcol(T):
     l=np.arange(390,781,5.);g1=lambda x,m,a,b:np.exp(-.5*((x-m)/np.where(x<m,a,b))**2)
     p=(600/l)**5*(np.exp(1.43878e7/(600*1800))-1)/(np.exp(1.43878e7/(l*T))-1)
@@ -31,15 +31,15 @@ def material(name,emis):
         e=n.nodes.new('ShaderNodeAttribute');e.attribute_name='Em';n.links.new(e.outputs['Color'],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=0;mats[name]=b
     return m
 MW=material('wood',True);MS=material('stone',False);emo=[]
-for nm in names:
-    V,F,C,E=g[nm+'|V'],g[nm+'|F'],g[nm+'|C'],g[nm+'|E'];me=bpy.data.meshes.new(nm);me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());nf=len(F);me.loops.add(nf*4);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(nf);me.polygons.foreach_set('loop_start',np.arange(0,nf*4,4,dtype=np.int32));me.update(calc_edges=False)
+for nm,gi in names:
+    g=gs[gi];V,F,C,E=g[nm+'|V'],g[nm+'|F'],g[nm+'|C'],g[nm+'|E'];tri=F[:,2]==F[:,3];me=bpy.data.meshes.new(nm);me.vertices.add(len(V));me.vertices.foreach_set('co',V.ravel());nf=len(F);nv=3 if tri.all() else 4;F=F[:,:nv];me.loops.add(nf*nv);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(nf);me.polygons.foreach_set('loop_start',np.arange(0,nf*nv,nv,dtype=np.int32));me.update(calc_edges=False)
     me.polygons.foreach_set('use_smooth',np.ones(nf,bool))
     at=me.attributes.new('Col','FLOAT_COLOR','POINT');at.data.foreach_set('color',np.concatenate([C,np.ones((len(C),1),np.float32)],1).ravel())
     hot=E.max()>0
     if hot:
         w=np.stack([vn(V*13+k*7.7,k).astype(np.float32) for k in range(NG)],1);w=np.exp(9*w);w/=w.sum(1,keepdims=True);me.attributes.new('Em','FLOAT_COLOR','POINT');emo.append((me,ember(E).astype(np.float32),w.astype(np.float32)))
     o=bpy.data.objects.new(nm,me);S.collection.objects.link(o);me.materials.append(MW if hot else MS)
-del g
+del g,gs
 cd=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cd);S.collection.objects.link(co);S.camera=co;eye,tg=Vector(c['eye']),Vector(c['target']);co.location=eye;co.rotation_euler=(tg-eye).to_track_quat('-Z','Y').to_euler();cd.sensor_fit='VERTICAL';cd.angle=math.radians(c['fov']);cd.clip_end=100
 if c.get('fstop'): cd.dof.use_dof=True;cd.dof.focus_distance=c['focus'];cd.dof.aperture_fstop=c['fstop']
 W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;bg=next(x for x in W.node_tree.nodes if x.type=='BACKGROUND');bg.inputs[0].default_value=(.35,.5,1,1);bg.inputs[1].default_value=0

@@ -82,7 +82,7 @@ static void vcyc(int l,float h2){Lv&L=mg[l];if(l==(int)mg.size()-1){smooth(L,30,
 static float Tex(float Z,float Zs){return Z<Zs?Z/Zs:max(0.f,(1-Z)/(1-Zs));} // 0..1 정규화한 온도 초과
 int main(int c,char**av){
  string lf=av[1],ef=av[2],out=av[3];int frames=atoi(av[4]);float warm=atof(av[5]);if(c>6){NX=NY=atoi(av[6]);NZ=atoi(av[7]);DX=atof(av[8]);}
- float FPS=30;int SUB=c>9?atoi(av[9]):3;float dt=1/(FPS*SUB);size_t N=(size_t)NX*NY*NZ;
+ float FPS=getenv("OFPS")?atof(getenv("OFPS")):30;const float POOL=getenv("POOL")?atof(getenv("POOL")):0;const float WIND=getenv("WIND")?atof(getenv("WIND")):1;int SUB=c>9?atoi(av[9]):3;float dt=1/(FPS*SUB);size_t N=(size_t)NX*NY*NZ;
  vector<Log> L;{FILE*f=fopen(lf.c_str(),"r");char b[512];while(fgets(b,512,f)){if(b[0]=='#')continue;Log g;if(sscanf(b,"%f%f%f%f%f%f%f%f%f%f%d%d",g.a,g.a+1,g.a+2,g.b,g.b+1,g.b+2,&g.r0,&g.r1,&g.bc,&g.bw,&g.seed,&g.split)==12)L.push_back(g);}fclose(f);}
  vector<Ev> E;{FILE*f=fopen(ef.c_str(),"r");char b[512];if(f){while(fgets(b,512,f)){Ev e;if(sscanf(b,"%f%f%f%f%f%f%f%f",&e.t,&e.s,&e.x,&e.y,&e.z,&e.dx,&e.dy,&e.dz)==8)E.push_back(e);}fclose(f);}}
  for(V*p:{&u,&v,&w,&u1,&v1,&w1,&t1,&t2,&t3})p->assign(N,0.f);V Z(N,0.f),S(N,0.f),sol(N,0.f),fu(N,0.f),cx(N),cy(N),cz(N),cm(N);
@@ -93,8 +93,11 @@ int main(int c,char**av){
  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){float x=ox+(i+.5f)*DX,y=oy+(j+.5f)*DX,z=(k+.5f)*DX,best=1e9,burn=0;size_t q=ID(i,j,k);
   for(auto&g:L){float d[3]={g.b[0]-g.a[0],g.b[1]-g.a[1],g.b[2]-g.a[2]},e[3]={x-g.a[0],y-g.a[1],z-g.a[2]};float t=(d[0]*e[0]+d[1]*e[1]+d[2]*e[2])/(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]);float tc=min(max(t,0.f),1.f);
    float px=e[0]-tc*d[0],py=e[1]-tc*d[1],pz=e[2]-tc*d[2];float s=sqrtf(px*px+py*py+pz*pz)-(g.r0+(g.r1-g.r0)*tc);if(s<best){best=s;float a=(tc-g.bc)/g.bw;burn=expf(-a*a*1.2f);}}
-  float r=sqrtf(x*x+y*y),mound=.045f*expf(-r*r/(.17f*.17f))-z;if(best<0||mound>0)sol[q]=1;
-  float f=0;if(best>0&&best<1.6f*DX)f=burn;if(mound<0&&mound>-1.6f*DX&&r<.24f)f=max(f,.75f*expf(-r*r/(.15f*.15f)));fu[q]=sol[q]?0:f;}
+  float r=sqrtf(x*x+y*y),mound=.045f*expf(-r*r/(.17f*.17f))-z;if(POOL>0)mound=-9;if(best<0||mound>0)sol[q]=1;
+  float f=0;if(best>0&&best<1.6f*DX)f=burn;if(mound<0&&mound>-1.6f*DX&&r<.24f)f=max(f,.75f*expf(-r*r/(.15f*.15f)));// 맨 앞 장작의 앞면과 그 앞 숯: 넓게 번지는 얇은 불 대신, 드문드문한 자리에서만 가는 불꽃이 오른다
+  if(!L.empty()){auto&g=L[0];float tt=(x-g.a[0])/(g.b[0]-g.a[0]);float ya=g.a[1]+tt*(g.b[1]-g.a[1]),za=g.a[2]+tt*(g.b[2]-g.a[2]);
+   if(y<ya&&z<za+.6f*g.r0){float pn=vnoise(x*34+11,y*34+5,3.7f,9);float m=min(1.f,max(0.f,(pn-.66f)*7.f));f*=getenv("FRONT")?atof(getenv("FRONT"))*m:m;}}
+  fu[q]=sol[q]?0:f;}
  const float Zs=.13f;auto EV=[](const char*n,float d){const char*q=getenv(n);return q?(float)atof(q):d;};const float FUEL=EV("FUEL",6),BUOY=EV("BUOY",1.4f),EXPA=EV("EXPA",2.2f),VC0=EV("VORT",.10f),NTH=EV("NTH",.36f);const int NV=EV("NV",2),PR=EV("PR",0);float G=9.8f;auto T0=chrono::steady_clock::now();int warmF=warm*FPS;float time=-warm;
  for(int fr=-warmF;fr<frames;fr++){for(int sb=0;sb<SUB;sb++,time+=dt){float h=dt/DX;
   // 이류
@@ -109,6 +112,8 @@ int main(int c,char**av){
    if(fu[q]>.02f){float x=ox+(i+.5f)*DX,y=oy+(j+.5f)*DX,zz=(k+.5f)*DX;float n=vnoise(x*16+7,y*16,zz*16-time*.55f,3)*.65f+vnoise(x*38,y*38+3,zz*38-time*1.3f,5)*.35f;
      float rate=fu[q]*max(0.f,(n-NTH)*3.4f);z+=(1-z)*min(1.f,rate*dt*FUEL);}
    if(sol[q]>.5f)z*=.9f;
+   // 둥근 버너: 바닥에서 연료가 고르게 새어 나온다
+   if(POOL>0&&k<2){float x=ox+(i+.5f)*DX,y=oy+(j+.5f)*DX;if(x*x+y*y<POOL*POOL){float n=vnoise(x*30,y*30,time*1.5f,4);z=max(z,.80f+.2f*n);}}
    float t=Tex(z,Zs);float s=S[q];float form=(z>Zs*1.02f&&z<Zs*4.2f)?t*t*min(1.f,(z/Zs-1.02f)*3.f):0;s+=dt*30.f*form*(1.2f-s);if(z<Zs*1.12f){float a=min(1.f,(1.12f-z/Zs)*3.4f);s-=s*min(1.f,dt*(7.f+75.f*a)*(.25f+t));}
    float zt=max(0.f,z-dt*.010f);zt*=(1-dt*.25f);cz[q]=zt;S[q]=max(0.f,s);}
   Z.swap(cz);
@@ -130,9 +135,9 @@ int main(int c,char**av){
   float wx=.10f*(vnoise(time*.45f,3,1,11)-.5f)+.05f*(vnoise(time*1.7f,1,1,12)-.5f),wy=.08f*(vnoise(time*.4f,9,1,13)-.5f);
   #pragma omp parallel for schedule(static)
   for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);if(i>1&&j>1&&k>1&&i<NX-2&&j<NY-2&&k<NZ-2){u[q]+=.5f*(u1[q]+u1[q-1]);v[q]+=.5f*(v1[q]+v1[q-NX]);w[q]+=.5f*(w1[q]+w1[q-(size_t)NX*NY]);}
-   float z=(k+.5f)*DX;u[q]+=dt*wx*6*min(1.f,z*2.f);v[q]+=dt*wy*6*min(1.f,z*2.f);
+   float z=(k+.5f)*DX;u[q]+=WIND*dt*wx*6*min(1.f,z*2.f);v[q]+=WIND*dt*wy*6*min(1.f,z*2.f);
    int e=min(min(i,NX-1-i),min(j,NY-1-j));if(e<8){float d=1-dt*6*(8-e)/8.f;u[q]*=d;v[q]*=d;}
-   if(k>NZ-14)w[q]=max(0.f,w[q]);if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}if(k==0)w[q]=0;}
+   if(k>NZ-14)w[q]=max(0.f,w[q]);if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}if(k==0){float x=ox+(i+.5f)*DX,y=oy+(j+.5f)*DX;w[q]=(POOL>0&&x*x+y*y<POOL*POOL)?.05f:0;}}
   // 압력
   Lv&P=mg[0];float idx=1/DX;
   #pragma omp parallel for schedule(static)
@@ -140,7 +145,7 @@ int main(int c,char**av){
    float T=Tex(Z[q],Zs);float burn=(Z[q]>Zs*.75f&&Z[q]<Zs*1.5f)?EXPA:0.f;P.r[q]=(ur-u[q]+vr-v[q]+wr-w[q])*idx-(sol[q]>.5f?0:burn*T);}
   for(int it=0;it<NV;it++)vcyc(0,DX*DX);if(PR){resid(P,DX*DX);double a=0,b=0;for(size_t q=0;q<N;q++){a+=P.t[q]*P.t[q];b+=P.r[q]*P.r[q];}printf("res %.4f of %.4f\n",sqrt(a/N),sqrt(b/N));}
   #pragma omp parallel for schedule(static)
-  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float p=P.p[q];u[q]-=(p-(i?P.p[q-1]:-p))*idx;v[q]-=(p-(j?P.p[q-NX]:-p))*idx;if(k)w[q]-=(p-P.p[q-(size_t)NX*NY])*idx;else w[q]=0;if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}}
+  for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){size_t q=ID(i,j,k);float p=P.p[q];u[q]-=(p-(i?P.p[q-1]:-p))*idx;v[q]-=(p-(j?P.p[q-NX]:-p))*idx;if(k)w[q]-=(p-P.p[q-(size_t)NX*NY])*idx;else if(POOL<=0)w[q]=0;if(sol[q]>.5f){u[q]=v[q]=w[q]=0;}}
  }
  if(fr>=0){ // 벽돌 저장: Z,S(uint16) + 속도(int8, 4^3 평균)
   char fn[512];snprintf(fn,512,"%s/f%05d.brk",out.c_str(),fr);FILE*f=fopen(fn,"wb");int bx=NX/8,by=NY/8,bz=NZ/8;int hd[4]={NX,NY,NZ,0};float dd=DX;vector<uint8_t> act(bx*by*bz,0);

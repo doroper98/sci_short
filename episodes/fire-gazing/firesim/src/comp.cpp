@@ -7,7 +7,7 @@ int main(int c,char**a){FILE*f=fopen(a[1],"rb");int hd[8];if(fread(hd,4,8,f)!=8)
  Cam k;k.set(cam,cam+3,cam[6],W,H);float fnum=cam[7];(void)fnum;string dir=a[2];int f0=atoi(a[5]),f1=atoi(a[6]);float ex=atof(a[7]);bool raw=c>8&&a[8][0]=='f';
  struct Ev{float t,s,p[3],d[3];};vector<Ev>E;{FILE*e=fopen(a[4],"r");char b[512];while(e&&fgets(b,512,e)){Ev v;if(sscanf(b,"%f%f%f%f%f%f%f%f",&v.t,&v.s,v.p,v.p+1,v.p+2,v.d,v.d+1,v.d+2)==8)E.push_back(v);}if(e)fclose(e);}
  vector<vector<array<float,8>>> SP;{FILE*s=fopen(a[3],"rb");int n;if(s){if(fread(&n,4,1,s)==1){SP.resize(n);for(auto&q:SP){int m;if(fread(&m,4,1,s)!=1)break;q.resize(m);if(m&&fread(q.data(),32,m,s)==0)break;}}fclose(s);}}
- const char*sh=getenv("SHUT");float shut=sh?atof(sh):.010f;const char*amb_=getenv("AMB");float AMB=amb_?atof(amb_):.022f;const char*eg=getenv("EMB");float EMB=eg?atof(eg):1;const char*lg_=getenv("LG");float LG=lg_?atof(lg_):4.f;
+ const char*sh=getenv("SHUT");float shut=sh?atof(sh):.010f;const char*amb_=getenv("AMB");float AMB=amb_?atof(amb_):.022f;const char*eg=getenv("EMB");float EMB=eg?atof(eg):1;const float GRN=getenv("GRAIN")?atof(getenv("GRAIN")):1.8f;const float LSIG=getenv("LSIG")?atof(getenv("LSIG")):.075f;const bool STARS=getenv("STARS");const float BLM=getenv("BLOOM")?atof(getenv("BLOOM")):1;const float FOGD=getenv("FOGD")?atof(getenv("FOGD")):2.7f;const char*lg_=getenv("LG");float LG=lg_?atof(lg_):4.f;
  vector<float> gr(NP);{vector<float> n0(NP);for(size_t i=0;i<NP;i++){uint32_t h=(uint32_t)i*2654435761u;float s=0;for(int j=0;j<4;j++){h^=h<<13;h^=h>>17;h^=h<<5;s+=(h&0xffff)/65535.f;}n0[i]=(s-2)*1.73f;}for(int y=0;y<H;y++)for(int x=0;x<W;x++){float s=0,q=0;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){float g=expf(-.7f*(i*i+j*j));s+=g*n0[(size_t)min(max(y+j,0),H-1)*W+min(max(x+i,0),W-1)];q+=g*g;}gr[(size_t)y*W+x]=s/sqrtf(q);}}
  vector<float> im(NP*3),fl(NP*3),bl;vector<uint16_t> o16(NP*3);
  for(int fr=f0;fr<f1;fr++){Vol v;char fn[512];snprintf(fn,512,"%s/f%05d.brk",dir.c_str(),fr);if(!v.load(fn)){fprintf(stderr,"no %s\n",fn);return 1;}float t=fr/30.f;
@@ -17,7 +17,7 @@ int main(int c,char**a){FILE*f=fopen(a[1],"rb");int hd[8];if(fread(hd,4,8,f)!=8)
   {vector<double> lw(NL*3,0.);
    #pragma omp for schedule(dynamic,2)
    for(int bi=0;bi<v.bx*v.by*v.bz;bi++)if(v.act[bi]){int X=bi%v.bx,Y=bi/v.bx%v.by,K=bi/v.bx/v.by;double s[3]={0,0,0},cx=0,cy=0,cz=0,m=0;for(int z=0;z<8;z+=2)for(int y=0;y<8;y+=2)for(int x=0;x<8;x+=2){size_t q=((size_t)v.nx*((Y*8+y)+(size_t)v.ny*(K*8+z))+X*8+x)*2;if(v.d[q]<ZS*.6f)continue;float e[3],ab;emit(v.d[q],v.d[q+1],e,ab);for(int i=0;i<3;i++)s[i]+=e[i];m+=e[0];cx+=e[0]*(X*8+x+1);cy+=e[0]*(Y*8+y+1);cz+=e[0]*(K*8+z+1);}
-    if(m<=0)continue;float p[3]={(float)(cx/m*v.dx+v.ox),(float)(cy/m*v.dx+v.oy),(float)(cz/m*v.dx)};float g[64],G=1e-9f;for(int l=0;l<NL;l++){float d=0;for(int i=0;i<3;i++)d+=(p[i]-lp[l*3+i])*(p[i]-lp[l*3+i]);g[l]=expf(-d/(2*.075f*.075f))+1e-6f/(d+.01f);G+=g[l];}
+    if(m<=0)continue;float p[3]={(float)(cx/m*v.dx+v.ox),(float)(cy/m*v.dx+v.oy),(float)(cz/m*v.dx)};float g[64],G=1e-9f;for(int l=0;l<NL;l++){float d=0;for(int i=0;i<3;i++)d+=(p[i]-lp[l*3+i])*(p[i]-lp[l*3+i]);g[l]=expf(-d/(2*LSIG*LSIG))+1e-6f/(d+.01f);G+=g[l];}
     float vol=8*v.dx*v.dx*v.dx*10/.796f;for(int l=0;l<NL;l++)for(int i=0;i<3;i++)lw[l*3+i]+=s[i]*vol*g[l]/G;}
    #pragma omp critical
    for(int i=0;i<NL*3;i++)w[i]+=lw[i];}
@@ -25,9 +25,9 @@ int main(int c,char**a){FILE*f=fopen(a[1],"rb");int hd[8];if(fread(hd,4,8,f)!=8)
   #pragma omp parallel for schedule(static)
   for(int y=0;y<H;y++){float*o=&im[(size_t)y*W*3];memset(o,0,W*12);for(int b=0;b<NB;b++){const float*p=&B[((size_t)b*NP+(size_t)y*W)*3];float r=bw[b*3],g=bw[b*3+1],q=bw[b*3+2];for(int x=0;x<W;x++){o[x*3]+=p[x*3]*r;o[x*3+1]+=p[x*3+1]*g;o[x*3+2]+=p[x*3+2]*q;}}}
   #pragma omp parallel for
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(pos[((size_t)y*W+x)*4]>900){float dx=(x-.5f*W)/W,dy=(y-.62f*H)/H;float g=expf(-(dx*dx*3.2f+dy*dy*7.f));float*o=&im[((size_t)y*W+x)*3];o[0]=.0052f+.0105f*g;o[1]=.0054f+.0085f*g;o[2]=.0066f+.0080f*g;}
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(pos[((size_t)y*W+x)*4]>900){float dx=(x-.5f*W)/W,dy=(y-.62f*H)/H;float g=expf(-(dx*dx*3.2f+dy*dy*7.f));float*o=&im[((size_t)y*W+x)*3];o[0]=.0052f+.0105f*g;o[1]=.0054f+.0085f*g;o[2]=.0066f+.0080f*g;if(STARS&&y<.40f*H){int CX=x/46,CY=y/46;for(int b=-1;b<=1;b++)for(int a=-1;a<=1;a++){uint32_t h=(CX+a)*374761393u+(CY+b)*668265263u+77;h=(h^(h>>13))*1274126177u;h^=h>>16;if((h&255)>120)continue;float sx=(CX+a+((h>>8)&255)/255.f)*46,sy=(CY+b+((h>>16)&255)/255.f)*46,m=powf(((h>>24)&255)/255.f,5.f);float d=((x-sx)*(x-sx)+(y-sy)*(y-sy));float tw=1+.18f*sinf(t*(2+m*3)+h%100);float I=(.010f+.16f*m)*tw*expf(-d/(1.1f+1.3f*m))*min(1.f,(.40f*H-y)/(.12f*H));o[0]+=I*.92f;o[1]+=I*.95f;o[2]+=I*1.05f;}}}
   #pragma omp parallel for
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float D=pos[((size_t)y*W+x)*4];if(D>2.7f&&D<900){float dx=(x-.5f*W)/W,dy=(y-.62f*H)/H;float g=expf(-(dx*dx*3.2f+dy*dy*7.f));float a=1-expf(-(D-2.7f)*.55f);float*o=&im[((size_t)y*W+x)*3];float s[3]={.0052f+.0105f*g,.0054f+.0085f*g,.0066f+.0080f*g};for(int m=0;m<3;m++)o[m]=o[m]*(1-a)+s[m]*a;}}
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float D=pos[((size_t)y*W+x)*4];if(D>FOGD&&D<900){float dx=(x-.5f*W)/W,dy=(y-.62f*H)/H;float g=expf(-(dx*dx*3.2f+dy*dy*7.f));float a=1-expf(-(D-FOGD)*.55f);float*o=&im[((size_t)y*W+x)*3];float s[3]={.0052f+.0105f*g,.0054f+.0085f*g,.0066f+.0080f*g};for(int m=0;m<3;m++)o[m]=o[m]*(1-a)+s[m]*a;}}
   // 불꽃
   int NT=shut>0?3:1;const float KA=ex*2.2f;static const float FG=getenv("FG")?atof(getenv("FG")):.55f;
   #pragma omp parallel for schedule(dynamic,2)
@@ -44,13 +44,13 @@ int main(int c,char**a){FILE*f=fopen(a[1],"rb");int hd[8];if(fread(hd,4,8,f)!=8)
   int w8=W/8,h8=H/8;vector<float> s8((size_t)w8*h8*3,0.f),t8=s8,acc=s8;
   #pragma omp parallel for
   for(int y=0;y<h8;y++)for(int x=0;x<w8;x++)for(int m=0;m<3;m++){float s=0;for(int j=0;j<8;j++)for(int i=0;i<8;i++)s+=min(im[((size_t)(y*8+j)*W+x*8+i)*3+m],12.f);s8[((size_t)y*w8+x)*3+m]=s/64;}
-  float sg[2]={W/1080.f*2.2f,W/1080.f*9.f},wt[2]={.050f,.030f};for(int p=0;p<2;p++){int r=ceilf(sg[p]*3);vector<float> kn(2*r+1);float s=0;for(int i=-r;i<=r;i++)s+=kn[i+r]=expf(-.5f*i*i/(sg[p]*sg[p]));for(auto&q:kn)q/=s;
+  float sg[2]={W/1080.f*2.2f,W/1080.f*9.f},wt[2]={.050f*BLM,.030f*BLM};for(int p=0;p<2;p++){int r=ceilf(sg[p]*3);vector<float> kn(2*r+1);float s=0;for(int i=-r;i<=r;i++)s+=kn[i+r]=expf(-.5f*i*i/(sg[p]*sg[p]));for(auto&q:kn)q/=s;
    #pragma omp parallel for
    for(int y=0;y<h8;y++)for(int x=0;x<w8;x++)for(int m=0;m<3;m++){float q=0;for(int i=-r;i<=r;i++)q+=kn[i+r]*s8[((size_t)y*w8+min(max(x+i,0),w8-1))*3+m];t8[((size_t)y*w8+x)*3+m]=q;}
    #pragma omp parallel for
    for(int y=0;y<h8;y++)for(int x=0;x<w8;x++)for(int m=0;m<3;m++){float q=0;for(int i=-r;i<=r;i++)q+=kn[i+r]*t8[((size_t)min(max(y+i,0),h8-1)*w8+x)*3+m];acc[((size_t)y*w8+x)*3+m]+=q*wt[p];}}
   #pragma omp parallel for
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float gx=(x+.5f)/8-.5f,gy=(y+.5f)/8-.5f;gx=min(max(gx,0.f),w8-1.001f);gy=min(max(gy,0.f),h8-1.001f);int i=gx,j=gy;gx-=i;gy-=j;float o[3];for(int m=0;m<3;m++){float g=(acc[((size_t)j*w8+i)*3+m]*(1-gx)+acc[((size_t)j*w8+i+1)*3+m]*gx)*(1-gy)+(acc[((size_t)(j+1)*w8+i)*3+m]*(1-gx)+acc[((size_t)(j+1)*w8+i+1)*3+m]*gx)*gy;o[m]=(im[((size_t)y*W+x)*3+m]*.92f+g)*ex;}
-   float l=(o[0]+o[1]+o[2])/3;for(int m=0;m<3;m++){float q=o[m]*.90f+l*.10f;q=(q*(2.51f*q+.03f))/(q*(2.43f*q+.59f)+.14f);q=min(max(q,0.f),1.f);q=q<.0031308f?12.92f*q:1.055f*powf(q,1/2.4f)-.055f;q+=gr[(size_t)y*W+x]*(1.8f/255)*(1-.65f*q);o16[((size_t)y*W+x)*3+m]=(uint16_t)(min(max(q,0.f),1.f)*65535);}}
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++){float gx=(x+.5f)/8-.5f,gy=(y+.5f)/8-.5f;gx=min(max(gx,0.f),w8-1.001f);gy=min(max(gy,0.f),h8-1.001f);int i=gx,j=gy;gx-=i;gy-=j;float o[3];for(int m=0;m<3;m++){float g=(acc[((size_t)j*w8+i)*3+m]*(1-gx)+acc[((size_t)j*w8+i+1)*3+m]*gx)*(1-gy)+(acc[((size_t)(j+1)*w8+i)*3+m]*(1-gx)+acc[((size_t)(j+1)*w8+i+1)*3+m]*gx)*gy;o[m]=(im[((size_t)y*W+x)*3+m]*(1-.08f*BLM)+g)*ex;}
+   float l=(o[0]+o[1]+o[2])/3;for(int m=0;m<3;m++){float q=o[m]*.90f+l*.10f;q=(q*(2.51f*q+.03f))/(q*(2.43f*q+.59f)+.14f);q=min(max(q,0.f),1.f);q=q<.0031308f?12.92f*q:1.055f*powf(q,1/2.4f)-.055f;q+=gr[(size_t)y*W+x]*(GRN/255)*(1-.65f*q);o16[((size_t)y*W+x)*3+m]=(uint16_t)(min(max(q,0.f),1.f)*65535);}}
   fwrite(o16.data(),2,o16.size(),stdout);(void)raw;}
 }

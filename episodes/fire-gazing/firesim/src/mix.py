@@ -26,6 +26,7 @@ while i<n:
     i+=H;k+=1
 B=B[:n+SR];l=np.interp(np.arange(n+SR)/SR,np.arange(len(lum))/30,lum);l=l/l.mean();lo=butter(2,420,'lp',fs=SR,output='sos');low=sosfilt(lo,B,axis=0);hi=B-low
 B=low*(l[:,None]**.9)*.0085+hi*(.75+.25*l[:,None])*.0052
+if out.endswith('.npz'):np.savez(out,P=P[:n].astype(np.float32),B=B[:n].astype(np.float32),sr=SR);print('npz',n/SR,abs(P).max(),20*np.log10(np.sqrt((B[:n]**2).mean())));sys.exit()
 y=P+B
 for a,b in clo:y[int(a*SR):int(b*SR)]*=1.12
 y=y[:n];y=np.tanh(y*1.0/.98)*.98;f=int(.25*SR);y[-f:]*=np.linspace(1,0,f)[:,None];y[:400]*=np.linspace(0,1,400)[:,None]

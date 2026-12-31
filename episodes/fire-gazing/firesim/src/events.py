@@ -1,5 +1,5 @@
 """터짐 사건표 하나로 불똥·불꽃·소리를 함께 만든다. events.py <초> <씨앗> <출력접두어>"""
-import numpy as np,json,sys
+import numpy as np,json,sys,os
 D=float(sys.argv[1]);rg=np.random.default_rng(int(sys.argv[2]));out=sys.argv[3]
 A=json.load(open('audio/grains.json'));en=np.array([a['en'] for a in A]);du=np.array([a['dur'] for a in A]);pk=np.array([a['pk'] for a in A])
 # 무리 지어 터지는 과정(호크스): 드문 기본 사건 + 한 번 터지면 잠깐 잇달아
@@ -12,7 +12,7 @@ while t<D:
         u=t+rg.exponential(.16);T.append((u,min(1.,s*rg.uniform(.15,.7))))
 T=[x for x in sorted(T) if x[0]<D-.05]
 # 크게 터지는 순간은 골고루(보기에 한 번씩)
-big=np.arange(1.1,D-.4,2.6)+rg.uniform(-.5,.5,len(np.arange(1.1,D-.4,2.6)));T+= [(float(b),float(rg.uniform(.75,1.))) for b in big];T.sort()
+BG=os.environ.get('BIG');big=np.array([float(x) for x in BG.split(',')]) if BG else np.arange(1.1,D-.4,2.6)+rg.uniform(-.5,.5,len(np.arange(1.1,D-.4,2.6)));T+= [(float(b),float(rg.uniform(.78,1.))) for b in big];T.sort()
 g=np.load('scene/geo.npz');P=[];N=[];W=[]
 for i in range(1,9):
     V,E,C=g[f'log{i}|V'],g[f'log{i}|E'],g[f'log{i}|C'];k=np.where((E>.25)&(V[:,2]>.06))[0];k=k[rg.integers(0,len(k),4000)];NV=500 if i<7 else 260
