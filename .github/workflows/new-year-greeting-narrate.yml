@@ -1,4 +1,4 @@
-# 새해 인사 편 내레이션만 만든다 — 이 분기에서만 돈다. 목소리를 받은 뒤 이 파일과 narration-ci 는 지운다. 올리기·main 과 상관없음.
+# 새해 인사 편 내레이션만 만든다 — 이 분기에서만 돈다. 목소리를 받은 뒤 이 파일과 narration-ci2 는 지운다. 올리기·main 과 상관없음.
 name: new-year-greeting-narrate
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
       - run: ~/.venv-scishort/bin/python pipeline/narration/narrate.py --script episodes/$SLUG/script.json --out outputs/$SLUG/narration
       - name: 내레이션을 이 분기에 커밋
         run: |
-          d=episodes/$SLUG/narration-ci; mkdir -p $d
+          d=episodes/$SLUG/narration-ci2; mkdir -p $d
           cp outputs/$SLUG/narration/captions.srt outputs/$SLUG/narration/narration.wav outputs/$SLUG/narration/*.json $d/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q; git checkout -q HEAD -- pipeline config; git clean -fdq pipeline config; git add $d
@@ -61,7 +61,7 @@ jobs:
           ~/asr/bin/python /tmp/a.py
       - name: 받아쓰기 결과 커밋
         run: |
-          d=episodes/$SLUG/narration-ci; mkdir -p $d
+          d=episodes/$SLUG/narration-ci2; mkdir -p $d
           cp outputs/$SLUG/narration/asr.json $d/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git reset -q; git checkout -q HEAD -- pipeline config; git clean -fdq pipeline config; git add $d
