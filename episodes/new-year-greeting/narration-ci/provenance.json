@@ -1,0 +1,673 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/new-year-greeting/script.json",
+ "script_sha256": "743fb6aaab4b48cd195f8753b31bbd9a10eaac505b3b9b699437e49e299cee68",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "soft": {
+  "speed": 0.95,
+  "gap_before_sec": 1.8,
+  "gap_between_sec": 1.3,
+  "fall_semitones": 3.0,
+  "gain_db": -2.5,
+  "shelf_hz": 4500.0,
+  "shelf_db": -4.0
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 290.53,
+  "align_sec": 23.72,
+  "prosody_trim_sec": 24.56,
+  "total": 341.58
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "에이아이에게는 술술 말하면서, 새해 인사 한 줄은 썼다 지웁니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "0a78fba58ac8e99af4444ba520801183d6677c8fabb1104573d7eab096b4d3f9",
+   "seed": 12461073509610058559,
+   "chunks": [
+    "에이아이에게는 술술 말하면서, 새해 인사 한 줄은 썼다 지웁니다."
+   ],
+   "raw_mp3_sha256": "f6862e53f49aad7aff99e5a0521c8ff6e60c3d7b3c556e866f279f609a2ed951",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9115,
+    "elapsed_ms": 5625,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.995,
+     4.7
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 197.95,
+    "f0_end_hz": 129.6,
+    "octave_fixed_n": 14
+   },
+   "processing_fingerprint": "88999abcf6b35a78c09655691b37526b712cd5ebbcb132d4c01dba2dcddf6ad0",
+   "npy_sha256": "2ce3c6c419ce8792992021f3b9f902c64a668eff9b55821d978e6369e0b8ca9e",
+   "trim_offset": 0.4704988662131519,
+   "duration": 4.096643990929706
+  },
+  {
+   "id": "s02",
+   "tts": "혹시, 새해 인사가 어색한 건 에이아이 탓일까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "86a89917ba0df97b6a48e6925b280a7baf7ad943276369d9a58b260059880dae",
+   "seed": 6030465327087391996,
+   "chunks": [
+    "혹시, 새해 인사가 어색한 건 에이아이 탓일까요?"
+   ],
+   "raw_mp3_sha256": "455225ba8200b6dc56f30aaefb0024d5a8b81ab6990e80292d1acd6e73b3d3c2",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.917,
+    "elapsed_ms": 555,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "cded17b822b36bd7aaf4a6ddd75c27844c710710e8be57b948d07fe5ed8e1534",
+   "npy_sha256": "2391cbaf169b59149d658649992731085c2cdbc52aa789d8d905a5360aa76247",
+   "trim_offset": 0.4654875283446712,
+   "duration": 2.697619047619048
+  },
+  {
+   "id": "s03",
+   "tts": "새해 인사에는 새로운 정보가 거의 없습니다. 안부를 물으며, 사이가 끊기지 않게 이어 주는 말입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "09b97dfe1c8f8f226c4979df9bfc2dbfd4ab9f3b1425040914797c08503fd0b9",
+   "seed": 769172257997412005,
+   "chunks": [
+    "새해 인사에는 새로운 정보가 거의 없습니다. 안부를 물으며, 사이가 끊기지 않게 이어 주는 말입니다."
+   ],
+   "raw_mp3_sha256": "d9c788119c5ea1d7bed9968c2d83c9e0a21dad82962475c9b67a71d882342819",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9092,
+    "elapsed_ms": 1083,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.615,
+     7.07
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 150.1,
+    "f0_end_hz": 118.7,
+    "octave_fixed_n": 1
+   },
+   "processing_fingerprint": "e505c0cccb43a787fe652ff07d7fbef39c885d5582ac21d2f732c588a7fbbc75",
+   "npy_sha256": "fbf00883e865df9194d03f0c38a4db52786c74cc045771fcbc3c71ee870a9fa5",
+   "trim_offset": 0.5409750566893424,
+   "duration": 6.626235827664399
+  },
+  {
+   "id": "s04",
+   "tts": "천구백이십삼년 인류학자 말리노프스키는, 이렇게 말로 사이를 잇는 일에 처음 이름을 붙였습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "cef5a65e52a743520a23b99b1e0db77f3805d02db7ecfb1ab70798cf08295b01",
+   "seed": 15888449438783664239,
+   "chunks": [
+    "천구백이십삼년 인류학자 말리노프스키는, 이렇게 말로 사이를 잇는 일에 처음 이름을 붙였습니다."
+   ],
+   "raw_mp3_sha256": "cad424a9f3507773f0ef3a1930bcf462b72ca8ffd05dba0d2eaf2ac532010e59",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8773,
+    "elapsed_ms": 1050,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.22,
+     6.955
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 163.54,
+    "f0_end_hz": 132.06,
+    "octave_fixed_n": 33
+   },
+   "processing_fingerprint": "ebf24e7ad6e6cf237ee8c17fa34d578bbfa267ab259626c69e4182e43774106f",
+   "npy_sha256": "0793c5bebd009dccadc70b2f15fa36505390848557333004686f4ae563c7bf25",
+   "trim_offset": 0.5295918367346939,
+   "duration": 6.2693197278911565
+  },
+  {
+   "id": "s05",
+   "tts": "이런 말에는 기다림이 따릅니다. 답이 늦으면 눈치를 살피고, 다음 말을 고르게 됩니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "8d7dac2546ad943116fb399984960b7766aefd371ad03b9e49cbc328ed7ecfb4",
+   "seed": 458915028297579290,
+   "chunks": [
+    "이런 말에는 기다림이 따릅니다. 답이 늦으면 눈치를 살피고, 다음 말을 고르게 됩니다."
+   ],
+   "raw_mp3_sha256": "e0af9cc696355fd6c02e00845b4fd2868b4b80020054cfa383ec6dfbbbe41879",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9456,
+    "elapsed_ms": 893,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.195,
+     5.93
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 180.06,
+    "f0_end_hz": 130.08,
+    "octave_fixed_n": 28
+   },
+   "processing_fingerprint": "9d01807b9939564c142dff8c1b318c91646fabae080f8b2bc684b47ccfc9f052",
+   "npy_sha256": "0146a41a267e51264b16e77618d4f057c542c9038d78dfe86ad3872cdbfc4a12",
+   "trim_offset": 0.39589569160997734,
+   "duration": 5.3907482993197275
+  },
+  {
+   "id": "s06",
+   "tts": "반대로 에이아이는 곧바로 답하고, 고민을 털어놓으면 사람보다 더 자주 내 편을 들어 줍니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "b3f6162e0f993ee45793b612d35e79394278c55e8b8a8bbd076213b527367ca0",
+   "seed": 11641691525962685749,
+   "chunks": [
+    "반대로 에이아이는 곧바로 답하고, 고민을 털어놓으면 사람보다 더 자주 내 편을 들어 줍니다."
+   ],
+   "raw_mp3_sha256": "0a887f661ab992d7df7636597c272e921ebc79db2ea67e0d0689a9ea3afe23dc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.933,
+    "elapsed_ms": 1002,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.71,
+     6.365
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.23,
+    "f0_end_hz": 124.2,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "2bfe652629089ababbb3cb6bef368ea3919f508c0b3884dbc07a0537cdf845ff",
+   "npy_sha256": "dc20a3fda1a21016de153046db388338a7f4438bd2c5072e4818b3f0a0f5bcc6",
+   "trim_offset": 0.5476190476190477,
+   "duration": 5.726870748299319
+  },
+  {
+   "id": "s07",
+   "tts": "이천이십육년 한 연구에서는, 약 육백명이 가까운 사람 한 명을 떠올리고 자기 고민을 에이아이와 나눴습니다. 한쪽은 내 편만 드는 에이아이, 다른 쪽은 담담한 에이아이였습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "d65f4c80afdea9ab91c753732a31984572040198422c47858bb70364b6845211",
+   "seed": 2643985404705587402,
+   "chunks": [
+    "이천이십육년 한 연구에서는, 약 육백명이 가까운 사람 한 명을 떠올리고 자기 고민을 에이아이와 나눴습니다. 한쪽은 내 편만 드는 에이아이, 다른 쪽은 담담한 에이아이였습니다."
+   ],
+   "raw_mp3_sha256": "a65279679c1ad380d64103c9c05d35f28e6498c191a191a1ace989096630b364",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9398,
+    "elapsed_ms": 1991,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     11.78,
+     12.53
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 173.86,
+    "f0_end_hz": 118.64,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "05e88858ccdfbdb62a50c94f73d9929e067190e580cabc4375cc5044c75d0ded",
+   "npy_sha256": "fad274618b46a24e9636164c3110b50bdf2e6680e2fccb048b96d69d29405f2b",
+   "trim_offset": 0.42131519274376417,
+   "duration": 12.015532879818593
+  },
+  {
+   "id": "s08",
+   "tts": "그러자 내 편만 드는 에이아이와 대화한 쪽이, 그 사람에게 이해받으려면 더 애써야 할 꺼라고 예상했습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "320a8fdcd4d9cd52018cafe98f4b8fcc15bcdf249c15b405b889229fbdf7caac",
+   "seed": 14521217521093299916,
+   "chunks": [
+    "그러자 내 편만 드는 에이아이와 대화한 쪽이, 그 사람에게 이해받으려면 더 애써야 할 꺼라고 예상했습니다."
+   ],
+   "raw_mp3_sha256": "48d3aef377630627a0a111fb01f73f2075c360dc6b80482e56dbe85b853180ab",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9169,
+    "elapsed_ms": 1182,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.555,
+     7.105
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 171.31,
+    "f0_end_hz": 134.33,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "38c5948539e08b796a2b3e1eb447c6cc3b00c81d84b2562506dcc4934a3f963b",
+   "npy_sha256": "5d747a6999381e10853aaa3b0b32098291670c1239c5fa83d7aeb9ef8c61764f",
+   "trim_offset": 0.42480725623582766,
+   "duration": 6.696213151927438
+  },
+  {
+   "id": "s09",
+   "tts": "다만 차이는 작았고, 잰 것은 실쩨 대화가 아니라 예상이었습니다. 말쏨씨가 무뎌졌다는 증거는 아닙니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e1e743edda03615c9fe7c5ef952d98657ccf2d8009e8ab0472fa358fc3f5ec7e",
+   "seed": 10274197142473118104,
+   "chunks": [
+    "다만 차이는 작았고, 잰 것은 실쩨 대화가 아니라 예상이었습니다. 말쏨씨가 무뎌졌다는 증거는 아닙니다."
+   ],
+   "raw_mp3_sha256": "5d498892dc661cd5b32aafdf29c0210a4b390ef1142ad6ecc92798866085d8d9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9247,
+    "elapsed_ms": 1241,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.76,
+     7.555
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 155.71,
+    "f0_end_hz": 132.54,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "3cd0e6fc710671c4625f249e17819687102e8b5e11c9fdd32342d4a24c7576ad",
+   "npy_sha256": "d3f9be648fc70d0d420e77bd4d52e38585153fbd7f5534cab2f995192a259105",
+   "trim_offset": 0.47174603174603175,
+   "duration": 6.939591836734694
+  },
+  {
+   "id": "s10",
+   "tts": "게다가 에이아이와 상관없는 실험에서도 사람들은 머뭇거렸습니다. 다시 연락하고 싶은 옛 친구에게 메시지를 쓰게 한 실험입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "5d44e7f765b89c04e057dc7e451912be12cc64f823d46688cc0b6d6941802a54",
+   "seed": 5882703875010300522,
+   "chunks": [
+    "게다가 에이아이와 상관없는 실험에서도 사람들은 머뭇거렸습니다. 다시 연락하고 싶은 옛 친구에게 메시지를 쓰게 한 실험입니다."
+   ],
+   "raw_mp3_sha256": "d0e95e85abafb220f2d31148ad8243a625bb9de475e3168b78a0ab5c4013d3d9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8945,
+    "elapsed_ms": 1514,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.565,
+     9.14
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 186.45,
+    "f0_end_hz": 127.86,
+    "octave_fixed_n": 16
+   },
+   "processing_fingerprint": "d228f193ab5ddd0a726c0c16f560884a7ff773195d262c5b43fe0bf5a71d352f",
+   "npy_sha256": "1098935515be4dcd8fa97131908e36f2f8a678006b74e5b0b0a959ffe8fb2a37",
+   "trim_offset": 0.40215419501133787,
+   "duration": 8.705578231292517
+  },
+  {
+   "id": "s11",
+   "tts": "연락처도 있고 쓸 씨간도 있었지만, 실쩨로 보낸 사람은 열에 셋뿐이었습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e34d50b81fe39efc4531a829ce71b6b482dd06c72743d63c04bc8193838e5e86",
+   "seed": 14522201280777377616,
+   "chunks": [
+    "연락처도 있고 쓸 씨간도 있었지만, 실쩨로 보낸 사람은 열에 셋뿐이었습니다."
+   ],
+   "raw_mp3_sha256": "5f6c62a7069f4840879a8c7975e38dee16cc93618aefde8351757aeed44f2c08",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9332,
+    "elapsed_ms": 858,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.095,
+     5.885
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 195.39,
+    "f0_end_hz": 132.26,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "bf73462504abeb3842f2199421dc49a3836b7c884820558f1ae225465248c51e",
+   "npy_sha256": "e05f6b9b17e22ffcbefe9f44384768b99a77ccb0916d6d8731260761b551826f",
+   "trim_offset": 0.466734693877551,
+   "duration": 5.230362811791383
+  },
+  {
+   "id": "s12",
+   "tts": "그런데 먼저 삼분 동안 지금 친한 친구들에게 메시지를 보내게 하자, 옛 친구에게도 절반 넘께 보냈습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "d820478f1d0d764a681f79ff189f5c1a4416af8d35854760369f524d1bb15036",
+   "seed": 2009655736338999848,
+   "chunks": [
+    "그런데 먼저 삼분 동안 지금 친한 친구들에게 메시지를 보내게 하자, 옛 친구에게도 절반 넘께 보냈습니다."
+   ],
+   "raw_mp3_sha256": "ba5f1fc210cf0b9948b09ca7bb12f17539c67876f1e4caa0ff40da96b5ce0083",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9498,
+    "elapsed_ms": 1238,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.835,
+     7.47
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 205.8,
+    "f0_end_hz": 128.98,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "41a6bc8f5786c12e8c5d18618285dbc596cac64e4a036a17ff1292627e5261da",
+   "npy_sha256": "9bff0b051c574b21bb8d7c16763978db5160441821ebb1283ebb2063f8f2c335",
+   "trim_offset": 0.5082993197278911,
+   "duration": 6.915283446712018
+  },
+  {
+   "id": "s13",
+   "tts": "받는 쪽은 어땠을까요? 다른 실험들에서, 받은 사람은 보낸 사람이 짐작한 것보다 더 고마워했습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "93fc025bf015b7793fd24d1f05f2a82fc0fdf7201f7b352302a46339dd151eae",
+   "seed": 11062917680955431498,
+   "chunks": [
+    "받는 쪽은 어땠을까요? 다른 실험들에서, 받은 사람은 보낸 사람이 짐작한 것보다 더 고마워했습니다."
+   ],
+   "raw_mp3_sha256": "0ffbce58ab671edd63deb991e2475a9f7eabb570ac0ee7f765496acbb1ee57df",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9629,
+    "elapsed_ms": 1190,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.565,
+     7.175
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 141.75,
+    "f0_end_hz": 127.59,
+    "octave_fixed_n": 7
+   },
+   "processing_fingerprint": "198bf7f6474298164e6afc065f6ebf21952151af2b1aa6354923eee7b91d0ede",
+   "npy_sha256": "ff8bb8882e5f71417b21e3a30ea7dfdbfe53ef3c03421fe3f553dbde986e45a5",
+   "trim_offset": 0.4975510204081633,
+   "duration": 6.678662131519275
+  },
+  {
+   "id": "s14",
+   "tts": "그러니 새해 인사가 어색한 것을, 모두 에이아이 탓으로 돌릴 쑤는 없습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "b2f17a39cb7be04028b81f42753a7cb8e3d78b21a2e6a886c3e43f1c7f920b42",
+   "seed": 3501189826547099667,
+   "chunks": [
+    "그러니 새해 인사가 어색한 것을, 모두 에이아이 탓으로 돌릴 쑤는 없습니다."
+   ],
+   "raw_mp3_sha256": "ed4f337ce22e915c0d54e68c8f442c4985456f3ae055ac7add1962d281948da2",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9363,
+    "elapsed_ms": 776,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.465,
+     5.215
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 190.97,
+    "f0_end_hz": 131.27,
+    "octave_fixed_n": 15
+   },
+   "processing_fingerprint": "a8103c47dc5f3ce2393087868420a6781882d2fefdc6e8f4165293c0cb83c5fe",
+   "npy_sha256": "8f1bdd39a654130e2161bcf9a85f0452ab7343c1b280df2ad526ee2225526641",
+   "trim_offset": 0.610453514739229,
+   "duration": 4.421292517006803
+  },
+  {
+   "id": "s15",
+   "tts": "내 편만 드는 에이아이와 이야기한 뒤에는, 사람과의 대화를 지레 어렵게 여길 쑤 있습니다. 하지만 가볍게 몇 마디 건네고 나면, 말을 걸기가 쉬워질 쑤 있습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "89c6f056dec89d084a5e3ed8a82b7b0967ada9bb85e0ca78625a1cf307ac26a4",
+   "seed": 12753259550756731064,
+   "chunks": [
+    "내 편만 드는 에이아이와 이야기한 뒤에는, 사람과의 대화를 지레 어렵게 여길 쑤 있습니다. 하지만 가볍게 몇 마디 건네고 나면, 말을 걸기가 쉬워질 쑤 있습니다."
+   ],
+   "raw_mp3_sha256": "89519146827414ce1ea9351480b3bc4445fc0f75353d98bf12270695bade53ae",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9251,
+    "elapsed_ms": 1785,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     10.61,
+     11.27
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 123.34,
+    "f0_end_hz": 125.96,
+    "octave_fixed_n": 5
+   },
+   "processing_fingerprint": "92b8f96d6490b1a64c612d9e2c978bd56dcf9df50a8bb60b388f1aca6460e003",
+   "npy_sha256": "b5e442d129695511c2c8505f79cd447e226d84598d070c9b23877158b3a690a7",
+   "trim_offset": 0.43741496598639457,
+   "duration": 10.759024943310658
+  },
+  {
+   "id": "s16",
+   "tts": "지금 누군가도, 당신에게 보낼 인사를, 썼다 지우고 있을찌 모릅니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "aad3e3da51171b84eba2c8d8421411a9326348fd42c64027d982ac838f113e78",
+   "seed": 16276649822211871370,
+   "chunks": [
+    "지금 누군가도, 당신에게 보낼 인사를, 썼다 지우고 있을찌 모릅니다."
+   ],
+   "raw_mp3_sha256": "56aa4ee878ea105683df41f7d93c9fee39684575b6fa6ba8f25bc71c3b40468f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9489,
+    "elapsed_ms": 917,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.135,
+     5.85
+    ],
+    "semitones": 3.0,
+    "f0_start_hz": 173.31,
+    "f0_end_hz": 141.35,
+    "octave_fixed_n": 16
+   },
+   "processing_fingerprint": "d8daa63b7c737eb8466ed17661a03e1dbaa9b80d79233e1b4bbfad9514d77da4",
+   "npy_sha256": "887f80ba63c60d062156ef81c7ee28850cf539fbb1ec3e7efa75fbbaf283c53c",
+   "trim_offset": 0.6404535147392291,
+   "duration": 5.155986394557823
+  },
+  {
+   "id": "s17",
+   "tts": "조금 어색한 그 한 줄을, 먼저 보내 봐도, 괜찬치 않을까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e52713c912d7de9af55789cc74af83a7abbaa40f637ae923c1c7c123787d931b",
+   "seed": 85791173164147848,
+   "chunks": [
+    "조금 어색한 그 한 줄을, 먼저 보내 봐도, 괜찬치 않을까요?"
+   ],
+   "raw_mp3_sha256": "e9fac2b63ecd6f0fa4894ea6c003e849e5233ea3691755b9378cf51e8435a822",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9143,
+    "elapsed_ms": 818,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "545e83da2fffe155bd409a128afd4e3cf65900212e3041cfe333fc66d3491d1c",
+   "npy_sha256": "8839f1bbd0e58edb36183a34b09d20dd0d26833467228b9283ca71b0edf309ea",
+   "trim_offset": 0.5641723356009071,
+   "duration": 4.573560090702948
+  }
+ ],
+ "mix": {
+  "peak_before": 0.461029,
+  "gain": 1.735249,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "9253c492804e7683d94c9652b14eb63e5be856ed45d103986ff115f69249670c"
+ }
+}
