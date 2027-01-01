@@ -1,0 +1,29 @@
+{
+  "file": "new-year-greeting.hdr.mp4",
+  "bytes": 22403120,
+  "sha256": "2a1ceca4aa1bb87490e6beeb793ec9fe178ab1d12a07f3bd2e85eb75c8d8184c",
+  "created": "2027-01-01T04:53:57+00:00",
+  "codec": "hevc Main 10",
+  "pix_fmt": "yuv420p10le",
+  "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
+  "duration": 128.967,
+  "settings": {
+    "sdr_white_nits": 203,
+    "peak_boost": 4,
+    "gate": [
+      0.4,
+      0.7
+    ],
+    "crf": 18,
+    "preset": "medium",
+    "max_cll": 812,
+    "max_fall": 300
+  },
+  "frames": 3869,
+  "lit_frames": 1358,
+  "sdr_white_code": 573,
+  "peak_code": 739,
+  "peak_nits_estimate": 1187,
+  "encode_seconds": 151.1,
+  "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
+}

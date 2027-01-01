@@ -1707,6 +1707,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"모닥불에 우리는 왜 끌릴까?\", 그 아래 가장 큰 주황 주제어 \"불멍\". 뒤에는 타오르는 장작불. 답은 쓰지 않음)",
       "hdr": "finals/129-fire-gazing/hdr/fire-gazing.hdr.mp4",
       "hdr_bytes": 49013391
+    },
+    {
+      "number": 130,
+      "slug": "new-year-greeting",
+      "title": "새해 인사가 어색한 건 AI 탓일까 — 새해 인사",
+      "status": "final",
+      "folder": "finals/130-new-year-greeting",
+      "video": "finals/130-new-year-greeting/new-year-greeting.mp4",
+      "duration_sec": 129.0,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 31555010,
+      "sha256": "2739d1ef902b4baa1340d4db03c145e327a852a5a95ad539ce8507699f8eb57e",
+      "video_date": "2027-01-01",
+      "episode_code": "episodes/new-year-greeting",
+      "upload_info": "finals/130-new-year-greeting/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"어색한 건 AI 탓일까?\", 그 아래 가장 큰 주황 주제어 \"새해 인사\". 뒤에는 AI와 나눈 대화가 쌓인 휴대폰과 인사 한 줄을 쓰는 휴대폰. 답은 쓰지 않음)",
+      "hdr": "finals/130-new-year-greeting/hdr/new-year-greeting.hdr.mp4",
+      "hdr_bytes": 22403120
     }
   ],
   "legacy": [
