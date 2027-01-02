@@ -1,0 +1,877 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/towed-array-sonar-remake/script.json",
+ "script_sha256": "7a3f12c87110553c5cbc904c74c6948a52e98ed59c2271554c051b756c389c8e",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "soft": {
+  "speed": 0.95,
+  "gap_before_sec": 1.8,
+  "gap_between_sec": 1.3,
+  "fall_semitones": 3.0,
+  "gain_db": -2.5,
+  "shelf_hz": 4500.0,
+  "shelf_db": -4.0
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 432.38,
+  "align_sec": 33.62,
+  "prosody_trim_sec": 32.99,
+  "total": 502.64
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "어떤 군함은 제 몸보다 몇배나 긴 줄을, 바닷속에 끌고 다닙니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "bd0403770306ab54318867ba92004cc8d3f6f378d2d83d75b316f66c8937f58d",
+   "seed": 17654022383902533195,
+   "chunks": [
+    "어떤 군함은 제 몸보다 몇배나 긴 줄을, 바닷속에 끌고 다닙니다."
+   ],
+   "raw_mp3_sha256": "05af124742e20a4c586009af7dc97a298d79032212751ad614ea00a73a6694bb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9248,
+    "elapsed_ms": 6446,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.265,
+     5.01
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 191.15,
+    "f0_end_hz": 126.12,
+    "octave_fixed_n": 16
+   },
+   "processing_fingerprint": "3573f6815ab7ff40c517402bf5d751307f218c865ccb7d40ad3d97ae440d77ba",
+   "npy_sha256": "8f8da03ccb5cdaa306736b34cd5e14a552e0f5a77a02339ed771edc6fd461702",
+   "trim_offset": 0.6456462585034014,
+   "duration": 4.205442176870748
+  },
+  {
+   "id": "s02",
+   "tts": "그런데 예인 소나라는 이 줄은, 왜 이렇게 길까요?",
+   "tts_source": "auto",
+   "synth_fingerprint": "7e63a9f6f7c4e8708d2891b9e14d3e684a2d8f88f8d9fecc2586606de865accf",
+   "seed": 17690519763881615823,
+   "chunks": [
+    "그런데 예인 소나라는 이 줄은, 왜 이렇게 길까요?"
+   ],
+   "raw_mp3_sha256": "fc100d27253641dd9e9f49a786f4bf338981aa45a193c641a6c14c57a71aac16",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8867,
+    "elapsed_ms": 748,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "7282b784c4538b4915a06dd0907ecd3ed97e6789aae894fbe3bb9cd4702ac849",
+   "npy_sha256": "cd7e95105113761bedbfd32333739522a75e6cc2e18e03d19064f38da45e3144",
+   "trim_offset": 0.6003174603174604,
+   "duration": 2.718639455782313
+  },
+  {
+   "id": "s03",
+   "tts": "예인은 끌고 간다는 뜻이고, 소나는 물쏙의 소리로 무엇이 어디 있는지 알아내는 장치입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "433e63dc825afe9d41af2148b3ded908c8e14323ac1d2d8bb991ee6fdaad490b",
+   "seed": 14175396713941106029,
+   "chunks": [
+    "예인은 끌고 간다는 뜻이고, 소나는 물쏙의 소리로 무엇이 어디 있는지 알아내는 장치입니다."
+   ],
+   "raw_mp3_sha256": "df92da81fa1cb8a6ce477dc1adf7ffee5414aa4ddea97196ef090c91d423ccc8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9443,
+    "elapsed_ms": 1213,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.77,
+     6.5
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 210.42,
+    "f0_end_hz": 128.48,
+    "octave_fixed_n": 21
+   },
+   "processing_fingerprint": "142b14f643cff66277a8a09a1217bc2f8302a1a9db0a3c4c7fd0d0f97716c5be",
+   "npy_sha256": "08ed2edbe473fa2f13502ef255992c46f8c6e22ba54b790a4a4af107d2e0f5b5",
+   "trim_offset": 0.45984126984126983,
+   "duration": 5.903401360544217
+  },
+  {
+   "id": "s04",
+   "tts": "줄 뒷부분에는 물쏙 마이크가 길게 늘어서 있습니다. 소리를 쏘기보다, 주로 가만히 듣는 귀입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "8e30878e5a385f709d2f8762cd14db49b88db4812fef218b5e55b3dc1d059cc3",
+   "seed": 3480740366947678621,
+   "chunks": [
+    "줄 뒷부분에는 물쏙 마이크가 길게 늘어서 있습니다. 소리를 쏘기보다, 주로 가만히 듣는 귀입니다."
+   ],
+   "raw_mp3_sha256": "9dda7d2181da4276704a0d66b3b3a08b6459883c5841b4e1b7e1b871217be4bb",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9573,
+    "elapsed_ms": 1332,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.325,
+     7.06
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 204.3,
+    "f0_end_hz": 127.94,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "09a5e2cf8ebe7ae1c8730e4b04fe99936e4edd2e09097ee0f75b590f9024f27b",
+   "npy_sha256": "f6b75a5daa126ed225c946a296b967aaf0318c1c0a69e547a557fcbd8bed5edf",
+   "trim_offset": 0.40188208616780047,
+   "duration": 6.490816326530612
+  },
+  {
+   "id": "s05",
+   "tts": "바닷속에서는 빛도 전파도 멀리 가지 못합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "485cc92aea16e01ff1ed894dcce2f70205346f085b4902368f7aa6afff8db8cd",
+   "seed": 17547457085694604381,
+   "chunks": [
+    "바닷속에서는 빛도 전파도 멀리 가지 못합니다."
+   ],
+   "raw_mp3_sha256": "509e1f2ccaa686ec8dc8042f21cce2f3b28d3c13df50db01d2474536f89a6b74",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.945,
+    "elapsed_ms": 706,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.6,
+     3.245
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 194.62,
+    "f0_end_hz": 130.53,
+    "octave_fixed_n": 8
+   },
+   "processing_fingerprint": "59800870fcf4073a657fe4d04110bc08cb11890cb5863473185d7fd74e021617",
+   "npy_sha256": "02ea9dc6b20f10fe7aac2df9d4504999cf6c2d0a84b5c7e59d904e79bb980947",
+   "trim_offset": 0.4373922902494331,
+   "duration": 2.762857142857143
+  },
+  {
+   "id": "s06",
+   "tts": "하지만 소리는 물쏙에서 멀리까지 퍼지고, 낮은 소리일쑤록 덜 줄어들어 더 멀리 갑니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ca3002589182dfc06a1d707c4f27a994f1bc10b5dba39a7f16162dff6ea041a3",
+   "seed": 10152925009417895658,
+   "chunks": [
+    "하지만 소리는 물쏙에서 멀리까지 퍼지고, 낮은 소리일쑤록 덜 줄어들어 더 멀리 갑니다."
+   ],
+   "raw_mp3_sha256": "88ee7ab850bb30ceafe25d9f3d177d7a094c9367358c180189890344d36610d7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9596,
+    "elapsed_ms": 1192,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.535,
+     6.32
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 179.04,
+    "f0_end_hz": 131.07,
+    "octave_fixed_n": 41
+   },
+   "processing_fingerprint": "794ab856c6c018b2ec7ade030f7a61e507579b028002a9bb16a95604794ba9ae",
+   "npy_sha256": "07cb91f2e2b0e04d91471b51036c2cc97500a33a685fec31771ec7bfa9f1a947",
+   "trim_offset": 0.523015873015873,
+   "duration": 5.638662131519275
+  },
+  {
+   "id": "s07",
+   "tts": "문제는 줄을 끄는 배 자신입니다. 엔진과 프로펠러가 내는 소리가, 멀리서 온 작은 소리를 덮어 버립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "d9866b0b9bbef30b41d8f50a51240232f80b4c0c5cc1cdf52b42e5a4083b6ec6",
+   "seed": 4054795063287836332,
+   "chunks": [
+    "문제는 줄을 끄는 배 자신입니다. 엔진과 프로펠러가 내는 소리가, 멀리서 온 작은 소리를 덮어 버립니다."
+   ],
+   "raw_mp3_sha256": "ded5dbf06f3a17d0828d4fcf71fdb57d4e3f61cceb1f58789915e7000d1b3e68",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.929,
+    "elapsed_ms": 1542,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.73,
+     7.42
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.58,
+    "f0_end_hz": 132.5,
+    "octave_fixed_n": 19
+   },
+   "processing_fingerprint": "aa6690be353a9461896b45b7500a7190539a67e3e3958949c6323f8b0c2b0ef0",
+   "npy_sha256": "cc932a8ad6646a66e8bc915b73bc6dbec2fe43a363a48a3fe33a78509114a1bf",
+   "trim_offset": 0.3558956916099773,
+   "duration": 6.932562358276644
+  },
+  {
+   "id": "s08",
+   "tts": "그래서 마이크를 긴 줄에 달아, 배 뒤로 멀리 떨어뜨립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "cdc75ca3768707c18f168868a6289945d43fb335dac6a3ea1f3eae853aa1be50",
+   "seed": 6580240522707479442,
+   "chunks": [
+    "그래서 마이크를 긴 줄에 달아, 배 뒤로 멀리 떨어뜨립니다."
+   ],
+   "raw_mp3_sha256": "a19eeec10c2466f12197662ebe232d5390dbe55cbad59f4638cad32eee135ff8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9166,
+    "elapsed_ms": 807,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.25,
+     3.78
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 190.04,
+    "f0_end_hz": 128.38,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "31b413f3d214bf05d822f03a8cf36b601cf7adee8e6a4bea073853ff084378fa",
+   "npy_sha256": "a2048a9a28f4d15d883d47ab906ee322d207ce5ad4d1cbe271f5b1dde3baa4b5",
+   "trim_offset": 0.45965986394557823,
+   "duration": 3.3138095238095238
+  },
+  {
+   "id": "s09",
+   "tts": "이제 소리가 온 쪽을 찾을 차례입니다. 눈을 감아도 소리 나는 쪽을 아는 데는, 두 귀에 닿는 때가 아주 조금 다른 것이 큰 몫을 합니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f0d635e5b602e66c55cae458eaf423d0a6511aea0f809f92e6d6e8b83715deb2",
+   "seed": 16834391234235827595,
+   "chunks": [
+    "이제 소리가 온 쪽을 찾을 차례입니다. 눈을 감아도 소리 나는 쪽을 아는 데는, 두 귀에 닿는 때가 아주 조금 다른 것이 큰 몫을 합니다."
+   ],
+   "raw_mp3_sha256": "b57070f9a1978980d9eeee1daf93b3329c92a46146d1b13dd31ae0c499e63d7f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.947,
+    "elapsed_ms": 1938,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.615,
+     9.295
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.17,
+    "f0_end_hz": 145.74,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "82ee9014b493f8ff4030e67426495a914dbcb17c78749374aed5182b7db06740",
+   "npy_sha256": "2799453a811423e394800b7ebf64f23cc5aa67e01b0325db95d1883041aaa437",
+   "trim_offset": 0.4177097505668934,
+   "duration": 8.726507936507936
+  },
+  {
+   "id": "s10",
+   "tts": "줄도 마찬가지입니다. 비스듬히 온 소리는, 가까운 쪽 마이크부터 차례로 닿습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "c3feb00dfef409ddee7fb32a53a7bf1a29277f013bd374f1d057ba88f264dcc1",
+   "seed": 6355439126022616489,
+   "chunks": [
+    "줄도 마찬가지입니다. 비스듬히 온 소리는, 가까운 쪽 마이크부터 차례로 닿습니다."
+   ],
+   "raw_mp3_sha256": "e3223cab787c3e25d909dde0118499ca5cd79f38f4046492e6d73e253ac05194",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9301,
+    "elapsed_ms": 1134,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.265,
+     6.0
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 186.72,
+    "f0_end_hz": 128.64,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "4e34e0ae49bfb10506fa3f0bf15a4fc4a41b1e9109895af99d2c4a3a9defbb5f",
+   "npy_sha256": "199ff6e9e5c2b087a215587960ffc00c186978b5d56b3c3d8f1e618f531483f3",
+   "trim_offset": 0.49453514739229026,
+   "duration": 5.3842176870748295
+  },
+  {
+   "id": "s11",
+   "tts": "먼저 들은 신호를 그 차이만큼 늦추면, 물껼이 나란히 맞춰집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7a1870aa4ecf1a25f57971795ede70f14d1f5f931cdbd77fcc2c79cab4f708cc",
+   "seed": 6034287980449115508,
+   "chunks": [
+    "먼저 들은 신호를 그 차이만큼 늦추면, 물껼이 나란히 맞춰집니다."
+   ],
+   "raw_mp3_sha256": "d9bdcc34a611d0a7ce8cc7a98977889406e599a705f49db5b00df1b9f820f4e9",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8864,
+    "elapsed_ms": 999,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.16,
+     4.86
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 178.15,
+    "f0_end_hz": 122.9,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "1c2a56e0e1e2874e5acee4352cafb4b0e8c2a9b54aaf16170528af5395847fbf",
+   "npy_sha256": "2609c4033953b1b6c04ef9d41ffca8581a38d44c8d0a4e026d61666b8c3926d0",
+   "trim_offset": 0.5662358276643991,
+   "duration": 4.106689342403628
+  },
+  {
+   "id": "s12",
+   "tts": "이제 모두 더하면, 그 방향에서 온 소리만 크게 살아납니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "4a122ae4f9cc6952a397d8d7e93ee309ee4298f157817521bf85dd1f9a5cefd7",
+   "seed": 973177371129094828,
+   "chunks": [
+    "이제 모두 더하면, 그 방향에서 온 소리만 크게 살아납니다."
+   ],
+   "raw_mp3_sha256": "8491ef39c211c4cae7dc064aa50c322287c86b9f23f9f3ae9903e4ff04e2f2dd",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.965,
+    "elapsed_ms": 825,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.57,
+     4.3
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 223.88,
+    "f0_end_hz": 138.51,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "6cc399596cd634f9f4259ff668199550db40943c4763805655eb737aa6174c14",
+   "npy_sha256": "a6bf76146580446ab3153824a29cd821dada8de3e03df8bb699d0d46f5969f5e",
+   "trim_offset": 0.5968707482993197,
+   "duration": 3.567981859410431
+  },
+  {
+   "id": "s13",
+   "tts": "다른 쪽에서 온 소리는 물껼이 어긋나, 더할쑤록 서로 지워져 약해집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ece56c974cb25b70ccb440b07c1f4b3d422c3f736594e960eef9dacede842990",
+   "seed": 18427714866595207873,
+   "chunks": [
+    "다른 쪽에서 온 소리는 물껼이 어긋나, 더할쑤록 서로 지워져 약해집니다."
+   ],
+   "raw_mp3_sha256": "d4b632ba1e08b089cb73d2aead59df71a87e97e367864bab632f510277f554a8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9481,
+    "elapsed_ms": 1000,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.61,
+     5.405
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 194.91,
+    "f0_end_hz": 138.59,
+    "octave_fixed_n": 40
+   },
+   "processing_fingerprint": "2b775554300a5c5163f39756a78f0bf40eec50e47dcab74514578438dd8abb9a",
+   "npy_sha256": "a7cd6b3ef9d22dc6a779abcbe79ebecad8b17628dd631ff19bd97844369ca1da",
+   "trim_offset": 0.5152607709750567,
+   "duration": 4.714036281179139
+  },
+  {
+   "id": "s14",
+   "tts": "그런데 낮은 소리는, 물껼 하나의 길이가 수십미터나 되기도 합니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ccbfa6b74063b8fb1c4132bc8a01ea9b24f645ba0820ed222760ae7855eaf449",
+   "seed": 17556342028447878998,
+   "chunks": [
+    "그런데 낮은 소리는, 물껼 하나의 길이가 수십미터나 되기도 합니다."
+   ],
+   "raw_mp3_sha256": "ee3684336263e12bf18c5633ba9a1079a0e62f088bc2f8cf71b60e3c7ca4ed34",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9351,
+    "elapsed_ms": 905,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.925,
+     4.66
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 179.25,
+    "f0_end_hz": 125.29,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "f15cf4e490f424aa31b19e9b7fb6835468804a43051d70f60b8f0f466d3594b8",
+   "npy_sha256": "64c58149ea4d25b2eca08a6d7b515defd41f71a72ec19275148f623e36cdc905",
+   "trim_offset": 0.483718820861678,
+   "duration": 4.048616780045352
+  },
+  {
+   "id": "s15",
+   "tts": "물껼 하나보다도 짧은 줄에서는, 마이크마다 듣는 소리가 거의 같아 방향이 뭉개집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "297e6ee2f3851c0fbd30419a41a56278e05e72e03b2f86b4a3f65b3f53b9a8f7",
+   "seed": 9296453278187868141,
+   "chunks": [
+    "물껼 하나보다도 짧은 줄에서는, 마이크마다 듣는 소리가 거의 같아 방향이 뭉개집니다."
+   ],
+   "raw_mp3_sha256": "b33cb384bffff9e384aec8494a9d17bd7aa7d3417836b84884fea96b5ee8c741",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9436,
+    "elapsed_ms": 1147,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.56,
+     6.305
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 172.83,
+    "f0_end_hz": 126.03,
+    "octave_fixed_n": 41
+   },
+   "processing_fingerprint": "de87f25e7d921399505c410df5a1cebfbc6fe7db3641faf68de401c020a18354",
+   "npy_sha256": "9586aabccdd948fa38383dd8d5777f84a52c9313d64ab5c7d1651664ca45855c",
+   "trim_offset": 0.5527437641723356,
+   "duration": 5.59671201814059
+  },
+  {
+   "id": "s16",
+   "tts": "물껼 여러개에 걸칠 만큼 길어야, 소리가 온 쪽이 또렷해집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "e7934e85b87460b4b83c03d7ef436622a54a79bc4a8045e187a484c9258cb7d4",
+   "seed": 236388737288427982,
+   "chunks": [
+    "물껼 여러개에 걸칠 만큼 길어야, 소리가 온 쪽이 또렷해집니다."
+   ],
+   "raw_mp3_sha256": "98f44464752921224ea852b6b6a3e961ed23b8ee0320e42157e31e16ca88939f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9384,
+    "elapsed_ms": 893,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.99,
+     4.73
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 191.29,
+    "f0_end_hz": 134.16,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "5de884887314738d2271e43d0148e988fc62e0aed6ed69f6451e3ffe2fe9bed3",
+   "npy_sha256": "bf8dc65e1f2e478eff12121dfd2aa0f03c476383a0763a0bdb90b6e1e56f8966",
+   "trim_offset": 0.5432199546485261,
+   "duration": 4.003356009070295
+  },
+  {
+   "id": "s17",
+   "tts": "하지만 곧은 줄 하나는, 왼쪽에서 온 소리와, 거울처럼 마주 보는 오른쪽 소리를 가리지 못합니다. 닿는 시간 차이가 똑같기 때문입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7e3290065062227794bcd771eecb2dd17580f4feaba2afd188c613bf41ab77a8",
+   "seed": 16436351578536670206,
+   "chunks": [
+    "하지만 곧은 줄 하나는, 왼쪽에서 온 소리와, 거울처럼 마주 보는 오른쪽 소리를 가리지 못합니다. 닿는 시간 차이가 똑같기 때문입니다."
+   ],
+   "raw_mp3_sha256": "921db95593a489a9230ed094724a243e36d67196d2dfb4fffc3387c52b8b0a9b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9481,
+    "elapsed_ms": 1895,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     8.945,
+     9.615
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.08,
+    "f0_end_hz": 125.73,
+    "octave_fixed_n": 17
+   },
+   "processing_fingerprint": "956152da4f4596d7623f184505717159006e05cf3fcdc88779f7f584afc443ea",
+   "npy_sha256": "65f0e1daaac24f7256bf3eb30b254bb292c9b4594c9d2c737c227ecee0c04bd4",
+   "trim_offset": 0.6278911564625851,
+   "duration": 8.852902494331065
+  },
+  {
+   "id": "s18",
+   "tts": "우리가 헷갈릴 때 고개를 돌려 다시 듣듯이, 배도 방향을 틀어 다시 듣습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b7c0efc522911616bb5a6ee9a786fc8b0c01b8713c2f6bd76c49afabac7abf52",
+   "seed": 8393246640985761774,
+   "chunks": [
+    "우리가 헷갈릴 때 고개를 돌려 다시 듣듯이, 배도 방향을 틀어 다시 듣습니다."
+   ],
+   "raw_mp3_sha256": "175ab7ed64b9add4f980b0cab7638b670592da48ac5f6d67044d711930240e81",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9345,
+    "elapsed_ms": 988,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.38,
+     5.03
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 160.87,
+    "f0_end_hz": 141.09,
+    "octave_fixed_n": 34
+   },
+   "processing_fingerprint": "05a541aafa898fed0554e9155c67a0bb644120158f82ba594801ee5c75d3ff68",
+   "npy_sha256": "0d53e133dde93a79c704bcf08aa548be20cc957c7051cfc4c719a01091f331a0",
+   "trim_offset": 0.4161451247165533,
+   "duration": 4.531020408163266
+  },
+  {
+   "id": "s19",
+   "tts": "그러면 진짜 방향은 그대로 남고, 거울에 비친 듯한 가짜 방향은 엉뚱한 곳으로 옮겨 갑니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "9bf7180e570a1d610ca4e8032e6f8132e54536f428dd6f36979eaefc313eedd9",
+   "seed": 1396776793015259236,
+   "chunks": [
+    "그러면 진짜 방향은 그대로 남고, 거울에 비친 듯한 가짜 방향은 엉뚱한 곳으로 옮겨 갑니다."
+   ],
+   "raw_mp3_sha256": "93829fcc5954e23f7d3a0462ace0a7be3d881080df5b0bf3f0b1e9ffa8247389",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9574,
+    "elapsed_ms": 1363,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.905,
+     6.54
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 172.32,
+    "f0_end_hz": 131.61,
+    "octave_fixed_n": 25
+   },
+   "processing_fingerprint": "9f7d988d980c04e6354035bce44c61eb36c70d7311c1cdd567c8a295b07909df",
+   "npy_sha256": "dfaf35732ce98d4dca5d856f56890079371e7f03ac63dd78a8f87c3976aa9746",
+   "trim_offset": 0.6000453514739229,
+   "duration": 5.8684353741496595
+  },
+  {
+   "id": "s20",
+   "tts": "하늘에서 바다를 살피는 초계기는, 줄 대신 마이크를 매단 부표 소노부이를 떨어뜨리고, 그 소리를 전파로 받습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "d1d70d18ff669374783f00ae7da1b3e78ba75577f0e591c5f17cf919c2b6b5ed",
+   "seed": 8319599585375590560,
+   "chunks": [
+    "하늘에서 바다를 살피는 초계기는, 줄 대신 마이크를 매단 부표 소노부이를 떨어뜨리고, 그 소리를 전파로 받습니다."
+   ],
+   "raw_mp3_sha256": "008c24a9a05d9c7d19f1c0941d8754208c50b88673cb7392d0ed2888b6d51562",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9634,
+    "elapsed_ms": 1586,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.235,
+     8.015
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 195.68,
+    "f0_end_hz": 124.93,
+    "octave_fixed_n": 29
+   },
+   "processing_fingerprint": "0e70cd3665f9af7076facf98e43b81252788c195566858f8655317dbbac583d1",
+   "npy_sha256": "27682a7e994feadc10320a65050e85b11950c42445952ae11a20a6f7943e9c12",
+   "trim_offset": 0.4412018140589569,
+   "duration": 7.400430839002268
+  },
+  {
+   "id": "s21",
+   "tts": "예인 소나가 긴 까닭은 두 가지입니다. 시끄러운 배에서 멀어지고, 늘어선 귀들에 소리가 닿는 시간 차이로 방향을 또렷하게 찾기 위해서입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7c46b0b0292aeab2eecfe056c2bc162a6544e664f9ee87ea1231dbf95b4a4069",
+   "seed": 12768581261131268415,
+   "chunks": [
+    "예인 소나가 긴 까닭은 두 가지입니다. 시끄러운 배에서 멀어지고, 늘어선 귀들에 소리가 닿는 시간 차이로 방향을 또렷하게 찾기 위해서입니다."
+   ],
+   "raw_mp3_sha256": "85e6e8cc8a015870316814dcb5cb61ea40a6aeb8c0978aeb29822f7e46f1eeba",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9567,
+    "elapsed_ms": 1960,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     9.49,
+     10.02
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 147.65,
+    "f0_end_hz": 123.55,
+    "octave_fixed_n": 10
+   },
+   "processing_fingerprint": "2c8d3a38d634ab67d03448b3d161297d3a5a8561f38f6b55a1afaec3f018b696",
+   "npy_sha256": "e3635f4c2425ce21d86cb5c77a9d10e6fb5d25bcf37bc7171eef335f7b53bc41",
+   "trim_offset": 0.3786848072562358,
+   "duration": 9.679342403628118
+  },
+  {
+   "id": "s22",
+   "tts": "멀리서 온 작은 소리를 들으려고, 배는 제 귀를 제 소리에서 멀리 떼어 놓았습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "5f3a90d8a6746f1068236331dd29143ee1c2cd01daa70325f1584602beb3c55c",
+   "seed": 14558822196140307060,
+   "chunks": [
+    "멀리서 온 작은 소리를 들으려고, 배는 제 귀를 제 소리에서 멀리 떼어 놓았습니다."
+   ],
+   "raw_mp3_sha256": "d8c235047f59c7a8dfc95e32b3646a681ac360e29b397a03136880d15584dcde",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9352,
+    "elapsed_ms": 1316,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.3,
+     6.89
+    ],
+    "semitones": 3.0,
+    "f0_start_hz": 162.51,
+    "f0_end_hz": 137.46,
+    "octave_fixed_n": 0
+   },
+   "processing_fingerprint": "a22216c5a40d0f4125a1dad399296986ead821d4897075031329aadb9c436a0a",
+   "npy_sha256": "862f885cc43eda0461fb335580ee8f3cc5747a690c462723b69c84dbbe4f77e6",
+   "trim_offset": 0.5662131519274376,
+   "duration": 6.346462585034014
+  },
+  {
+   "id": "s23",
+   "tts": "오늘은 우리도, 목소리를 조금 낮추고, 누군가의 작은 소리에, 귀를 기울여 봐도, 조치 않을까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "632241d0a0da9a48739e47b4c158c86070e1c201b5beb25fb195118b76ab6a9b",
+   "seed": 5775604047551821152,
+   "chunks": [
+    "오늘은 우리도, 목소리를 조금 낮추고, 누군가의 작은 소리에, 귀를 기울여 봐도, 조치 않을까요?"
+   ],
+   "raw_mp3_sha256": "d018d3883534914cfccfddc949cb1f7c8745c490d1d3740da16c82763ff85049",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9264,
+    "elapsed_ms": 1681,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "bcdeff34a06a76b15cb54fbe294f0da174f374ccd54dff0b4b758b87b3604889",
+   "npy_sha256": "5ad0ab3a2d569d2445c3c9f0d8aa53a9691996058fcb8777f63f05ee1bbbde4d",
+   "trim_offset": 0.6222448979591837,
+   "duration": 7.870748299319728
+  }
+ ],
+ "mix": {
+  "peak_before": 0.550415,
+  "gain": 1.453449,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "4aec92d96efaddcd3288de357bb7645ef7d018aecb880996b5e48c9cc048ed41"
+ }
+}
