@@ -1,0 +1,4 @@
+// 3D 층만 미리 보기: node tools/look3d.mjs OUTDIR t1 t2 … [--scale 0.5]   시각표는 outputs/<slug>/narration/timeline.json(또는 TL=)
+import fs from 'node:fs'; import path from 'node:path'; import {open3d} from '../gl/browser.mjs'; import {loadTimeline} from '../../../pipeline/render/timeline.mjs'; import {plan} from '../plan.mjs';
+const a = process.argv.slice(2), i = a.indexOf('--scale'), scale = i >= 0 ? +a.splice(i, 2)[1] : 0.5, [dir, ...ts] = a, tl = loadTimeline(process.env.TL || new URL('../../../outputs/towed-array-sonar-remake/narration/timeline.json', import.meta.url).pathname), b = await open3d({scale});
+fs.mkdirSync(dir, {recursive: true}); await b.eval(p => world.set(p), plan(tl)); for (const t of ts) { const t0 = Date.now(), q = await b.eval(t => world.frame(t), +t); await b.jpg(path.join(dir, `t${t}.jpg`)); console.log(t, Date.now() - t0, 'ms', process.env.Q ? JSON.stringify(q) : ''); } await b.close();
