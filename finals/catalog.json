@@ -1726,6 +1726,25 @@
       "thumbnail": "0초 프레임(위에 흰 물음 \"어색한 건 AI 탓일까?\", 그 아래 가장 큰 주황 주제어 \"새해 인사\". 뒤에는 AI와 나눈 대화가 쌓인 휴대폰과 인사 한 줄을 쓰는 휴대폰. 답은 쓰지 않음)",
       "hdr": "finals/130-new-year-greeting/hdr/new-year-greeting.hdr.mp4",
       "hdr_bytes": 22403120
+    },
+    {
+      "number": 131,
+      "slug": "four-dimensional-sound",
+      "title": "4차원의 소리는 왜 천둥처럼 길어질까 — 4차원의 소리",
+      "status": "final",
+      "folder": "finals/131-four-dimensional-sound",
+      "video": "finals/131-four-dimensional-sound/four-dimensional-sound.mp4",
+      "duration_sec": 157.5,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 39493129,
+      "sha256": "85e36392ea999f419387d063c4ee5131378de930932e97b426fcd163e5e01d57",
+      "video_date": "2027-01-02",
+      "episode_code": "episodes/four-dimensional-sound",
+      "upload_info": "finals/131-four-dimensional-sound/upload.md",
+      "thumbnail": "0초 프레임(위에 흰 물음 \"소리가 모두 / 천둥처럼 길어진다면?\", 그 아래 가장 큰 주황 주제어 \"4차원의 소리\". 뒤에는 작은 마을에 떨어지는 번개. 답은 쓰지 않음)",
+      "hdr": "finals/131-four-dimensional-sound/hdr/four-dimensional-sound.hdr.mp4",
+      "hdr_bytes": 27560072
     }
   ],
   "legacy": [

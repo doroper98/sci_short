@@ -1,0 +1,177 @@
+{
+ "version": 1,
+ "notes": "설명용 합성음(녹음 아님). at 은 대부분 낱말 기준(문장·낱말·offset)이라 실제 음성 시각에 맞춰 풀린다. make_sound.mjs 가 plan.mjs 의 같은 시계로 만든다 — 손으로 고치지 말 것. 천둥·풍선·꼬리는 real_sound.json. 음악은 config/music.json 의 기본곡.",
+ "ambient": {
+  "enabled": false
+ },
+ "events": [
+  {
+   "id": "b_fl",
+   "at": 26.051,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.7,
+    "f_start": 420,
+    "f_end": 180,
+    "q": 1.1,
+    "gain_db": -25
+   },
+   "means": "번개가 줄 전체에서 번쩍인다"
+  },
+  {
+   "id": "c_str",
+   "at": 49.46,
+   "kind": "whoosh",
+   "params": {
+    "dur": 1.3,
+    "f_start": 180,
+    "f_end": 420,
+    "q": 1.1,
+    "gain_db": -26
+   },
+   "means": "줄을 곧게 편다"
+  },
+  {
+   "id": "c_inf",
+   "at": 50.384,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.6,
+    "glide_to": 392,
+    "gain_db": -27,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "위아래로 끝없이 늘인다"
+  },
+  {
+   "id": "c_cut0",
+   "at": 53.162,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "가로로 자른다(어느 높이나 같은 음)"
+  },
+  {
+   "id": "c_cut1",
+   "at": 53.363,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "가로로 자른다(어느 높이나 같은 음)"
+  },
+  {
+   "id": "c_cut2",
+   "at": 53.985,
+   "kind": "tick",
+   "params": {
+    "freq": 330,
+    "decay": 0.16,
+    "gain_db": -23
+   },
+   "means": "가로로 자른다(어느 높이나 같은 음)"
+  },
+  {
+   "id": "c_one",
+   "at": 58.486,
+   "kind": "whoosh",
+   "params": {
+    "dur": 0.9,
+    "f_start": 200,
+    "f_end": 400,
+    "q": 1.1,
+    "gain_db": -27
+   },
+   "means": "한 장만 떼어 낸다"
+  },
+  {
+   "id": "c_dot",
+   "at": 59.808,
+   "kind": "tick",
+   "params": {
+    "freq": 262,
+    "decay": 0.2,
+    "gain_db": -22
+   },
+   "means": "점 하나"
+  },
+  {
+   "id": "e_line",
+   "at": 87.969,
+   "kind": "tone",
+   "params": {
+    "freq": 196,
+    "dur": 1.5,
+    "glide_to": 392,
+    "gain_db": -28,
+    "attack": 0.1,
+    "release": 0.5
+   },
+   "means": "5차원의 줄이 나타난다"
+  },
+  {
+   "id": "f_can",
+   "at": 116.034,
+   "kind": "tone",
+   "params": {
+    "freq": 220,
+    "dur": 2.181999999999988,
+    "gain_db": -26,
+    "attack": 0.15,
+    "release": 0.45
+   },
+   "means": "늦게 온 소리들"
+  },
+  {
+   "id": "f_can2",
+   "at": 116.084,
+   "kind": "tone",
+   "params": {
+    "freq": 222.5,
+    "dur": 2.131999999999991,
+    "gain_db": -26,
+    "attack": 0.15,
+    "release": 0.45
+   },
+   "means": "서로 지워진다"
+  },
+  {
+   "id": "g_fast",
+   "at": 126.228,
+   "kind": "chirp",
+   "params": {
+    "points": [
+     [
+      0,
+      588,
+      0
+     ],
+     [
+      0.12,
+      588,
+      1
+     ],
+     [
+      0.3,
+      588,
+      0.5
+     ],
+     [
+      0.5,
+      588,
+      0
+     ]
+    ],
+    "gain_db": -25
+   },
+   "means": "아주 빠르게 떨리는 파동: 꼬리가 거의 없다"
+  }
+ ]
+}

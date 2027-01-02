@@ -124,8 +124,9 @@
 | 127 | 내 몸도, 별빛도 떨리는 끈일까 — 초끈이론 | 158.3초 | [127-superstring/](127-superstring/) | [upload.md](127-superstring/upload.md) | uncommitted |
 | 129 | 모닥불에 우리는 왜 끌릴까 — 불멍 | 174.8초 | [129-fire-gazing/](129-fire-gazing/) | [upload.md](129-fire-gazing/upload.md) | uncommitted |
 | 130 | 새해 인사가 어색한 건 AI 탓일까 — 새해 인사 | 129.0초 | [130-new-year-greeting/](130-new-year-greeting/) | [upload.md](130-new-year-greeting/upload.md) | 2027-01-01 |
+| 131 | 4차원의 소리는 왜 천둥처럼 길어질까 — 4차원의 소리 | 157.5초 | [131-four-dimensional-sound/](131-four-dimensional-sound/) | [upload.md](131-four-dimensional-sound/upload.md) | 2027-01-02 |
 
-합계 94편, 252.7분, 2365 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 96편, 257.5분, 2436 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)
