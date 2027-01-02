@@ -49,7 +49,7 @@ step_mix()      { local amb=() mus=(); [[ -f "$OUT/ambient.wav" && -z "${NO_MUSI
                       mus=(--music "$MUSIC_FILE" --music-credit "$MUSIC_CREDIT" --music-under-db "$MUSIC_UNDER_DB" --music-duck-db "$MUSIC_DUCK_DB" --music-start-sec "$MUSIC_START"); fi
                   fi
                   "$PY" pipeline/audio/mix.py --narration "$NAR/narration.wav" --sfx "$OUT/sfx.wav" "${amb[@]}" "${mus[@]}" \
-                    --timeline "$NAR/timeline.json" --out "$OUT/mix.wav"; }
+                    --timeline "$NAR/timeline.json" --music-fade-out 2.0 --out "$OUT/mix.wav"; }
 step_finish()   { local deg=(); [[ "$ALLOW_DEGRADED" == 1 ]] && deg=(--allow-degraded)
                   "$PY" pipeline/audio/finish.py --visual "$OUT/visual.mp4" --mix "$OUT/mix.wav" --timeline "$NAR/timeline.json" \
                     --captions-srt "$NAR/captions.srt" --out "$OUT/final/$SLUG.mp4" --title "$TITLE" --max-sec "$MAX_SEC" "${deg[@]}"; }

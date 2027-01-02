@@ -71,5 +71,4 @@ const air = (stage, t, p, Q) => { tag(stage, Q.plane, '초계기', -10, 130, win
 // ---- close ----
 const close = (stage, t, p, Q) => { const c = stage.ctx, a1 = up(t, p.c2 - 0.1, 0.5), a2 = up(t, p.c4 - 0.2, 0.5), a3 = up(t, p.c4 + 1.0, 0.5), h = up(t, p.S.close[0] + 0.1, 0.4) * (1 - a1); topShade(c, 1, 700, 0.58); if (h > 0.01) K.head(stage, '', '예인 소나가 긴 까닭', h, h); txt(stage, K.CLOSING[0], 540, 336, 62, INK, a1, {role: 'display'}); txt(stage, K.CLOSING[1], 540, 420, 66, AMB, a2, {role: 'display'}); txt(stage, K.END_LINE, 540, 496, 32, '#C9DAE3', a3, {weight: 500});
   tag(stage, Q.stern, '배의 소음', -250, 30, win(t, p.c2, p.c3 - 0.1), {color: WHITE, size: 40}); tag(stage, Q.am, '늘어선 귀', 230, 60, up(t, p.c3, 0.4), {size: 40}); };
-const ending = () => {};
-export const scenes = Object.fromEntries(Object.entries({hook, line, sea, noise, ears, arrive, sum, length, mirror, air, close, ending}).map(([k, f]) => [k, wrap(f)]));
+export const scenes = Object.fromEntries(Object.entries({hook, line, sea, noise, ears, arrive, sum, length, mirror, air, close}).map(([k, f]) => [k, wrap(f)]));

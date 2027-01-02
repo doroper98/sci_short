@@ -177,11 +177,4 @@ SC.close = function (t, p, a, b) {
   this.at('stern', this.ap([-58, 0, 0])); const P = this.tow.P, n_ = this.tow.n; this.at('a0', P[n_ * 0.36 | 0]); this.at('a1', P[n_]); this.at('am', P[n_ * 0.68 | 0]); this.at('bow', this.ap([61, 0, 0])); this.at('hole', this.ap(SHIP.tow));
   return {sunAt: this.ship.position, shadowR: 90, bloom: 0.32, exp: 1.2};
 };
-// ---- ending: 고요한 물속, 멀어지는 배, 천천히 빛나는 마이크 ----
-SC.ending = function (t, p, a, b) {
-  this.base(t, {mode: 2, beta: 0.62, kd: 0.62, sun: [0.42, 0.72, 0.05], amp: 0.7, sky: 0.7, dim: 0.72}); const q = (t - a) / (b - a), e = ez(t, a, b), X = KN * (t - a); this.putShip(t, X + 20, 0, 0, 0.7);
-  const L = this.towLine({lead: 130, arr: 250, depth: 30, wob: 0.9, t, sink: 1}), tx = L[L.length - 1].x; this.camera(tx + lerp(-16, -25, e), -30 + lerp(-5.5, -8.5, e), lerp(17, 25, e), tx + lerp(44, 62, e), -30 + lerp(5, 9, e), lerp(-3, 1, e), 46, {near: 0.2});
-  const lam = 60, c = 13, on = up(t, p.z1 + 0.2, 2.5), am = on * (1 - 0.0 * q); this.tow.g.visible = true; this.tow.set(this.st.cam, L, {split: 0.35, px: 3, pxA: 6.5, rA: 0.34, r: 0.05, dots: 52, dotPx: 1.15, lit: (i, v) => am * Math.pow(0.5 + 0.5 * Math.cos(6.2832 * (((v.x - tx) * 0.9 + v.z * 0.4) / lam - (t - a) * c / lam * -1)), 4), hotK: 2.6});
-  this.at('tail', L[L.length - 1]); return {sunAt: V(tx + 40, -30, 0), shadowR: 60, ray: 1.0, bloom: 0.38, snowBox: 70, snow: 1.2};
-};
 World.prototype.towLine = World.prototype.line; for (const k in SC) World.prototype[k] = SC[k];
