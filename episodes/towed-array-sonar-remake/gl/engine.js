@@ -31,10 +31,10 @@ function makeTextures() {
 export const U = {
   uT: {value: 0}, uAmp: {value: 1}, uMode: {value: 2}, uCam: {value: new THREE.Vector3()}, uCutP: {value: new THREE.Vector3()}, uCutN: {value: new THREE.Vector3(0, 0, 1)},
   uSun: {value: new THREE.Vector3(0.35, 0.82, 0.3).normalize()}, uBeta: {value: new THREE.Vector3(0.011, 0.0046, 0.0034)}, uKd: {value: new THREE.Vector3(0.03, 0.0125, 0.0085)},
-  uShallow: {value: new THREE.Color(0.055, 0.33, 0.42)}, uDeep: {value: new THREE.Color(0.0035, 0.018, 0.042)}, uRipple: {value: null}, uMixed: {value: null}, uSky: {value: 1}, uCaus: {value: 1}, uSurfA: {value: 1}, uRip: {value: 1}, uObj: {value: 0},
+  uShallow: {value: new THREE.Color(0.055, 0.33, 0.42)}, uDeep: {value: new THREE.Color(0.0035, 0.018, 0.042)}, uRipple: {value: null}, uMixed: {value: null}, uSky: {value: 1}, uCaus: {value: 1}, uSurfA: {value: 1}, uRip: {value: 1}, uObj: {value: 0}, uEnt: {value: new THREE.Vector4(0, 0, 0, 0)}, uWet: {value: 1},
 };
 export const COMMON = /* glsl */`
-uniform int uMode; uniform vec3 uCam,uCutP,uCutN,uSun,uBeta,uKd,uShallow,uDeep; uniform sampler2D uRipple,uMixed; uniform float uSky,uCaus,uSurfA,uRip,uObj;
+uniform int uMode; uniform vec3 uCam,uCutP,uCutN,uSun,uBeta,uKd,uShallow,uDeep; uniform sampler2D uRipple,uMixed; uniform float uSky,uCaus,uSurfA,uRip,uObj,uWet; uniform vec4 uEnt;
 ${SEA_GLSL}
 vec3 skyCol(vec3 d){ float h=max(d.y,0.); vec3 c=mix(vec3(.40,.54,.64),vec3(.085,.20,.37),pow(h,.5)); c=mix(vec3(.52,.61,.66),c,smoothstep(0.,.13,h));
   vec2 q=d.xz/(h+.16); float n=texture2D(uMixed,q*.11+vec2(.1,.37)).b*.65+texture2D(uMixed,q*.31+vec2(uT*.0006,.1)).b*.35; float cl=smoothstep(.5,.78,n)*smoothstep(.02,.22,h); c=mix(c,vec3(.74,.79,.82),cl*.62);
@@ -48,7 +48,8 @@ float waterPath(vec3 w,out bool under,out vec3 entry){ vec3 v=w-uCam; float L=le
   return 0.; }
 vec3 caustic(vec3 p){ vec2 q=p.xz-uSun.xz/uSun.y*p.y; float a=texture2D(uMixed,q*.045+vec2(uT*.010,uT*.004)).r, b=texture2D(uMixed,q*.052-vec2(uT*.006,-uT*.009)).g; return vec3(min(a,b)*4.9); }
 vec3 applyWater(vec3 c,vec3 w,vec3 n,float glow){ bool u; vec3 e; float L=waterPath(w,u,e);
-  if(!u) { if(uMode==0&&glow<.5){ float D=length(w-uCam); c=mix(vec3(.50,.595,.645)*uSky,c,exp(-D*.00022)); } return c; }
+  if(!u) { if(uMode!=3&&glow<.5&&uWet>0.){ float hh=w.y-seaH(w.xz)+(texture2D(uMixed,w.xz*.09+w.y*.05+uT*.02).b-.5)*.5; if(hh<1.&&w.y>-.6) c*=mix(vec3(1.),vec3(.46,.52,.56),smoothstep(.85,.1,hh)*uWet); if(uMode==0&&w.y<-1.) c=mix(c,vec3(.006,.060,.090),1.-exp((w.y+1.)*.011)); }
+  if(uMode==0&&glow<.5){ float D=length(w-uCam); c=mix(vec3(.50,.595,.645)*uSky,c,exp(-D*.00022)); } return c; }
   float dep=min(w.y-seaH(w.xz),0.); if(glow<.5&&w.y<.0){ vec3 dn=max(exp(dep*uKd),vec3(.62,.9,1.)*uObj); float cu=uCaus*smoothstep(-70.,-1.,dep)*max(n.y,0.); c*=dn*mix(vec3(1.),vec3(.45)+caustic(w)*.85,clamp(cu,0.,1.)); }
   vec3 d=normalize(w-uCam); vec3 tr=exp(-uBeta*L); return c*tr+inscat(e+d*min(L*.5,140.),d)*(1.-tr); }
 `;
@@ -76,15 +77,18 @@ function oceanMesh() {
     fragmentShader: `precision highp float; varying vec3 vWp; uniform vec4 uShip; uniform float uWake,uShipL; ${COMMON}
     void main(){ bool u; vec3 e; if(uMode==1&&dot(vWp-uCutP,uCutN)<0.) discard; float L=waterPath(vWp-vec3(0.,.02,0.),u,e); vec3 v=normalize(vWp-uCam); float D=length(vWp-uCam);
       vec2 q=vWp.xz; vec4 a=texture2D(uRipple,q*.031+vec2(uT*.011,uT*.004)), b=texture2D(uRipple,q*.113-vec2(uT*.021,-uT*.013)), c=texture2D(uRipple,q*.0071+vec2(-uT*.002,uT*.003)); 
-      float fade=uRip/(1.+D*.004); vec2 g=seaG(q)+((a.rg-.5)*.34/(1.+D*.0022)+(b.ba-.5)*.26/(1.+D*.012)+(c.rg-.5)*.24)*fade;
+      float fade=uRip/(1.+D*.004); vec2 g=seaG(q)+((a.rg-.5)*.34/(1.+D*.0022)+(b.ba-.5)*.26/(1.+D*.012)+(c.rg-.5)*.24*exp(-D*.0022))*fade;
       // 배가 지나간 자리(항적): 배의 좌표로 옮겨, 뒤로 퍼지는 거품
       float foam=0.; if(uWake>0.){ vec2 r=q-uShip.xy; float s=dot(r,uShip.zw), w=abs(dot(r,vec2(-uShip.w,uShip.z))); float cr=dot(r,vec2(-uShip.w,uShip.z)); float n=texture2D(uMixed,mat2(.80,.60,-.60,.80)*vec2(s*.016+uT*.11,cr*.041)).b*.6+texture2D(uMixed,mat2(.28,.96,-.96,.28)*vec2(s*.033+uT*.23,cr*.071)+.37).b*.4, n2=texture2D(uMixed,mat2(.92,.39,-.39,.92)*q*.083+uT*.01).b;
-        float back=-s-uShipL*.5; if(back>-3.){ float wd=6.2+max(back,0.)*.055; foam+=smoothstep(wd,wd*.25,w)*exp(-max(back,0.)/170.)*smoothstep(.34,.78,n*.62+n2*.5); }
+        float back=-s-uShipL*.5; if(back>-3.){ float wd=6.2+max(back,0.)*.055; foam+=smoothstep(wd,wd*.25,w)*exp(-max(back,0.)/170.)*smoothstep(.16,.74,texture2D(uMixed,mat2(.6,-.8,.8,.6)*q*.034+uT*.004).r*.95+texture2D(uMixed,mat2(.94,.34,-.34,.94)*q*.083-uT*.006).g*.75+n*.30); }
         float fr=uShipL*.5-s; if(fr>0.&&fr<uShipL+40.){ float hb=7.6*(1.-pow(clamp(1.-fr/(uShipL*.42),0.,1.),2.)); float ed=w-hb; float sp=1.2+fr*.16; foam+=smoothstep(1.2+fr*.07,0.,abs(ed-sp+1.))*exp(-fr/26.)*smoothstep(.36,.66,n2)*1.2+smoothstep(1.5,0.,abs(ed))*.42*smoothstep(.42,.72,n2)*(.35+exp(-fr/50.)); }
+        { float hw=5.9; foam+=smoothstep(hw+1.6,hw-.6,w)*smoothstep(-1.2,.2,back)*exp(-max(back,0.)/7.)*(.45+.75*smoothstep(.3,.62,n2*.55+n*.5)); }
         foam=clamp(foam*uWake,0.,1.); }
+      if(uEnt.z>0.){ vec2 r=q-uEnt.xy; float l=length(r), n3=texture2D(uMixed,q*.21-uT*vec2(.05,.02)).b; float tr=dot(r,-uShip.zw), sd=abs(dot(r,vec2(-uShip.w,uShip.z))); foam=clamp(foam+uEnt.z*(smoothstep(.95,.15,l)+smoothstep(.25+tr*.16,0.,sd)*step(0.,tr)*exp(-tr/5.)*.8)*smoothstep(.2,.55,n3+.15),0.,1.); }
       vec3 n=normalize(vec3(-g.x,1.,-g.y)); vec3 col;
       if(v.y<0.&&!(uMode==2)){ // 위에서 본 수면: 하늘 비침 + 물빛
-        if(u){ col=vec3(0.); } float f=.02+.98*pow(1.-max(dot(-v,n),0.),5.); vec3 r=reflect(v,n); r.y=abs(r.y); vec3 body=vec3(.006,.050,.078)+vec3(.0,.036,.042)*max(seaH(q)+.2,0.); col=mix(body*(.6+.6*uSky),skyCol(r),clamp(f,0.,1.)); 
+        if(u){ col=vec3(0.); } float f=.02+.98*pow(1.-max(dot(-v,n),0.),5.); vec3 r=reflect(v,n); r.y=abs(r.y); vec3 body=vec3(.006,.050,.078)+vec3(.0,.036,.042)*max(seaH(q)*exp(-D*.0035)+.2,0.); col=mix(body*(.6+.6*uSky),skyCol(r),clamp(f,0.,1.)); 
+        if(uWake>0.){ vec2 r=q-uShip.xy+g*9.; float bk=-dot(r,uShip.zw)-uShipL*.5, w=abs(dot(r,vec2(-uShip.w,uShip.z))); float gz=pow(1.-clamp(-v.y,0.,1.),3.); col*=1.-.66*gz*smoothstep(-.5,.3,bk)*smoothstep(22.,1.,bk)*smoothstep(7.6,5.2,w-bk*.05); }
         col=mix(col,vec3(.80,.87,.89)*uSky,foam*.85); col=mix(vec3(.50,.595,.645)*uSky,col,exp(-D*.00042*(1.-abs(v.y)*.97))); gl_FragColor=vec4(col,uSurfA); return; }
       // 물속에서 올려다본 수면: 굴절하면 하늘, 아니면 물이 되비친다
       vec3 nn=-n; float c1=max(-dot(v,nn),0.); vec3 t=refract(v,nn,1.333); vec3 ins=inscat(vec3(0.,-2.,0.),reflect(v,nn)); 
