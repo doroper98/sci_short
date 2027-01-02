@@ -24,7 +24,7 @@
 
 여느 밤 제작 단계(새 편 또는 쉼)를 마친 뒤, 시간이 남으면 `config/ig_remakes.json` 순서에서 `ig_remakes/` 에 영상이 없는 첫 편 하나를 만든다. 새 편 비축이 우선이다.
 
-1. `episodes/<slug>-remake/` 가 있으면(원본 손질이 끝난 편) 4번부터. 19 는 2026-12-14, 23 은 2026-12-15 에 영상까지 끝났다 — 다음은 27.
+1. `episodes/<slug>-remake/` 가 있으면(원본 손질이 끝난 편) 4번부터. 19 는 2026-12-14, 23 은 2026-12-15, 27 은 2027-01-02 에 영상까지 끝났다 — 다음은 20. 27 은 사용자가 따로 부탁해 대본과 장면(3D)을 처음부터 새로 만들었으므로 아래 '규격에 맞추기'의 본보기가 아니다.
 2. 없으면 `episodes/<slug>/` 를 `episodes/<slug>-remake/` 로 복사하고 아래 '규격에 맞추기'를 한다. 19(`episodes/gravity-time-remake/`, 2026-12-14)가 본보기다 — 옛 판과의 차이는 `git diff main~ -- episodes/gravity-time episodes/gravity-time-remake` 대신 두 폴더를 diff 해서 본다.
 3. 대본 Fable 검수(첫 문장·발음).
 4. 목소리와 소리, 렌더:
