@@ -1,0 +1,979 @@
+{
+ "schema_version": 1,
+ "pipeline": "narration-v1",
+ "ported_from": {
+  "repo": "https://github.com/doroper98/osint_generator",
+  "commit": "131db0097a547a3fd0742488540eedc229017073"
+ },
+ "script": "/home/runner/work/sci_short/sci_short/episodes/four-dimensional-sound/script.json",
+ "script_sha256": "fcc9589309f91621816e041309952f3266bf835d912564c7b9afcb82f9f99bcf",
+ "voice_reference": {
+  "path": "/home/runner/work/sci_short/sci_short/config/voice-reference.json",
+  "sha256": "813b146b4842af0d7ca23ee50e5c0abec799a1f492f74e712ca90e473e8dc812"
+ },
+ "voice": "supertonic-3 F1 ×1.15 + final_fall 6st",
+ "degraded": false,
+ "max_sec": 180.0,
+ "too_long": false,
+ "models": {
+  "dir": "/home/runner/work/sci_short/sci_short/models",
+  "supertonic": {
+   "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+   "sha1": {
+    "onnx/duration_predictor.onnx": "7506c6781997d06c7e0f203e8c16555fe39ad115",
+    "onnx/text_encoder.onnx": "bef43a4d0bd4889e08aaa2c2e107ecc5aebd6e00",
+    "onnx/vector_estimator.onnx": "6460a27d6787bead8f0cc6973c28be6281930076",
+    "onnx/vocoder.onnx": "5e94809905565e9bfbc54a130137c37e03bc2048",
+    "onnx/tts.json": "310fe80fdba5a36d03a4c0c85561be5c3e1c2da7",
+    "onnx/unicode_indexer.json": "c8133b892e49c85f47880f1ac0226f91579ea5ac",
+    "voice_styles/M3.json": "7764333982bc4d4d27b3872ead13dfe4b0400d81",
+    "LICENSE": "e6ab935ad6e8025ce4bf68e7382bd5332f4329ea"
+   }
+  },
+  "mms_fa": {
+   "url": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+   "sha1": "0300fd9ae57a63e3bd239ae1337e32127a587214",
+   "min_score": 0.62
+  }
+ },
+ "final_fall_rules": {
+  "enabled": true,
+  "suffix": "니다",
+  "span_chars": 3,
+  "semitones": 6.0,
+  "pre_sec": 0.03,
+  "crossfade_sec": 0.03,
+  "f0_floor_hz": 60.0,
+  "f0_ceil_hz": 260.0,
+  "frame_ms": 5.0,
+  "octave_clean": {
+   "enabled": true,
+   "ratio_hi": 1.5,
+   "ratio_lo": 0.6,
+   "gate_db": -30.0,
+   "rms_ms": 20.0,
+   "record_frames": 10
+  },
+  "curve": "linear"
+ },
+ "soft": {
+  "speed": 0.95,
+  "gap_before_sec": 1.8,
+  "gap_between_sec": 1.3,
+  "fall_semitones": 3.0,
+  "gain_db": -2.5,
+  "shelf_hz": 4500.0,
+  "shelf_db": -4.0
+ },
+ "libraries": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "onnxruntime": "1.22.1",
+  "soundfile": "0.14.0",
+  "pyworld": "0.3.5",
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1",
+  "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+  "python": "3.13.18"
+ },
+ "alignment_runtime": {
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "uroman": "1.3.1.1"
+ },
+ "timings_sec": {
+  "synth_sec": 926.45,
+  "align_sec": 56.27,
+  "prosody_trim_sec": 39.85,
+  "total": 1026.47
+ },
+ "caption_warnings": [],
+ "sentences": [
+  {
+   "id": "s01",
+   "tts": "번개는 순식간인데, 천둥은 길게 우르릉거립니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "85d3779d973c0a279ae64667deab9a500d32e9e83cd8e5708f1bf7130b94c222",
+   "seed": 4562005846582508492,
+   "chunks": [
+    "번개는 순식간인데, 천둥은 길게 우르릉거립니다."
+   ],
+   "raw_mp3_sha256": "664555842652c01bdca5698426e9bd4b40bfad129be9e0a8bbf41e88e10bf91e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9447,
+    "elapsed_ms": 8687,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.015,
+     3.64
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 161.04,
+    "f0_end_hz": 147.5,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "f5424b9fc92290fb7075785fbd554f6ae8243d98ea3d45c3a623b34771cddd62",
+   "npy_sha256": "1f634af3f1bad1e056855df72c040692d08ea1df6f3bad479496313d10ff13bf",
+   "trim_offset": 0.42630385487528344,
+   "duration": 3.0680045351473924
+  },
+  {
+   "id": "s02",
+   "tts": "만약 사차원의 소리를 듣는다면, 왜 모두 천둥처럼 길어질까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "557710aee390e651d54581bc7fb4f0c547bf151062b5e4b8009ece06f5f4e64c",
+   "seed": 17143550390559945033,
+   "chunks": [
+    "만약 사차원의 소리를 듣는다면, 왜 모두 천둥처럼 길어질까요?"
+   ],
+   "raw_mp3_sha256": "1b92a2e78cb819b497fc5e0e4b7c694feae63de4e21501a240d9b9086b5d8dda",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8814,
+    "elapsed_ms": 1615,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "fdba3c2bf268d89160169f9cca4164963b981669022911ca5a35016fb4c74a52",
+   "npy_sha256": "96dd21577986e4e11aea9211fea0d430083e0c1a783502ab3833a474ce6cdafb",
+   "trim_offset": 0.5331519274376417,
+   "duration": 3.9893650793650792
+  },
+  {
+   "id": "s03",
+   "tts": "우리가 사는 삼차원에서는, 탁 트인 곳에서 풍선이 터지면 소리가 얄븐 공 껍질처럼 퍼집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "1c00a605909a7461ee99c1be474aa8ba1b455c6d415a697f674769e58584afaf",
+   "seed": 7634390175583565507,
+   "chunks": [
+    "우리가 사는 삼차원에서는, 탁 트인 곳에서 풍선이 터지면 소리가 얄븐 공 껍질처럼 퍼집니다."
+   ],
+   "raw_mp3_sha256": "2c78e5df99d88bd3b892abdf89a2c8d498df59af8ab20086e545787acb3f4495",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9575,
+    "elapsed_ms": 2223,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.165,
+     6.97
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 169.61,
+    "f0_end_hz": 128.39,
+    "octave_fixed_n": 53
+   },
+   "processing_fingerprint": "dcd7debb163a7b965341fe1b4c90ca7f8c917257ae4d385077b9eb3e056f90ed",
+   "npy_sha256": "5bc3d0b2d3a7639dfa7c56867981df17cf39442b7447e92a0ef3cd6548a497de",
+   "trim_offset": 0.49639455782312925,
+   "duration": 6.289160997732426
+  },
+  {
+   "id": "s04",
+   "tts": "껍질이 마이크를 지나는 순간 한 번 크게 울리고, 지나간 뒤에는 조용해집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "cef6b81c290d8705c71f47cc91cb76f6d9d15241434750501ab9b768837d2120",
+   "seed": 7223501380136269414,
+   "chunks": [
+    "껍질이 마이크를 지나는 순간 한 번 크게 울리고, 지나간 뒤에는 조용해집니다."
+   ],
+   "raw_mp3_sha256": "f010336aa6d6a3813913e58bbfec54cad056ec685057a967b332f9330e15804c",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9768,
+    "elapsed_ms": 1773,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.665,
+     5.36
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.19,
+    "f0_end_hz": 128.76,
+    "octave_fixed_n": 38
+   },
+   "processing_fingerprint": "ddc8e3f9b8192a198807b4b650edd71afafd928dce91c2a5a33198ab530112cd",
+   "npy_sha256": "d6feb6ec9f100db3255978f61cc3b8ad2fd2e3cc281dfd3c543f81f534d1cc1e",
+   "trim_offset": 0.4015419501133787,
+   "duration": 4.804489795918367
+  },
+  {
+   "id": "s05",
+   "tts": "껍질의 안쪽에는, 소리가 남찌 않습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "8ab884ba9c2760a0580da785e877d6591ddc93b5bfb678948fff27ae17672a21",
+   "seed": 92144157264226744,
+   "chunks": [
+    "껍질의 안쪽에는, 소리가 남찌 않습니다."
+   ],
+   "raw_mp3_sha256": "bde8024593759c6f97e41d17d96cbab56e7b6f985815993036f6c6dd92a93594",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9614,
+    "elapsed_ms": 1074,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.24,
+     2.935
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.88,
+    "f0_end_hz": 132.4,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "793a1146ba74484d7cf01bdd1029fe3b3ea3b28da9d115b45c435577cdc7e07d",
+   "npy_sha256": "9798e141d57621cb6e3eb54d923804ed5915671ba10e5518415ea376812305cb",
+   "trim_offset": 0.4247619047619048,
+   "duration": 2.350362811791383
+  },
+  {
+   "id": "s06",
+   "tts": "그런데 번개는 점이 아니라, 길이가 몇 킬로미터나 되는 줄입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "a93f09ae26678e0fe80b06e098314dec300650837488bde338295b610e9de651",
+   "seed": 9383247867001230584,
+   "chunks": [
+    "그런데 번개는 점이 아니라, 길이가 몇 킬로미터나 되는 줄입니다."
+   ],
+   "raw_mp3_sha256": "47689370d5db1e330b20ecd02e43b421e1c2d6875785319ca3a2f6de820a95dc",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9215,
+    "elapsed_ms": 1604,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.015,
+     4.815
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.85,
+    "f0_end_hz": 132.8,
+    "octave_fixed_n": 37
+   },
+   "processing_fingerprint": "ba15cf451a8f973fef3863b4ffc9f5d7ebaacc39d6c3e73e7913e5df7288e1f9",
+   "npy_sha256": "d9816fd100fc09b761d20ebea6168f3fd5546338af211e13560f70829229ed45",
+   "trim_offset": 0.5878684807256236,
+   "duration": 4.020929705215419
+  },
+  {
+   "id": "s07",
+   "tts": "줄의 모든 곳이 거의 한꺼번에 소리를 내지만, 가까운 곳의 소리가 먼저 오고, 먼 곳의 소리는 나중에 옵니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "23d517f60e60235026d57e45170bf5c724adf22e524ffd670775cf86190fc60e",
+   "seed": 11614117846429507854,
+   "chunks": [
+    "줄의 모든 곳이 거의 한꺼번에 소리를 내지만, 가까운 곳의 소리가 먼저 오고, 먼 곳의 소리는 나중에 옵니다."
+   ],
+   "raw_mp3_sha256": "9e0f8addca8061d240d1ff1110c514c10ba4cf6410077104c3624185f742fa50",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9164,
+    "elapsed_ms": 2664,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.395,
+     8.085
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 152.56,
+    "f0_end_hz": 135.97,
+    "octave_fixed_n": 18
+   },
+   "processing_fingerprint": "2c27ec0d295e7bfa72edf07aa536a1278700d5e5f7beec65a26fc0c133062ab9",
+   "npy_sha256": "96a69c7521a4753db6891d8891fe85a5198933fcc3c58f41d1cf826355c89df3",
+   "trim_offset": 0.5359410430839002,
+   "duration": 7.414149659863946
+  },
+  {
+   "id": "s08",
+   "tts": "소리 하나하나는 깨끗이 지나가지만, 도착하는 때가 달라서 길게 이어집니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "f0375e3681bcec1ad1e5ca67ab087066affc2ae01aa917748afb50cb90c1e1bb",
+   "seed": 1756503714668784561,
+   "chunks": [
+    "소리 하나하나는 깨끗이 지나가지만, 도착하는 때가 달라서 길게 이어집니다."
+   ],
+   "raw_mp3_sha256": "b7120471dce5f8844090c094d21fda8eb88cec10d07e0266d55ef0c4f973c164",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9762,
+    "elapsed_ms": 1827,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.895,
+     5.645
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 167.37,
+    "f0_end_hz": 132.93,
+    "octave_fixed_n": 40
+   },
+   "processing_fingerprint": "98d719cd6a518d96a529ef02b9b4045f210b3b89c3651332fe335ea302814336",
+   "npy_sha256": "aa190893ebaaf58166a1281042b3055cc6afdf465ef29a25c37b50fd40aabb0b",
+   "trim_offset": 0.5327210884353741,
+   "duration": 4.973854875283447
+  },
+  {
+   "id": "s09",
+   "tts": "꼬리는, 늦게 도착한 먼 곳의 소리입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7ce6a2a21402e4d6b472a8cf869584d57c3736c77046a001ffb5b3802190d28c",
+   "seed": 6581047722502911483,
+   "chunks": [
+    "꼬리는, 늦게 도착한 먼 곳의 소리입니다."
+   ],
+   "raw_mp3_sha256": "bc10ceac51cb1c663fa7c3639bd335716eb79dd8937211279d0b89dc5943da12",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8897,
+    "elapsed_ms": 1097,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.17,
+     2.855
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.46,
+    "f0_end_hz": 128.71,
+    "octave_fixed_n": 38
+   },
+   "processing_fingerprint": "3c7e6a9cf84685bd9808a1140a06c3843c6b5c1d5599cffb5ea7ab75406c0fc5",
+   "npy_sha256": "a64c7203d84047b98b0a3625911ec3415c52313dd25357caf519d73491898083",
+   "trim_offset": 0.3686167800453515,
+   "duration": 2.3289795918367346
+  },
+  {
+   "id": "s10",
+   "tts": "이제 이 줄을 곧게 펴서, 위아래로 끝없이 늘여 보겠습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b57c0bde6bd48e050731cf0252f5516c256d576b722c8d83b984cbd6d9ebd9dc",
+   "seed": 2427953235803118117,
+   "chunks": [
+    "이제 이 줄을 곧게 펴서, 위아래로 끝없이 늘여 보겠습니다."
+   ],
+   "raw_mp3_sha256": "b8defd5d84ddaa6e46947e2545175136a50d64c3b81dd9f5ad85ac05585bfe9e",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8948,
+    "elapsed_ms": 1393,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.405,
+     4.085
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 184.37,
+    "f0_end_hz": 136.3,
+    "octave_fixed_n": 33
+   },
+   "processing_fingerprint": "a563827b5c6befb5915baca067e0f7cdb6f140793cb3fbbb52eafe9d18e96a27",
+   "npy_sha256": "e3f715108090cbc7e2a07fb168445ecbd3f73eeb6e9a725cb98ffca0fc31f31e",
+   "trim_offset": 0.4046485260770975,
+   "duration": 3.53891156462585
+  },
+  {
+   "id": "s11",
+   "tts": "그러면 어느 높이에서 가로로 잘라 보아도, 소리가 퍼지는 모습이 똑같습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "85838fa58fd9037464dcd9a0e85d824c406e6957443d9f9a18a6a1f5f1fbad6a",
+   "seed": 2277266253944712477,
+   "chunks": [
+    "그러면 어느 높이에서 가로로 잘라 보아도, 소리가 퍼지는 모습이 똑같습니다."
+   ],
+   "raw_mp3_sha256": "4f32f08953bc75768f2d490bcdfba041a13cb8183bab123e0c0cff2b6220f7b6",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9755,
+    "elapsed_ms": 1795,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.49,
+     5.265
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.21,
+    "f0_end_hz": 137.13,
+    "octave_fixed_n": 36
+   },
+   "processing_fingerprint": "cc1e02e2d649cbc7a8602654d8c5b24d3f76fa01e0369ced2c3f61c12920d368",
+   "npy_sha256": "b71dad99925f759789478e97c368f32c5d532aacd33ea172416859ea250e0e3e",
+   "trim_offset": 0.5988662131519275,
+   "duration": 4.505646258503401
+  },
+  {
+   "id": "s12",
+   "tts": "그 가운데 한 장만 떼어 내면, 점 하나에서 소리가 퍼지는 이차원 세계와 똑같습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "1ac621c0221ec27d5572889d5518f03230e2e17cd6306ec1406cc817b2fe6465",
+   "seed": 6857303238632787131,
+   "chunks": [
+    "그 가운데 한 장만 떼어 내면, 점 하나에서 소리가 퍼지는 이차원 세계와 똑같습니다."
+   ],
+   "raw_mp3_sha256": "580c57a93d4919aba046212ebfc7c9c9605268892c42a00e9dbff2591ee79654",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9588,
+    "elapsed_ms": 1913,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.105,
+     5.875
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 204.99,
+    "f0_end_hz": 124.04,
+    "octave_fixed_n": 12
+   },
+   "processing_fingerprint": "77a690162d9bbea48dce908281f1b64351fd23cdfa58eea29fb33761067550ca",
+   "npy_sha256": "9a33b4306541066b0e89b1b2431d4c0bffce9ca0b893a6baed0ecbe8e338b719",
+   "trim_offset": 0.45965986394557823,
+   "duration": 5.284081632653061
+  },
+  {
+   "id": "s13",
+   "tts": "납작한 세계의 점 하나는, 끝없이 긴 줄을 자른 자리와 똑같이 소리를 냅니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "c91369de8b87e6fc4b4da1cc8af5300e232bb760d0232f0e77b812d755743b14",
+   "seed": 13088852684414713943,
+   "chunks": [
+    "납작한 세계의 점 하나는, 끝없이 긴 줄을 자른 자리와 똑같이 소리를 냅니다."
+   ],
+   "raw_mp3_sha256": "f394c3721a1b3cb688524f0a2ab14798150f74f289ed1e8ecfc77a9770c9594b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9401,
+    "elapsed_ms": 1848,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.165,
+     5.84
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 185.93,
+    "f0_end_hz": 120.2,
+    "octave_fixed_n": 23
+   },
+   "processing_fingerprint": "87372a046e17b67ff19e0aa9c8dd62821ca65e2ca74a176c5cfc8a81d31edcb8",
+   "npy_sha256": "59719e48144cc140d025ad740f324e7bd8abef5433be60ec61c67f495a3b8e45",
+   "trim_offset": 0.5825170068027211,
+   "duration": 5.184013605442177
+  },
+  {
+   "id": "s14",
+   "tts": "그래서 줄의 더 먼 곳에서 떠난 소리가 끝없이 뒤따라와, 완전히 조용해지는 순간이 오지 않습니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "b6674816bf4489d20dd18e27329f6a8fdaae77a8ef9cdf176b61ca6f3d09a7c5",
+   "seed": 2539408384168644159,
+   "chunks": [
+    "그래서 줄의 더 먼 곳에서 떠난 소리가 끝없이 뒤따라와, 완전히 조용해지는 순간이 오지 않습니다."
+   ],
+   "raw_mp3_sha256": "2a3b7d47dd81d087616336d79ea23a5cddd90f64fb3e1b62100c2a8fa07a083a",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.92,
+    "elapsed_ms": 2291,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.295,
+     6.935
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 164.93,
+    "f0_end_hz": 127.63,
+    "octave_fixed_n": 12
+   },
+   "processing_fingerprint": "acc1b72c289d943fb3fb904994db3476baca020cfd54510047bdb6920668ec1c",
+   "npy_sha256": "a856a9d00c870cfc66d59bca4a17b8219f854cd1c15d8e3d86cdabfae1a96f0e",
+   "trim_offset": 0.6317460317460317,
+   "duration": 6.287687074829932
+  },
+  {
+   "id": "s15",
+   "tts": "이렇게 한 차원 위에서 답을 찾아 내려오는 방법을, 수학에서는 아다마르의 하강뻡이라고 합니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "21d904ac1e28f83a5821cc182b0c7211b5c892207d9612b915fbc6ee60a395fd",
+   "seed": 14513879751937860182,
+   "chunks": [
+    "이렇게 한 차원 위에서 답을 찾아 내려오는 방법을, 수학에서는 아다마르의 하강뻡이라고 합니다."
+   ],
+   "raw_mp3_sha256": "1916a3f0336c3143b84e9e7efb983b63b7c3639e69b7fd1efd1eb985bd2016dd",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9707,
+    "elapsed_ms": 2180,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.93,
+     6.61
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 176.37,
+    "f0_end_hz": 125.82,
+    "octave_fixed_n": 28
+   },
+   "processing_fingerprint": "afa511b3229c9cd8e309836b118f09f920e472999163e4258d466c774a9c13a7",
+   "npy_sha256": "414556956c99119ec25dc4b47b5f55a29acddd71dcab6dc0feaecfcd405e98ad",
+   "trim_offset": 0.5848979591836735,
+   "duration": 5.897936507936508
+  },
+  {
+   "id": "s16",
+   "tts": "사차원도 같습니다. 사차원의 점 하나는, 오차원에 놓인 끝없이 긴 줄을 자른 자리처럼 소리를 냅니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "f7ac69931fc9c26aac8668b26e33516768c5fb4f901fc43a5f90c42b7bdf62ff",
+   "seed": 8356533353885342998,
+   "chunks": [
+    "사차원도 같습니다. 사차원의 점 하나는, 오차원에 놓인 끝없이 긴 줄을 자른 자리처럼 소리를 냅니다."
+   ],
+   "raw_mp3_sha256": "a920672ef7c41bfed3b45696889cddb637452c3d3cb9e5d7436840be9bb5d7e7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9231,
+    "elapsed_ms": 2496,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.655,
+     7.405
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 187.0,
+    "f0_end_hz": 128.16,
+    "octave_fixed_n": 19
+   },
+   "processing_fingerprint": "42d31320305e59cf73fa5965c5c0971bd750410e3d24af3f03646a08be623372",
+   "npy_sha256": "63271b902996f9a185bc55160a9019d9c58c9a96abde830f837e6932b3f4240a",
+   "trim_offset": 0.5197052154195011,
+   "duration": 6.741020408163266
+  },
+  {
+   "id": "s17",
+   "tts": "줄의 먼 곳에서 출발한 소리가 늦게 도착하니, 사차원의 소리에도 꼬리가 남씁니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "396e3db2689ff762992d7444734ca3294bd0559e86a6642ec785023669317ee5",
+   "seed": 12511485623962951924,
+   "chunks": [
+    "줄의 먼 곳에서 출발한 소리가 늦게 도착하니, 사차원의 소리에도 꼬리가 남씁니다."
+   ],
+   "raw_mp3_sha256": "08b2944ca72044e7fab80ac22864e4e8ea0827057ce64760653ea9710bb5c085",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9143,
+    "elapsed_ms": 2047,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.375,
+     6.175
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 162.02,
+    "f0_end_hz": 128.84,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "095905bafa3c9b4e05833239a61c24dd258b3de7bee10765df68b3d0b6fa7b9b",
+   "npy_sha256": "fdc3b7de0f632d21cd0c7383b40bbd275ec6fd5cd1a10416df15f60a78976331",
+   "trim_offset": 0.5799546485260771,
+   "duration": 5.437755102040816
+  },
+  {
+   "id": "s18",
+   "tts": "계산해 보면, 삼차원부터 홀쑤 차원에서는 파동이 깨끗이 지나가고, 짝수 차원에서는 꼬리가 남씁니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "70f33a606ebf41feeb884c406d04b656835bfdacbe9a302f28d48904ae651a6a",
+   "seed": 10421094768399777294,
+   "chunks": [
+    "계산해 보면, 삼차원부터 홀쑤 차원에서는 파동이 깨끗이 지나가고, 짝수 차원에서는 꼬리가 남씁니다."
+   ],
+   "raw_mp3_sha256": "e147be0fad046b04ecbd0eb259cdeca7ac4f5b9a798b03931e74f884879e8c62",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9185,
+    "elapsed_ms": 2597,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.1,
+     7.875
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 164.37,
+    "f0_end_hz": 123.06,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "2c024f5a5a4835318183e925e79872226f1093ce6080926b5b37c7fd5706ce2e",
+   "npy_sha256": "2a9b0007baef6c262eb2b3b833f2140a69066edce78027f7f77d8a88e86f82ed",
+   "trim_offset": 0.5879591836734694,
+   "duration": 7.137596371882086
+  },
+  {
+   "id": "s19",
+   "tts": "꼬리 없이 지나가는 이 성질을, 강한 하위헌스 월리라고 합니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "c6563a48867d89e7fe6d540c46fdc3f0f2a2444004b7337ff6058e1cad23f57a",
+   "seed": 15297443876291039973,
+   "chunks": [
+    "꼬리 없이 지나가는 이 성질을, 강한 하위헌스 월리라고 합니다."
+   ],
+   "raw_mp3_sha256": "e06f9d7fa47db31eb46e85a49eec0343f6b8f59ed1c632d447b10064c7232eb8",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9525,
+    "elapsed_ms": 1471,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.81,
+     4.53
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 181.26,
+    "f0_end_hz": 133.33,
+    "octave_fixed_n": 13
+   },
+   "processing_fingerprint": "766c266df56a7af17058b2245e89047b41c74581f3695b5b7641d4338b1f9fd7",
+   "npy_sha256": "d6dce16fe03ea4de9e6804a61420a6abae580c230a96dd8eaba3851bc058baa2",
+   "trim_offset": 0.622312925170068,
+   "duration": 3.7385714285714284
+  },
+  {
+   "id": "s20",
+   "tts": "삼차원의 점도 사차원의 줄을 자른 자리로 볼 쑤 있지만, 그때는 늦게 온 소리들이 서로 정확히 지워집니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "293a72cf0e9c4ff9c7c361b64f36e4e39381a46278072a157cbc92126ef6971e",
+   "seed": 11407410313673700832,
+   "chunks": [
+    "삼차원의 점도 사차원의 줄을 자른 자리로 볼 쑤 있지만, 그때는 늦게 온 소리들이 서로 정확히 지워집니다."
+   ],
+   "raw_mp3_sha256": "5bf34c41944037d7f976651931dfad78eb435c1ddd4fd84c34026dd3052fdd93",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9137,
+    "elapsed_ms": 2392,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     6.63,
+     7.33
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 168.04,
+    "f0_end_hz": 132.56,
+    "octave_fixed_n": 24
+   },
+   "processing_fingerprint": "da791f41cd579b9bf618fb255c12336eb96ae7a5ff71a2015b7483147dd48007",
+   "npy_sha256": "e245f819e547ea13fb0ad619b67d1606903fb70531953e44bf205dca65c72f02",
+   "trim_offset": 0.484875283446712,
+   "duration": 6.74092970521542
+  },
+  {
+   "id": "s21",
+   "tts": "그렇다고 사차원이 온통 뭉개진 세상이라는 뜻은 아닙니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "593b54055f648530436faa8dd77cbb24e13aa5ef0f9e24d0201ddea6f9717207",
+   "seed": 8379824404654229894,
+   "chunks": [
+    "그렇다고 사차원이 온통 뭉개진 세상이라는 뜻은 아닙니다."
+   ],
+   "raw_mp3_sha256": "75d3c1c44dc0db0ceba8e960f711f43318426eca0d6d17cac106541d9a0d88d7",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.934,
+    "elapsed_ms": 1370,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     3.195,
+     3.93
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 174.59,
+    "f0_end_hz": 131.0,
+    "octave_fixed_n": 33
+   },
+   "processing_fingerprint": "ca46d70d43a8e0d7df975252448f606e9e525a476bf84aa27796c2221f3111cd",
+   "npy_sha256": "876811ba29fa9bd074a223b7778ee177f100623e8cfb66e92e4f7535731bf1c6",
+   "trim_offset": 0.4965079365079365,
+   "duration": 3.2718820861678006
+  },
+  {
+   "id": "s22",
+   "tts": "꼬리는 금세 약해지고, 아주 빠르게 떨리는 파동에서는 거의 남찌 않습니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "3b24beaf730b436c9e8fcf6202d8a03bd4f9c68337056c3bb7642ebb580b3ebe",
+   "seed": 4695399574200033786,
+   "chunks": [
+    "꼬리는 금세 약해지고, 아주 빠르게 떨리는 파동에서는 거의 남찌 않습니다."
+   ],
+   "raw_mp3_sha256": "5abf8989b24b58b251c3f47d214e5f1118d223c39cf744e5aadbc81d3f4b448b",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9622,
+    "elapsed_ms": 1747,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     4.43,
+     5.11
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.71,
+    "f0_end_hz": 143.3,
+    "octave_fixed_n": 7
+   },
+   "processing_fingerprint": "a98ab573f9df3ae47a5b2f17927ebbed9397e0fa4b2b566908938510d57c6ad3",
+   "npy_sha256": "fb8190bddc6cdd2fe8b26c3d3f967bf5bb449269100c0559f96702172bb64d2f",
+   "trim_offset": 0.4014512471655329,
+   "duration": 4.626099773242631
+  },
+  {
+   "id": "s23",
+   "tts": "사차원의 점 하나는 끝없이 긴 줄의 단면처럼 울려서, 먼 곳의 소리가 계속 뒤따라옵니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "583a30e0e7f0b60697466d8ea0d9ed8dd6ba6fac5019bd75110ce39d844f3338",
+   "seed": 1338426549142708094,
+   "chunks": [
+    "사차원의 점 하나는 끝없이 긴 줄의 단면처럼 울려서, 먼 곳의 소리가 계속 뒤따라옵니다."
+   ],
+   "raw_mp3_sha256": "a732a2bf06de784b4cd52cfca45dd890267e24fb4c70299475b59912ef1e1f33",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9253,
+    "elapsed_ms": 2217,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     5.94,
+     6.625
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 170.2,
+    "f0_end_hz": 131.46,
+    "octave_fixed_n": 30
+   },
+   "processing_fingerprint": "a5c039ca38c89565d6d55572f46d38c1c87845b876ea058c8d52b1b03a316bc2",
+   "npy_sha256": "15c0512609b8129e930a8913e497ac85374df0a8219e9dbfebf02369da563451",
+   "trim_offset": 0.5054875283446713,
+   "duration": 6.001814058956916
+  },
+  {
+   "id": "s24",
+   "tts": "꼬리는, 늦게 도착한 먼 곳의 소리입니다.",
+   "tts_source": "auto",
+   "synth_fingerprint": "7ce6a2a21402e4d6b472a8cf869584d57c3736c77046a001ffb5b3802190d28c",
+   "seed": 6581047722502911483,
+   "chunks": [
+    "꼬리는, 늦게 도착한 먼 곳의 소리입니다."
+   ],
+   "raw_mp3_sha256": "bc10ceac51cb1c663fa7c3639bd335716eb79dd8937211279d0b89dc5943da12",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.8897,
+    "elapsed_ms": 1051,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     2.17,
+     2.855
+    ],
+    "semitones": 6.0,
+    "f0_start_hz": 166.46,
+    "f0_end_hz": 128.71,
+    "octave_fixed_n": 38
+   },
+   "processing_fingerprint": "3c7e6a9cf84685bd9808a1140a06c3843c6b5c1d5599cffb5ea7ab75406c0fc5",
+   "npy_sha256": "a64c7203d84047b98b0a3625911ec3415c52313dd25357caf519d73491898083",
+   "trim_offset": 0.3686167800453515,
+   "duration": 2.3289795918367346
+  },
+  {
+   "id": "s25",
+   "tts": "짤븐 소리가 남김없이 지나가고, 바로 고요해지는 것은, 우리가 삼차원에 살기 때문입니다.",
+   "tts_source": "explicit",
+   "synth_fingerprint": "554b8f5a1bd47f3de163382285b3fac8f925709dba60935d9ec66cce06b55b6e",
+   "seed": 2053157554581088421,
+   "chunks": [
+    "짤븐 소리가 남김없이 지나가고, 바로 고요해지는 것은, 우리가 삼차원에 살기 때문입니다."
+   ],
+   "raw_mp3_sha256": "18d2e5fc184943c42be9cb3c033133519d564628f9048bdcd9b13578aebad99f",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9614,
+    "elapsed_ms": 2632,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": true,
+    "reason": null,
+    "region_sec": [
+     7.13,
+     7.84
+    ],
+    "semitones": 3.0,
+    "f0_start_hz": 157.66,
+    "f0_end_hz": 147.32,
+    "octave_fixed_n": 20
+   },
+   "processing_fingerprint": "3bc9041d324ae9af3ef97f411d6f87eabb9551f72e0c23d8d23961a06a80fb88",
+   "npy_sha256": "106933da988fd11ad8ea6df4e2c820a447665590a115f63b30ed81f836f7059d",
+   "trim_offset": 0.6105668934240362,
+   "duration": 7.082199546485261
+  },
+  {
+   "id": "s26",
+   "tts": "다음에 손뼉을 치고 나면, 그 뒤에 오는 짤븐 고요가, 조금은 고맙지 않을까요?",
+   "tts_source": "explicit",
+   "synth_fingerprint": "ea4d767ef4e8b2e4bb70386ca8192f7c87177dcdef4661ae07b40c07b74d8f8e",
+   "seed": 16554734010808337201,
+   "chunks": [
+    "다음에 손뼉을 치고 나면, 그 뒤에 오는 짤븐 고요가, 조금은 고맙지 않을까요?"
+   ],
+   "raw_mp3_sha256": "53ccd22ed52a46eb6dd7c3ff2c049c5497391596a7140ba542dbe477e01826ee",
+   "synth_cached": false,
+   "alignment": {
+    "source": "mms_forced_alignment",
+    "score_mean": 0.9509,
+    "elapsed_ms": 2253,
+    "cached": false
+   },
+   "final_fall_raw_axis": {
+    "applied": false,
+    "reason": "'니다' 로 끝나지 않는다",
+    "region_sec": null,
+    "semitones": null,
+    "f0_start_hz": null,
+    "f0_end_hz": null,
+    "octave_fixed_n": null
+   },
+   "processing_fingerprint": "1066d822b3e22446fc871679880c00438acb65204d83576f03039bd7a6535566",
+   "npy_sha256": "badf1e7e2b33f8215e64322a5cb442893315e37986b785da5a5e078e2334f734",
+   "trim_offset": 0.6337414965986394,
+   "duration": 6.174671201814059
+  }
+ ],
+ "mix": {
+  "peak_before": 0.574341,
+  "gain": 1.392901,
+  "target_peak": 0.8,
+  "subtype": "PCM_24",
+  "narration_wav_sha256": "bdda939d954054cfceed486fa1b5da2a13fd0792f768e2a2556e669d5eecf128"
+ }
+}
