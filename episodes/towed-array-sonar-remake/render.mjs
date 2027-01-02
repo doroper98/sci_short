@@ -19,12 +19,12 @@ const theme = kit.resolveTheme(ep.theme), stage = kit.createStage({theme});
 const film = theme.name === 'film', useLook = film && ep.look !== false;
 const lookOpt = kit.loadLook(ep.look && typeof ep.look === 'object' ? ep.look : {});   // 한 번만 만든다(편별 덮어쓰기)
 const defaultBackground = film ? s => kit.filmBackground(s, lookOpt) : (s, tt) => kit.background(s, tt);
-function frame(t) {
+async function frame(t) {
   const scene = tl.sceneAt(t), ctx = {tl, events, theme, scene, local: scene.local, kit};
   (ep.background || defaultBackground)(stage, t, ctx);
   const draw = ep.scenes[scene.id];
   if (!draw) throw new Error(`scenes.mjs has no scene "${scene.id}" (timeline scenes: ${tl.scenes.map(s => s.id).join(', ')})`);
-  stage.ctx.save(); draw(stage, t, scene.p, ctx); stage.ctx.restore();
+  stage.ctx.save(); await draw(stage, t, scene.p, ctx); stage.ctx.restore();
   ep.overlays?.(stage, t, ctx);
   kit.drawCaptions(stage, tl, t, {...(ep.captionLayout?.default || {}), ...(ep.captionLayout?.[scene.id] || {})});
   if (useLook) kit.filmLook(stage, t, lookOpt);   // 맨 마지막(안내선 전): 번짐 → 비네트 → 그레인
