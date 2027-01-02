@@ -68,7 +68,7 @@ Scenes partition [0, duration] contiguously. Also `outputs/<slug>/narration/narr
 | 분 | 할 일 | 결과 확인 |
 |---|---|---|
 | 0–5 | `python pipeline/new_episode.py <slug> --title "…" [--theme film]`(기본 film = 숯색 + 질감 층) | `episodes/<slug>/` |
-| 5–15 | `brief.md`: 질문 → 기원·배경 → 본질 → 메커니즘 → 현상 → 오해 → 결론 한 줄 → (감성적인 마무리), 소리 사건 표, 단순화 메모 | 과학 근거·단순화가 적혀 있음 |
+| 5–15 | `brief.md`: 질문 → 기원·배경 → 본질 → 메커니즘 → 현상 → 오해 → 결론 한 줄, 소리 사건 표, 단순화 메모 | 과학 근거·단순화가 적혀 있음 |
 | 15–22 | `script.json` 합니다체 문장, 숫자·기호는 `tts`로 발음 지정, 장면 id | `narrate` 실행 → `timeline.json`의 `duration` ≤ 180, `degraded:false` |
 | 22–45 | `scenes.mjs`: 장면마다 실제로 작동하는 대상, 같은 공간 유지, 라벨·리더선, 비교, 사건 번쩍임 | `run.sh stills` → `contact-sheet.jpg`를 **직접 보고** 고침(반복) |
 | 45–50 | `sound.json`: 화면 사건과 같은 `id`·`at`. 필요할 때만 ambient | `sfx.py`가 events.json과 시각 대조(불일치 시 exit 3) |
