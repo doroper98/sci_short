@@ -19,7 +19,7 @@
 
 "꼬리는, 늦게 도착한 먼 곳의 소리입니다"
 
-사실 출처: 영국 기상청 Met Office(천둥이 길게 들리는 까닭, 번개의 길이), 미국 기상청 NWS(천둥), 홍콩천문대(천둥과 메아리), S. Childress, New York University(2차원 파동과 하강법 강의 자료), University of Toronto PDE 교재 9.1, Encyclopedia of Mathematics(Huygens principle). 꼬리의 세기는 파동 방정식을 직접 계산했습니다.
+사실 출처: 영국 기상청 Met Office(천둥이 길게 들리는 까닭, 번개의 길이), 미국 기상청 NWS(천둥), 홍콩천문대(천둥과 메아리), S. Childress, New York University(2차원 파동과 하강법 강의 자료), University of Toronto PDE 교재 9.1, Encyclopedia of Mathematics(Huygens principle). 꼬리의 세기는 파동 방정식을 직접 계산했습니다. 천둥과 꼬리 소리도 그 계산으로 만든 소리이며 녹음이 아닙니다.
 
 #4차원 #소리 #천둥 #물리학 #과학쇼츠
 ```

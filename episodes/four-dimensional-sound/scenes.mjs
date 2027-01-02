@@ -1,6 +1,6 @@
 // 131 4차원의 소리 — 장면. 무대는 world3d.mjs(three.js), 물결은 waves.mjs(같은 식으로 계산), 글·계기·자막만 2D.
 import {clamp, lerp, smooth, easeInOut, line, circle, rect, rgba, withAlpha} from '../../pipeline/render/index.mjs';
-import * as K from './kit.mjs'; import * as W from './world3d.mjs'; import * as V from './waves.mjs'; import {plan} from './plan.mjs';
+import * as K from './kit.mjs'; import * as W from './world3d.mjs'; import * as V from './waves.mjs'; import {plan, WAVE1, WAVE2} from './plan.mjs';
 export const theme = 'film';
 export const look = {background: {cx: 0.5, cy: 0.42}};
 const P = ctx => plan(ctx.tl), {PAL} = K, v3 = W.vec, ez = (t, a, b) => smooth((t - a) / (b - a)), up = (t, a, d = 0.4) => smooth((t - a) / d), win = (t, a, b, d = 0.4) => up(t, a, d) * (1 - up(t, b - d, d)), NOTE_Y = 1226;
@@ -29,10 +29,12 @@ const strike = s => s < -0.01 ? 0 : s < 0.10 ? 1 : Math.max(Math.exp(-(s - 0.10)
 /** 되풀이할 때 앞 물결을 한 장 만에 지우지 않고 마지막 0.35초 동안 거둔다(L = 이번 되풀이의 길이) */
 const ebb = (s, L) => 1 - smooth((s - (L - 0.36)) / 0.33);
 function boltWave(R, k, {q = () => 0, sig = 0.10} = {}) { k *= smooth((k - 0.0025) / 0.005); if (R <= 0.02 || k < 0.00005) return; const tb = V.shell(R, 0, sig, 1, 1.25); for (const S of FINE) V.volAdd(S, tb, k * 26 / FINE.length); }
+/** 첫 번개의 물결: 첫 말(1.2초)보다 먼저 마이크에 닿게 빠르게 편다 — 천둥 소리(plan.mjs 의 THUNDER.h_th)와 같은 수 */
+
 function hook(stage, t, p0, ctx) {
-  const p = P(ctx), c = 1.25, s1 = t, s2 = t - p.h2, fl = Math.max(strike(s1 + 0.02), strike(s2)), x = ez(t, 0, p.hookEnd);
+  const p = P(ctx), s1 = t, s2 = t - p.h2, fl = Math.max(strike(s1 + 0.02), strike(s2)), x = ez(t, 0, p.hookEnd);
   W.view({yaw: -20 + 7 * x, pitch: 15, dist: lerp(21.5, 20.3, x), at: [540, 1085], fov: 30, target: v3(0, 0.25, 0)}); W.reset(); W.diorama({flash: fl, win: 0.65}); W.bolt(fl);
-  V.volBegin(); const k1 = 0.060 * Math.exp(-s1 * 0.42), k2 = s2 > 0 ? 0.060 * Math.exp(-s2 * 0.36) : 0; boltWave(0.42 + c * s1, k1); if (s2 > 0) boltWave(0.1 + c * s2, k2);
+  V.volBegin(); const k1 = 0.060 * Math.exp(-s1 * 0.42) * (1 - smooth((s1 - 0.9) / 1.7)), k2 = s2 > 0 ? 0.060 * Math.exp(-s2 * 0.36) : 0; boltWave(WAVE1[0] + WAVE1[1] * s1, k1); if (s2 > 0) boltWave(WAVE2[0] + WAVE2[1] * s2, k2);
   V.volEnd(stage, 1); W.draw(stage, {dof: 0.1}); V.volEnd(stage, 0.30, 0.25);
   scrim(stage, 0.55 * ez(t, ...p.morph), up(t, 0.8, 0.4)); K.posterTitle(stage, ez(t, ...p.morph), 1);
 }

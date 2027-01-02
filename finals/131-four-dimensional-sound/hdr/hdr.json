@@ -1,8 +1,8 @@
 {
   "file": "four-dimensional-sound.hdr.mp4",
-  "bytes": 27560072,
-  "sha256": "4ed7a998bb7a2071ae823a3f5a3906a7edc4a53c17f9e73b0c1a08e153834100",
-  "created": "2027-01-02T02:18:40+00:00",
+  "bytes": 27346644,
+  "sha256": "2db69cf1b152e43d68c3bc4b0de1d69fa8edfe8c14e4427a42e71f8a06f4552b",
+  "created": "2027-01-02T04:10:57+00:00",
   "codec": "hevc Main 10",
   "pix_fmt": "yuv420p10le",
   "color": "bt2020 / smpte2084 (PQ) / bt2020nc",
@@ -24,6 +24,6 @@
   "sdr_white_code": 573,
   "peak_code": 741,
   "peak_nits_estimate": 1212,
-  "encode_seconds": 258.8,
+  "encode_seconds": 231.8,
   "note": "peak_nits_estimate 는 무채색으로 보고 luma 코드에서 어림한 값"
 }

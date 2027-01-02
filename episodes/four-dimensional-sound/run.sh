@@ -41,7 +41,8 @@ step_sound()    { make_sound; }
 step_stills()   { make_sound; SCISHORT_ROOT="$ROOT" "$NODE" "$EP/render.mjs" --stills --out "$OUT" --timeline "$NAR/timeline.json"; }
 step_render()   { make_sound; SCISHORT_ROOT="$ROOT" "$NODE" "$EP/render.mjs" --video  --out "$OUT" --timeline "$NAR/timeline.json"; }
 step_sfx()      { make_sound; "$PY" pipeline/audio/sfx.py --sound "$EP/sound.json" --timeline "$NAR/timeline.json" \
-                    --out "$OUT/sfx.wav" --ambient-out "$OUT/ambient.wav" --events-check "$OUT/events.json" ${NO_MUSIC:+--no-music}; }
+                    --out "$OUT/sfx.wav" --ambient-out "$OUT/ambient.wav" --events-check "$OUT/events.json" ${NO_MUSIC:+--no-music}
+                  "$PY" "$EP/tools/real_sound.py" "$EP/real_sound.json" "$NAR/timeline.json" "$OUT/sfx.wav" "$NAR/narration.wav"; }   # 천둥·풍선·꼬리
 step_mix()      { local amb=() mus=(); [[ -f "$OUT/ambient.wav" && -z "${NO_MUSIC:-}" ]] && amb=(--ambient "$OUT/ambient.wav")
                   if [[ -z "${NO_MUSIC:-}" ]]; then
                     local resolved; resolved="$("$PY" pipeline/audio/resolve_music.py "$EP/sound.json" --root "$ROOT")" || exit 3

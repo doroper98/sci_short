@@ -1,8 +1,8 @@
 {
   "file": "four-dimensional-sound.mp4",
-  "bytes": 39493129,
-  "sha256": "85e36392ea999f419387d063c4ee5131378de930932e97b426fcd163e5e01d57",
-  "created": "2027-01-02T02:13:22+00:00",
+  "bytes": 38514096,
+  "sha256": "10ac93312ebfbc9172d46a3fae1cad7e4b41e9edada2fb90f29713884b5872fe",
+  "created": "2027-01-02T04:03:55+00:00",
   "title": "4차원의 소리는 왜 천둥처럼 길어질까 | 4차원의 소리",
   "timeline_duration": 157.519,
   "max_sec": 180.0,
@@ -42,7 +42,7 @@
         "start_time": "0.000000",
         "duration_ts": 2419712,
         "duration": "157.533333",
-        "bit_rate": "1799196",
+        "bit_rate": "1748979",
         "bits_per_raw_sample": "8",
         "nb_frames": "4726",
         "extradata_size": 50,
@@ -95,7 +95,7 @@
         "start_time": "0.000000",
         "duration_ts": 7560912,
         "duration": "157.519000",
-        "bit_rate": "197521",
+        "bit_rate": "198020",
         "nb_frames": "7381",
         "extradata_size": 5,
         "disposition": {
@@ -133,8 +133,8 @@
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
       "duration": "157.533333",
-      "size": "39493129",
-      "bit_rate": "2005575",
+      "size": "38514096",
+      "bit_rate": "1955857",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -147,21 +147,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-19.27",
+    "input_i": "-19.28",
     "input_tp": "-1.87",
-    "input_lra": "5.10",
-    "input_thresh": "-30.17",
-    "output_i": "-14.29",
+    "input_lra": "4.70",
+    "input_thresh": "-30.03",
+    "output_i": "-14.38",
     "output_tp": "-1.50",
-    "output_lra": "4.70",
-    "output_thresh": "-25.12",
+    "output_lra": "4.50",
+    "output_thresh": "-25.06",
     "normalization_type": "dynamic",
-    "target_offset": "0.29"
+    "target_offset": "0.38"
   },
   "encoded_audio": {
-    "input_i": "-14.03",
-    "input_tp": "-1.45",
-    "input_lra": "4.70"
+    "input_i": "-14.05",
+    "input_tp": "-1.41",
+    "input_lra": "4.50"
   },
   "targets": {
     "lufs": -14.0,
@@ -211,13 +211,13 @@
   "music_waiver": null,
   "first_moment": {
     "changed_pct": {
-      "0.5": 8.6,
-      "1.0": 23.6,
-      "1.5": 37.1,
-      "2.0": 50.1,
-      "3.0": 67.4
+      "0.5": 32.6,
+      "1.0": 58.7,
+      "1.5": 77.4,
+      "2.0": 70.7,
+      "3.0": 27.2
     },
-    "luma0_pct": 23.8,
+    "luma0_pct": 24.9,
     "first_sound_sec": 0.0,
     "pass": true
   },
