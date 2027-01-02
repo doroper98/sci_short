@@ -176,7 +176,7 @@ function close(stage, t, p0, ctx) {
     LBL = [W.BOLT[3].clone(), 1 - up(t, p.z24e + 0.2, 0.4)]; const H = W.HOUSE.clone().add(v3(0.1, 0.2, 0.25)), dh = H.distanceTo(W.MIC), eh = p.z25 + 0.1, ch = dh / Math.max(0.8, p.zPass - eh), sh = t - eh; if (sh > 0) { V.volBegin(); V.volAdd(H, V.shell(ch * sh, 0, 0.065), 0.95 / (0.6 + 0.35 * ch * sh) * Math.exp(-sh * 0.10)); V.volEnd(stage, x); }
     W.draw(stage, {alpha: x, dof: 0.1}); halo(stage, x); if (sh > 0) V.volEnd(stage, 0.32, 0.25); scrim(stage, x, 1);
     const T = p.end - eh, rec = memo('close', () => recOf(T, u => [V.show(Math.exp(-(((u * ch - dh) / 0.065) ** 2))), 0])); gauge(stage, ez(t, p.z25 - 0.3, p.z25 + 0.3) * (1 - up(t, p.end - 0.9, 0.6)), rec, T, sh); }
-  if (x > 0.01 && LBL) tag(stage, LBL[0], '먼 곳', x * LBL[1], {dx: 190, dy: 60, size: 30, color: PAL.warm}); const ac = up(t, p.z24 - 0.1, 0.5); K.headList(stage, t, [[p.z0, '4차원의 점 하나는', '끝없이 긴 줄의 단면처럼']], 1 - x); K.closing(stage, ac, up(t, p.z26, 0.5));
+  if (x > 0.01 && LBL) tag(stage, LBL[0], '먼 곳', x * LBL[1], {dx: 190, dy: 60, size: 30, color: PAL.warm}); const ac = up(t, p.z24 - 0.1, 0.5); K.headList(stage, t, [[p.z0, '4차원의 점 하나는', '끝없이 긴 줄의 단면처럼']], 1 - x); K.closing(stage, ac, up(t, p.z25e - 1.0, 0.5));
 }
 // 장면이 바뀌는 자리: 바탕으로 짧게 가라앉았다 떠오른다(천둥 → 줄 → 2차원은 같은 자리에서 이어져 그대로 둔다)
 const SOFT = {clean: [1, 1], thunder: [1, 0], flat: [0, 1], four: [1, 1], rule: [1, 1], limit: [1, 1], close: [1, 0], hook: [0, 1]}; let BG = null;

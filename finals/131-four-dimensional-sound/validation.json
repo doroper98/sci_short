@@ -1,10 +1,10 @@
 {
   "file": "four-dimensional-sound.mp4",
-  "bytes": 38514096,
-  "sha256": "10ac93312ebfbc9172d46a3fae1cad7e4b41e9edada2fb90f29713884b5872fe",
-  "created": "2027-01-02T04:03:55+00:00",
+  "bytes": 35472193,
+  "sha256": "45a7ff230cee72193a77bcb251bdc57d0fae03c0138f7768e27cdddfb3791f5c",
+  "created": "2027-01-02T08:13:20+00:00",
   "title": "4차원의 소리는 왜 천둥처럼 길어질까 | 4차원의 소리",
-  "timeline_duration": 157.519,
+  "timeline_duration": 148.649,
   "max_sec": 180.0,
   "probe": {
     "streams": [
@@ -40,11 +40,11 @@
         "time_base": "1/15360",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 2419712,
-        "duration": "157.533333",
-        "bit_rate": "1748979",
+        "duration_ts": 2283008,
+        "duration": "148.633333",
+        "bit_rate": "1702592",
         "bits_per_raw_sample": "8",
-        "nb_frames": "4726",
+        "nb_frames": "4459",
         "extradata_size": 50,
         "disposition": {
           "default": 1,
@@ -93,10 +93,10 @@
         "time_base": "1/48000",
         "start_pts": 0,
         "start_time": "0.000000",
-        "duration_ts": 7560912,
-        "duration": "157.519000",
-        "bit_rate": "198020",
-        "nb_frames": "7381",
+        "duration_ts": 7135152,
+        "duration": "148.649000",
+        "bit_rate": "197753",
+        "nb_frames": "6967",
         "extradata_size": 5,
         "disposition": {
           "default": 1,
@@ -132,9 +132,9 @@
       "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
       "format_long_name": "QuickTime / MOV",
       "start_time": "0.000000",
-      "duration": "157.533333",
-      "size": "38514096",
-      "bit_rate": "1955857",
+      "duration": "148.649000",
+      "size": "35472193",
+      "bit_rate": "1909044",
       "probe_score": 100,
       "tags": {
         "major_brand": "isom",
@@ -147,21 +147,21 @@
     }
   },
   "audio_mastering_input": {
-    "input_i": "-19.28",
+    "input_i": "-19.12",
     "input_tp": "-1.87",
-    "input_lra": "4.70",
-    "input_thresh": "-30.03",
-    "output_i": "-14.38",
+    "input_lra": "4.00",
+    "input_thresh": "-29.85",
+    "output_i": "-14.23",
     "output_tp": "-1.50",
-    "output_lra": "4.50",
-    "output_thresh": "-25.06",
+    "output_lra": "3.50",
+    "output_thresh": "-24.91",
     "normalization_type": "dynamic",
-    "target_offset": "0.38"
+    "target_offset": "0.23"
   },
   "encoded_audio": {
-    "input_i": "-14.05",
-    "input_tp": "-1.41",
-    "input_lra": "4.50"
+    "input_i": "-14.04",
+    "input_tp": "-1.46",
+    "input_lra": "4.20"
   },
   "targets": {
     "lufs": -14.0,
@@ -179,7 +179,7 @@
     "file": "/home/claude/sci_short/assets/music/sb_lifeinsilico.mp3",
     "sha1": "7cd405cd08f57f0dd315f66268c9d98aa351338d",
     "credit": "'Life in Silico' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
-    "gain_applied": 0.03749906929855841,
+    "gain_applied": 0.03830575491403615,
     "under_db_target": 22.5,
     "duck_db": 0.0,
     "start_sec": 0.55,
@@ -188,17 +188,17 @@
     "end_sec": null,
     "measured_under_narration_db": -22.5,
     "stretch_db": {
-      "loudest": -22.0080746107583,
-      "quietest": -22.891803190792576
+      "loudest": -21.99895438387117,
+      "quietest": -22.8983316681167
     },
     "level_db": 6.0,
     "opening": {
       "first_word_sec": 1.2,
       "solo_sec": 0.7999999999999999,
       "under_narration_db": -8.000000000000004,
-      "lift_db": 15.160321034263474
+      "lift_db": 15.151200807376345
     },
-    "rms_outside_speech": 0.009608117190639198
+    "rms_outside_speech": 0.010017304615858716
   },
   "captions_srt": "four-dimensional-sound.srt",
   "captions_delivery": "burned into picture; sidecar SRT; no subtitle track",

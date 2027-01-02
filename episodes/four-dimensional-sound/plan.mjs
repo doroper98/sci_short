@@ -16,7 +16,7 @@ export function plan(tl) {
     e0: sc('four').start, e16: S('s16').start, ePt: w('s16', '점'), eLine: w('s16', '오차원에'), e16e: S('s16').end, e17: S('s17').start, eFar: w('s17', '늦게'), eTail: w('s17', '꼬리가'), e17e: S('s17').end, fourEnd: sc('four').end,
     f0: sc('rule').start, f18: S('s18').start, fOdd: w('s18', '홀쑤'), fEven: w('s18', '짝수'), f18e: S('s18').end, f19: S('s19').start, fName: w('s19', '강한'), f19e: S('s19').end, f20: S('s20').start, fLate: w('s20', '늦게'), fZero: w('s20', '지워'), ruleEnd: sc('rule').end,
     g0: sc('limit').start, g21: S('s21').start, g22: S('s22').start, gWeak: w('s22', '약해'), gFast: w('s22', '아주'), limitEnd: sc('limit').end,
-    z0: sc('close').start, z23: S('s23').start, zFar: w('s23', '먼'), z24: S('s24').start, z24e: S('s24').end, z25: S('s25').start, zPass: w('s25', '지나가고'), zQuiet: w('s25', '고요'), z26: S('s26').start, end: tl.duration,
+    z0: sc('close').start, z23: S('s23').start, zFar: w('s23', '먼'), z24: S('s24').start, z24e: S('s24').end, z25: S('s25').start, zPass: w('s25', '지나가고'), zQuiet: w('s25', '고요'), z25e: S('s25').end, end: tl.duration,
   };
   CACHE = {tl, p}; return p;
 }
