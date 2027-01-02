@@ -1,8 +1,8 @@
 // 여러 조각을 한꺼번에 렌더해 잇는다(결과는 run.sh render 와 같은 파일: visual.mp4 · gain.mp4 · gain.json · layout.json).
 //   node episodes/four-dimensional-sound/tools/render_parallel.mjs [--jobs 4] [--sec 6] [--only 0,3]
-// 조각은 outputs/four-dimensional-sound/segs/ 에 남아, 끊겨도 이어서 한다. 장면을 고쳤으면 그 조각 파일을 지우고 다시 돌린다(--only 로 고른 조각만).
+// (SEGS=이름 으로 다른 조각 폴더를 쓴다) 조각은 outputs/four-dimensional-sound/segs/ 에 남아, 끊겨도 이어서 한다. 장면을 고쳤으면 그 조각 파일을 지우고 다시 돌린다(--only 로 고른 조각만).
 import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath, pathToFileURL} from 'node:url'; import {spawn, spawnSync} from 'node:child_process';
-const me = fileURLToPath(import.meta.url), ep = path.resolve(path.dirname(me), '..'), root = path.resolve(ep, '../..'), out = path.join(root, 'outputs', path.basename(ep)), dir = path.join(out, 'segs');
+const me = fileURLToPath(import.meta.url), ep = path.resolve(path.dirname(me), '..'), root = path.resolve(ep, '../..'), out = path.join(root, 'outputs', path.basename(ep)), dir = path.join(out, process.env.SEGS || 'segs');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, SEC = +arg('--sec', 6), JOBS = +arg('--jobs', 4);
 const kit = await import(pathToFileURL(path.join(root, 'pipeline/render/index.mjs'))), tl = kit.loadTimeline(path.join(out, 'narration/timeline.json')), FPS = 30, total = Math.round(tl.duration * FPS), per = SEC * FPS, n = Math.ceil(total / per);
 const name = k => path.join(dir, String(k).padStart(3, '0')), mine = arg('--seg', null);

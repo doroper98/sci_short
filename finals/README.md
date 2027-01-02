@@ -126,7 +126,7 @@
 | 130 | 새해 인사가 어색한 건 AI 탓일까 — 새해 인사 | 129.0초 | [130-new-year-greeting/](130-new-year-greeting/) | [upload.md](130-new-year-greeting/upload.md) | 2027-01-01 |
 | 131 | 4차원의 소리는 왜 천둥처럼 길어질까 — 4차원의 소리 | 157.5초 | [131-four-dimensional-sound/](131-four-dimensional-sound/) | [upload.md](131-four-dimensional-sound/upload.md) | 2027-01-02 |
 
-합계 96편, 257.5분, 2435 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
+합계 96편, 257.5분, 2436 MB. 파일 해시·해상도는 [catalog.json](catalog.json).
 <!-- catalog:end -->
 
 ## 이전 작품 (`legacy/`)

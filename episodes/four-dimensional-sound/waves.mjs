@@ -53,7 +53,7 @@ export function table(fn, R, N = 220, {zmax = 1e9, limb = 1} = {}) { const dr = 
   if (limb !== 1) { let m = 1e-9; for (let j = 0; j <= N; j++) m = Math.max(m, T[j * 3 + 2]); for (let j = 0; j <= N; j++) { const k = Math.pow(T[j * 3 + 2] / m, limb - 1); for (let c = 0; c < 3; c++) T[j * 3 + c] *= k; } } return {T, R, N}; }
 const RO = [0, 0, 0];
 /** 공 모양 물결 하나를 더한다. p = 중심(THREE.Vector3), tab = table(), k = 세기, tint = [r,g,b] 배수, clip = (선택) 화면 사각형 */
-export function volAdd(p, tab, k = 1, tint = null, clip = null) {
+export function volAdd(p, tab, k = 1, tint = null, clip = null) { if (globalThis.LAYOUT_ONLY) return;
   const e = cam.matrixWorld.elements, th = Math.tan(cam.fov * Math.PI / 360), asp = 1080 / 1920, ox = e[12], oy = e[13], oz = e[14], cx = p.x - ox, cy = p.y - oy, cz = p.z - oz;
   const zc = -(cx * e[8] + cy * e[9] + cz * e[10]); if (zc < 0.5) return; const xc = (cx * e[0] + cy * e[1] + cz * e[2]) / zc, yc = (cx * e[4] + cy * e[5] + cz * e[6]) / zc, rr = tab.R / zc * 1.08;
   let x0 = Math.floor(((xc - rr) / (th * asp) * 0.5 + 0.5) * VW), x1 = Math.ceil(((xc + rr) / (th * asp) * 0.5 + 0.5) * VW), y0 = Math.floor((0.5 - (yc + rr) / th * 0.5) * VH), y1 = Math.ceil((0.5 - (yc - rr) / th * 0.5) * VH);
