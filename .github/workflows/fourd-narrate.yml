@@ -1,5 +1,6 @@
 # 131 4차원의 소리 내레이션만 만든다 — 이 분기에서만 돈다. 올리기·main 과 상관없음.
 # 클라우드 작업 상자는 huggingface.co·dl.fbaipublicfiles.com·download.pytorch.org 가 막혀 표준 음성(F1 + MMS 정렬)을 못 만든다.
+# 두 번째 합성: 대본의 마지막 발음(짤븐)을 반영한다(첫 결과와 겹쳐 올리지 못한 것을 다시).
 name: fourd-narrate
 on:
   push:
