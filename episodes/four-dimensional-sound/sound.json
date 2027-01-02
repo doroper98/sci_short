@@ -316,7 +316,7 @@
   },
   {
    "id": "d_c0",
-   "at": 65.769,
+   "at": 66.519,
    "kind": "noise",
    "params": {
     "dur": 0.13,
@@ -330,7 +330,7 @@
   },
   {
    "id": "d_t0",
-   "at": 65.789,
+   "at": 66.539,
    "kind": "env_noise",
    "params": {
     "points": [
@@ -508,7 +508,7 @@
   },
   {
    "id": "d_c1",
-   "at": 70.782,
+   "at": 71.532,
    "kind": "noise",
    "params": {
     "dur": 0.13,
@@ -522,7 +522,7 @@
   },
   {
    "id": "d_t1",
-   "at": 70.802,
+   "at": 71.552,
    "kind": "env_noise",
    "params": {
     "points": [
@@ -700,7 +700,7 @@
   },
   {
    "id": "d_c2",
-   "at": 80.022,
+   "at": 80.772,
    "kind": "noise",
    "params": {
     "dur": 0.13,
@@ -714,7 +714,7 @@
   },
   {
    "id": "d_t2",
-   "at": 80.042,
+   "at": 80.792,
    "kind": "env_noise",
    "params": {
     "points": [
@@ -1098,7 +1098,7 @@
   },
   {
    "id": "e_c1",
-   "at": 93.629,
+   "at": 94.369,
    "kind": "noise",
    "params": {
     "dur": 0.13,
@@ -1112,7 +1112,7 @@
   },
   {
    "id": "e_t1",
-   "at": 93.649,
+   "at": 94.389,
    "kind": "env_noise",
    "params": {
     "points": [
@@ -1969,7 +1969,7 @@
   },
   {
    "id": "z_clap",
-   "at": 142.413,
+   "at": 142.355,
    "kind": "noise",
    "params": {
     "dur": 0.13,
