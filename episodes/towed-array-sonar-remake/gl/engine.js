@@ -91,7 +91,12 @@ function oceanMesh() {
         // 높은 하늘에서 본 바다: 되풀이가 보이지 않게 서로 돌린 무늬로 너울의 밝고 어두움과 드문 흰 물결을 얹는다
         float far=smoothstep(140.,520.,D); if(far>0.){ mat2 A=mat2(.83,.56,-.56,.83), B=mat2(.36,-.93,.93,.36); float n1=texture2D(uMixed,A*q*.00093+.31).b, n2=texture2D(uMixed,B*q*.0031+uT*.0006).b, n3=texture2D(uMixed,A*B*q*.0107-uT*.0011).b; vec2 r1=texture2D(uRipple,B*q*vec2(.0068,.0091)+uT*.0016).rg-.5, r2=texture2D(uRipple,A*q*.0187-uT*.0031).ba-.5; float sw=(r1.x+r1.y*.6)*.55+(r2.x*.7+r2.y)*.45; col*=mix(1.,(.66+.62*(n1*.5+n2*.3+n3*.2))*(1.+sw*1.15),far); col+=vec3(.016,.040,.046)*max(sw,0.)*far*1.6; float wc=texture2D(uMixed,A*q*vec2(.021,.047)+uT*.002).r*smoothstep(.50,.70,n3+.25*n2)*smoothstep(.10,.5,sw+.25); col=mix(col,vec3(.72,.82,.86)*uSky,smoothstep(.22,.62,wc)*.55*far); }
         if(uWake>0.){ vec2 r=q-uShip.xy+g*9.; float bk=-dot(r,uShip.zw)-uShipL*.5, w=abs(dot(r,vec2(-uShip.w,uShip.z))); float gz=pow(1.-clamp(-v.y,0.,1.),3.); col*=1.-.66*gz*smoothstep(-.5,.3,bk)*smoothstep(22.,1.,bk)*smoothstep(7.6,5.2,w-bk*.05); }
-        col=mix(col,vec3(.80,.87,.89)*uSky,foam*.85); col=mix(vec3(.50,.595,.645)*uSky,col,exp(-D*.00042*(1.-abs(v.y)*.97))); gl_FragColor=vec4(col,uSurfA); return; }
+        vec3 fc=vec3(.80,.87,.89)*uSky; float sh=1.;
+        if(uWake>0.){ vec2 r=q-uShip.xy; float bk=-dot(r,uShip.zw)-uShipL*.5, w=abs(dot(r,vec2(-uShip.w,uShip.z))); float near=smoothstep(70.,25.,D); // 고물 바로 밑: 배 그늘과, 결이 있는 흰 물
+          float fx=texture2D(uMixed,mat2(.77,.64,-.64,.77)*q*.19+uT*vec2(.03,.05)).r*.6+texture2D(uMixed,mat2(.31,-.95,.95,.31)*q*.47-uT*vec2(.06,.02)).g*.55;
+          float z=smoothstep(-1.5,0.,bk)*smoothstep(9.5,6.5,w)*near; fc*=mix(1.,.55+.55*smoothstep(.22,.62,fx),z*exp(-max(bk,0.)/16.)); sh=1.-z*(.62*exp(-max(bk,0.)/1.5)+.30*exp(-max(bk,0.)/7.)); foam*=1.-z*exp(-max(bk,0.)/12.)*.75*smoothstep(.52,.28,fx); }
+        if(uEnt.z>0.){ float l=length((q-uEnt.xy)*vec2(1.,1.)); sh*=1.-uEnt.z*.5*smoothstep(1.5,.75,l)*smoothstep(.25,.7,l); foam=max(foam,uEnt.z*smoothstep(.62,.22,l)); fc=mix(fc,vec3(.97,1.,1.)*uSky,uEnt.z*smoothstep(.8,.3,l)); }
+        col=mix(col,fc,foam*.85)*sh; col=mix(vec3(.50,.595,.645)*uSky,col,exp(-D*.00042*(1.-abs(v.y)*.97))); gl_FragColor=vec4(col,uSurfA); return; }
       // 물속에서 올려다본 수면: 굴절하면 하늘, 아니면 물이 되비친다
       vec3 nn=-n; float c1=max(-dot(v,nn),0.); vec3 t=refract(v,nn,1.333); vec3 ins=inscat(vec3(0.,-2.,0.),reflect(v,nn)); 
       if(dot(t,t)>.01){ float ct=dot(t,-nn); float rs=(1.333*c1-ct)/(1.333*c1+ct); float R=clamp(rs*rs,0.,1.); vec3 sk=skyCol(normalize(vec3(t.x,abs(t.y)+.02,t.z)))*vec3(.74,.97,1.)*1.12; col=mix(sk,ins,R); } else col=ins*1.05; 
